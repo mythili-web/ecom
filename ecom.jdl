@@ -1,0 +1,2463 @@
+/**
+ * JHipster E-commerce Application with Advanced Features
+ * =====================================================
+ * 
+ * Technologies: Angular, Spring Boot, PostgreSQL, Elasticsearch
+ * Features: Multi-geo support, B2B/B2C, Advanced search, Phone/Email login
+ * 
+ * Author: Venkateswarlu Koppu
+ * Date: September 2025
+ */
+
+// =====================================================
+// APPLICATION CONFIGURATION
+// =====================================================
+
+application {
+  config {
+    // Basic Configuration
+    applicationType monolith
+    authenticationType jwt
+    baseName ecom
+    packageName com.ecom
+    serverPort 8080
+    
+    // Build & Tools
+    buildTool gradle
+    clientFramework angular
+    clientPackageManager npm
+    clientTheme none
+    
+    // Database Configuration
+    databaseType sql
+    devDatabaseType postgresql
+    prodDatabaseType postgresql
+    searchEngine elasticsearch
+    
+    // Caching & Performance
+    cacheProvider hazelcast
+    enableHibernateCache true
+    
+    // Internationalization
+    enableTranslation true
+    nativeLanguage en
+    languages [en]
+    
+    // Code Generation
+    enableSwaggerCodegen false
+    jhiPrefix sys
+    entitySuffix false
+    dtoSuffix DTO
+    
+    // Features
+    messageBroker false
+    reactive false
+    websocket spring-websocket
+    serviceDiscoveryType false
+    
+    // Testing
+    testFrameworks [gatling, cucumber]
+    
+    // Development Options
+    skipClient false
+    skipServer false
+    skipUserManagement false
+  }
+  entities *
+}
+
+// =====================================================
+// CORE USER MANAGEMENT ENTITIES
+// =====================================================
+
+// Core User Management with Geo-based Authentication
+entity UserProfile {
+  phoneNumber String unique maxlength(20)
+  alternateEmail String maxlength(255)
+  dateOfBirth LocalDate
+  gender Gender
+  profilePicture String
+  isEmailVerified Boolean
+  isPhoneVerified Boolean
+  preferredLanguage String
+  timezone String
+  lastLoginAt Instant
+  isActive Boolean
+  primaryRole String maxlength(20) // Most common role for quick reference
+  registrationSource RegistrationSource
+  preferredAuthMethod AuthMethod // User's preferred login method
+  countryCode String maxlength(3) // User's country for geo-based auth
+  phoneCountryCode String maxlength(5) // Phone country code (+91, +1, etc.)
+  formattedPhoneNumber String maxlength(20) // Formatted phone with country code
+  phoneVerifiedAt Instant // When phone was verified
+  emailVerifiedAt Instant // When email was verified
+  lastLoginMethod AuthMethod // How user logged in last time
+  failedLoginAttempts Integer min(0) // Failed login counter for security
+  accountLockedUntil Instant // Account lock expiry time
+  twoFactorEnabled Boolean // 2FA enabled?
+  twoFactorSecret String maxlength(100) // 2FA secret key
+  backupCodes String // JSON array of backup codes
+  
+  // Audit Fields
+  createdDate Instant required
+  modifiedDate Instant
+}
+
+// Dynamic Role Management System
+entity Role {
+  code String required unique maxlength(50)      // "CUSTOMER", "VENDOR", "ADMIN", "MODERATOR"
+  name String required maxlength(100)            // "Customer", "Vendor", "Administrator"
+  displayName String required maxlength(100)     // "Product Vendor", "System Administrator"
+  description String maxlength(500)              // Role description
+  category RoleCategory required                 // BUSINESS, SYSTEM, SUPPORT
+  level Integer min(0) max(10)                   // Role hierarchy level (10 = highest)
+  isActive Boolean required                      // Dynamic enable/disable
+  isDefault Boolean                              // Default role for new users
+  requiresApproval Boolean                       // Requires admin approval?
+  permissions String                             // JSON array of permissions
+  restrictions String                            // JSON array of restrictions
+  validityPeriod Integer                         // Role validity in days (null = permanent)
+  maxUsers Integer                               // Maximum users with this role
+  currentUsers Integer min(0)                   // Current users count
+  canBeRevoked Boolean                           // Can this role be revoked?
+  revokeReason String maxlength(500)             // Reason for revocation
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+// User-Role Assignment (Many-to-Many with additional metadata)
+entity UserRole {
+  assignedAt Instant required                    // When role was assigned
+  isActive Boolean required                     // Is this role assignment active?
+  priority Integer min(1) max(10)               // Role priority for this user
+  expiresAt Instant                             // When role expires (optional)
+  suspendedAt Instant                           // When role was suspended
+  suspensionReason String maxlength(500)        // Reason for suspension
+  notes String maxlength(1000)                  // Assignment notes
+  source AssignmentSource                       // How role was assigned
+  approvedAt Instant                            // When role was approved
+  revokedAt Instant                             // When role was revoked
+  revocationReason String maxlength(500)        // Reason for revocation
+  metadata String                               // JSON for additional role-specific data
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+entity UserAddress {
+  addressType AddressType required
+  addressLine1 String required maxlength(255)
+  addressLine2 String maxlength(255)
+  landmark String maxlength(100)
+  latitude Double
+  longitude Double
+  isDefault Boolean
+  isActive Boolean
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+// OTP Management for Phone/Email Verification
+entity OtpVerification {
+  identifier String required maxlength(100) // Phone number or email
+  otp String required maxlength(10) // Generated OTP
+  otpType OtpType required // SMS, EMAIL, WHATSAPP
+  purpose OtpPurpose required // LOGIN, REGISTRATION, PASSWORD_RESET
+  isUsed Boolean required // Has OTP been used?
+  attemptsCount Integer min(0) // Verification attempts
+  maxAttempts Integer min(1) max(10) // Maximum allowed attempts
+  generatedAt Instant required // When OTP was generated
+  expiresAt Instant required // When OTP expires
+  verifiedAt Instant // When OTP was verified
+  ipAddress String maxlength(45) // IP address of requester
+  userAgent String maxlength(500) // Browser/app info
+  deviceFingerprint String maxlength(100) // Device identification
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+// Authentication Audit Trail
+entity AuthenticationLog {
+  username String required maxlength(100) // Email or phone number
+  authMethod AuthMethod required // EMAIL, PHONE, SOCIAL
+  provider String maxlength(50) // google, facebook, apple, etc.
+  status AuthStatus required // SUCCESS, FAILED, BLOCKED
+  ipAddress String maxlength(45) // Login IP address
+  userAgent String maxlength(500) // Browser/device info
+  location String maxlength(200) // Geographic location if available
+  deviceInfo String maxlength(500) // Device details
+  failureReason String maxlength(200) // Reason for failed login
+  sessionId String maxlength(100) // Session identifier
+  attemptedAt Instant required // When login was attempted
+  completedAt Instant // When login completed
+  isSuccessful Boolean required // Success flag
+  twoFactorUsed Boolean // Was 2FA used?
+  riskScore Double min(0) max(100) // Security risk assessment
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+}
+
+// =====================================================
+// GEO-BASED CONFIGURATION ENTITIES
+// =====================================================
+
+// Geo-based Configuration
+entity Country {
+  name String required unique maxlength(100)
+  code String required unique maxlength(3)
+  phoneCode String required maxlength(5)
+  currency String required maxlength(3)
+  timezone String required
+  dateFormat String required
+  isActive Boolean required
+  supportedPaymentGateways String // JSON array of supported gateways
+  supportedLanguages String // JSON array of supported languages
+  taxRate Double
+  primaryAuthMethod AuthMethod required // EMAIL or PHONE based auth preference
+  secondaryAuthMethod AuthMethod // Optional secondary method
+  phoneNumberFormat String maxlength(50) // Phone number validation pattern
+  requirePhoneVerification Boolean required // Phone verification mandatory?
+  requireEmailVerification Boolean required // Email verification mandatory?
+  allowSocialLogin Boolean required // Allow Google/Facebook login?
+  supportedSocialProviders String // JSON array of social providers
+  otpLength Integer min(4) max(8) // OTP length for phone verification
+  otpExpiryMinutes Integer min(1) max(30) // OTP validity period
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+entity State {
+  name String required maxlength(100)
+  code String required maxlength(10)
+  isActive Boolean required
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+entity City {
+  name String required maxlength(100)
+  code String maxlength(10)
+  isActive Boolean required
+  deliveryAvailable Boolean
+  codAvailable Boolean
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+// Pincode-based Geographic Lookup and Delivery Management
+entity Pincode {
+  code String required unique maxlength(20)        // The actual pincode/zipcode
+  area String maxlength(200)                       // Area/locality name
+  district String maxlength(100)                   // District name
+  isActive Boolean required                        // Is this pincode active for services?
+  
+  // Delivery Availability
+  deliveryAvailable Boolean required               // Standard delivery available?
+  expressDeliveryAvailable Boolean                 // Express delivery available?
+  sameDayDeliveryAvailable Boolean                 // Same day delivery available?
+  codAvailable Boolean required                    // Cash on Delivery available?
+  
+  // Delivery Logistics
+  standardDeliveryDays Integer min(1) max(30)      // Standard delivery time in days
+  expressDeliveryDays Integer min(1) max(7)        // Express delivery time in days
+  sameDayDeliveryCutoff String maxlength(10)       // Same day delivery cutoff time (e.g., "14:00")
+  
+  // Service Coverage
+  isUrban Boolean                                  // Urban vs Rural classification
+  serviceLevel ServiceQuality required             // Service quality level
+  lastMilePartner String maxlength(100)            // Last mile delivery partner
+  hubDistance Double min(0)                        // Distance from nearest fulfillment hub (km)
+  
+  // Delivery Costs
+  standardDeliveryCharge BigDecimal min(0)         // Standard delivery charge
+  expressDeliveryCharge BigDecimal min(0)          // Express delivery charge
+  sameDayDeliveryCharge BigDecimal min(0)          // Same day delivery charge
+  freeDeliveryThreshold BigDecimal min(0)          // Free delivery above this amount
+  codCharge BigDecimal min(0)                      // COD handling charge
+  
+  // Geographic Coordinates
+  latitude Double                                  // Latitude for location services
+  longitude Double                                 // Longitude for location services
+  
+  // Restrictions and Special Instructions
+  deliveryRestrictions String maxlength(1000)     // Any delivery restrictions
+  specialInstructions String maxlength(1000)      // Special delivery instructions
+  blacklistedCategories String                    // JSON array of restricted product categories
+  
+  // Service Holidays and Restrictions
+  holidayDelivery Boolean                          // Delivery available on holidays?
+  weekendDelivery Boolean                          // Delivery available on weekends?
+  deliveryTimeSlots String                         // JSON array of available time slots
+  
+  // Risk and Security
+  highRiskArea Boolean                             // High risk area flag
+  securityDeposit BigDecimal min(0)                // Security deposit required for high-value items
+  verificationRequired Boolean                     // Additional verification required?
+  
+  // Performance Metrics
+  averageDeliveryRating Double min(0) max(5)       // Average delivery rating for this pincode
+  deliveryAttempts Integer min(0)                  // Total delivery attempts
+  successfulDeliveries Integer min(0)              // Successful deliveries
+  rtoRate Double min(0) max(100)                   // Return to Origin rate percentage
+  customerComplaintRate Double min(0) max(100)     // Customer complaint rate percentage
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+}
+
+// =====================================================
+// PRODUCT CATALOG ENTITIES
+// =====================================================
+
+// Category Management with Hierarchical Structure
+entity Category {
+  name String required maxlength(100)
+  description String maxlength(500)
+  slug String required unique maxlength(100)
+  image String
+  icon String
+  isActive Boolean required
+  sortOrder Integer
+  metaTitle String maxlength(160)
+  metaDescription String maxlength(320)
+  metaKeywords String maxlength(500)
+  level Integer // 0 for root, 1 for first level, etc.
+  path String // hierarchical path like "/electronics/smartphones"
+  categoryType CategoryType required // Type of category
+  status StatusType // Current status of category
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+// Product Management with Advanced Features
+entity Product {
+  name String required maxlength(200)
+  description TextBlob
+  shortDescription String maxlength(500)
+  sku String required unique maxlength(50)
+  barcode String unique maxlength(50)
+  price BigDecimal required min(0)
+  discountPrice BigDecimal min(0)
+  weight Double
+  dimensions String maxlength(50)
+  isActive Boolean required
+  isFeatured Boolean
+  isDigital Boolean
+  isVirtual Boolean
+  allowBackorder Boolean
+  trackQuantity Boolean
+  minimumQuantity Integer min(0)
+  maximumQuantity Integer min(1)
+  stockStatus StockStatus
+  visibility ProductVisibility
+  metaTitle String maxlength(160)
+  metaDescription String maxlength(320)
+  metaKeywords String maxlength(500)
+  tags String // JSON array for tags
+  averageRating Double min(0) max(5)
+  totalReviews Integer min(0)
+  totalSales Integer min(0)
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+entity ProductMedia {
+  mediaUrl String required
+  mediaType MediaType required
+  altText String maxlength(200)
+  title String maxlength(100)
+  description String maxlength(500)
+  isMain Boolean
+  sortOrder Integer
+  fileSize Long // File size in bytes
+  mimeType String maxlength(100)
+  width Integer // For images and videos
+  height Integer // For images and videos
+  duration Integer // For videos (in seconds)
+  thumbnailUrl String // Thumbnail for videos
+  isActive Boolean required
+  isVariantSpecific Boolean // Is this media specific to a variant?
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+entity ProductMediaVariant {
+  variantAttributeValues String required // JSON object matching specific variant attributes
+  isMain Boolean // Is this the main media for this variant combination?
+  sortOrder Integer
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+entity ProductVariant {
+  sku String required unique maxlength(50)
+  price BigDecimal required min(0)
+  discountPrice BigDecimal min(0)
+  stockQuantity Integer min(0)
+  isActive Boolean required
+  variantValues String // JSON object for variant attributes
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+entity ProductAttribute {
+  name String required maxlength(100)
+  value String required maxlength(500)
+  type AttributeType required
+  isSearchable Boolean
+  isFilterable Boolean
+  sortOrder Integer
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+// Inventory Management
+entity Inventory {
+  sku String required maxlength(50)
+  quantity Integer required min(0)
+  reservedQuantity Integer min(0)
+  availableQuantity Integer min(0)
+  reorderLevel Integer min(0)
+  maxStockLevel Integer
+  lastRestockedAt Instant
+  lastSoldAt Instant
+  location String maxlength(100)
+  batchNumber String maxlength(50)
+  expiryDate LocalDate
+  costPrice BigDecimal min(0)
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+// Geo-based Product Pricing
+entity ProductPrice {
+  basePrice BigDecimal required min(0)
+  salePrice BigDecimal min(0)
+  currency String required maxlength(3)
+  isActive Boolean required
+  startDate Instant
+  endDate Instant
+  priceType PriceType required
+  minimumQuantity Integer min(1)
+  maximumQuantity Integer
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+// Geo-based Product Availability
+entity ProductAvailability {
+  isAvailable Boolean required
+  availableFromDate Instant
+  availableToDate Instant
+  isShippingAllowed Boolean
+  isCodAllowed Boolean
+  deliveryTime Integer // days
+  shippingCost BigDecimal min(0)
+  freeShippingThreshold BigDecimal min(0)
+  taxRate Double min(0) max(100)
+  customDuty Double min(0) max(100)
+  importRestrictions String maxlength(1000)
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+// Geo-based Inventory Management
+entity RegionalInventory {
+  sku String required maxlength(50)
+  quantity Integer required min(0)
+  reservedQuantity Integer min(0)
+  availableQuantity Integer min(0)
+  inTransitQuantity Integer min(0)
+  reorderLevel Integer min(0)
+  maxStockLevel Integer
+  safetyStock Integer min(0)
+  leadTime Integer // days
+  lastRestockedAt Instant
+  lastSoldAt Instant
+  warehouseCode String maxlength(20)
+  binLocation String maxlength(50)
+  batchNumber String maxlength(50)
+  expiryDate LocalDate
+  costPrice BigDecimal min(0)
+  supplierLeadTime Integer // days
+  isActive Boolean required
+}
+
+entity StockMovement {
+  movementType MovementType required
+  quantity Integer required
+  previousStock Integer
+  currentStock Integer
+  reason String maxlength(200)
+  referenceNumber String maxlength(100)
+  movementDate Instant required
+  notes String maxlength(500)
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+}
+
+// =====================================================
+// VENDOR MANAGEMENT ENTITIES
+// =====================================================
+
+// Vendor Management
+entity Vendor {
+  name String required maxlength(200)
+  companyName String maxlength(200)
+  email String required unique maxlength(255)
+  phone String required
+  website String
+  description TextBlob
+  logo String
+  rating Double min(0) max(5)
+  isActive Boolean required
+  isVerified Boolean
+  verificationDate Instant
+  commissionRate Double min(0) max(100)
+  businessType BusinessType
+  taxNumber String maxlength(50)
+  businessLicense String maxlength(100)
+  bankAccountDetails String // Encrypted JSON
+  joinedDate Instant
+  lastActiveDate Instant
+}
+
+entity VendorAddress {
+  addressType AddressType required
+  addressLine1 String required maxlength(255)
+  addressLine2 String maxlength(255)
+  isDefault Boolean
+}
+
+// =====================================================
+// ORDER MANAGEMENT ENTITIES
+// =====================================================
+
+// Order Management
+entity Order {
+  orderNumber String required unique maxlength(50)
+  orderDate Instant required
+  status OrderStatus required
+  totalAmount BigDecimal required min(0)
+  discountAmount BigDecimal min(0)
+  taxAmount BigDecimal min(0)
+  shippingAmount BigDecimal min(0)
+  finalAmount BigDecimal required min(0)
+  currency String required maxlength(3)
+  paymentStatus PaymentStatus required
+  shippingMethod String maxlength(100)
+  trackingNumber String maxlength(100)
+  estimatedDelivery LocalDate
+  actualDelivery LocalDate
+  notes TextBlob
+  customerType CustomerType required
+  isGift Boolean
+  giftMessage String maxlength(500)
+  couponCode String maxlength(50)
+  source OrderSource
+  deviceType DeviceType
+  ipAddress String maxlength(45)
+}
+
+entity OrderItem {
+  quantity Integer required min(1)
+  unitPrice BigDecimal required min(0)
+  totalPrice BigDecimal required min(0)
+  discountAmount BigDecimal min(0)
+  taxAmount BigDecimal min(0)
+  productName String required maxlength(200) // Snapshot at order time
+  productSku String required maxlength(50)
+  productMainImage String // Main product image URL snapshot
+  productThumbnail String // Product thumbnail URL snapshot
+  variantInfo String // JSON for variant details
+}
+
+entity OrderAddress {
+  type AddressType required
+  firstName String required maxlength(100)
+  lastName String required maxlength(100)
+  email String maxlength(255)
+  phone String maxlength(20)
+  addressLine1 String required maxlength(255)
+  addressLine2 String maxlength(255)
+  landmark String maxlength(100)
+}
+
+// Return Order Management
+entity ReturnOrder {
+  returnNumber String required unique maxlength(50)
+  returnDate Instant required
+  reason ReturnReason required
+  status ReturnStatus required
+  returnAmount BigDecimal required min(0)
+  refundAmount BigDecimal min(0)
+  refundMethod RefundMethod
+  refundDate Instant
+  isPickupRequired Boolean
+  pickupDate LocalDate
+  notes TextBlob
+  images String // JSON array of image URLs
+  adminNotes TextBlob
+  processedDate Instant
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+entity ReturnOrderItem {
+  quantity Integer required min(1)
+  unitPrice BigDecimal required min(0)
+  totalPrice BigDecimal required min(0)
+  condition ItemCondition required
+  reason String maxlength(500)
+  images String // JSON array of image URLs
+}
+
+
+
+// Reviews and Ratings
+entity Review {
+  rating Integer required min(1) max(5)
+  title String maxlength(200)
+  comment TextBlob
+  reviewDate Instant required
+  isVerified Boolean
+  isApproved Boolean
+  helpfulCount Integer min(0)
+  images String // JSON array of image URLs
+  pros String maxlength(1000)
+  cons String maxlength(1000)
+  recommendation String maxlength(500)
+}
+
+entity ReviewResponse {
+  response TextBlob required
+  responseDate Instant required
+  responderType ResponderType required
+  isPublic Boolean
+}
+
+// Cart Management
+entity Cart {
+  sessionId String required maxlength(100)
+  createdAt Instant required
+  updatedAt Instant
+  expiresAt Instant
+  totalItems Integer min(0)
+  totalAmount BigDecimal min(0)
+  currency String maxlength(3)
+  status CartStatus
+}
+
+entity CartItem {
+  quantity Integer required min(1)
+  unitPrice BigDecimal required min(0)
+  totalPrice BigDecimal required min(0)
+  addedAt Instant required
+  variantInfo String // JSON for selected variants
+}
+
+// Wishlist Management
+entity Wishlist {
+  name String maxlength(100)
+  isDefault Boolean
+  isPublic Boolean
+  createdAt Instant required
+  updatedAt Instant
+}
+
+entity WishlistItem {
+  addedAt Instant required
+  priority Integer
+  notes String maxlength(500)
+}
+
+// =====================================================
+// PAYMENT MANAGEMENT ENTITIES
+// =====================================================
+
+// Dynamic Payment Method Management (Table-based instead of Enums)
+entity PaymentMethodType {
+  code String required unique maxlength(50)      // "UPI", "ALIPAY", "PAYPAL"
+  name String required maxlength(100)            // "Unified Payments Interface"
+  displayName String required maxlength(100)     // "UPI (Instant Payment)"
+  description String maxlength(500)
+  isDigital Boolean required                     // Digital vs Cash/Card
+  requiresKyc Boolean                           // KYC requirement
+  isInstant Boolean                             // Instant payment?
+  logoUrl String
+  iconUrl String
+  isActive Boolean required                     // Dynamic enable/disable
+  supportedCurrencies String                    // JSON array of currencies
+  minimumAmount BigDecimal min(0)               // Minimum transaction amount
+  maximumAmount BigDecimal min(0)               // Maximum transaction amount
+  processingTime String maxlength(100)          // "Instant", "1-2 days"
+  fees String                                   // JSON fee structure
+  popularity Integer min(0) max(100)            // Regional popularity score
+  ageRestriction Integer                        // Minimum age requirement
+  sortOrder Integer                             // Display order
+  createdAt Instant
+  updatedAt Instant
+
+
+}
+
+// Dynamic Payment Categories (Replaces PaymentCategory enum)
+entity PaymentCategory {
+  code String required unique maxlength(50)      // "DIGITAL_WALLET", "BANK_TRANSFER"
+  name String required maxlength(100)            // "Digital Wallet", "Bank Transfer"
+  displayName String required maxlength(100)     // "Digital Wallets & E-Payments"
+  description String maxlength(500)
+  icon String                                   // Category icon
+  color String maxlength(20)                    // UI color theme
+  isActive Boolean required                     // Dynamic enable/disable
+  sortOrder Integer                             // Display order
+  isPopular Boolean                             // Popular category flag
+  regionSpecific Boolean                        // Region-specific category?
+  supportedRegions String                       // JSON array of supported regions
+  createdAt Instant
+  updatedAt Instant
+
+
+}
+
+// Security Level Management (Replaces SecurityLevel enum)
+entity SecurityLevel {
+  code String required unique maxlength(20)      // "LOW", "MEDIUM", "HIGH", "VERY_HIGH"
+  name String required maxlength(50)             // "High Security"
+  description String maxlength(500)              // Security requirements description
+  requirementsList String                        // JSON array of security requirements
+  riskScore Integer min(0) max(100)             // Risk assessment score
+  isActive Boolean required
+  sortOrder Integer
+  createdAt Instant
+  updatedAt Instant
+}
+
+// Regional Payment Method Availability
+entity RegionalPaymentMethod {
+  isActive Boolean required
+  isDefault Boolean                             // Default for this region
+  isPopular Boolean                             // Popular in this region
+  displayOrder Integer min(1)                   // Sort order
+  localName String maxlength(100)               // Localized name
+  localDescription String maxlength(500)        // Localized description
+  minimumAmount BigDecimal min(0)               // Region-specific minimum
+  maximumAmount BigDecimal min(0)               // Region-specific maximum
+  dailyLimit BigDecimal min(0)                  // Daily transaction limit
+  monthlyLimit BigDecimal min(0)                // Monthly transaction limit
+  fees String                                   // JSON regional fees
+  promotionalOffer String maxlength(500)        // Regional promotions
+  complianceNotes String maxlength(1000)        // Regulatory compliance
+  kycRequired Boolean                           // Region-specific KYC
+  taxApplicable Boolean                         // Tax implications
+  holidayRestrictions String                    // JSON holiday restrictions
+}
+
+// Payment Gateway Management
+entity PaymentGateway {
+  name String required maxlength(100)
+  code String required unique maxlength(50)
+  description String maxlength(500)
+  isActive Boolean required
+  supportedCurrencies String                    // JSON array
+  supportedCountries String                     // JSON array
+  logoUrl String
+  websiteUrl String
+  apiVersion String maxlength(20)
+  testMode Boolean
+  configuration String                          // Encrypted JSON configuration
+  processingTime String maxlength(100)
+  sortOrder Integer
+  globalFees String                            // JSON global fee structure
+  requiresSsl Boolean
+  webhookUrl String
+  supportEmail String maxlength(255)
+  supportPhone String maxlength(50)
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+entity Payment {
+  gatewayTransactionId String required unique maxlength(200)
+  amount BigDecimal required min(0)
+  currency String required maxlength(3)
+  status PaymentStatus required
+  paymentDate Instant required
+  gatewayResponse TextBlob
+  failureReason String maxlength(500)
+  refundAmount BigDecimal min(0)
+  refundDate Instant
+  processingFee BigDecimal min(0)
+  netAmount BigDecimal min(0)
+  regionCode String maxlength(10)                  // Country/Region code for geo-tracking
+  customerIpAddress String maxlength(45)           // For fraud detection
+  deviceType String maxlength(50)                  // Mobile, Desktop, Tablet
+  paymentMetadata String                           // JSON for additional geo-specific data
+  riskScore Double min(0) max(100)                 // Payment risk assessment
+  fraudFlags String                               // JSON array of fraud indicators
+  verificationLevel String maxlength(50)           // Verification level achieved
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+// =====================================================
+// MARKETING & CONTENT ENTITIES
+// =====================================================
+
+// Banner Management
+entity Banner {
+  title String required maxlength(200)
+  description String maxlength(500)
+  imageUrl String required
+  mobileImageUrl String
+  linkUrl String
+  linkType LinkType
+  position BannerPosition required
+  startDate Instant
+  endDate Instant
+  isActive Boolean required
+  priority Integer
+  clickCount Integer min(0)
+  impressionCount Integer min(0)
+  targetAudience String // JSON for targeting rules
+  deviceType String // JSON array for device targeting
+}
+
+// Coupon and Discount Management
+entity Coupon {
+  code String required unique maxlength(50)
+  name String required maxlength(200)
+  description String maxlength(500)
+  discountType DiscountType required
+  discountValue BigDecimal required min(0)
+  minimumAmount BigDecimal min(0)
+  maximumDiscount BigDecimal min(0)
+  usageLimit Integer
+  usageCount Integer min(0)
+  userUsageLimit Integer
+  startDate Instant required
+  endDate Instant required
+  isActive Boolean required
+  applicableProducts String // JSON array of product IDs
+  applicableCategories String // JSON array of category IDs
+  excludedProducts String // JSON array of product IDs
+  customerType CustomerType
+  firstTimeOnly Boolean
+  stackable Boolean
+}
+
+entity CouponUsage {
+  usageDate Instant required
+  discountAmount BigDecimal required min(0)
+  orderAmount BigDecimal required min(0)
+}
+
+// =====================================================
+// COMMUNICATION & NOTIFICATION ENTITIES
+// =====================================================
+
+// Notification System
+entity NotificationTemplate {
+  name String required maxlength(100)
+  type NotificationType required
+  channel NotificationChannel required
+  subject String maxlength(200)
+  content TextBlob required
+  variables String // JSON array of available variables
+  isActive Boolean required
+  language String maxlength(5)
+}
+
+entity Notification {
+  type NotificationType required
+  channel NotificationChannel required
+  recipientType RecipientType required
+  title String required maxlength(200)
+  message TextBlob required
+  data String // JSON for additional data
+  status NotificationStatus required
+  scheduledAt Instant
+  sentAt Instant
+  readAt Instant
+  retryCount Integer min(0)
+  errorMessage String maxlength(500)
+}
+
+// Contact Mechanism
+entity ContactForm {
+  name String required maxlength(100)
+  email String required maxlength(255)
+  phone String maxlength(20)
+  subject String required maxlength(200)
+  message TextBlob required
+  type ContactType required
+  status ContactStatus required
+  priority Priority
+  submittedAt Instant required
+  respondedAt Instant
+  response TextBlob
+  ipAddress String maxlength(45)
+  userAgent String maxlength(500)
+  source String maxlength(50)
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+// FAQ Management
+entity FAQ {
+  question String required maxlength(500)
+  answer TextBlob required
+  category String maxlength(100)
+  tags String // JSON array
+  isActive Boolean required
+  viewCount Integer min(0)
+  helpfulCount Integer min(0)
+  sortOrder Integer
+  language String maxlength(5)
+}
+
+// =====================================================
+// ANALYTICS & SEARCH ENTITIES
+// =====================================================
+
+// Search and Analytics
+entity SearchQuery {
+  query String required maxlength(500)
+  results Integer min(0)
+  clickthrough Integer min(0)
+  searchDate Instant required
+  sessionId String maxlength(100)
+  filters String // JSON for applied filters
+  sortBy String maxlength(50)
+  pageNumber Integer min(1)
+  ipAddress String maxlength(45)
+  userAgent String maxlength(500)
+}
+
+// Order History & Tracking
+entity OrderHistory {
+  eventType OrderEventType required             // STATUS_CHANGE, PAYMENT, SHIPMENT, etc.
+  previousStatus OrderStatus                    // Previous order status
+  newStatus OrderStatus                         // New order status
+  eventDate Instant required                   // When event occurred
+  eventSource EventSource required             // CUSTOMER, ADMIN, SYSTEM, API
+  description String required maxlength(500)   // Event description
+  notes TextBlob                               // Additional notes
+  metadata String                              // JSON for event-specific data
+  ipAddress String maxlength(45)               // IP address of action
+  userAgent String maxlength(500)              // Browser/device info
+  location String maxlength(200)               // Geographic location
+  isSystemEvent Boolean required               // System vs manual event
+  isPublicVisible Boolean required             // Show to customer?
+  notificationSent Boolean                     // Was notification sent?
+  referenceNumber String maxlength(100)        // Related reference (payment ID, tracking, etc.)
+  amount BigDecimal                            // Amount involved in event
+  currency String maxlength(3)                 // Currency for amount
+  attachments String                           // JSON array of file URLs
+  duration Integer                             // Event processing time (ms)
+  errorCode String maxlength(50)               // Error code if applicable
+  errorMessage String maxlength(500)           // Error message if applicable
+  retryCount Integer min(0)                    // Retry attempts
+  isReversible Boolean                         // Can this event be reversed?
+  reversedAt Instant                           // When event was reversed
+  reversalReason String maxlength(500)         // Reason for reversal
+}
+
+// Status Management (Generic for all entities)
+entity StatusHistory {
+  entityType EntityType required
+  previousStatus String maxlength(50)
+  newStatus String required maxlength(50)
+  changedAt Instant required
+  reason String maxlength(500)
+  notes TextBlob
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+
+
+}
+
+
+
+// Order Adjustment Management
+entity OrderAdjustment {
+  adjustmentType AdjustmentType required
+  name String required maxlength(100)
+  description String maxlength(500)
+  amount BigDecimal required
+  percentage Double min(0) max(100)
+  isPercentage Boolean required // true for %, false for fixed amount
+  adjustmentScope AdjustmentScope required // ORDER_LEVEL, ITEM_LEVEL, SHIPPING_LEVEL
+  priority Integer // Order of application for multiple adjustments
+  isActive Boolean required
+  isAutoApplied Boolean // Automatically applied when conditions met?
+  conditions String // JSON for application conditions
+  maxUsageCount Integer // Maximum times this adjustment can be used
+  currentUsageCount Integer min(0) // Current usage count
+  applicableUserTypes String // JSON: ["B2C", "B2B", "WHOLESALE"]
+  minimumOrderValue BigDecimal min(0) // Minimum order value to apply
+  maximumDiscountAmount BigDecimal min(0) // Cap on discount amount
+  startDate Instant
+  endDate Instant
+  approvedAt Instant
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+}
+
+// Order Adjustment Application History
+entity OrderAdjustmentHistory {
+  originalAmount BigDecimal required
+  adjustedAmount BigDecimal required
+  adjustmentValue BigDecimal required // The actual discount/fee applied
+  calculationDetails String // JSON with calculation breakdown
+  appliedAt Instant required
+  reason String maxlength(500)
+  isReversed Boolean
+  reversedAt Instant
+  reversalReason String maxlength(500)
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+}
+
+// =====================================================
+// SHIPPING & LOGISTICS ENTITIES
+// =====================================================
+
+// Shipping & Logistics Management
+entity ShippingMethod {
+  name String required maxlength(100) // "Standard", "Express", "Overnight"
+  code String required unique maxlength(20) // "STD", "EXP", "ON"
+  description String maxlength(500)
+  carrier String maxlength(100) // "FedEx", "UPS", "DHL", "Local Courier"
+  deliveryTime String maxlength(50) // "2-3 days", "Next day", "Same day"
+  trackingRequired Boolean
+  signatureRequired Boolean
+  insuranceAvailable Boolean
+  isActive Boolean required
+  sortOrder Integer
+  estimatedMinDays Integer min(1) // Minimum delivery days
+  estimatedMaxDays Integer min(1) // Maximum delivery days
+  isDefault Boolean // Default shipping method
+  availableForCod Boolean // Available for Cash on Delivery
+  maxWeight Double min(0) // Maximum weight allowed
+  maxDimensions String maxlength(100) // Maximum dimensions
+  serviceLevel ServiceLevel required
+  createdAt Instant
+  updatedAt Instant
+}
+
+entity ShippingRate {
+  minWeight Double min(0) // Minimum weight for this rate
+  maxWeight Double min(0) // Maximum weight for this rate  
+  minOrderValue BigDecimal min(0) // Minimum order value
+  maxOrderValue BigDecimal // Maximum order value
+  rate BigDecimal required min(0) // Shipping cost
+  freeShippingThreshold BigDecimal min(0) // Free shipping above this amount
+  additionalItemRate BigDecimal min(0) // Cost for additional items
+  handlingFee BigDecimal min(0) // Fixed handling fee
+  fuelSurcharge Double min(0) max(100) // Fuel surcharge percentage
+  isActive Boolean required
+  priority Integer // Priority for rate selection
+  conditions String // JSON for additional conditions
+  validFrom LocalDate
+  validUntil LocalDate
+  createdAt Instant
+}
+
+entity Shipment {
+  trackingNumber String unique maxlength(100)
+  carrier String maxlength(100) // "FedEx", "UPS", "DHL"
+  carrierService String maxlength(100) // Specific service used
+  status ShipmentStatus required
+  shippedDate Instant
+  estimatedDeliveryDate LocalDate
+  actualDeliveryDate LocalDate
+  weight Double min(0)
+  dimensions String maxlength(100) // "L x W x H"
+  packageCount Integer min(1)
+  shippingCost BigDecimal min(0)
+  insuranceValue BigDecimal min(0)
+  codAmount BigDecimal min(0) // Cash on Delivery amount
+  deliveryInstructions String maxlength(500)
+  pickupLocation String maxlength(500)
+  deliveryLocation String maxlength(500)
+  deliveredTo String maxlength(200) // Person who received
+  deliverySignature String // Signature file path/URL
+  failureReason String maxlength(500)
+  returnToSender Boolean
+  notes TextBlob
+  createdAt Instant
+  updatedAt Instant
+}
+
+entity ShipmentTracking {
+  status ShipmentStatus required
+  location String maxlength(200)
+  timestamp Instant required
+  description String maxlength(500)
+  isPublic Boolean // Show to customer?
+  carrierCode String maxlength(50)
+  facilityName String maxlength(200)
+  nextExpectedUpdate Instant
+  deliveryException Boolean
+  exceptionReason String maxlength(500)
+}
+
+// Comprehensive Delivery Attempts Management
+entity DeliveryAttempt {
+  attemptNumber Integer required min(1)            // 1st, 2nd, 3rd attempt
+  attemptDate LocalDate required                   // Date of delivery attempt
+  attemptTime String maxlength(10)                 // Time of attempt (e.g., "14:30")
+  status DeliveryAttemptStatus required            // SUCCESS, FAILED, RESCHEDULED, CANCELLED
+  
+  // Attempt Details
+  deliveryAgent String maxlength(200)              // Name of delivery person
+  agentPhone String maxlength(20)                  // Contact number of agent
+  vehicleNumber String maxlength(20)               // Delivery vehicle number
+  attemptLocation String maxlength(500)            // Exact attempt location
+  gpsCoordinates String maxlength(100)             // GPS coordinates of attempt
+  
+  // Failure/Success Details
+  failureReason DeliveryFailureReason              // Why delivery failed
+  failureDescription String maxlength(1000)        // Detailed failure description
+  customerAvailable Boolean                        // Was customer available?
+  customerContactAttempts Integer min(0)           // How many times customer was contacted
+  alternatePersonReceived Boolean                  // Was package received by someone else?
+  alternatePersonName String maxlength(200)        // Name of alternate person
+  alternatePersonRelation String maxlength(100)    // Relation to customer
+  alternatePersonId String maxlength(50)           // ID proof of alternate person
+  
+  // Delivery Proof (for successful deliveries)
+  deliveryProofType DeliveryProofType              // SIGNATURE, PHOTO, OTP, ID_VERIFICATION
+  signatureImage String                            // Digital signature image URL
+  deliveryPhoto String                             // Photo of delivered package URL
+  otpVerified Boolean                              // Was OTP verification done?
+  idVerificationDone Boolean                       // Was ID verification done?
+  verificationDetails String maxlength(500)        // Additional verification details
+  
+  // Rescheduling Information
+  isRescheduled Boolean                            // Was attempt rescheduled?
+  nextAttemptDate LocalDate                        // Next scheduled attempt date
+  nextAttemptTimeSlot String maxlength(50)         // Preferred time slot for next attempt
+  rescheduleReason String maxlength(500)           // Why was it rescheduled?
+  customerRequestedReschedule Boolean              // Did customer request reschedule?
+  maxAttemptsReached Boolean                       // Have max attempts been reached?
+  
+  // Location and Access Details
+  addressAccessible Boolean                        // Was delivery address accessible?
+  buildingType BuildingType                        // APARTMENT, HOUSE, OFFICE, SHOP
+  floorNumber String maxlength(10)                 // Floor number
+  hasElevator Boolean                              // Elevator available?
+  securityAvailable Boolean                        // Security guard available?
+  accessInstructions String maxlength(1000)        // Special access instructions
+  landmarkNearby String maxlength(200)             // Nearby landmark for easier location
+  
+  // Communication Details
+  customerNotified Boolean                         // Was customer notified before attempt?
+  notificationMethod NotificationChannel           // How customer was notified
+  customerResponse String maxlength(500)           // Customer's response/feedback
+  languageUsed String maxlength(20)                // Language used for communication
+  communicationBarrier Boolean                     // Any communication issues?
+  
+  // Package Condition
+  packageCondition PackageCondition required       // GOOD, DAMAGED, OPENED, MISSING_ITEMS
+  packageTampered Boolean                          // Signs of tampering?
+  tamperingDetails String maxlength(500)           // Details of tampering if any
+  weightVerified Boolean                           // Package weight verified?
+  actualWeight Double                              // Actual package weight (kg)
+  expectedWeight Double                            // Expected package weight (kg)
+  
+  // Weather and External Factors
+  weatherCondition WeatherCondition                // Weather during delivery attempt
+  trafficCondition TrafficCondition                // Traffic condition
+  holidayOrEvent Boolean                           // Was it a holiday/special event?
+  areaRestrictions String maxlength(500)           // Any area-specific restrictions
+  externalFactors String maxlength(1000)           // Other external factors affecting delivery
+  
+  // Performance Metrics
+  attemptDuration Integer                          // Time spent on attempt (minutes)
+  travelTimeToLocation Integer                     // Travel time to reach location (minutes)
+  waitingTime Integer                              // Waiting time at location (minutes)
+  returnJourneyTime Integer                        // Time to return from location (minutes)
+  fuelCost BigDecimal min(0)                       // Fuel cost for this attempt
+  attemptCost BigDecimal min(0)                    // Total cost of this attempt
+  
+  // Quality Assurance
+  supervisorVerified Boolean                       // Verified by supervisor?
+  supervisorComments String maxlength(500)         // Supervisor's comments
+  customerSatisfactionRating Integer min(1) max(5) // Customer rating for attempt
+  agentPerformanceRating Integer min(1) max(5)     // Agent performance rating
+  qualityScore Double min(0) max(100)              // Overall quality score
+  
+  // Follow-up and Next Steps
+  followUpRequired Boolean                         // Is follow-up required?
+  followUpDate LocalDate                           // When to follow up
+  followUpAssignedTo String maxlength(200)         // Who is assigned for follow-up
+  escalationLevel EscalationLevel                  // Current escalation level
+  managerNotified Boolean                          // Has manager been notified?
+  
+  // System and Technical Details
+  appVersion String maxlength(50)                  // Delivery app version used
+  deviceInfo String maxlength(200)                // Device information
+  internetConnectivity Boolean                     // Internet connectivity during attempt
+  gpsAccuracy Double                               // GPS accuracy in meters
+  batteryLevel Integer min(0) max(100)            // Device battery level
+  dataSync Boolean                                 // Was data synced successfully?
+  
+  // Audit and Compliance
+  attemptStartTime Instant required                // When attempt started
+  attemptEndTime Instant                           // When attempt ended
+  createdAt Instant required                       // Record creation time
+  updatedAt Instant                                // Last update time
+  ipAddress String maxlength(45)                   // IP address of device
+  locationTracked Boolean                          // Was location tracked?
+  complianceChecked Boolean                        // Compliance verification done?
+  
+  // Additional Notes and Comments
+  agentNotes TextBlob                              // Agent's detailed notes
+  customerComments TextBlob                        // Customer's comments/feedback
+  internalNotes TextBlob                           // Internal team notes
+  attachments String                               // JSON array of attachment URLs
+  audioRecording String                            // Audio recording URL (if any)
+  videoRecording String                            // Video recording URL (if any)
+}
+
+// =====================================================
+// GIFT CARD MANAGEMENT ENTITIES
+// =====================================================
+
+// Gift Card Management
+entity GiftCard {
+  code String required unique maxlength(50)
+  balance BigDecimal required min(0)
+  originalAmount BigDecimal required min(0)
+  issuedDate Instant required
+  activationDate Instant
+  expiryDate LocalDate
+  isActive Boolean required
+  recipientEmail String maxlength(255)
+  recipientName String maxlength(200)
+  recipientPhone String maxlength(20)
+  message String maxlength(1000)
+  purchaserEmail String maxlength(255)
+  purchaserName String maxlength(200)
+  purchaserPhone String maxlength(20)
+  deliveryMethod GiftCardDeliveryMethod required
+  scheduledDeliveryDate LocalDate
+  isDelivered Boolean
+  deliveredAt Instant
+  lastUsedAt Instant
+  usageCount Integer min(0)
+  pin String maxlength(10) // Security PIN
+  isRedeemable Boolean
+  restrictedCategories String // JSON array of restricted category IDs
+  minimumOrderValue BigDecimal min(0) // Minimum order to use gift card
+  createdAt Instant
+  updatedAt Instant
+}
+
+entity GiftCardTransaction {
+  transactionType GiftCardTransactionType required
+  amount BigDecimal required min(0)
+  balanceAfter BigDecimal required min(0)
+  transactionDate Instant required
+  description String maxlength(500)
+  referenceNumber String maxlength(100) // Order number or refund reference
+  notes String maxlength(1000)
+  reversalReason String maxlength(500)
+  isReversed Boolean
+  reversedAt Instant
+  authorizationCode String maxlength(100)
+  merchantReference String maxlength(100)
+}
+
+entity GiftCardDesign {
+  name String required maxlength(100) // "Birthday", "Christmas", "Wedding"
+  description String maxlength(500)
+  imageUrl String required
+  thumbnailUrl String
+  category GiftCardCategory required
+  isActive Boolean required
+  isDefault Boolean
+  sortOrder Integer
+  occasionTags String // JSON array for occasions
+  colorScheme String maxlength(50)
+  designTemplate String // Template file reference
+  createdAt Instant
+}
+
+// =====================================================
+// SYSTEM CONFIGURATION ENTITIES
+// =====================================================
+
+// Configuration Management
+entity AppConfiguration {
+  key String required unique maxlength(100)
+  value TextBlob required
+  description String maxlength(500)
+  category String maxlength(50)
+  isPublic Boolean
+  dataType ConfigDataType required
+  validation String maxlength(500)
+  defaultValue String maxlength(1000)
+  
+  // Audit columns
+  createdDate Instant required
+  modifiedDate Instant
+}
+
+// =====================================================
+// ENUMERATIONS
+// =====================================================
+// =====================================================
+// USER MANAGEMENT ENUMS
+// =====================================================
+
+enum Gender {
+  MALE, FEMALE, OTHER
+}
+
+// Note: UserType is now a dynamic Role entity system instead of enum
+// This enables multiple roles per user and flexible permission management
+
+enum RoleCategory {
+  BUSINESS,     // Customer, Vendor, Distributor
+  SYSTEM,       // Admin, Super Admin
+  SUPPORT,      // Moderator, Customer Service
+  OPERATIONS,   // Warehouse Manager, Logistics
+  FINANCE,      // Accountant, Financial Admin
+  MARKETING     // Marketing Manager, Content Manager
+}
+
+enum AssignmentSource {
+  ADMIN_ASSIGNED,     // Manually assigned by admin
+  SELF_REGISTERED,    // User registered for this role
+  AUTO_ASSIGNED,      // Automatically assigned by system
+  BULK_IMPORT,        // Imported from external system
+  API_INTEGRATION,    // Assigned via API
+  PROMOTION,          // Promoted from another role
+  INHERITANCE         // Inherited from parent organization
+}
+
+enum RegistrationSource {
+  WEB, MOBILE_APP, SOCIAL_GOOGLE, SOCIAL_FACEBOOK, SOCIAL_APPLE, PHONE, EMAIL
+}
+
+// =====================================================
+// AUTHENTICATION & SECURITY ENUMS
+// =====================================================
+
+enum AuthMethod {
+  EMAIL, PHONE, SOCIAL_GOOGLE, SOCIAL_FACEBOOK, SOCIAL_APPLE, USERNAME, TWO_FACTOR
+}
+
+enum OtpType {
+  SMS, EMAIL, WHATSAPP, VOICE_CALL
+}
+
+enum OtpPurpose {
+  LOGIN, REGISTRATION, PASSWORD_RESET, PHONE_VERIFICATION, EMAIL_VERIFICATION, TRANSACTION_CONFIRMATION
+}
+
+enum AuthStatus {
+  SUCCESS, FAILED, BLOCKED, PENDING, EXPIRED, RATE_LIMITED
+}
+
+enum AddressType {
+  HOME, OFFICE, BILLING, SHIPPING, WAREHOUSE
+}
+
+// =====================================================
+// PRODUCT & INVENTORY ENUMS
+// =====================================================
+
+enum StockStatus {
+  IN_STOCK, OUT_OF_STOCK, LOW_STOCK, PRE_ORDER, DISCONTINUED
+}
+
+enum ProductVisibility {
+  PUBLIC, PRIVATE, CATALOG_ONLY, SEARCH_ONLY
+}
+
+enum PriceType {
+  REGULAR, WHOLESALE, BULK, PROMOTIONAL, MEMBER_DISCOUNT, REGIONAL_DISCOUNT
+}
+
+enum AttributeType {
+  TEXT, NUMBER, BOOLEAN, DATE, COLOR, SIZE, MATERIAL, BRAND
+}
+
+enum MediaType {
+  IMAGE, VIDEO, THUMBNAIL, GALLERY_IMAGE, HERO_IMAGE, PRODUCT_DEMO_VIDEO, UNBOXING_VIDEO, INSTRUCTION_VIDEO, THREE_SIXTY_VIEW
+}
+
+enum MovementType {
+  STOCK_IN, STOCK_OUT, TRANSFER, ADJUSTMENT, RETURN, DAMAGE, EXPIRED
+}
+
+enum BusinessType {
+  INDIVIDUAL, PARTNERSHIP, CORPORATION, LLC, GOVERNMENT
+}
+
+// =====================================================
+// ORDER MANAGEMENT ENUMS
+// =====================================================
+
+enum OrderStatus {
+  PENDING, CONFIRMED, PROCESSING, SHIPPED, DELIVERED, CANCELLED, RETURNED, REFUNDED
+}
+
+enum PaymentStatus {
+  PENDING, PROCESSING, COMPLETED, FAILED, CANCELLED, REFUNDED, PARTIALLY_REFUNDED
+}
+
+enum CustomerType {
+  B2C, B2B, WHOLESALE, DISTRIBUTOR
+}
+
+enum OrderSource {
+  WEB, MOBILE_APP, MARKETPLACE, PHONE, EMAIL, SOCIAL_COMMERCE
+}
+
+enum DeviceType {
+  DESKTOP, MOBILE, TABLET, OTHER
+}
+
+enum ReturnReason {
+  // Quality Issues
+  DEFECTIVE_PRODUCT, DAMAGED_PRODUCT, NOT_AS_DESCRIBED, POOR_QUALITY, 
+  MANUFACTURING_DEFECT, BROKEN_ON_ARRIVAL, MISSING_PARTS, WRONG_SPECIFICATIONS,
+  
+  // Size and Fit Issues  
+  SIZE_TOO_SMALL, SIZE_TOO_LARGE, WRONG_SIZE_SENT, DOESNT_FIT_PROPERLY,
+  SIZE_CHART_INACCURATE, UNCOMFORTABLE_FIT,
+  
+  // Appearance Issues
+  COLOR_DIFFERENT, DESIGN_DIFFERENT, STYLE_NOT_EXPECTED, PATTERN_DIFFERENT,
+  MATERIAL_DIFFERENT, FINISH_NOT_AS_SHOWN,
+  
+  // Shipping and Delivery Issues
+  DAMAGED_IN_SHIPPING, PACKAGE_DAMAGED, LATE_DELIVERY, WRONG_ADDRESS_DELIVERY,
+  DELIVERY_FAILED, INCOMPLETE_ORDER, MISSING_ITEMS,
+  
+  // Order Fulfillment Errors
+  WRONG_ITEM_SENT, WRONG_COLOR_SENT, WRONG_MODEL_SENT, DUPLICATE_ITEM_SENT,
+  EXPIRED_PRODUCT, USED_PRODUCT_SENT,
+  
+  // Customer Preference Changes
+  CHANGED_MIND, NO_LONGER_NEEDED, FOUND_BETTER_PRICE, DONT_LIKE_PRODUCT,
+  ORDERED_BY_MISTAKE, DUPLICATE_ORDER,
+  
+  // Technical Issues (for electronics/software)
+  DOESNT_WORK, COMPATIBILITY_ISSUE, SOFTWARE_PROBLEM, HARDWARE_FAILURE,
+  BATTERY_ISSUE, PERFORMANCE_ISSUE,
+  
+  // Gift and Personal Reasons
+  GIFT_NOT_LIKED, ALREADY_HAVE_ITEM, WRONG_GIFT_SIZE, RECIPIENT_PREFERENCE,
+  
+  // Business and Commercial Reasons
+  BUSINESS_REQUIREMENTS_CHANGED, BUDGET_CONSTRAINTS, PROJECT_CANCELLED,
+  VENDOR_CHANGE_REQUIRED,
+  
+  // Health and Safety
+  ALLERGIC_REACTION, SAFETY_CONCERNS, HEALTH_ISSUES, MEDICAL_REASONS,
+  
+  // Legal and Compliance
+  REGULATORY_ISSUE, RECALL_NOTICE, LEGAL_RESTRICTION, COMPLIANCE_ISSUE,
+  
+  // Other Common Reasons
+  BETTER_ALTERNATIVE_FOUND, SEASONAL_PREFERENCE, LIFESTYLE_CHANGE,
+  FINANCIAL_CONSTRAINTS, DELIVERY_DELAY_TOO_LONG, CUSTOMER_SERVICE_ISSUE,
+  WEBSITE_ERROR, APP_ERROR, DESCRIPTION_MISLEADING, REVIEWS_MISLEADING,
+  
+  // Fraud Prevention
+  UNAUTHORIZED_PURCHASE, CREDIT_CARD_FRAUD, IDENTITY_THEFT,
+  
+  // General
+  OTHER, NOT_SPECIFIED
+}
+
+enum ReturnStatus {
+  REQUESTED, APPROVED, REJECTED, PICKUP_SCHEDULED, PICKED_UP, RECEIVED, INSPECTED, REFUNDED, EXCHANGED
+}
+
+enum RefundMethod {
+  ORIGINAL_PAYMENT, STORE_CREDIT, BANK_TRANSFER, CASH
+}
+
+enum ItemCondition {
+  NEW, OPENED, USED, DAMAGED
+}
+
+enum ResponderType {
+  VENDOR, ADMIN, CUSTOMER_SERVICE
+}
+
+enum CartStatus {
+  ACTIVE, ABANDONED, CONVERTED, EXPIRED
+}
+
+// Note: PaymentMethod, PaymentCategory and SecurityLevel are now dynamic entities instead of enums
+// This allows for:
+// - Runtime configuration without code deployment
+// - Geo-based customization
+// - A/B testing of new payment methods
+// - Regional compliance management
+// - Dynamic fee structures
+// - Complete elimination of hardcoded payment methods
+
+// =====================================================
+// MARKETING & CONTENT ENUMS
+// =====================================================
+
+enum LinkType {
+  PRODUCT, CATEGORY, PAGE, EXTERNAL, SEARCH
+}
+
+enum BannerPosition {
+  HOME_HERO, HOME_SECONDARY, CATEGORY_TOP, PRODUCT_SIDEBAR, CHECKOUT, POPUP
+}
+
+enum DiscountType {
+  PERCENTAGE, FIXED_AMOUNT, FREE_SHIPPING, BUY_X_GET_Y
+}
+
+// =====================================================
+// COMMUNICATION & NOTIFICATION ENUMS
+// =====================================================
+
+enum NotificationType {
+  ORDER_CONFIRMATION, PAYMENT_SUCCESS, SHIPPING_UPDATE, DELIVERY_CONFIRMATION, RETURN_UPDATE, PROMOTIONAL, SYSTEM_ALERT, SECURITY_ALERT
+}
+
+enum NotificationChannel {
+  EMAIL, SMS, PUSH, IN_APP, WHATSAPP
+}
+
+enum RecipientType {
+  USER, VENDOR, ADMIN, SYSTEM
+}
+
+enum NotificationStatus {
+  PENDING, SENT, DELIVERED, READ, FAILED, CANCELLED
+}
+
+enum ContactType {
+  GENERAL_INQUIRY, PRODUCT_INQUIRY, ORDER_SUPPORT, TECHNICAL_SUPPORT, COMPLAINT, FEEDBACK, PARTNERSHIP
+}
+
+enum ContactStatus {
+  NEW, IN_PROGRESS, RESOLVED, CLOSED, ESCALATED
+}
+
+enum Priority {
+  LOW, MEDIUM, HIGH, URGENT
+}
+
+enum OrderEventType {
+  ORDER_CREATED, ORDER_CONFIRMED, ORDER_MODIFIED, ORDER_CANCELLED,
+  PAYMENT_INITIATED, PAYMENT_COMPLETED, PAYMENT_FAILED, PAYMENT_REFUNDED,
+  INVENTORY_RESERVED, INVENTORY_RELEASED, INVENTORY_ALLOCATED,
+  SHIPMENT_CREATED, SHIPPED, OUT_FOR_DELIVERY, DELIVERED, DELIVERY_FAILED,
+  RETURN_REQUESTED, RETURN_APPROVED, RETURN_REJECTED, RETURN_RECEIVED,
+  REFUND_INITIATED, REFUND_PROCESSED, REFUND_FAILED,
+  DISCOUNT_APPLIED, DISCOUNT_REMOVED, TAX_CALCULATED, 
+  NOTIFICATION_SENT, EMAIL_SENT, SMS_SENT,
+  REVIEW_REQUESTED, REVIEW_SUBMITTED, REVIEW_APPROVED,
+  ESCALATION_CREATED, ISSUE_RESOLVED, COMPLAINT_FILED,
+  FRAUD_DETECTED, SECURITY_CHECK, COMPLIANCE_CHECK,
+  SYSTEM_ERROR, INTEGRATION_ERROR, TIMEOUT_ERROR,
+  MANUAL_INTERVENTION, ADMIN_OVERRIDE, CUSTOMER_CONTACT,
+  ORDER_SPLIT, ORDER_MERGED, ADDRESS_UPDATED,
+  GIFT_CARD_APPLIED, COUPON_APPLIED, LOYALTY_POINTS_USED
+}
+
+enum EventSource {
+  CUSTOMER,           // Customer action
+  ADMIN,             // Admin action  
+  VENDOR,            // Vendor action
+  SYSTEM,            // Automated system
+  API,               // External API
+  WEBHOOK,           // Webhook trigger
+  SCHEDULER,         // Scheduled job
+  PAYMENT_GATEWAY,   // Payment provider
+  SHIPPING_CARRIER,  // Shipping provider
+  FRAUD_SYSTEM,      // Fraud detection
+  NOTIFICATION_SYSTEM, // Notification service
+  INVENTORY_SYSTEM,  // Inventory management
+  MOBILE_APP,        // Mobile application
+  WEB_APP,           // Web application
+  THIRD_PARTY        // External integration
+}
+
+enum EntityType {
+  ORDER, PRODUCT, USER, VENDOR, PAYMENT, RETURN_ORDER, CATEGORY, INVENTORY, CART, WISHLIST
+}
+
+enum StatusType {
+  DRAFT, PENDING, ACTIVE, INACTIVE, SUSPENDED, CANCELLED, COMPLETED, FAILED, EXPIRED, ARCHIVED
+}
+
+enum CategoryType {
+  PRODUCT_CATEGORY, SERVICE_CATEGORY, DIGITAL_CATEGORY, BUNDLE_CATEGORY, ACCESSORY_CATEGORY, 
+  SEASONAL_CATEGORY, BRAND_CATEGORY, COLLECTION_CATEGORY, FEATURED_CATEGORY, CLEARANCE_CATEGORY
+}
+
+enum AdjustmentType {
+  DISCOUNT, SURCHARGE, TAX, SHIPPING_DISCOUNT, SHIPPING_FEE, HANDLING_FEE, 
+  LOYALTY_DISCOUNT, BULK_DISCOUNT, PROMOTIONAL_DISCOUNT, PROCESSING_FEE, 
+  CONVENIENCE_FEE, INSURANCE_FEE, MEMBERSHIP_DISCOUNT, COUPON_DISCOUNT
+}
+
+enum AdjustmentScope {
+  ORDER_LEVEL, ITEM_LEVEL, SHIPPING_LEVEL, TAX_LEVEL, TOTAL_LEVEL
+}
+
+enum ConfigDataType {
+  STRING, INTEGER, DECIMAL, BOOLEAN, JSON, TEXT
+}
+
+// =====================================================
+// SHIPPING & LOGISTICS ENUMS  
+// =====================================================
+
+enum ServiceLevel {
+  STANDARD, EXPRESS, OVERNIGHT, SAME_DAY, TWO_DAY, GROUND, PRIORITY
+}
+
+enum ServiceQuality {
+  PREMIUM, STANDARD, BASIC, LIMITED
+}
+
+enum ShipmentStatus {
+  PENDING, LABEL_CREATED, PICKED_UP, IN_TRANSIT, OUT_FOR_DELIVERY, 
+  DELIVERED, DELIVERY_ATTEMPTED, FAILED_DELIVERY, RETURNED_TO_SENDER, 
+  CANCELLED, EXCEPTION, LOST, DAMAGED
+}
+
+// =====================================================
+// DELIVERY ATTEMPTS ENUMS
+// =====================================================
+
+enum DeliveryAttemptStatus {
+  SUCCESS, FAILED, RESCHEDULED, CANCELLED, IN_PROGRESS, PENDING
+}
+
+enum DeliveryFailureReason {
+  CUSTOMER_NOT_AVAILABLE, WRONG_ADDRESS, ADDRESS_NOT_ACCESSIBLE, 
+  CUSTOMER_REFUSED, PACKAGE_DAMAGED, PAYMENT_REQUIRED, 
+  SECURITY_CONCERNS, WEATHER_CONDITIONS, VEHICLE_BREAKDOWN,
+  CUSTOMER_REQUESTED_RESCHEDULE, INCOMPLETE_ADDRESS, PHONE_NOT_REACHABLE,
+  BUILDING_LOCKED, NO_PARKING_AVAILABLE, AREA_RESTRICTED,
+  CUSTOMER_NOT_HOME, OFFICE_CLOSED, FESTIVAL_HOLIDAY,
+  NATURAL_DISASTER, CURFEW_RESTRICTIONS, OTHER
+}
+
+enum DeliveryProofType {
+  DIGITAL_SIGNATURE, PHOTO_PROOF, OTP_VERIFICATION, ID_VERIFICATION,
+  BIOMETRIC_VERIFICATION, VIDEO_PROOF, VOICE_CONFIRMATION, 
+  ALTERNATE_PERSON_SIGNATURE, NO_PROOF_REQUIRED
+}
+
+enum BuildingType {
+  APARTMENT, INDEPENDENT_HOUSE, VILLA, OFFICE_BUILDING, SHOPPING_MALL,
+  INDUSTRIAL_COMPLEX, HOSPITAL, SCHOOL, HOTEL, GATED_COMMUNITY,
+  SLUM_AREA, FARM_HOUSE, WAREHOUSE, GOVERNMENT_BUILDING, OTHER
+}
+
+enum PackageCondition {
+  PERFECT, GOOD, MINOR_DAMAGE, MAJOR_DAMAGE, OPENED, TAMPERED,
+  MISSING_ITEMS, WRONG_ITEM, EXTRA_ITEMS, SOGGY, CRUSHED, OTHER
+}
+
+enum WeatherCondition {
+  SUNNY, CLOUDY, RAINY, HEAVY_RAIN, STORM, FOG, EXTREME_HEAT,
+  EXTREME_COLD, SNOW, HAIL, WINDY, CYCLONE, FLOOD, OTHER
+}
+
+enum TrafficCondition {
+  LIGHT, MODERATE, HEAVY, JAM, BLOCKED_ROAD, ACCIDENT, 
+  CONSTRUCTION_WORK, PROCESSION, FESTIVAL_CROWD, VIP_MOVEMENT, OTHER
+}
+
+enum EscalationLevel {
+  NONE, LEVEL_1, LEVEL_2, LEVEL_3, LEVEL_4, CRITICAL, EXECUTIVE_ESCALATION
+}
+
+// =====================================================
+// GIFT CARD ENUMS
+// =====================================================
+
+enum GiftCardTransactionType {
+  PURCHASE, REDEMPTION, REFUND, EXPIRY_ADJUSTMENT, BALANCE_INQUIRY, 
+  ACTIVATION, TRANSFER, CANCELLATION, RELOAD
+}
+
+enum GiftCardDeliveryMethod {
+  EMAIL, SMS, PHYSICAL_MAIL, PRINT_AT_HOME, IN_STORE_PICKUP, SCHEDULED_EMAIL
+}
+
+enum GiftCardCategory {
+  BIRTHDAY, CHRISTMAS, WEDDING, ANNIVERSARY, GRADUATION, BABY_SHOWER, 
+  VALENTINES, MOTHERS_DAY, FATHERS_DAY, GENERAL, CORPORATE, THANK_YOU
+}
+
+// =====================================================
+// ENTITY RELATIONSHIPS
+// =====================================================
+// =====================================================
+// ONE-TO-ONE RELATIONSHIPS
+// =====================================================
+
+relationship OneToOne {
+  UserProfile{user(login)} to User
+  SupportAgent{user(login)} to User
+}
+
+// =====================================================
+// ONE-TO-MANY RELATIONSHIPS
+// =====================================================
+
+relationship OneToMany {
+  // User Management Relationships
+  UserProfile{addresses} to UserAddress{user}
+  UserProfile{userRoles} to UserRole{user}
+  Role{userRoles} to UserRole{role}
+  
+  // Geographic Hierarchy Relationships
+  Country{states} to State{country}
+  State{cities} to City{state}
+  
+  // Product Catalog Relationships
+  Category{children} to Category{parent}
+  Category{products} to Product{category}
+  Product{media} to ProductMedia{product}
+  Product{variants} to ProductVariant{product}
+  ProductMedia{variantAssociations} to ProductMediaVariant{media}
+  ProductVariant{mediaAssociations} to ProductMediaVariant{variant}
+  Product{attributes} to ProductAttribute{product}
+  Product{inventories} to Inventory{product}
+  Product{prices} to ProductPrice{product}
+  Product{availabilities} to ProductAvailability{product}
+  Product{regionalInventories} to RegionalInventory{product}
+  Product{reviews} to Review{product}
+  Product{cartItems} to CartItem{product}
+  Product{wishlistItems} to WishlistItem{product}
+  
+  
+  // Vendor Relationships
+  Vendor{products} to Product{vendor}
+  Vendor{addresses} to VendorAddress{vendor}
+  
+  // Order Management Relationships
+  UserProfile{orders} to Order{customer}
+  Order{items} to OrderItem{order}
+  Order{addresses} to OrderAddress{order}
+  Order{payments} to Payment{order}
+  Order{returnOrders} to ReturnOrder{order}
+  Order{adjustments} to OrderAdjustment{order}
+  Order{orderHistory} to OrderHistory{order}
+  OrderAdjustment{adjustmentHistory} to OrderAdjustmentHistory{orderAdjustment}
+  
+  ReturnOrder{items} to ReturnOrderItem{returnOrder}
+  
+  // Review & Rating Relationships
+  Review{responses} to ReviewResponse{review}
+  
+  // Shopping Cart Relationships
+  UserProfile{carts} to Cart{user}
+  Cart{items} to CartItem{cart}
+  
+  // Wishlist Relationships
+  UserProfile{wishlists} to Wishlist{user}
+  Wishlist{items} to WishlistItem{wishlist}
+  
+  Country{paymentGateways} to PaymentGateway{country}
+  Country{regionalPaymentMethods} to RegionalPaymentMethod{country}
+  State{regionalPaymentMethods} to RegionalPaymentMethod{state}
+  City{regionalPaymentMethods} to RegionalPaymentMethod{city}
+  
+  PaymentMethodType{regionalMethods} to RegionalPaymentMethod{paymentMethodType}
+  PaymentGateway{supportedMethods} to RegionalPaymentMethod{gateway}
+  PaymentCategory{paymentMethods} to PaymentMethodType{category}
+  PaymentCategory{children} to PaymentCategory{parent}
+  SecurityLevel{paymentMethods} to PaymentMethodType{securityLevel}
+  
+  Country{productPrices} to ProductPrice{country}
+  Country{productAvailabilities} to ProductAvailability{country}
+  State{productPrices} to ProductPrice{state}
+  State{productAvailabilities} to ProductAvailability{state}
+  State{regionalInventories} to RegionalInventory{state}
+  City{productAvailabilities} to ProductAvailability{city}
+  City{regionalInventories} to RegionalInventory{city}
+  City{pincodes} to Pincode{city}
+  PaymentGateway{payments} to Payment{gateway}
+  
+  PaymentMethodType{payments} to Payment{paymentMethodType}
+  
+  Coupon{usages} to CouponUsage{coupon}
+  
+  Inventory{movements} to StockMovement{inventory}
+  
+  UserProfile{notifications} to Notification{user}
+  Vendor{notifications} to Notification{vendor}
+  
+  UserProfile{contactForms} to ContactForm{user}
+  UserProfile{assignedContactForms} to ContactForm{assignedToUser}
+  UserProfile{processedReturnOrders} to ReturnOrder{processedByUser}
+  
+  UserProfile{searchQueries} to SearchQuery{user}
+  UserProfile{otpVerifications} to OtpVerification{user}
+  UserProfile{authenticationLogs} to AuthenticationLog{user}
+  
+  Country{shippingMethods} to ShippingMethod{country}
+  ShippingMethod{rates} to ShippingRate{shippingMethod}
+  Order{shipments} to Shipment{order}
+  Shipment{trackingUpdates} to ShipmentTracking{shipment}
+  Order{deliveryAttempts} to DeliveryAttempt{order}
+  Shipment{deliveryAttempts} to DeliveryAttempt{shipment}
+  
+  UserProfile{purchasedGiftCards} to GiftCard{purchaser}
+  GiftCard{transactions} to GiftCardTransaction{giftCard}
+  GiftCard{design} to GiftCardDesign
+  
+  // Support System Relationships  
+  SupportAgent{assignedTickets} to SupportTicket{assignedAgent}
+  SupportTeam{tickets} to SupportTicket{assignedTeam}
+  SupportTeam{agents} to SupportAgent{team}
+  SupportAgent{agentMetrics} to SupportMetrics{agent}
+  SupportTeam{teamMetrics} to SupportMetrics{team}
+  SupportTicket{messages} to TicketMessage{ticket}
+  SupportTicket{escalations} to TicketEscalation{ticket}
+  ChatSession{messages} to ChatMessage{session}
+  UserProfile{supportTickets} to SupportTicket{customer}
+  UserProfile{chatSessions} to ChatSession{customer}
+  SupportAgent{chatSessions} to ChatSession{agent}
+  Product{supportTickets} to SupportTicket{product}
+  Order{supportTickets} to SupportTicket{order}
+  UserProfile{authoredKnowledgeBase} to KnowledgeBase{author}
+  UserProfile{reviewedKnowledgeBase} to KnowledgeBase{reviewer}
+}
+
+// =====================================================
+// MANY-TO-ONE RELATIONSHIPS
+// =====================================================
+
+relationship ManyToOne {
+  // Core Entity Relationships
+  OrderItem{product} to Product
+  OrderItem{variant} to ProductVariant
+  ReturnOrderItem{orderItem} to OrderItem
+  Review{user} to UserProfile
+  Review{order} to Order
+  ReviewResponse{user} to UserProfile
+  CouponUsage{user} to UserProfile
+  CouponUsage{order} to Order
+  CartItem{variant} to ProductVariant
+  WishlistItem{variant} to ProductVariant
+  ProductPrice{variant} to ProductVariant
+  ProductAvailability{variant} to ProductVariant
+  RegionalInventory{variant} to ProductVariant
+  UserProfile{country} to Country
+  OtpVerification{country} to Country
+  AuthenticationLog{country} to Country
+  ShippingRate{country} to Country
+  ShippingRate{state} to State
+  ShippingRate{city} to City
+  Shipment{shippingMethod} to ShippingMethod
+  DeliveryAttempt{deliveryAgent} to UserProfile
+  DeliveryAttempt{pincode} to Pincode
+  GiftCardTransaction{order} to Order
+  GiftCardTransaction{user} to UserProfile
+  
+  // Geographic Address Relationships
+  UserAddress{city required} to City
+  UserAddress{state required} to State
+  UserAddress{country required} to Country
+  UserAddress{pincode} to Pincode
+  VendorAddress{city required} to City
+  VendorAddress{state required} to State
+  VendorAddress{country required} to Country
+  VendorAddress{pincode} to Pincode
+  OrderAddress{city required} to City
+  OrderAddress{state required} to State
+  OrderAddress{country required} to Country
+  OrderAddress{pincode} to Pincode
+  ShipmentTracking{city} to City
+  ShipmentTracking{state} to State
+  ShipmentTracking{country} to Country
+  
+  // Audit Field Relationships - User Foreign Keys
+  UserProfile{createdBy required} to User
+  UserProfile{modifiedBy} to User
+  Role{createdBy required} to User
+  Role{modifiedBy} to User
+  UserRole{createdBy required} to User
+  UserRole{modifiedBy} to User
+  UserAddress{createdBy required} to User
+  UserAddress{modifiedBy} to User
+  OtpVerification{createdBy required} to User
+  OtpVerification{modifiedBy} to User
+  Country{createdBy required} to User
+  Country{modifiedBy} to User
+  State{createdBy required} to User
+  State{modifiedBy} to User
+  City{createdBy required} to User
+  City{modifiedBy} to User
+  Pincode{createdBy required} to User
+  Pincode{modifiedBy} to User
+  Category{createdBy required} to User
+  Category{modifiedBy} to User
+  Product{createdBy required} to User
+  Product{modifiedBy} to User
+  ProductMedia{createdBy required} to User
+  ProductMedia{modifiedBy} to User
+  ProductMediaVariant{createdBy required} to User
+  ProductMediaVariant{modifiedBy} to User
+  ProductVariant{createdBy required} to User
+  ProductVariant{modifiedBy} to User
+  ProductAttribute{createdBy required} to User
+  ProductAttribute{modifiedBy} to User
+  ProductPrice{createdBy required} to User
+  ProductPrice{modifiedBy} to User
+  ProductAvailability{createdBy required} to User
+  ProductAvailability{modifiedBy} to User
+  Inventory{createdBy required} to User
+  Inventory{modifiedBy} to User
+  Payment{createdBy required} to User
+  Payment{modifiedBy} to User
+  PaymentGateway{createdBy required} to User
+  PaymentGateway{modifiedBy} to User
+  PaymentMethodType{createdBy required} to User
+  PaymentMethodType{modifiedBy} to User
+  PaymentCategory{createdBy required} to User
+  PaymentCategory{modifiedBy} to User
+  ReturnOrder{createdBy required} to User
+  ReturnOrder{modifiedBy} to User
+  DeliveryAttempt{createdBy required} to User
+  DeliveryAttempt{modifiedBy} to User
+  ContactForm{createdBy required} to User
+  ContactForm{modifiedBy} to User
+  StatusHistory{createdBy required} to User
+  StatusHistory{modifiedBy} to User
+  
+  // StatusHistory Entity Relationships (optional - based on entityType)
+  StatusHistory{order} to Order
+  StatusHistory{product} to Product
+  StatusHistory{user} to UserProfile
+  StatusHistory{vendor} to Vendor
+  StatusHistory{payment} to Payment
+  StatusHistory{returnOrder} to ReturnOrder
+  StatusHistory{category} to Category
+  StatusHistory{inventory} to Inventory
+  StatusHistory{cart} to Cart
+  StatusHistory{wishlist} to Wishlist
+  
+  OrderAdjustment{createdBy required} to User
+  SupportTicket{createdBy required} to User
+  KnowledgeBase{createdBy required} to User
+  ResponseTemplate{createdBy required} to User
+  ResponseTemplate{modifiedBy} to User
+  SupportAgent{createdBy required} to User
+  SupportAgent{modifiedBy} to User
+  SupportTeam{createdBy required} to User
+  SupportTeam{modifiedBy} to User
+  TicketMessage{createdBy required} to User
+  TicketMessage{modifiedBy} to User
+  TicketEscalation{createdBy required} to User
+  TicketEscalation{modifiedBy} to User
+  SupportMetrics{createdBy required} to User
+  SupportMetrics{modifiedBy} to User
+  ChatSession{createdBy required} to User
+  ChatSession{modifiedBy} to User
+  ChatMessage{createdBy required} to User
+  ChatMessage{modifiedBy} to User
+  AppConfiguration{createdBy required} to User
+  AppConfiguration{modifiedBy} to User
+  
+  // Additional User Relationships for String Fields Converted to FK
+  UserRole{assignedBy} to User
+  UserRole{suspendedBy} to User
+  UserRole{approvedBy} to User
+  UserRole{revokedBy} to User
+  StatusHistory{changedBy} to User
+  OrderAdjustment{approvedBy} to User
+  OrderAdjustmentHistory{appliedBy} to User
+  OrderAdjustmentHistory{reversedBy} to User
+  OrderHistory{eventBy} to User
+  OrderHistory{reversedBy} to User
+  GiftCardTransaction{reversedBy} to User
+  AuthenticationLog{createdBy required} to User
+  AuthenticationLog{modifiedBy} to User
+  StockMovement{createdBy required} to User
+  StockMovement{modifiedBy} to User
+  OrderAdjustmentHistory{createdBy required} to User
+  OrderAdjustmentHistory{modifiedBy} to User
+  
+  // Support System ManyToOne Relationships
+  SupportAgent{team} to SupportTeam
+  TicketMessage{sender} to User
+  TicketMessage{editedByUser} to User
+  TicketEscalation{escalatedByUser} to User
+  TicketEscalation{acknowledgedByUser} to User
+  ChatMessage{sender} to User
+}
+
+// =====================================================
+// CUSTOMER SUPPORT SYSTEM ENTITIES
+// =====================================================
+
+// Support Ticket Management
+entity SupportTicket {
+  ticketNumber String required unique maxlength(20)
+  subject String required maxlength(255)
+  description String required maxlength(2000)
+  priority TicketPriority required
+  status TicketStatus required
+  category SupportCategory required
+  subCategory String maxlength(100)
+  source TicketSource required
+  estimatedResolutionTime Instant
+  actualResolutionTime Instant
+  customerSatisfactionRating Integer min(1) max(5)
+  customerFeedback String maxlength(1000)
+  internalNotes String maxlength(2000)
+  tags String                                   // JSON array for tagging
+  attachments String                            // JSON array of file URLs
+  escalationLevel Integer min(1) max(5)
+  isEscalated Boolean required
+  lastActivity Instant
+  createdDate Instant required
+  updatedDate Instant
+  resolvedDate Instant
+  closedDate Instant
+  isActive Boolean required
+  geoLocationId Long                            // For geo-based routing
+}
+
+enum TicketPriority {
+  LOW, MEDIUM, HIGH, CRITICAL, URGENT
+}
+
+enum TicketStatus {
+  OPEN, IN_PROGRESS, PENDING_CUSTOMER, PENDING_INTERNAL,
+  ON_HOLD, ESCALATED, RESOLVED, CLOSED, CANCELLED
+}
+
+enum SupportCategory {
+  PRODUCT_INQUIRY, ORDER_ISSUE, PAYMENT_PROBLEM, SHIPPING_DELIVERY,
+  RETURN_REFUND, TECHNICAL_SUPPORT, ACCOUNT_ACCESS, BILLING_INQUIRY,
+  COMPLAINT, COMPLIMENT, FEATURE_REQUEST, BUG_REPORT, GENERAL_INQUIRY
+}
+
+enum TicketSource {
+  EMAIL, PHONE, CHAT, WEB_FORM, MOBILE_APP, SOCIAL_MEDIA,
+  WALK_IN, PARTNER_PORTAL, API, AUTOMATED_SYSTEM
+}
+
+// Support Agent Management
+entity SupportAgent {
+  firstName String required maxlength(50)
+  lastName String required maxlength(50)
+  email String required unique maxlength(255)
+  phone String maxlength(20)
+  skills String                                 // JSON array of skills
+  languages String                              // JSON array of languages
+  specializations String                        // JSON array of specializations
+  maxConcurrentTickets Integer min(1) max(50)
+  currentTicketCount Integer min(0)
+  status AgentStatus required
+  shift ShiftType required
+  timezone String maxlength(50)
+  averageResolutionTime BigDecimal             // In hours
+  customerSatisfactionRating BigDecimal min(0) max(5)
+  totalTicketsResolved Integer min(0)
+  escalationRate BigDecimal min(0) max(100)   // Percentage
+  hireDate LocalDate
+  lastLoginDate Instant
+  isOnline Boolean required
+  isActive Boolean required
+  createdDate Instant required
+  updatedDate Instant
+  geoLocationIds String                        // JSON array for multi-geo support
+}
+
+enum AgentStatus {
+  AVAILABLE, BUSY, BREAK, LUNCH, MEETING, OFFLINE, TRAINING
+}
+
+enum ShiftType {
+  MORNING, AFTERNOON, EVENING, NIGHT, ROTATING, FLEXIBLE
+}
+
+// Support Team Management
+entity SupportTeam {
+  teamName String required maxlength(100)
+  description String maxlength(500)
+  teamType TeamType required
+  maxMembers Integer min(1) max(100)
+  currentMemberCount Integer min(0)
+  managerIds String                            // JSON array of manager IDs
+  skills String                                // JSON array of team skills
+  categories String                            // JSON array of supported categories
+  operatingHours String                        // JSON object with timezone/hours
+  averageResolutionTime BigDecimal             // In hours
+  customerSatisfactionRating BigDecimal min(0) max(5)
+  isActive Boolean required
+  createdDate Instant required
+  updatedDate Instant
+  geoLocationIds String                        // JSON array for multi-geo teams
+}
+
+enum TeamType {
+  GENERAL_SUPPORT, TECHNICAL_SUPPORT, BILLING_SUPPORT, VIP_SUPPORT,
+  ESCALATION_TEAM, SOCIAL_MEDIA_TEAM, PHONE_SUPPORT, CHAT_SUPPORT
+}
+
+// Ticket Conversation/Messages
+entity TicketMessage {
+  messageText String required maxlength(2000)
+  messageType MessageType required
+  senderType SenderType required
+  senderName String maxlength(100)
+  isInternal Boolean required                   // Internal note vs customer message
+  attachments String                            // JSON array of file URLs
+  readByCustomer Boolean required
+  readByAgent Boolean required
+  readDate Instant
+  isEdited Boolean required
+  editedDate Instant
+  createdDate Instant required
+  isActive Boolean required
+}
+
+enum MessageType {
+  TEXT, ATTACHMENT, AUTO_RESPONSE, SYSTEM_UPDATE, ESCALATION_NOTE, RESOLUTION_NOTE
+}
+
+enum SenderType {
+  CUSTOMER, AGENT, SYSTEM, MANAGER, ESCALATION_TEAM
+}
+
+// Knowledge Base Management
+entity KnowledgeBase {
+  title String required maxlength(255)
+  content String required maxlength(10000)
+  summary String maxlength(500)
+  category KBCategory required
+  subCategory String maxlength(100)
+  tags String                                   // JSON array
+  keywords String                               // JSON array for search
+  difficulty KBDifficulty required
+  viewCount Integer min(0)
+  likeCount Integer min(0)
+  dislikeCount Integer min(0)
+  isPublic Boolean required                     // Public vs internal
+  isPinned Boolean required
+  isFeatured Boolean required  
+  attachments String                            // JSON array of file URLs
+  relatedArticles String                        // JSON array of article IDs
+  reviewStatus ReviewStatus required
+  reviewNotes String maxlength(1000)
+  lastReviewDate Instant
+  publishDate Instant
+  expiryDate Instant                           // For time-sensitive content
+  version Integer min(1)
+  language String maxlength(10)
+  geoRestrictions String                        // JSON array of allowed countries
+  createdDate Instant required
+  updatedDate Instant
+  isActive Boolean required
+}
+
+enum KBCategory {
+  PRODUCT_GUIDE, TROUBLESHOOTING, FAQ, POLICY, PROCEDURE,
+  TECHNICAL_DOCUMENTATION, USER_MANUAL, TRAINING_MATERIAL
+}
+
+enum KBDifficulty {
+  BEGINNER, INTERMEDIATE, ADVANCED, EXPERT
+}
+
+enum ReviewStatus {
+  DRAFT, PENDING_REVIEW, APPROVED, REJECTED, NEEDS_REVISION, ARCHIVED
+}
+
+// Live Chat Support
+entity ChatSession {
+  sessionId String required unique maxlength(50)
+  sessionStatus ChatStatus required
+  startTime Instant required
+  endTime Instant
+  waitTime Integer min(0)                       // Seconds before agent joined
+  responseTime Integer min(0)                   // Average response time in seconds
+  customerSatisfactionRating Integer min(1) max(5)
+  chatTranscript String maxlength(20000)        // Full conversation
+  tags String                                   // JSON array
+  transferCount Integer min(0)                  // Number of transfers
+  transferReason String maxlength(500)
+  isProactive Boolean required                  // Proactive vs reactive chat
+  source ChatSource required
+  ipAddress String maxlength(45)
+  userAgent String maxlength(500)
+  referrerUrl String maxlength(1000)
+  geoLocationId Long
+  language String maxlength(10)
+  isActive Boolean required
+  createdDate Instant required
+  updatedDate Instant
+}
+
+enum ChatStatus {
+  QUEUED, ACTIVE, TRANSFERRED, ENDED, ABANDONED, TIMEOUT
+}
+
+enum ChatSource {
+  WEBSITE, MOBILE_APP, SOCIAL_MEDIA, EMAIL_EMBEDDED, PROACTIVE_POPUP
+}
+
+// Chat Messages (separate from ticket messages)
+entity ChatMessage {
+  messageText String required maxlength(1000)
+  senderType SenderType required
+  senderName String maxlength(100)
+  messageTime Instant required
+  isRead Boolean required
+  readTime Instant
+  attachments String                            // JSON array
+  isSystemMessage Boolean required
+  messageSequence Integer min(1)               // Order in conversation
+  isActive Boolean required
+}
+
+// Escalation Management
+entity TicketEscalation {
+  escalationReason EscalationReason required
+  escalationLevel Integer min(1) max(5)
+  description String maxlength(1000)
+  priority TicketPriority required
+  escalatedDate Instant required
+  acknowledgedDate Instant
+  resolvedDate Instant
+  notes String maxlength(2000)
+  isActive Boolean required
+}
+
+enum EscalationReason {
+  TECHNICAL_COMPLEXITY, CUSTOMER_VIP, URGENT_PRIORITY, AGENT_UNAVAILABLE,
+  SPECIALIZED_KNOWLEDGE_REQUIRED, MANAGEMENT_DECISION_NEEDED, COMPLIANCE_ISSUE,
+  CUSTOMER_REQUEST, TIME_EXCEEDED, CUSTOMER_DISSATISFACTION
+}
+
+// Support Metrics and Analytics
+entity SupportMetrics {
+  metricDate LocalDate required
+  totalTickets Integer min(0)
+  resolvedTickets Integer min(0)
+  pendingTickets Integer min(0)
+  escalatedTickets Integer min(0)
+  averageResolutionTime BigDecimal             // In hours
+  averageResponseTime BigDecimal               // In minutes
+  firstContactResolutionRate BigDecimal min(0) max(100)
+  customerSatisfactionScore BigDecimal min(0) max(5)
+  chatSessions Integer min(0)
+  averageChatDuration BigDecimal               // In minutes
+  chatAbandonmentRate BigDecimal min(0) max(100)
+  kbArticleViews Integer min(0)
+  kbArticleRating BigDecimal min(0) max(5)
+  createdDate Instant required
+  isActive Boolean required
+}
+
+// Automated Responses and Templates
+entity ResponseTemplate {
+  templateName String required maxlength(100)
+  subject String maxlength(255)                // For email responses
+  content String required maxlength(2000)
+  templateType TemplateType required
+  category SupportCategory required
+  language String maxlength(10)
+  isPublic Boolean required                     // Available to all agents
+  usageCount Integer min(0)
+
+  lastUsedDate Instant
+  tags String                                   // JSON array
+  variables String                              // JSON array of template variables
+  isActive Boolean required
+  createdDate Instant required
+  updatedDate Instant
+}
+
+enum TemplateType {
+  EMAIL_RESPONSE, CHAT_RESPONSE, SMS_RESPONSE, AUTO_REPLY,
+  ESCALATION_TEMPLATE, CLOSING_TEMPLATE, FOLLOW_UP_TEMPLATE
+}
+
+// =====================================================
+// JHIPSTER CONFIGURATION
+// =====================================================
+
+// Pagination Configuration
+paginate all with pagination except AppConfiguration, NotificationTemplate
+
+// Search Configuration (Elasticsearch)
+search Product, Category, Vendor, Order, OrderHistory, Review, ProductPrice, ProductAvailability, 
+       Shipment, GiftCard, PaymentMethodType, PaymentCategory, SecurityLevel, RegionalPaymentMethod, 
+       PaymentGateway, Role, UserRole, SupportTicket, SupportAgent, SupportTeam, KnowledgeBase, 
+       ChatSession with elasticsearch
+
+// Filter Configuration
+filter Product, Order, Review, Vendor, ProductPrice, ProductAvailability, RegionalInventory, 
+       ShippingMethod, Shipment, GiftCard, SupportTicket, SupportAgent, KnowledgeBase, ChatSession
+
+// Service Layer Configuration
+service all with serviceClass except AppConfiguration, NotificationTemplate
+
+// DTO Configuration
+dto all with mapstruct except AppConfiguration, NotificationTemplate
+
+// =====================================================
+// MICROSERVICE CONFIGURATION (For Future Scaling)
+// =====================================================
+
+// Product Catalog Service
+microservice Product, Category, ProductMedia, ProductMediaVariant, ProductVariant, 
+           ProductAttribute, Inventory, StockMovement with productService
+
+// Order Management Service
+microservice Order, OrderItem, OrderAddress, OrderHistory, Cart, CartItem, 
+           Shipment, ShipmentTracking with orderService
+
+// User Management Service
+microservice UserProfile, UserAddress, Role, UserRole, Wishlist, WishlistItem with userService
+
+// Payment Service
+microservice Payment, PaymentGateway, PaymentMethodType, PaymentCategory, SecurityLevel, 
+           RegionalPaymentMethod, Coupon, CouponUsage, GiftCard, GiftCardTransaction with paymentService
+
+// Review Service
+microservice Review, ReviewResponse with reviewService
+
+// Vendor Service
+microservice Vendor, VendorAddress with vendorService
+
+// Notification Service
+microservice Notification, NotificationTemplate with notificationService
+
+// Shipping Service
+microservice ShippingMethod, ShippingRate with shippingService
+
+// Catalog Service
+microservice GiftCardDesign with catalogService
+
+// Support Service
+microservice SupportTicket, TicketMessage, TicketEscalation, SupportAgent, 
+           SupportTeam, SupportMetrics, ResponseTemplate with supportService
+
+// Knowledge Base Service
+microservice KnowledgeBase with knowledgeService
+
+// Chat Service
+microservice ChatSession, ChatMessage with chatService
+
+// =====================================================
+// END OF CONFIGURATION
+// =====================================================
+
+/**
+ * JDL FILE SUMMARY:
+ * ================
+ * - 50+ Entities covering complete e-commerce functionality
+ * - Multi-geo support with Country/State/City hierarchy
+ * - Advanced user management with dynamic roles
+ * - Comprehensive product catalog with variants and media
+ * - Full order lifecycle management
+ * - Payment gateway integration with regional support
+ * - Customer support system with ticketing and chat
+ * - Marketing tools (banners, coupons, gift cards)
+ * - Analytics and reporting capabilities
+ * - Microservice-ready architecture
+ * - Complete audit trail with user foreign keys
+ */
