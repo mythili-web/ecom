@@ -1,0 +1,237 @@
+<div>
+  <h2 id="page-heading" data-cy="TicketEscalationHeading">
+    <span sysTranslate="ecomApp.ticketEscalation.home.title">Ticket Escalations</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.ticketEscalation.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-ticket-escalation"
+        [routerLink]="['/ticket-escalation/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.ticketEscalation.home.createLabel"> Create a new Ticket Escalation </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.ticketEscalation.home.search"
+          >Search for Ticket Escalation</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.ticketEscalation.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="ticketEscalations?.length === 0">
+    <span sysTranslate="ecomApp.ticketEscalation.home.notFound">No Ticket Escalations found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="ticketEscalations && ticketEscalations.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="escalationReason">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketEscalation.escalationReason">Escalation Reason</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="escalationLevel">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketEscalation.escalationLevel">Escalation Level</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="description">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketEscalation.description">Description</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="priority">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketEscalation.priority">Priority</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="escalatedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketEscalation.escalatedDate">Escalated Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="acknowledgedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketEscalation.acknowledgedDate">Acknowledged Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="resolvedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketEscalation.resolvedDate">Resolved Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="notes">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketEscalation.notes">Notes</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketEscalation.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketEscalation.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketEscalation.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="escalatedByUser.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketEscalation.escalatedByUser">Escalated By User</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="acknowledgedByUser.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketEscalation.acknowledgedByUser">Acknowledged By User</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="ticket.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketEscalation.ticket">Ticket</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ticketEscalation of ticketEscalations; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/ticket-escalation', ticketEscalation.id, 'view']">{{ ticketEscalation.id }}</a>
+          </td>
+          <td sysTranslate="{{ 'ecomApp.EscalationReason.' + ticketEscalation.escalationReason }}">
+            {{ ticketEscalation.escalationReason }}
+          </td>
+          <td>{{ ticketEscalation.escalationLevel }}</td>
+          <td>{{ ticketEscalation.description }}</td>
+          <td sysTranslate="{{ 'ecomApp.TicketPriority.' + ticketEscalation.priority }}">{{ ticketEscalation.priority }}</td>
+          <td>{{ ticketEscalation.escalatedDate | formatMediumDatetime }}</td>
+          <td>{{ ticketEscalation.acknowledgedDate | formatMediumDatetime }}</td>
+          <td>{{ ticketEscalation.resolvedDate | formatMediumDatetime }}</td>
+          <td>{{ ticketEscalation.notes }}</td>
+          <td>{{ ticketEscalation.isActive }}</td>
+          <td>
+            {{ ticketEscalation.createdBy?.id }}
+          </td>
+          <td>
+            {{ ticketEscalation.modifiedBy?.id }}
+          </td>
+          <td>
+            {{ ticketEscalation.escalatedByUser?.id }}
+          </td>
+          <td>
+            {{ ticketEscalation.acknowledgedByUser?.id }}
+          </td>
+          <td>
+            <div *ngIf="ticketEscalation.ticket">
+              <a [routerLink]="['/support-ticket', ticketEscalation.ticket.id, 'view']">{{ ticketEscalation.ticket.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/ticket-escalation', ticketEscalation.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/ticket-escalation', ticketEscalation.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(ticketEscalation)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="ticketEscalations && ticketEscalations.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

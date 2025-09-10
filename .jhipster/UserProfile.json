@@ -1,0 +1,272 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910180301",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "user_profile",
+  "fields": [
+    {
+      "fieldName": "phoneNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "20"
+    },
+    {
+      "fieldName": "alternateEmail",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "dateOfBirth",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "gender",
+      "fieldType": "Gender",
+      "fieldValues": "MALE,FEMALE,OTHER"
+    },
+    {
+      "fieldName": "profilePicture",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "isEmailVerified",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "isPhoneVerified",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "preferredLanguage",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timezone",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lastLoginAt",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "isActive",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "primaryRole",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "20"
+    },
+    {
+      "fieldName": "registrationSource",
+      "fieldType": "RegistrationSource",
+      "fieldValues": "WEB,MOBILE_APP,SOCIAL_GOOGLE,SOCIAL_FACEBOOK,SOCIAL_APPLE,PHONE,EMAIL"
+    },
+    {
+      "fieldName": "preferredAuthMethod",
+      "fieldType": "AuthMethod",
+      "fieldValues": "EMAIL,PHONE,SOCIAL_GOOGLE,SOCIAL_FACEBOOK,SOCIAL_APPLE,USERNAME,TWO_FACTOR"
+    },
+    {
+      "fieldName": "countryCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "3"
+    },
+    {
+      "fieldName": "phoneCountryCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "5"
+    },
+    {
+      "fieldName": "formattedPhoneNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "20"
+    },
+    {
+      "fieldName": "phoneVerifiedAt",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "emailVerifiedAt",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "lastLoginMethod",
+      "fieldType": "AuthMethod",
+      "fieldValues": "EMAIL,PHONE,SOCIAL_GOOGLE,SOCIAL_FACEBOOK,SOCIAL_APPLE,USERNAME,TWO_FACTOR"
+    },
+    {
+      "fieldName": "failedLoginAttempts",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "accountLockedUntil",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "twoFactorEnabled",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "twoFactorSecret",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "backupCodes",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "modifiedDate",
+      "fieldType": "Instant"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "microserviceName": "userService",
+  "name": "UserProfile",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityField": "login",
+      "otherEntityName": "user",
+      "ownerSide": true,
+      "relationshipName": "user",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "userAddress",
+      "otherEntityRelationshipName": "user",
+      "relationshipName": "addresses",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "userRole",
+      "otherEntityRelationshipName": "user",
+      "relationshipName": "userRoles",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "order",
+      "otherEntityRelationshipName": "customer",
+      "relationshipName": "orders",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "cart",
+      "otherEntityRelationshipName": "user",
+      "relationshipName": "carts",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "wishlist",
+      "otherEntityRelationshipName": "user",
+      "relationshipName": "wishlists",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "notification",
+      "otherEntityRelationshipName": "user",
+      "relationshipName": "notifications",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "contactForm",
+      "otherEntityRelationshipName": "user",
+      "relationshipName": "contactForms",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "contactForm",
+      "otherEntityRelationshipName": "assignedToUser",
+      "relationshipName": "assignedContactForms",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "returnOrder",
+      "otherEntityRelationshipName": "processedByUser",
+      "relationshipName": "processedReturnOrders",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "searchQuery",
+      "otherEntityRelationshipName": "user",
+      "relationshipName": "searchQueries",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "otpVerification",
+      "otherEntityRelationshipName": "user",
+      "relationshipName": "otpVerifications",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "authenticationLog",
+      "otherEntityRelationshipName": "user",
+      "relationshipName": "authenticationLogs",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "giftCard",
+      "otherEntityRelationshipName": "purchaser",
+      "relationshipName": "purchasedGiftCards",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "supportTicket",
+      "otherEntityRelationshipName": "customer",
+      "relationshipName": "supportTickets",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "chatSession",
+      "otherEntityRelationshipName": "customer",
+      "relationshipName": "chatSessions",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "knowledgeBase",
+      "otherEntityRelationshipName": "author",
+      "relationshipName": "authoredKnowledgeBase",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "knowledgeBase",
+      "otherEntityRelationshipName": "reviewer",
+      "relationshipName": "reviewedKnowledgeBase",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "country",
+      "relationshipName": "country",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "createdBy",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "modifiedBy",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

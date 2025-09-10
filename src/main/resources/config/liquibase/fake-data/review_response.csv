@@ -1,0 +1,11 @@
+id;response;response_date;responder_type;is_public
+1;../fake-data/blob/hipster.txt;2025-09-10T14:46:35;CUSTOMER_SERVICE;false
+2;../fake-data/blob/hipster.txt;2025-09-09T19:56:55;CUSTOMER_SERVICE;false
+3;../fake-data/blob/hipster.txt;2025-09-10T15:49:21;CUSTOMER_SERVICE;false
+4;../fake-data/blob/hipster.txt;2025-09-09T23:16:40;VENDOR;true
+5;../fake-data/blob/hipster.txt;2025-09-10T03:47:22;ADMIN;true
+6;../fake-data/blob/hipster.txt;2025-09-10T10:35:48;CUSTOMER_SERVICE;false
+7;../fake-data/blob/hipster.txt;2025-09-10T11:20:37;VENDOR;true
+8;../fake-data/blob/hipster.txt;2025-09-09T21:33:29;CUSTOMER_SERVICE;true
+9;../fake-data/blob/hipster.txt;2025-09-10T04:43:14;CUSTOMER_SERVICE;false
+10;../fake-data/blob/hipster.txt;2025-09-10T17:06:36;VENDOR;true

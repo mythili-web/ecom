@@ -1,0 +1,15 @@
+export enum ServiceLevel {
+  STANDARD = 'STANDARD',
+
+  EXPRESS = 'EXPRESS',
+
+  OVERNIGHT = 'OVERNIGHT',
+
+  SAME_DAY = 'SAME_DAY',
+
+  TWO_DAY = 'TWO_DAY',
+
+  GROUND = 'GROUND',
+
+  PRIORITY = 'PRIORITY',
+}

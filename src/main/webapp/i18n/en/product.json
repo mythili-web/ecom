@@ -1,0 +1,67 @@
+{
+  "ecomApp": {
+    "product": {
+      "home": {
+        "title": "Products",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Product",
+        "createOrEditLabel": "Create or edit a Product",
+        "search": "Search for Product",
+        "notFound": "No Products found"
+      },
+      "created": "A new Product is created with identifier {{ param }}",
+      "updated": "A Product is updated with identifier {{ param }}",
+      "deleted": "A Product is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Product {{ id }}?"
+      },
+      "detail": {
+        "title": "Product"
+      },
+      "id": "ID",
+      "name": "Name",
+      "description": "Description",
+      "shortDescription": "Short Description",
+      "sku": "Sku",
+      "barcode": "Barcode",
+      "price": "Price",
+      "discountPrice": "Discount Price",
+      "weight": "Weight",
+      "dimensions": "Dimensions",
+      "isActive": "Is Active",
+      "isFeatured": "Is Featured",
+      "isDigital": "Is Digital",
+      "isVirtual": "Is Virtual",
+      "allowBackorder": "Allow Backorder",
+      "trackQuantity": "Track Quantity",
+      "minimumQuantity": "Minimum Quantity",
+      "maximumQuantity": "Maximum Quantity",
+      "stockStatus": "Stock Status",
+      "visibility": "Visibility",
+      "metaTitle": "Meta Title",
+      "metaDescription": "Meta Description",
+      "metaKeywords": "Meta Keywords",
+      "tags": "Tags",
+      "averageRating": "Average Rating",
+      "totalReviews": "Total Reviews",
+      "totalSales": "Total Sales",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "media": "Media",
+      "variants": "Variants",
+      "attributes": "Attributes",
+      "inventories": "Inventories",
+      "prices": "Prices",
+      "availabilities": "Availabilities",
+      "regionalInventories": "Regional Inventories",
+      "reviews": "Reviews",
+      "cartItems": "Cart Items",
+      "wishlistItems": "Wishlist Items",
+      "supportTickets": "Support Tickets",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "category": "Category",
+      "vendor": "Vendor"
+    }
+  }
+}

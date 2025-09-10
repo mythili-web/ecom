@@ -1,0 +1,277 @@
+<div>
+  <h2 id="page-heading" data-cy="SupportMetricsHeading">
+    <span sysTranslate="ecomApp.supportMetrics.home.title">Support Metrics</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.supportMetrics.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-support-metrics"
+        [routerLink]="['/support-metrics/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.supportMetrics.home.createLabel"> Create a new Support Metrics </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.supportMetrics.home.search"
+          >Search for Support Metrics</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.supportMetrics.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="supportMetrics?.length === 0">
+    <span sysTranslate="ecomApp.supportMetrics.home.notFound">No Support Metrics found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="supportMetrics && supportMetrics.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="metricDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.metricDate">Metric Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="totalTickets">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.totalTickets">Total Tickets</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="resolvedTickets">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.resolvedTickets">Resolved Tickets</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="pendingTickets">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.pendingTickets">Pending Tickets</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="escalatedTickets">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.escalatedTickets">Escalated Tickets</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="averageResolutionTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.averageResolutionTime">Average Resolution Time</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="averageResponseTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.averageResponseTime">Average Response Time</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="firstContactResolutionRate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.firstContactResolutionRate">First Contact Resolution Rate</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="customerSatisfactionScore">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.customerSatisfactionScore">Customer Satisfaction Score</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="chatSessions">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.chatSessions">Chat Sessions</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="averageChatDuration">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.averageChatDuration">Average Chat Duration</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="chatAbandonmentRate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.chatAbandonmentRate">Chat Abandonment Rate</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="kbArticleViews">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.kbArticleViews">Kb Article Views</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="kbArticleRating">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.kbArticleRating">Kb Article Rating</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="agent.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.agent">Agent</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="team.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportMetrics.team">Team</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let supportMetrics of supportMetrics; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/support-metrics', supportMetrics.id, 'view']">{{ supportMetrics.id }}</a>
+          </td>
+          <td>{{ supportMetrics.metricDate | formatMediumDate }}</td>
+          <td>{{ supportMetrics.totalTickets }}</td>
+          <td>{{ supportMetrics.resolvedTickets }}</td>
+          <td>{{ supportMetrics.pendingTickets }}</td>
+          <td>{{ supportMetrics.escalatedTickets }}</td>
+          <td>{{ supportMetrics.averageResolutionTime }}</td>
+          <td>{{ supportMetrics.averageResponseTime }}</td>
+          <td>{{ supportMetrics.firstContactResolutionRate }}</td>
+          <td>{{ supportMetrics.customerSatisfactionScore }}</td>
+          <td>{{ supportMetrics.chatSessions }}</td>
+          <td>{{ supportMetrics.averageChatDuration }}</td>
+          <td>{{ supportMetrics.chatAbandonmentRate }}</td>
+          <td>{{ supportMetrics.kbArticleViews }}</td>
+          <td>{{ supportMetrics.kbArticleRating }}</td>
+          <td>{{ supportMetrics.createdDate | formatMediumDatetime }}</td>
+          <td>{{ supportMetrics.isActive }}</td>
+          <td>
+            {{ supportMetrics.createdBy?.id }}
+          </td>
+          <td>
+            {{ supportMetrics.modifiedBy?.id }}
+          </td>
+          <td>
+            <div *ngIf="supportMetrics.agent">
+              <a [routerLink]="['/support-agent', supportMetrics.agent.id, 'view']">{{ supportMetrics.agent.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="supportMetrics.team">
+              <a [routerLink]="['/support-team', supportMetrics.team.id, 'view']">{{ supportMetrics.team.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/support-metrics', supportMetrics.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/support-metrics', supportMetrics.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(supportMetrics)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="supportMetrics && supportMetrics.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

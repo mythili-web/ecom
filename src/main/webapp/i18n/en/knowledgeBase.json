@@ -1,0 +1,54 @@
+{
+  "ecomApp": {
+    "knowledgeBase": {
+      "home": {
+        "title": "Knowledge Bases",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Knowledge Base",
+        "createOrEditLabel": "Create or edit a Knowledge Base",
+        "search": "Search for Knowledge Base",
+        "notFound": "No Knowledge Bases found"
+      },
+      "created": "A new Knowledge Base is created with identifier {{ param }}",
+      "updated": "A Knowledge Base is updated with identifier {{ param }}",
+      "deleted": "A Knowledge Base is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Knowledge Base {{ id }}?"
+      },
+      "detail": {
+        "title": "Knowledge Base"
+      },
+      "id": "ID",
+      "title": "Title",
+      "content": "Content",
+      "summary": "Summary",
+      "category": "Category",
+      "subCategory": "Sub Category",
+      "tags": "Tags",
+      "keywords": "Keywords",
+      "difficulty": "Difficulty",
+      "viewCount": "View Count",
+      "likeCount": "Like Count",
+      "dislikeCount": "Dislike Count",
+      "isPublic": "Is Public",
+      "isPinned": "Is Pinned",
+      "isFeatured": "Is Featured",
+      "attachments": "Attachments",
+      "relatedArticles": "Related Articles",
+      "reviewStatus": "Review Status",
+      "reviewNotes": "Review Notes",
+      "lastReviewDate": "Last Review Date",
+      "publishDate": "Publish Date",
+      "expiryDate": "Expiry Date",
+      "version": "Version",
+      "language": "Language",
+      "geoRestrictions": "Geo Restrictions",
+      "createdDate": "Created Date",
+      "updatedDate": "Updated Date",
+      "isActive": "Is Active",
+      "createdBy": "Created By",
+      "author": "Author",
+      "reviewer": "Reviewer"
+    }
+  }
+}

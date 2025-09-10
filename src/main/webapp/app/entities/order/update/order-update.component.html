@@ -1,0 +1,537 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="sys-order-heading" data-cy="OrderCreateUpdateHeading" sysTranslate="ecomApp.order.home.createOrEditLabel">
+        Create or edit a Order
+      </h2>
+
+      <div>
+        <sys-alert-error></sys-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" sysTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.orderNumber" for="field_orderNumber">Order Number</label>
+          <input
+            type="text"
+            class="form-control"
+            name="orderNumber"
+            id="field_orderNumber"
+            data-cy="orderNumber"
+            formControlName="orderNumber"
+          />
+          <div *ngIf="editForm.get('orderNumber')!.invalid && (editForm.get('orderNumber')!.dirty || editForm.get('orderNumber')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('orderNumber')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('orderNumber')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 50 }"
+            >
+              This field cannot be longer than 50 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.orderDate" for="field_orderDate">Order Date</label>
+          <div class="d-flex">
+            <input
+              id="field_orderDate"
+              data-cy="orderDate"
+              type="datetime-local"
+              class="form-control"
+              name="orderDate"
+              formControlName="orderDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          <div *ngIf="editForm.get('orderDate')!.invalid && (editForm.get('orderDate')!.dirty || editForm.get('orderDate')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('orderDate')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('orderDate')?.errors?.datetimelocal"
+              sysTranslate="entity.validation.datetimelocal"
+            >
+              This field should be a date and time.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.status" for="field_status">Status</label>
+          <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+            <option [ngValue]="null">{{ 'ecomApp.OrderStatus.null' | translate }}</option>
+            <option *ngFor="let orderStatus of orderStatusValues" [value]="orderStatus">
+              {{ 'ecomApp.OrderStatus.' + orderStatus | translate }}
+            </option>
+          </select>
+          <div *ngIf="editForm.get('status')!.invalid && (editForm.get('status')!.dirty || editForm.get('status')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('status')?.errors?.required" sysTranslate="entity.validation.required">
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.totalAmount" for="field_totalAmount">Total Amount</label>
+          <input
+            type="number"
+            class="form-control"
+            name="totalAmount"
+            id="field_totalAmount"
+            data-cy="totalAmount"
+            formControlName="totalAmount"
+          />
+          <div *ngIf="editForm.get('totalAmount')!.invalid && (editForm.get('totalAmount')!.dirty || editForm.get('totalAmount')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('totalAmount')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('totalAmount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('totalAmount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.discountAmount" for="field_discountAmount">Discount Amount</label>
+          <input
+            type="number"
+            class="form-control"
+            name="discountAmount"
+            id="field_discountAmount"
+            data-cy="discountAmount"
+            formControlName="discountAmount"
+          />
+          <div
+            *ngIf="
+              editForm.get('discountAmount')!.invalid && (editForm.get('discountAmount')!.dirty || editForm.get('discountAmount')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('discountAmount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('discountAmount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.taxAmount" for="field_taxAmount">Tax Amount</label>
+          <input type="number" class="form-control" name="taxAmount" id="field_taxAmount" data-cy="taxAmount" formControlName="taxAmount" />
+          <div *ngIf="editForm.get('taxAmount')!.invalid && (editForm.get('taxAmount')!.dirty || editForm.get('taxAmount')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('taxAmount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('taxAmount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.shippingAmount" for="field_shippingAmount">Shipping Amount</label>
+          <input
+            type="number"
+            class="form-control"
+            name="shippingAmount"
+            id="field_shippingAmount"
+            data-cy="shippingAmount"
+            formControlName="shippingAmount"
+          />
+          <div
+            *ngIf="
+              editForm.get('shippingAmount')!.invalid && (editForm.get('shippingAmount')!.dirty || editForm.get('shippingAmount')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('shippingAmount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('shippingAmount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.finalAmount" for="field_finalAmount">Final Amount</label>
+          <input
+            type="number"
+            class="form-control"
+            name="finalAmount"
+            id="field_finalAmount"
+            data-cy="finalAmount"
+            formControlName="finalAmount"
+          />
+          <div *ngIf="editForm.get('finalAmount')!.invalid && (editForm.get('finalAmount')!.dirty || editForm.get('finalAmount')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('finalAmount')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('finalAmount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('finalAmount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.currency" for="field_currency">Currency</label>
+          <input type="text" class="form-control" name="currency" id="field_currency" data-cy="currency" formControlName="currency" />
+          <div *ngIf="editForm.get('currency')!.invalid && (editForm.get('currency')!.dirty || editForm.get('currency')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('currency')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('currency')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 3 }"
+            >
+              This field cannot be longer than 3 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.paymentStatus" for="field_paymentStatus">Payment Status</label>
+          <select
+            class="form-control"
+            name="paymentStatus"
+            formControlName="paymentStatus"
+            id="field_paymentStatus"
+            data-cy="paymentStatus"
+          >
+            <option [ngValue]="null">{{ 'ecomApp.PaymentStatus.null' | translate }}</option>
+            <option *ngFor="let paymentStatus of paymentStatusValues" [value]="paymentStatus">
+              {{ 'ecomApp.PaymentStatus.' + paymentStatus | translate }}
+            </option>
+          </select>
+          <div
+            *ngIf="
+              editForm.get('paymentStatus')!.invalid && (editForm.get('paymentStatus')!.dirty || editForm.get('paymentStatus')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('paymentStatus')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.shippingMethod" for="field_shippingMethod">Shipping Method</label>
+          <input
+            type="text"
+            class="form-control"
+            name="shippingMethod"
+            id="field_shippingMethod"
+            data-cy="shippingMethod"
+            formControlName="shippingMethod"
+          />
+          <div
+            *ngIf="
+              editForm.get('shippingMethod')!.invalid && (editForm.get('shippingMethod')!.dirty || editForm.get('shippingMethod')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('shippingMethod')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 100 }"
+            >
+              This field cannot be longer than 100 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.trackingNumber" for="field_trackingNumber">Tracking Number</label>
+          <input
+            type="text"
+            class="form-control"
+            name="trackingNumber"
+            id="field_trackingNumber"
+            data-cy="trackingNumber"
+            formControlName="trackingNumber"
+          />
+          <div
+            *ngIf="
+              editForm.get('trackingNumber')!.invalid && (editForm.get('trackingNumber')!.dirty || editForm.get('trackingNumber')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('trackingNumber')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 100 }"
+            >
+              This field cannot be longer than 100 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.estimatedDelivery" for="field_estimatedDelivery">Estimated Delivery</label>
+          <div class="input-group">
+            <input
+              id="field_estimatedDelivery"
+              data-cy="estimatedDelivery"
+              type="text"
+              class="form-control"
+              name="estimatedDelivery"
+              ngbDatepicker
+              #estimatedDeliveryDp="ngbDatepicker"
+              formControlName="estimatedDelivery"
+            />
+            <button type="button" class="btn btn-secondary" (click)="estimatedDeliveryDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.actualDelivery" for="field_actualDelivery">Actual Delivery</label>
+          <div class="input-group">
+            <input
+              id="field_actualDelivery"
+              data-cy="actualDelivery"
+              type="text"
+              class="form-control"
+              name="actualDelivery"
+              ngbDatepicker
+              #actualDeliveryDp="ngbDatepicker"
+              formControlName="actualDelivery"
+            />
+            <button type="button" class="btn btn-secondary" (click)="actualDeliveryDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.notes" for="field_notes">Notes</label>
+          <textarea class="form-control" name="notes" id="field_notes" data-cy="notes" formControlName="notes"></textarea>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.customerType" for="field_customerType">Customer Type</label>
+          <select class="form-control" name="customerType" formControlName="customerType" id="field_customerType" data-cy="customerType">
+            <option [ngValue]="null">{{ 'ecomApp.CustomerType.null' | translate }}</option>
+            <option *ngFor="let customerType of customerTypeValues" [value]="customerType">
+              {{ 'ecomApp.CustomerType.' + customerType | translate }}
+            </option>
+          </select>
+          <div
+            *ngIf="editForm.get('customerType')!.invalid && (editForm.get('customerType')!.dirty || editForm.get('customerType')!.touched)"
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('customerType')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.isGift" for="field_isGift">Is Gift</label>
+          <input type="checkbox" class="form-check" name="isGift" id="field_isGift" data-cy="isGift" formControlName="isGift" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.giftMessage" for="field_giftMessage">Gift Message</label>
+          <input
+            type="text"
+            class="form-control"
+            name="giftMessage"
+            id="field_giftMessage"
+            data-cy="giftMessage"
+            formControlName="giftMessage"
+          />
+          <div *ngIf="editForm.get('giftMessage')!.invalid && (editForm.get('giftMessage')!.dirty || editForm.get('giftMessage')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('giftMessage')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.couponCode" for="field_couponCode">Coupon Code</label>
+          <input
+            type="text"
+            class="form-control"
+            name="couponCode"
+            id="field_couponCode"
+            data-cy="couponCode"
+            formControlName="couponCode"
+          />
+          <div *ngIf="editForm.get('couponCode')!.invalid && (editForm.get('couponCode')!.dirty || editForm.get('couponCode')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('couponCode')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 50 }"
+            >
+              This field cannot be longer than 50 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.source" for="field_source">Source</label>
+          <select class="form-control" name="source" formControlName="source" id="field_source" data-cy="source">
+            <option [ngValue]="null">{{ 'ecomApp.OrderSource.null' | translate }}</option>
+            <option *ngFor="let orderSource of orderSourceValues" [value]="orderSource">
+              {{ 'ecomApp.OrderSource.' + orderSource | translate }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.deviceType" for="field_deviceType">Device Type</label>
+          <select class="form-control" name="deviceType" formControlName="deviceType" id="field_deviceType" data-cy="deviceType">
+            <option [ngValue]="null">{{ 'ecomApp.DeviceType.null' | translate }}</option>
+            <option *ngFor="let deviceType of deviceTypeValues" [value]="deviceType">
+              {{ 'ecomApp.DeviceType.' + deviceType | translate }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.ipAddress" for="field_ipAddress">Ip Address</label>
+          <input type="text" class="form-control" name="ipAddress" id="field_ipAddress" data-cy="ipAddress" formControlName="ipAddress" />
+          <div *ngIf="editForm.get('ipAddress')!.invalid && (editForm.get('ipAddress')!.dirty || editForm.get('ipAddress')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('ipAddress')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 45 }"
+            >
+              This field cannot be longer than 45 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.order.customer" for="field_customer">Customer</label>
+          <select
+            class="form-control"
+            id="field_customer"
+            data-cy="customer"
+            name="customer"
+            formControlName="customer"
+            [compareWith]="compareUserProfile"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userProfileOption" *ngFor="let userProfileOption of userProfilesSharedCollection">
+              {{ userProfileOption.id }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span sysTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span sysTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

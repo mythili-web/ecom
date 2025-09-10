@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the constraints for entity RegionalPaymentMethod.
+    -->
+    <changeSet id="20250910184001-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="country_id"
+                                 baseTableName="regional_payment_method"
+                                 constraintName="fk_regional_payment_method__country_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="country"/>
+
+        <addForeignKeyConstraint baseColumnNames="state_id"
+                                 baseTableName="regional_payment_method"
+                                 constraintName="fk_regional_payment_method__state_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="state"/>
+
+        <addForeignKeyConstraint baseColumnNames="city_id"
+                                 baseTableName="regional_payment_method"
+                                 constraintName="fk_regional_payment_method__city_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="city"/>
+
+        <addForeignKeyConstraint baseColumnNames="payment_method_type_id"
+                                 baseTableName="regional_payment_method"
+                                 constraintName="fk_regional_payment_method__payment_method_type_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="payment_method_type"/>
+
+        <addForeignKeyConstraint baseColumnNames="gateway_id"
+                                 baseTableName="regional_payment_method"
+                                 constraintName="fk_regional_payment_method__gateway_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="payment_gateway"/>
+    </changeSet>
+</databaseChangeLog>

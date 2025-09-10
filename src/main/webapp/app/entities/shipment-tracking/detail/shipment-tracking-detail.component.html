@@ -1,0 +1,92 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="shipmentTracking">
+      <h2 data-cy="shipmentTrackingDetailsHeading"><span sysTranslate="ecomApp.shipmentTracking.detail.title">Shipment Tracking</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ shipmentTracking.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipmentTracking.status">Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.ShipmentStatus.' + shipmentTracking.status }}">{{ shipmentTracking.status }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipmentTracking.location">Location</span></dt>
+        <dd>
+          <span>{{ shipmentTracking.location }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipmentTracking.timestamp">Timestamp</span></dt>
+        <dd>
+          <span>{{ shipmentTracking.timestamp | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipmentTracking.description">Description</span></dt>
+        <dd>
+          <span>{{ shipmentTracking.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipmentTracking.isPublic">Is Public</span></dt>
+        <dd>
+          <span>{{ shipmentTracking.isPublic }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipmentTracking.carrierCode">Carrier Code</span></dt>
+        <dd>
+          <span>{{ shipmentTracking.carrierCode }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipmentTracking.facilityName">Facility Name</span></dt>
+        <dd>
+          <span>{{ shipmentTracking.facilityName }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipmentTracking.nextExpectedUpdate">Next Expected Update</span></dt>
+        <dd>
+          <span>{{ shipmentTracking.nextExpectedUpdate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipmentTracking.deliveryException">Delivery Exception</span></dt>
+        <dd>
+          <span>{{ shipmentTracking.deliveryException }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipmentTracking.exceptionReason">Exception Reason</span></dt>
+        <dd>
+          <span>{{ shipmentTracking.exceptionReason }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipmentTracking.city">City</span></dt>
+        <dd>
+          <div *ngIf="shipmentTracking.city">
+            <a [routerLink]="['/city', shipmentTracking.city.id, 'view']">{{ shipmentTracking.city.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipmentTracking.state">State</span></dt>
+        <dd>
+          <div *ngIf="shipmentTracking.state">
+            <a [routerLink]="['/state', shipmentTracking.state.id, 'view']">{{ shipmentTracking.state.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipmentTracking.country">Country</span></dt>
+        <dd>
+          <div *ngIf="shipmentTracking.country">
+            <a [routerLink]="['/country', shipmentTracking.country.id, 'view']">{{ shipmentTracking.country.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipmentTracking.shipment">Shipment</span></dt>
+        <dd>
+          <div *ngIf="shipmentTracking.shipment">
+            <a [routerLink]="['/shipment', shipmentTracking.shipment.id, 'view']">{{ shipmentTracking.shipment.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/shipment-tracking', shipmentTracking.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

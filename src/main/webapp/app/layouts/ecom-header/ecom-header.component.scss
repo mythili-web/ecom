@@ -1,0 +1,257 @@
+// Header Styles
+.top-bar {
+  font-size: 0.875rem;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: inherit;
+      opacity: 0.8;
+    }
+  }
+}
+
+.main-header {
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  transition: all 0.3s ease;
+
+  &.scrolled {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+
+    .logo h2 {
+      font-size: 1.5rem;
+    }
+  }
+
+  .logo {
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    img {
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+
+    h2 {
+      transition: font-size 0.3s ease;
+    }
+  }
+
+  .search-bar {
+    .form-control {
+      border-right: 0;
+
+      &:focus {
+        box-shadow: none;
+        border-color: var(--bs-primary);
+      }
+    }
+
+    .btn {
+      border-left: 0;
+    }
+  }
+
+  .header-actions {
+    .btn-link {
+      color: var(--bs-dark) !important;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--bs-primary) !important;
+      }
+    }
+
+    .badge {
+      font-size: 0.6rem;
+      min-width: 1.2rem;
+      height: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}
+
+// Navigation
+.navbar {
+  .nav-link {
+    font-weight: 500;
+    color: var(--bs-dark);
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+
+    &:hover,
+    &.active {
+      color: var(--bs-primary);
+    }
+
+    fa-icon {
+      font-size: 0.875rem;
+    }
+  }
+
+  .dropdown-menu {
+    border: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0;
+
+    .dropdown-item {
+      padding: 0.5rem 1rem;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: var(--bs-primary);
+        color: white;
+      }
+    }
+  }
+}
+
+// Mobile Navigation
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1050;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.3s ease;
+
+  &.active {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .mobile-nav-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .mobile-nav-content {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 320px;
+    max-width: 85vw;
+    height: 100%;
+    background: white;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+  }
+
+  &.active .mobile-nav-content {
+    transform: translateX(0);
+  }
+
+  .mobile-nav-header {
+    background: var(--bs-light);
+  }
+
+  .mobile-nav-link {
+    color: var(--bs-dark);
+    border-bottom: 1px solid var(--bs-light);
+
+    &:hover,
+    &.active {
+      color: var(--bs-primary);
+      background-color: rgba(var(--bs-primary-rgb), 0.1);
+    }
+  }
+
+  .mobile-submenu {
+    background: var(--bs-light);
+
+    .mobile-nav-link {
+      border-bottom: 1px solid var(--bs-border-color);
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .main-header {
+    .logo h2 {
+      font-size: 1.25rem;
+    }
+
+    .header-actions {
+      .btn-link {
+        padding: 0.5rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .main-header {
+    .logo h2 {
+      font-size: 1.1rem;
+    }
+
+    .logo small {
+      display: none !important;
+    }
+  }
+}
+
+// Dropdown hover effects (desktop only)
+@media (min-width: 992px) {
+  .navbar .dropdown:hover .dropdown-menu {
+    display: block;
+    margin-top: 0;
+  }
+
+  .navbar .dropdown-menu {
+    margin-top: 0.5rem;
+  }
+}
+
+// Accessibility improvements
+.btn:focus,
+.form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+// Loading states for future cart/wishlist counts
+.badge-loading {
+  animation: pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+
+// Print styles
+@media print {
+  .main-header {
+    display: none;
+  }
+}

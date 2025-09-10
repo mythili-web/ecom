@@ -1,0 +1,308 @@
+<div>
+  <h2 id="page-heading" data-cy="ShipmentHeading">
+    <span sysTranslate="ecomApp.shipment.home.title">Shipments</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.shipment.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-shipment"
+        [routerLink]="['/shipment/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.shipment.home.createLabel"> Create a new Shipment </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.shipment.home.search">Search for Shipment</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.shipment.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <sys-filter [filters]="filters"></sys-filter>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="shipments?.length === 0">
+    <span sysTranslate="ecomApp.shipment.home.notFound">No Shipments found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="shipments && shipments.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="trackingNumber">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.trackingNumber">Tracking Number</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="carrier">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.carrier">Carrier</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="carrierService">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.carrierService">Carrier Service</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="status">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.status">Status</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="shippedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.shippedDate">Shipped Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="estimatedDeliveryDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.estimatedDeliveryDate">Estimated Delivery Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="actualDeliveryDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.actualDeliveryDate">Actual Delivery Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="weight">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.weight">Weight</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="dimensions">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.dimensions">Dimensions</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="packageCount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.packageCount">Package Count</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="shippingCost">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.shippingCost">Shipping Cost</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="insuranceValue">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.insuranceValue">Insurance Value</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="codAmount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.codAmount">Cod Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deliveryInstructions">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.deliveryInstructions">Delivery Instructions</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="pickupLocation">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.pickupLocation">Pickup Location</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deliveryLocation">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.deliveryLocation">Delivery Location</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deliveredTo">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.deliveredTo">Delivered To</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deliverySignature">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.deliverySignature">Delivery Signature</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="failureReason">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.failureReason">Failure Reason</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="returnToSender">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.returnToSender">Return To Sender</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="notes">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.notes">Notes</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.createdAt">Created At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="updatedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.updatedAt">Updated At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="shippingMethod.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.shippingMethod">Shipping Method</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="order.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shipment.order">Order</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let shipment of shipments; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/shipment', shipment.id, 'view']">{{ shipment.id }}</a>
+          </td>
+          <td>{{ shipment.trackingNumber }}</td>
+          <td>{{ shipment.carrier }}</td>
+          <td>{{ shipment.carrierService }}</td>
+          <td sysTranslate="{{ 'ecomApp.ShipmentStatus.' + shipment.status }}">{{ shipment.status }}</td>
+          <td>{{ shipment.shippedDate | formatMediumDatetime }}</td>
+          <td>{{ shipment.estimatedDeliveryDate | formatMediumDate }}</td>
+          <td>{{ shipment.actualDeliveryDate | formatMediumDate }}</td>
+          <td>{{ shipment.weight }}</td>
+          <td>{{ shipment.dimensions }}</td>
+          <td>{{ shipment.packageCount }}</td>
+          <td>{{ shipment.shippingCost }}</td>
+          <td>{{ shipment.insuranceValue }}</td>
+          <td>{{ shipment.codAmount }}</td>
+          <td>{{ shipment.deliveryInstructions }}</td>
+          <td>{{ shipment.pickupLocation }}</td>
+          <td>{{ shipment.deliveryLocation }}</td>
+          <td>{{ shipment.deliveredTo }}</td>
+          <td>{{ shipment.deliverySignature }}</td>
+          <td>{{ shipment.failureReason }}</td>
+          <td>{{ shipment.returnToSender }}</td>
+          <td>{{ shipment.notes }}</td>
+          <td>{{ shipment.createdAt | formatMediumDatetime }}</td>
+          <td>{{ shipment.updatedAt | formatMediumDatetime }}</td>
+          <td>
+            <div *ngIf="shipment.shippingMethod">
+              <a [routerLink]="['/shipping-method', shipment.shippingMethod.id, 'view']">{{ shipment.shippingMethod.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="shipment.order">
+              <a [routerLink]="['/order', shipment.order.id, 'view']">{{ shipment.order.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/shipment', shipment.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/shipment', shipment.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(shipment)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="shipments && shipments.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

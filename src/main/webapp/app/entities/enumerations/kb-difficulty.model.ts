@@ -1,0 +1,9 @@
+export enum KBDifficulty {
+  BEGINNER = 'BEGINNER',
+
+  INTERMEDIATE = 'INTERMEDIATE',
+
+  ADVANCED = 'ADVANCED',
+
+  EXPERT = 'EXPERT',
+}

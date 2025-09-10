@@ -1,0 +1,21 @@
+export enum StatusType {
+  DRAFT = 'DRAFT',
+
+  PENDING = 'PENDING',
+
+  ACTIVE = 'ACTIVE',
+
+  INACTIVE = 'INACTIVE',
+
+  SUSPENDED = 'SUSPENDED',
+
+  CANCELLED = 'CANCELLED',
+
+  COMPLETED = 'COMPLETED',
+
+  FAILED = 'FAILED',
+
+  EXPIRED = 'EXPIRED',
+
+  ARCHIVED = 'ARCHIVED',
+}

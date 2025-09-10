@@ -1,0 +1,176 @@
+<div>
+  <h2 id="page-heading" data-cy="FAQHeading">
+    <span sysTranslate="ecomApp.fAQ.home.title">FAQS</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.fAQ.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-faq"
+        [routerLink]="['/faq/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.fAQ.home.createLabel"> Create a new FAQ </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.fAQ.home.search">Search for FAQ</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.fAQ.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="fAQS?.length === 0">
+    <span sysTranslate="ecomApp.fAQ.home.notFound">No FAQS found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="fAQS && fAQS.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="question">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.fAQ.question">Question</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="answer">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.fAQ.answer">Answer</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="category">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.fAQ.category">Category</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="tags">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.fAQ.tags">Tags</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.fAQ.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="viewCount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.fAQ.viewCount">View Count</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="helpfulCount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.fAQ.helpfulCount">Helpful Count</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="sortOrder">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.fAQ.sortOrder">Sort Order</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="language">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.fAQ.language">Language</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let fAQ of fAQS; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/faq', fAQ.id, 'view']">{{ fAQ.id }}</a>
+          </td>
+          <td>{{ fAQ.question }}</td>
+          <td>{{ fAQ.answer }}</td>
+          <td>{{ fAQ.category }}</td>
+          <td>{{ fAQ.tags }}</td>
+          <td>{{ fAQ.isActive }}</td>
+          <td>{{ fAQ.viewCount }}</td>
+          <td>{{ fAQ.helpfulCount }}</td>
+          <td>{{ fAQ.sortOrder }}</td>
+          <td>{{ fAQ.language }}</td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button type="submit" [routerLink]="['/faq', fAQ.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button type="submit" [routerLink]="['/faq', fAQ.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(fAQ)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="fAQS && fAQS.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

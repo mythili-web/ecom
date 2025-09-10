@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="productAttribute">
+      <h2 data-cy="productAttributeDetailsHeading"><span sysTranslate="ecomApp.productAttribute.detail.title">Product Attribute</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ productAttribute.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productAttribute.name">Name</span></dt>
+        <dd>
+          <span>{{ productAttribute.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productAttribute.value">Value</span></dt>
+        <dd>
+          <span>{{ productAttribute.value }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productAttribute.type">Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.AttributeType.' + productAttribute.type }}">{{ productAttribute.type }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productAttribute.isSearchable">Is Searchable</span></dt>
+        <dd>
+          <span>{{ productAttribute.isSearchable }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productAttribute.isFilterable">Is Filterable</span></dt>
+        <dd>
+          <span>{{ productAttribute.isFilterable }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productAttribute.sortOrder">Sort Order</span></dt>
+        <dd>
+          <span>{{ productAttribute.sortOrder }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productAttribute.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ productAttribute.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productAttribute.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ productAttribute.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productAttribute.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ productAttribute.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productAttribute.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ productAttribute.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productAttribute.product">Product</span></dt>
+        <dd>
+          <div *ngIf="productAttribute.product">
+            <a [routerLink]="['/product', productAttribute.product.id, 'view']">{{ productAttribute.product.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/product-attribute', productAttribute.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

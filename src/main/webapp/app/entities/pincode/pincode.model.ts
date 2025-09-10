@@ -1,0 +1,51 @@
+import dayjs from 'dayjs/esm';
+import { IUser } from 'app/entities/user/user.model';
+import { ICity } from 'app/entities/city/city.model';
+import { ServiceQuality } from 'app/entities/enumerations/service-quality.model';
+
+export interface IPincode {
+  id: number;
+  code?: string | null;
+  area?: string | null;
+  district?: string | null;
+  isActive?: boolean | null;
+  deliveryAvailable?: boolean | null;
+  expressDeliveryAvailable?: boolean | null;
+  sameDayDeliveryAvailable?: boolean | null;
+  codAvailable?: boolean | null;
+  standardDeliveryDays?: number | null;
+  expressDeliveryDays?: number | null;
+  sameDayDeliveryCutoff?: string | null;
+  isUrban?: boolean | null;
+  serviceLevel?: ServiceQuality | null;
+  lastMilePartner?: string | null;
+  hubDistance?: number | null;
+  standardDeliveryCharge?: number | null;
+  expressDeliveryCharge?: number | null;
+  sameDayDeliveryCharge?: number | null;
+  freeDeliveryThreshold?: number | null;
+  codCharge?: number | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  deliveryRestrictions?: string | null;
+  specialInstructions?: string | null;
+  blacklistedCategories?: string | null;
+  holidayDelivery?: boolean | null;
+  weekendDelivery?: boolean | null;
+  deliveryTimeSlots?: string | null;
+  highRiskArea?: boolean | null;
+  securityDeposit?: number | null;
+  verificationRequired?: boolean | null;
+  averageDeliveryRating?: number | null;
+  deliveryAttempts?: number | null;
+  successfulDeliveries?: number | null;
+  rtoRate?: number | null;
+  customerComplaintRate?: number | null;
+  createdDate?: dayjs.Dayjs | null;
+  modifiedDate?: dayjs.Dayjs | null;
+  createdBy?: Pick<IUser, 'id'> | null;
+  modifiedBy?: Pick<IUser, 'id'> | null;
+  city?: Pick<ICity, 'id'> | null;
+}
+
+export type NewPincode = Omit<IPincode, 'id'> & { id: null };

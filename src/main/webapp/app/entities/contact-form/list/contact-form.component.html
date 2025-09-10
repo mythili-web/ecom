@@ -1,0 +1,275 @@
+<div>
+  <h2 id="page-heading" data-cy="ContactFormHeading">
+    <span sysTranslate="ecomApp.contactForm.home.title">Contact Forms</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.contactForm.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-contact-form"
+        [routerLink]="['/contact-form/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.contactForm.home.createLabel"> Create a new Contact Form </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.contactForm.home.search">Search for Contact Form</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.contactForm.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="contactForms?.length === 0">
+    <span sysTranslate="ecomApp.contactForm.home.notFound">No Contact Forms found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="contactForms && contactForms.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="name">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.name">Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="email">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.email">Email</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="phone">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.phone">Phone</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="subject">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.subject">Subject</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="message">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.message">Message</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="type">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.type">Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="status">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.status">Status</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="priority">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.priority">Priority</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="submittedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.submittedAt">Submitted At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="respondedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.respondedAt">Responded At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="response">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.response">Response</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="ipAddress">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.ipAddress">Ip Address</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="userAgent">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.userAgent">User Agent</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="source">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.source">Source</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.modifiedDate">Modified Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="user.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.user">User</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="assignedToUser.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.contactForm.assignedToUser">Assigned To User</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let contactForm of contactForms; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/contact-form', contactForm.id, 'view']">{{ contactForm.id }}</a>
+          </td>
+          <td>{{ contactForm.name }}</td>
+          <td>{{ contactForm.email }}</td>
+          <td>{{ contactForm.phone }}</td>
+          <td>{{ contactForm.subject }}</td>
+          <td>{{ contactForm.message }}</td>
+          <td sysTranslate="{{ 'ecomApp.ContactType.' + contactForm.type }}">{{ contactForm.type }}</td>
+          <td sysTranslate="{{ 'ecomApp.ContactStatus.' + contactForm.status }}">{{ contactForm.status }}</td>
+          <td sysTranslate="{{ 'ecomApp.Priority.' + contactForm.priority }}">{{ contactForm.priority }}</td>
+          <td>{{ contactForm.submittedAt | formatMediumDatetime }}</td>
+          <td>{{ contactForm.respondedAt | formatMediumDatetime }}</td>
+          <td>{{ contactForm.response }}</td>
+          <td>{{ contactForm.ipAddress }}</td>
+          <td>{{ contactForm.userAgent }}</td>
+          <td>{{ contactForm.source }}</td>
+          <td>{{ contactForm.createdDate | formatMediumDatetime }}</td>
+          <td>{{ contactForm.modifiedDate | formatMediumDatetime }}</td>
+          <td>
+            {{ contactForm.createdBy?.id }}
+          </td>
+          <td>
+            {{ contactForm.modifiedBy?.id }}
+          </td>
+          <td>
+            <div *ngIf="contactForm.user">
+              <a [routerLink]="['/user-profile', contactForm.user.id, 'view']">{{ contactForm.user.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="contactForm.assignedToUser">
+              <a [routerLink]="['/user-profile', contactForm.assignedToUser.id, 'view']">{{ contactForm.assignedToUser.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/contact-form', contactForm.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/contact-form', contactForm.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(contactForm)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="contactForms && contactForms.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

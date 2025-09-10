@@ -1,0 +1,188 @@
+<!-- Newsletter Section -->
+<section class="newsletter-section bg-primary text-white py-4">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h5 class="mb-2">Stay Updated with Our Latest Offers!</h5>
+        <p class="mb-0">Subscribe to our newsletter and never miss a deal.</p>
+      </div>
+      <div class="col-md-6">
+        <form class="newsletter-form d-flex mt-3 mt-md-0" #newsletterForm="ngForm">
+          <input type="email" class="form-control me-2" placeholder="Enter your email address" #emailInput required email />
+          <button
+            type="submit"
+            class="btn btn-light text-primary fw-bold px-4"
+            (click)="subscribeToNewsletter(emailInput.value)"
+            [disabled]="!newsletterForm.valid"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Footer -->
+<footer class="main-footer bg-dark text-light pt-5 pb-3">
+  <div class="container">
+    <div class="row">
+      <!-- Company Info -->
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="footer-section">
+          <h3 class="footer-brand mb-3 text-primary">{{ COMPANY_INFO.NAME }}</h3>
+          <p class="mb-3">{{ COMPANY_INFO.TAGLINE }}</p>
+          <div class="contact-info">
+            <div class="contact-item mb-2">
+              <fa-icon icon="map-marker-alt" class="me-2 text-primary"></fa-icon>
+              <span>{{ COMPANY_INFO.ADDRESS }}</span>
+            </div>
+            <div class="contact-item mb-2">
+              <fa-icon icon="phone" class="me-2 text-primary"></fa-icon>
+              <a href="tel:{{ COMPANY_INFO.PHONE }}" class="text-light text-decoration-none">
+                {{ COMPANY_INFO.PHONE }}
+              </a>
+            </div>
+            <div class="contact-item mb-2">
+              <fa-icon icon="envelope" class="me-2 text-primary"></fa-icon>
+              <a href="mailto:{{ COMPANY_INFO.EMAIL }}" class="text-light text-decoration-none">
+                {{ COMPANY_INFO.EMAIL }}
+              </a>
+            </div>
+            <div class="contact-item">
+              <fa-icon icon="clock" class="me-2 text-primary"></fa-icon>
+              <span>{{ COMPANY_INFO.SUPPORT_HOURS }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-2 col-md-6 mb-4">
+        <div class="footer-section">
+          <h5 class="footer-title mb-3">Quick Links</h5>
+          <ul class="footer-links list-unstyled">
+            <li *ngFor="let link of quickLinks" class="mb-2">
+              <a [routerLink]="link.route" class="text-light text-decoration-none">
+                {{ link.label }}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Customer Service -->
+      <div class="col-lg-2 col-md-6 mb-4">
+        <div class="footer-section">
+          <h5 class="footer-title mb-3">Customer Service</h5>
+          <ul class="footer-links list-unstyled">
+            <li *ngFor="let link of customerService" class="mb-2">
+              <a [routerLink]="link.route" class="text-light text-decoration-none">
+                {{ link.label }}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-lg-2 col-md-6 mb-4">
+        <div class="footer-section">
+          <h5 class="footer-title mb-3">Categories</h5>
+          <ul class="footer-links list-unstyled">
+            <li *ngFor="let category of categories" class="mb-2">
+              <a [routerLink]="category.route" class="text-light text-decoration-none">
+                {{ category.label }}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Social Media & App Download -->
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="footer-section">
+          <h5 class="footer-title mb-3">Connect With Us</h5>
+
+          <!-- Social Media Links -->
+          <div class="social-links mb-4">
+            <a
+              *ngFor="let social of socialMedia"
+              [href]="social.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link me-3"
+              [title]="social.name"
+            >
+              <fa-icon [icon]="social.icon" size="lg"></fa-icon>
+            </a>
+          </div>
+
+          <!-- App Download (Future feature) -->
+          <div class="app-download">
+            <h6 class="mb-2">Download Our App</h6>
+            <div class="d-flex flex-column gap-2">
+              <a href="#" class="app-store-link">
+                <img src="assets/images/app-store-badge.png" alt="Download on App Store" class="img-fluid" style="max-height: 40px" />
+              </a>
+              <a href="#" class="play-store-link">
+                <img src="assets/images/google-play-badge.png" alt="Get it on Google Play" class="img-fluid" style="max-height: 40px" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Methods & Certifications -->
+    <div class="row border-top border-secondary pt-4 mt-4">
+      <div class="col-md-6 mb-3">
+        <h6 class="mb-2">We Accept</h6>
+        <div class="payment-methods">
+          <span class="payment-icon me-2" title="Credit Cards">
+            <fa-icon icon="shopping-cart" size="2x" class="text-primary"></fa-icon>
+          </span>
+          <span class="payment-text">All Major Credit Cards & Digital Payments</span>
+        </div>
+      </div>
+      <div class="col-md-6 mb-3 text-md-end">
+        <h6 class="mb-2">Security & Trust</h6>
+        <div class="security-badges">
+          <span class="badge bg-success me-2">
+            <fa-icon icon="shield-alt" class="me-1"></fa-icon>
+            SSL Secured
+          </span>
+          <span class="badge bg-info me-2">
+            <fa-icon icon="check-circle" class="me-1"></fa-icon>
+            Verified Store
+          </span>
+          <span class="badge bg-warning text-dark">
+            <fa-icon icon="star" class="me-1"></fa-icon>
+            Top Rated
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Copyright Section -->
+<section class="copyright-section bg-black text-light py-3">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <p class="mb-0">&copy; {{ currentYear }} {{ COMPANY_INFO.NAME }}. All rights reserved.</p>
+      </div>
+      <div class="col-md-6">
+        <ul class="legal-links list-inline text-md-end mb-0">
+          <li *ngFor="let link of legalLinks; let last = last" class="list-inline-item">
+            <a [routerLink]="link.route" class="text-light text-decoration-none small">
+              {{ link.label }}
+            </a>
+            <span *ngIf="!last" class="mx-2">|</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

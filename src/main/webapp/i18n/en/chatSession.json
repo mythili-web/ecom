@@ -1,0 +1,50 @@
+{
+  "ecomApp": {
+    "chatSession": {
+      "home": {
+        "title": "Chat Sessions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Chat Session",
+        "createOrEditLabel": "Create or edit a Chat Session",
+        "search": "Search for Chat Session",
+        "notFound": "No Chat Sessions found"
+      },
+      "created": "A new Chat Session is created with identifier {{ param }}",
+      "updated": "A Chat Session is updated with identifier {{ param }}",
+      "deleted": "A Chat Session is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Chat Session {{ id }}?"
+      },
+      "detail": {
+        "title": "Chat Session"
+      },
+      "id": "ID",
+      "sessionId": "Session Id",
+      "sessionStatus": "Session Status",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "waitTime": "Wait Time",
+      "responseTime": "Response Time",
+      "customerSatisfactionRating": "Customer Satisfaction Rating",
+      "chatTranscript": "Chat Transcript",
+      "tags": "Tags",
+      "transferCount": "Transfer Count",
+      "transferReason": "Transfer Reason",
+      "isProactive": "Is Proactive",
+      "source": "Source",
+      "ipAddress": "Ip Address",
+      "userAgent": "User Agent",
+      "referrerUrl": "Referrer Url",
+      "geoLocationId": "Geo Location Id",
+      "language": "Language",
+      "isActive": "Is Active",
+      "createdDate": "Created Date",
+      "updatedDate": "Updated Date",
+      "messages": "Messages",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "customer": "Customer",
+      "agent": "Agent"
+    }
+  }
+}

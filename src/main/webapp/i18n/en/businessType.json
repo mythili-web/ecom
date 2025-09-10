@@ -1,0 +1,12 @@
+{
+  "ecomApp": {
+    "BusinessType": {
+      "null": "",
+      "INDIVIDUAL": "INDIVIDUAL",
+      "PARTNERSHIP": "PARTNERSHIP",
+      "CORPORATION": "CORPORATION",
+      "LLC": "LLC",
+      "GOVERNMENT": "GOVERNMENT"
+    }
+  }
+}

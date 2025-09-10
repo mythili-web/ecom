@@ -1,0 +1,122 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="order">
+      <h2 data-cy="orderDetailsHeading"><span sysTranslate="ecomApp.order.detail.title">Order</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ order.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.orderNumber">Order Number</span></dt>
+        <dd>
+          <span>{{ order.orderNumber }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.orderDate">Order Date</span></dt>
+        <dd>
+          <span>{{ order.orderDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.status">Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.OrderStatus.' + order.status }}">{{ order.status }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.totalAmount">Total Amount</span></dt>
+        <dd>
+          <span>{{ order.totalAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.discountAmount">Discount Amount</span></dt>
+        <dd>
+          <span>{{ order.discountAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.taxAmount">Tax Amount</span></dt>
+        <dd>
+          <span>{{ order.taxAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.shippingAmount">Shipping Amount</span></dt>
+        <dd>
+          <span>{{ order.shippingAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.finalAmount">Final Amount</span></dt>
+        <dd>
+          <span>{{ order.finalAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.currency">Currency</span></dt>
+        <dd>
+          <span>{{ order.currency }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.paymentStatus">Payment Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.PaymentStatus.' + order.paymentStatus }}">{{ order.paymentStatus }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.shippingMethod">Shipping Method</span></dt>
+        <dd>
+          <span>{{ order.shippingMethod }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.trackingNumber">Tracking Number</span></dt>
+        <dd>
+          <span>{{ order.trackingNumber }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.estimatedDelivery">Estimated Delivery</span></dt>
+        <dd>
+          <span>{{ order.estimatedDelivery | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.actualDelivery">Actual Delivery</span></dt>
+        <dd>
+          <span>{{ order.actualDelivery | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.notes">Notes</span></dt>
+        <dd>
+          <span>{{ order.notes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.customerType">Customer Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.CustomerType.' + order.customerType }}">{{ order.customerType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.isGift">Is Gift</span></dt>
+        <dd>
+          <span>{{ order.isGift }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.giftMessage">Gift Message</span></dt>
+        <dd>
+          <span>{{ order.giftMessage }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.couponCode">Coupon Code</span></dt>
+        <dd>
+          <span>{{ order.couponCode }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.source">Source</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.OrderSource.' + order.source }}">{{ order.source }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.deviceType">Device Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.DeviceType.' + order.deviceType }}">{{ order.deviceType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.ipAddress">Ip Address</span></dt>
+        <dd>
+          <span>{{ order.ipAddress }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.order.customer">Customer</span></dt>
+        <dd>
+          <div *ngIf="order.customer">
+            <a [routerLink]="['/user-profile', order.customer.id, 'view']">{{ order.customer.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/order', order.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

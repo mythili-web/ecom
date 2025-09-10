@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the constraints for entity OrderHistory.
+    -->
+    <changeSet id="20250910185101-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="event_by_id"
+                                 baseTableName="order_history"
+                                 constraintName="fk_order_history__event_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="reversed_by_id"
+                                 baseTableName="order_history"
+                                 constraintName="fk_order_history__reversed_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="order_id"
+                                 baseTableName="order_history"
+                                 constraintName="fk_order_history__order_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_order"/>
+    </changeSet>
+</databaseChangeLog>

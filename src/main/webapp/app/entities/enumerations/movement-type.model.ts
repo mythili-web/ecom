@@ -1,0 +1,15 @@
+export enum MovementType {
+  STOCK_IN = 'STOCK_IN',
+
+  STOCK_OUT = 'STOCK_OUT',
+
+  TRANSFER = 'TRANSFER',
+
+  ADJUSTMENT = 'ADJUSTMENT',
+
+  RETURN = 'RETURN',
+
+  DAMAGE = 'DAMAGE',
+
+  EXPIRED = 'EXPIRED',
+}

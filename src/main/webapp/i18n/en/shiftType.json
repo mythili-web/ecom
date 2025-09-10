@@ -1,0 +1,13 @@
+{
+  "ecomApp": {
+    "ShiftType": {
+      "null": "",
+      "MORNING": "MORNING",
+      "AFTERNOON": "AFTERNOON",
+      "EVENING": "EVENING",
+      "NIGHT": "NIGHT",
+      "ROTATING": "ROTATING",
+      "FLEXIBLE": "FLEXIBLE"
+    }
+  }
+}

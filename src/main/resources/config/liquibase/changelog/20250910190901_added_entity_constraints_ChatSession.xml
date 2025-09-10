@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the constraints for entity ChatSession.
+    -->
+    <changeSet id="20250910190901-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="created_by_id"
+                                 baseTableName="chat_session"
+                                 constraintName="fk_chat_session__created_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="modified_by_id"
+                                 baseTableName="chat_session"
+                                 constraintName="fk_chat_session__modified_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="customer_id"
+                                 baseTableName="chat_session"
+                                 constraintName="fk_chat_session__customer_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="user_profile"/>
+
+        <addForeignKeyConstraint baseColumnNames="agent_id"
+                                 baseTableName="chat_session"
+                                 constraintName="fk_chat_session__agent_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="support_agent"/>
+    </changeSet>
+</databaseChangeLog>

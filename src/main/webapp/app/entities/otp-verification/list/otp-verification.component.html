@@ -1,0 +1,270 @@
+<div>
+  <h2 id="page-heading" data-cy="OtpVerificationHeading">
+    <span sysTranslate="ecomApp.otpVerification.home.title">Otp Verifications</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.otpVerification.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-otp-verification"
+        [routerLink]="['/otp-verification/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.otpVerification.home.createLabel"> Create a new Otp Verification </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.otpVerification.home.search"
+          >Search for Otp Verification</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.otpVerification.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="otpVerifications?.length === 0">
+    <span sysTranslate="ecomApp.otpVerification.home.notFound">No Otp Verifications found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="otpVerifications && otpVerifications.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="identifier">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.identifier">Identifier</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="otp">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.otp">Otp</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="otpType">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.otpType">Otp Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="purpose">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.purpose">Purpose</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isUsed">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.isUsed">Is Used</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="attemptsCount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.attemptsCount">Attempts Count</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="maxAttempts">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.maxAttempts">Max Attempts</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="generatedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.generatedAt">Generated At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="expiresAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.expiresAt">Expires At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="verifiedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.verifiedAt">Verified At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="ipAddress">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.ipAddress">Ip Address</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="userAgent">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.userAgent">User Agent</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deviceFingerprint">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.deviceFingerprint">Device Fingerprint</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.modifiedDate">Modified Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="country.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.country">Country</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="user.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.otpVerification.user">User</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let otpVerification of otpVerifications; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/otp-verification', otpVerification.id, 'view']">{{ otpVerification.id }}</a>
+          </td>
+          <td>{{ otpVerification.identifier }}</td>
+          <td>{{ otpVerification.otp }}</td>
+          <td sysTranslate="{{ 'ecomApp.OtpType.' + otpVerification.otpType }}">{{ otpVerification.otpType }}</td>
+          <td sysTranslate="{{ 'ecomApp.OtpPurpose.' + otpVerification.purpose }}">{{ otpVerification.purpose }}</td>
+          <td>{{ otpVerification.isUsed }}</td>
+          <td>{{ otpVerification.attemptsCount }}</td>
+          <td>{{ otpVerification.maxAttempts }}</td>
+          <td>{{ otpVerification.generatedAt | formatMediumDatetime }}</td>
+          <td>{{ otpVerification.expiresAt | formatMediumDatetime }}</td>
+          <td>{{ otpVerification.verifiedAt | formatMediumDatetime }}</td>
+          <td>{{ otpVerification.ipAddress }}</td>
+          <td>{{ otpVerification.userAgent }}</td>
+          <td>{{ otpVerification.deviceFingerprint }}</td>
+          <td>{{ otpVerification.createdDate | formatMediumDatetime }}</td>
+          <td>{{ otpVerification.modifiedDate | formatMediumDatetime }}</td>
+          <td>
+            <div *ngIf="otpVerification.country">
+              <a [routerLink]="['/country', otpVerification.country.id, 'view']">{{ otpVerification.country.id }}</a>
+            </div>
+          </td>
+          <td>
+            {{ otpVerification.createdBy?.id }}
+          </td>
+          <td>
+            {{ otpVerification.modifiedBy?.id }}
+          </td>
+          <td>
+            <div *ngIf="otpVerification.user">
+              <a [routerLink]="['/user-profile', otpVerification.user.id, 'view']">{{ otpVerification.user.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/otp-verification', otpVerification.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/otp-verification', otpVerification.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(otpVerification)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="otpVerifications && otpVerifications.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

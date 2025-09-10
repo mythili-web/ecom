@@ -1,0 +1,144 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="sys-review-response-heading"
+        data-cy="ReviewResponseCreateUpdateHeading"
+        sysTranslate="ecomApp.reviewResponse.home.createOrEditLabel"
+      >
+        Create or edit a Review Response
+      </h2>
+
+      <div>
+        <sys-alert-error></sys-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" sysTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.reviewResponse.response" for="field_response">Response</label>
+          <textarea class="form-control" name="response" id="field_response" data-cy="response" formControlName="response"></textarea>
+          <div *ngIf="editForm.get('response')!.invalid && (editForm.get('response')!.dirty || editForm.get('response')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('response')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.reviewResponse.responseDate" for="field_responseDate">Response Date</label>
+          <div class="d-flex">
+            <input
+              id="field_responseDate"
+              data-cy="responseDate"
+              type="datetime-local"
+              class="form-control"
+              name="responseDate"
+              formControlName="responseDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          <div
+            *ngIf="editForm.get('responseDate')!.invalid && (editForm.get('responseDate')!.dirty || editForm.get('responseDate')!.touched)"
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('responseDate')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('responseDate')?.errors?.datetimelocal"
+              sysTranslate="entity.validation.datetimelocal"
+            >
+              This field should be a date and time.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.reviewResponse.responderType" for="field_responderType">Responder Type</label>
+          <select
+            class="form-control"
+            name="responderType"
+            formControlName="responderType"
+            id="field_responderType"
+            data-cy="responderType"
+          >
+            <option [ngValue]="null">{{ 'ecomApp.ResponderType.null' | translate }}</option>
+            <option *ngFor="let responderType of responderTypeValues" [value]="responderType">
+              {{ 'ecomApp.ResponderType.' + responderType | translate }}
+            </option>
+          </select>
+          <div
+            *ngIf="
+              editForm.get('responderType')!.invalid && (editForm.get('responderType')!.dirty || editForm.get('responderType')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('responderType')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.reviewResponse.isPublic" for="field_isPublic">Is Public</label>
+          <input type="checkbox" class="form-check" name="isPublic" id="field_isPublic" data-cy="isPublic" formControlName="isPublic" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.reviewResponse.user" for="field_user">User</label>
+          <select class="form-control" id="field_user" data-cy="user" name="user" formControlName="user" [compareWith]="compareUserProfile">
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userProfileOption" *ngFor="let userProfileOption of userProfilesSharedCollection">
+              {{ userProfileOption.id }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.reviewResponse.review" for="field_review">Review</label>
+          <select
+            class="form-control"
+            id="field_review"
+            data-cy="review"
+            name="review"
+            formControlName="review"
+            [compareWith]="compareReview"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="reviewOption" *ngFor="let reviewOption of reviewsSharedCollection">{{ reviewOption.id }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span sysTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span sysTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

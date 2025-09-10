@@ -1,0 +1,11 @@
+export enum SenderType {
+  CUSTOMER = 'CUSTOMER',
+
+  AGENT = 'AGENT',
+
+  SYSTEM = 'SYSTEM',
+
+  MANAGER = 'MANAGER',
+
+  ESCALATION_TEAM = 'ESCALATION_TEAM',
+}

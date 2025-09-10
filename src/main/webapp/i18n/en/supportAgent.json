@@ -1,0 +1,55 @@
+{
+  "ecomApp": {
+    "supportAgent": {
+      "home": {
+        "title": "Support Agents",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Support Agent",
+        "createOrEditLabel": "Create or edit a Support Agent",
+        "search": "Search for Support Agent",
+        "notFound": "No Support Agents found"
+      },
+      "created": "A new Support Agent is created with identifier {{ param }}",
+      "updated": "A Support Agent is updated with identifier {{ param }}",
+      "deleted": "A Support Agent is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Support Agent {{ id }}?"
+      },
+      "detail": {
+        "title": "Support Agent"
+      },
+      "id": "ID",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "phone": "Phone",
+      "skills": "Skills",
+      "languages": "Languages",
+      "specializations": "Specializations",
+      "maxConcurrentTickets": "Max Concurrent Tickets",
+      "currentTicketCount": "Current Ticket Count",
+      "status": "Status",
+      "shift": "Shift",
+      "timezone": "Timezone",
+      "averageResolutionTime": "Average Resolution Time",
+      "customerSatisfactionRating": "Customer Satisfaction Rating",
+      "totalTicketsResolved": "Total Tickets Resolved",
+      "escalationRate": "Escalation Rate",
+      "hireDate": "Hire Date",
+      "lastLoginDate": "Last Login Date",
+      "isOnline": "Is Online",
+      "isActive": "Is Active",
+      "createdDate": "Created Date",
+      "updatedDate": "Updated Date",
+      "geoLocationIds": "Geo Location Ids",
+      "user": "User",
+      "assignedTickets": "Assigned Tickets",
+      "agentMetrics": "Agent Metrics",
+      "chatSessions": "Chat Sessions",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "team": "Team",
+      "team": "Team"
+    }
+  }
+}

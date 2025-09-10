@@ -1,0 +1,418 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="sys-shipping-rate-heading"
+        data-cy="ShippingRateCreateUpdateHeading"
+        sysTranslate="ecomApp.shippingRate.home.createOrEditLabel"
+      >
+        Create or edit a Shipping Rate
+      </h2>
+
+      <div>
+        <sys-alert-error></sys-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" sysTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.minWeight" for="field_minWeight">Min Weight</label>
+          <input type="number" class="form-control" name="minWeight" id="field_minWeight" data-cy="minWeight" formControlName="minWeight" />
+          <div *ngIf="editForm.get('minWeight')!.invalid && (editForm.get('minWeight')!.dirty || editForm.get('minWeight')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('minWeight')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('minWeight')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.maxWeight" for="field_maxWeight">Max Weight</label>
+          <input type="number" class="form-control" name="maxWeight" id="field_maxWeight" data-cy="maxWeight" formControlName="maxWeight" />
+          <div *ngIf="editForm.get('maxWeight')!.invalid && (editForm.get('maxWeight')!.dirty || editForm.get('maxWeight')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('maxWeight')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('maxWeight')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.minOrderValue" for="field_minOrderValue">Min Order Value</label>
+          <input
+            type="number"
+            class="form-control"
+            name="minOrderValue"
+            id="field_minOrderValue"
+            data-cy="minOrderValue"
+            formControlName="minOrderValue"
+          />
+          <div
+            *ngIf="
+              editForm.get('minOrderValue')!.invalid && (editForm.get('minOrderValue')!.dirty || editForm.get('minOrderValue')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('minOrderValue')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('minOrderValue')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.maxOrderValue" for="field_maxOrderValue">Max Order Value</label>
+          <input
+            type="number"
+            class="form-control"
+            name="maxOrderValue"
+            id="field_maxOrderValue"
+            data-cy="maxOrderValue"
+            formControlName="maxOrderValue"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.rate" for="field_rate">Rate</label>
+          <input type="number" class="form-control" name="rate" id="field_rate" data-cy="rate" formControlName="rate" />
+          <div *ngIf="editForm.get('rate')!.invalid && (editForm.get('rate')!.dirty || editForm.get('rate')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('rate')?.errors?.required" sysTranslate="entity.validation.required">
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('rate')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small class="form-text text-danger" [hidden]="!editForm.get('rate')?.errors?.number" sysTranslate="entity.validation.number">
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.freeShippingThreshold" for="field_freeShippingThreshold"
+            >Free Shipping Threshold</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="freeShippingThreshold"
+            id="field_freeShippingThreshold"
+            data-cy="freeShippingThreshold"
+            formControlName="freeShippingThreshold"
+          />
+          <div
+            *ngIf="
+              editForm.get('freeShippingThreshold')!.invalid &&
+              (editForm.get('freeShippingThreshold')!.dirty || editForm.get('freeShippingThreshold')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('freeShippingThreshold')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('freeShippingThreshold')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.additionalItemRate" for="field_additionalItemRate"
+            >Additional Item Rate</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="additionalItemRate"
+            id="field_additionalItemRate"
+            data-cy="additionalItemRate"
+            formControlName="additionalItemRate"
+          />
+          <div
+            *ngIf="
+              editForm.get('additionalItemRate')!.invalid &&
+              (editForm.get('additionalItemRate')!.dirty || editForm.get('additionalItemRate')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('additionalItemRate')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('additionalItemRate')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.handlingFee" for="field_handlingFee">Handling Fee</label>
+          <input
+            type="number"
+            class="form-control"
+            name="handlingFee"
+            id="field_handlingFee"
+            data-cy="handlingFee"
+            formControlName="handlingFee"
+          />
+          <div *ngIf="editForm.get('handlingFee')!.invalid && (editForm.get('handlingFee')!.dirty || editForm.get('handlingFee')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('handlingFee')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('handlingFee')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.fuelSurcharge" for="field_fuelSurcharge">Fuel Surcharge</label>
+          <input
+            type="number"
+            class="form-control"
+            name="fuelSurcharge"
+            id="field_fuelSurcharge"
+            data-cy="fuelSurcharge"
+            formControlName="fuelSurcharge"
+          />
+          <div
+            *ngIf="
+              editForm.get('fuelSurcharge')!.invalid && (editForm.get('fuelSurcharge')!.dirty || editForm.get('fuelSurcharge')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('fuelSurcharge')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('fuelSurcharge')?.errors?.max"
+              sysTranslate="entity.validation.max"
+              [translateValues]="{ max: 100 }"
+            >
+              This field cannot be more than 100.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('fuelSurcharge')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.isActive" for="field_isActive">Is Active</label>
+          <input type="checkbox" class="form-check" name="isActive" id="field_isActive" data-cy="isActive" formControlName="isActive" />
+          <div *ngIf="editForm.get('isActive')!.invalid && (editForm.get('isActive')!.dirty || editForm.get('isActive')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('isActive')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.priority" for="field_priority">Priority</label>
+          <input type="number" class="form-control" name="priority" id="field_priority" data-cy="priority" formControlName="priority" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.conditions" for="field_conditions">Conditions</label>
+          <input
+            type="text"
+            class="form-control"
+            name="conditions"
+            id="field_conditions"
+            data-cy="conditions"
+            formControlName="conditions"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.validFrom" for="field_validFrom">Valid From</label>
+          <div class="input-group">
+            <input
+              id="field_validFrom"
+              data-cy="validFrom"
+              type="text"
+              class="form-control"
+              name="validFrom"
+              ngbDatepicker
+              #validFromDp="ngbDatepicker"
+              formControlName="validFrom"
+            />
+            <button type="button" class="btn btn-secondary" (click)="validFromDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.validUntil" for="field_validUntil">Valid Until</label>
+          <div class="input-group">
+            <input
+              id="field_validUntil"
+              data-cy="validUntil"
+              type="text"
+              class="form-control"
+              name="validUntil"
+              ngbDatepicker
+              #validUntilDp="ngbDatepicker"
+              formControlName="validUntil"
+            />
+            <button type="button" class="btn btn-secondary" (click)="validUntilDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.createdAt" for="field_createdAt">Created At</label>
+          <div class="d-flex">
+            <input
+              id="field_createdAt"
+              data-cy="createdAt"
+              type="datetime-local"
+              class="form-control"
+              name="createdAt"
+              formControlName="createdAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.country" for="field_country">Country</label>
+          <select
+            class="form-control"
+            id="field_country"
+            data-cy="country"
+            name="country"
+            formControlName="country"
+            [compareWith]="compareCountry"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="countryOption" *ngFor="let countryOption of countriesSharedCollection">{{ countryOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.state" for="field_state">State</label>
+          <select class="form-control" id="field_state" data-cy="state" name="state" formControlName="state" [compareWith]="compareState">
+            <option [ngValue]="null"></option>
+            <option [ngValue]="stateOption" *ngFor="let stateOption of statesSharedCollection">{{ stateOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.city" for="field_city">City</label>
+          <select class="form-control" id="field_city" data-cy="city" name="city" formControlName="city" [compareWith]="compareCity">
+            <option [ngValue]="null"></option>
+            <option [ngValue]="cityOption" *ngFor="let cityOption of citiesSharedCollection">{{ cityOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shippingRate.shippingMethod" for="field_shippingMethod">Shipping Method</label>
+          <select
+            class="form-control"
+            id="field_shippingMethod"
+            data-cy="shippingMethod"
+            name="shippingMethod"
+            formControlName="shippingMethod"
+            [compareWith]="compareShippingMethod"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="shippingMethodOption" *ngFor="let shippingMethodOption of shippingMethodsSharedCollection">
+              {{ shippingMethodOption.id }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span sysTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span sysTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

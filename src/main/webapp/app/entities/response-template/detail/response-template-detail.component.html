@@ -1,0 +1,92 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="responseTemplate">
+      <h2 data-cy="responseTemplateDetailsHeading"><span sysTranslate="ecomApp.responseTemplate.detail.title">Response Template</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ responseTemplate.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.responseTemplate.templateName">Template Name</span></dt>
+        <dd>
+          <span>{{ responseTemplate.templateName }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.responseTemplate.subject">Subject</span></dt>
+        <dd>
+          <span>{{ responseTemplate.subject }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.responseTemplate.content">Content</span></dt>
+        <dd>
+          <span>{{ responseTemplate.content }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.responseTemplate.templateType">Template Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.TemplateType.' + responseTemplate.templateType }}">{{ responseTemplate.templateType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.responseTemplate.category">Category</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.SupportCategory.' + responseTemplate.category }}">{{ responseTemplate.category }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.responseTemplate.language">Language</span></dt>
+        <dd>
+          <span>{{ responseTemplate.language }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.responseTemplate.isPublic">Is Public</span></dt>
+        <dd>
+          <span>{{ responseTemplate.isPublic }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.responseTemplate.usageCount">Usage Count</span></dt>
+        <dd>
+          <span>{{ responseTemplate.usageCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.responseTemplate.lastUsedDate">Last Used Date</span></dt>
+        <dd>
+          <span>{{ responseTemplate.lastUsedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.responseTemplate.tags">Tags</span></dt>
+        <dd>
+          <span>{{ responseTemplate.tags }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.responseTemplate.variables">Variables</span></dt>
+        <dd>
+          <span>{{ responseTemplate.variables }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.responseTemplate.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ responseTemplate.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.responseTemplate.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ responseTemplate.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.responseTemplate.updatedDate">Updated Date</span></dt>
+        <dd>
+          <span>{{ responseTemplate.updatedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.responseTemplate.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ responseTemplate.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.responseTemplate.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ responseTemplate.modifiedBy?.id }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/response-template', responseTemplate.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

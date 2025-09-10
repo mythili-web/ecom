@@ -1,0 +1,12 @@
+{
+  "ecomApp": {
+    "SenderType": {
+      "null": "",
+      "CUSTOMER": "CUSTOMER",
+      "AGENT": "AGENT",
+      "SYSTEM": "SYSTEM",
+      "MANAGER": "MANAGER",
+      "ESCALATION_TEAM": "ESCALATION_TEAM"
+    }
+  }
+}

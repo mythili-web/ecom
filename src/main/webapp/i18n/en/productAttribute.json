@@ -1,0 +1,35 @@
+{
+  "ecomApp": {
+    "productAttribute": {
+      "home": {
+        "title": "Product Attributes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Product Attribute",
+        "createOrEditLabel": "Create or edit a Product Attribute",
+        "search": "Search for Product Attribute",
+        "notFound": "No Product Attributes found"
+      },
+      "created": "A new Product Attribute is created with identifier {{ param }}",
+      "updated": "A Product Attribute is updated with identifier {{ param }}",
+      "deleted": "A Product Attribute is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Product Attribute {{ id }}?"
+      },
+      "detail": {
+        "title": "Product Attribute"
+      },
+      "id": "ID",
+      "name": "Name",
+      "value": "Value",
+      "type": "Type",
+      "isSearchable": "Is Searchable",
+      "isFilterable": "Is Filterable",
+      "sortOrder": "Sort Order",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "product": "Product"
+    }
+  }
+}

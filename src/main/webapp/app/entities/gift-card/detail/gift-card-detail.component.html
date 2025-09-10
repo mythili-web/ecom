@@ -1,0 +1,138 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="giftCard">
+      <h2 data-cy="giftCardDetailsHeading"><span sysTranslate="ecomApp.giftCard.detail.title">Gift Card</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ giftCard.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.code">Code</span></dt>
+        <dd>
+          <span>{{ giftCard.code }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.balance">Balance</span></dt>
+        <dd>
+          <span>{{ giftCard.balance }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.originalAmount">Original Amount</span></dt>
+        <dd>
+          <span>{{ giftCard.originalAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.issuedDate">Issued Date</span></dt>
+        <dd>
+          <span>{{ giftCard.issuedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.activationDate">Activation Date</span></dt>
+        <dd>
+          <span>{{ giftCard.activationDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.expiryDate">Expiry Date</span></dt>
+        <dd>
+          <span>{{ giftCard.expiryDate | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ giftCard.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.recipientEmail">Recipient Email</span></dt>
+        <dd>
+          <span>{{ giftCard.recipientEmail }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.recipientName">Recipient Name</span></dt>
+        <dd>
+          <span>{{ giftCard.recipientName }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.recipientPhone">Recipient Phone</span></dt>
+        <dd>
+          <span>{{ giftCard.recipientPhone }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.message">Message</span></dt>
+        <dd>
+          <span>{{ giftCard.message }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.purchaserEmail">Purchaser Email</span></dt>
+        <dd>
+          <span>{{ giftCard.purchaserEmail }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.purchaserName">Purchaser Name</span></dt>
+        <dd>
+          <span>{{ giftCard.purchaserName }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.purchaserPhone">Purchaser Phone</span></dt>
+        <dd>
+          <span>{{ giftCard.purchaserPhone }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.deliveryMethod">Delivery Method</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.GiftCardDeliveryMethod.' + giftCard.deliveryMethod }}">{{ giftCard.deliveryMethod }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.scheduledDeliveryDate">Scheduled Delivery Date</span></dt>
+        <dd>
+          <span>{{ giftCard.scheduledDeliveryDate | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.isDelivered">Is Delivered</span></dt>
+        <dd>
+          <span>{{ giftCard.isDelivered }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.deliveredAt">Delivered At</span></dt>
+        <dd>
+          <span>{{ giftCard.deliveredAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.lastUsedAt">Last Used At</span></dt>
+        <dd>
+          <span>{{ giftCard.lastUsedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.usageCount">Usage Count</span></dt>
+        <dd>
+          <span>{{ giftCard.usageCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.pin">Pin</span></dt>
+        <dd>
+          <span>{{ giftCard.pin }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.isRedeemable">Is Redeemable</span></dt>
+        <dd>
+          <span>{{ giftCard.isRedeemable }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.restrictedCategories">Restricted Categories</span></dt>
+        <dd>
+          <span>{{ giftCard.restrictedCategories }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.minimumOrderValue">Minimum Order Value</span></dt>
+        <dd>
+          <span>{{ giftCard.minimumOrderValue }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.createdAt">Created At</span></dt>
+        <dd>
+          <span>{{ giftCard.createdAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.updatedAt">Updated At</span></dt>
+        <dd>
+          <span>{{ giftCard.updatedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCard.purchaser">Purchaser</span></dt>
+        <dd>
+          <div *ngIf="giftCard.purchaser">
+            <a [routerLink]="['/user-profile', giftCard.purchaser.id, 'view']">{{ giftCard.purchaser.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/gift-card', giftCard.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

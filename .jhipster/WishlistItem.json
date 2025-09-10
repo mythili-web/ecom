@@ -1,0 +1,50 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910183601",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "wishlist_item",
+  "fields": [
+    {
+      "fieldName": "addedAt",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "priority",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "microserviceName": "userService",
+  "name": "WishlistItem",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "productVariant",
+      "relationshipName": "variant",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "product",
+      "otherEntityRelationshipName": "wishlistItems",
+      "relationshipName": "product",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "wishlist",
+      "otherEntityRelationshipName": "items",
+      "relationshipName": "wishlist",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

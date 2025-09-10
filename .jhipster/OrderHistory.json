@@ -1,0 +1,165 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910185101",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "order_history",
+  "fields": [
+    {
+      "fieldName": "eventType",
+      "fieldType": "OrderEventType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ORDER_CREATED,ORDER_CONFIRMED,ORDER_MODIFIED,ORDER_CANCELLED,PAYMENT_INITIATED,PAYMENT_COMPLETED,PAYMENT_FAILED,PAYMENT_REFUNDED,INVENTORY_RESERVED,INVENTORY_RELEASED,INVENTORY_ALLOCATED,SHIPMENT_CREATED,SHIPPED,OUT_FOR_DELIVERY,DELIVERED,DELIVERY_FAILED,RETURN_REQUESTED,RETURN_APPROVED,RETURN_REJECTED,RETURN_RECEIVED,REFUND_INITIATED,REFUND_PROCESSED,REFUND_FAILED,DISCOUNT_APPLIED,DISCOUNT_REMOVED,TAX_CALCULATED,NOTIFICATION_SENT,EMAIL_SENT,SMS_SENT,REVIEW_REQUESTED,REVIEW_SUBMITTED,REVIEW_APPROVED,ESCALATION_CREATED,ISSUE_RESOLVED,COMPLAINT_FILED,FRAUD_DETECTED,SECURITY_CHECK,COMPLIANCE_CHECK,SYSTEM_ERROR,INTEGRATION_ERROR,TIMEOUT_ERROR,MANUAL_INTERVENTION,ADMIN_OVERRIDE,CUSTOMER_CONTACT,ORDER_SPLIT,ORDER_MERGED,ADDRESS_UPDATED,GIFT_CARD_APPLIED,COUPON_APPLIED,LOYALTY_POINTS_USED"
+    },
+    {
+      "fieldName": "previousStatus",
+      "fieldType": "OrderStatus",
+      "fieldValues": "PENDING,CONFIRMED,PROCESSING,SHIPPED,DELIVERED,CANCELLED,RETURNED,REFUNDED"
+    },
+    {
+      "fieldName": "newStatus",
+      "fieldType": "OrderStatus",
+      "fieldValues": "PENDING,CONFIRMED,PROCESSING,SHIPPED,DELIVERED,CANCELLED,RETURNED,REFUNDED"
+    },
+    {
+      "fieldName": "eventDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "eventSource",
+      "fieldType": "EventSource",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "CUSTOMER,ADMIN,VENDOR,SYSTEM,API,WEBHOOK,SCHEDULER,PAYMENT_GATEWAY,SHIPPING_CARRIER,FRAUD_SYSTEM,NOTIFICATION_SYSTEM,INVENTORY_SYSTEM,MOBILE_APP,WEB_APP,THIRD_PARTY"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "text"
+    },
+    {
+      "fieldName": "metadata",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "ipAddress",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "45"
+    },
+    {
+      "fieldName": "userAgent",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "location",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "200"
+    },
+    {
+      "fieldName": "isSystemEvent",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "isPublicVisible",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "notificationSent",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "referenceNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "amount",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "currency",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "3"
+    },
+    {
+      "fieldName": "attachments",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "duration",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "errorCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "errorMessage",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "retryCount",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "isReversible",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "reversedAt",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "reversalReason",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "microserviceName": "orderService",
+  "name": "OrderHistory",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "user",
+      "relationshipName": "eventBy",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "reversedBy",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "order",
+      "otherEntityRelationshipName": "orderHistory",
+      "relationshipName": "order",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "elasticsearch",
+  "service": "serviceClass"
+}

@@ -1,0 +1,271 @@
+<div>
+  <h2 id="page-heading" data-cy="ShippingMethodHeading">
+    <span sysTranslate="ecomApp.shippingMethod.home.title">Shipping Methods</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.shippingMethod.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-shipping-method"
+        [routerLink]="['/shipping-method/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.shippingMethod.home.createLabel"> Create a new Shipping Method </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.shippingMethod.home.search"
+          >Search for Shipping Method</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.shippingMethod.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <sys-filter [filters]="filters"></sys-filter>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="shippingMethods?.length === 0">
+    <span sysTranslate="ecomApp.shippingMethod.home.notFound">No Shipping Methods found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="shippingMethods && shippingMethods.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="name">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.name">Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="code">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.code">Code</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="description">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.description">Description</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="carrier">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.carrier">Carrier</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deliveryTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.deliveryTime">Delivery Time</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="trackingRequired">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.trackingRequired">Tracking Required</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="signatureRequired">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.signatureRequired">Signature Required</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="insuranceAvailable">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.insuranceAvailable">Insurance Available</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="sortOrder">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.sortOrder">Sort Order</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="estimatedMinDays">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.estimatedMinDays">Estimated Min Days</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="estimatedMaxDays">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.estimatedMaxDays">Estimated Max Days</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isDefault">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.isDefault">Is Default</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="availableForCod">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.availableForCod">Available For Cod</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="maxWeight">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.maxWeight">Max Weight</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="maxDimensions">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.maxDimensions">Max Dimensions</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="serviceLevel">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.serviceLevel">Service Level</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.createdAt">Created At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="updatedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.updatedAt">Updated At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="country.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingMethod.country">Country</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let shippingMethod of shippingMethods; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/shipping-method', shippingMethod.id, 'view']">{{ shippingMethod.id }}</a>
+          </td>
+          <td>{{ shippingMethod.name }}</td>
+          <td>{{ shippingMethod.code }}</td>
+          <td>{{ shippingMethod.description }}</td>
+          <td>{{ shippingMethod.carrier }}</td>
+          <td>{{ shippingMethod.deliveryTime }}</td>
+          <td>{{ shippingMethod.trackingRequired }}</td>
+          <td>{{ shippingMethod.signatureRequired }}</td>
+          <td>{{ shippingMethod.insuranceAvailable }}</td>
+          <td>{{ shippingMethod.isActive }}</td>
+          <td>{{ shippingMethod.sortOrder }}</td>
+          <td>{{ shippingMethod.estimatedMinDays }}</td>
+          <td>{{ shippingMethod.estimatedMaxDays }}</td>
+          <td>{{ shippingMethod.isDefault }}</td>
+          <td>{{ shippingMethod.availableForCod }}</td>
+          <td>{{ shippingMethod.maxWeight }}</td>
+          <td>{{ shippingMethod.maxDimensions }}</td>
+          <td sysTranslate="{{ 'ecomApp.ServiceLevel.' + shippingMethod.serviceLevel }}">{{ shippingMethod.serviceLevel }}</td>
+          <td>{{ shippingMethod.createdAt | formatMediumDatetime }}</td>
+          <td>{{ shippingMethod.updatedAt | formatMediumDatetime }}</td>
+          <td>
+            <div *ngIf="shippingMethod.country">
+              <a [routerLink]="['/country', shippingMethod.country.id, 'view']">{{ shippingMethod.country.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/shipping-method', shippingMethod.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/shipping-method', shippingMethod.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(shippingMethod)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="shippingMethods && shippingMethods.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

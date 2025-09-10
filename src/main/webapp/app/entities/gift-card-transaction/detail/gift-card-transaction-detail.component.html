@@ -1,0 +1,102 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="giftCardTransaction">
+      <h2 data-cy="giftCardTransactionDetailsHeading">
+        <span sysTranslate="ecomApp.giftCardTransaction.detail.title">Gift Card Transaction</span>
+      </h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ giftCardTransaction.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardTransaction.transactionType">Transaction Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.GiftCardTransactionType.' + giftCardTransaction.transactionType }}">{{
+            giftCardTransaction.transactionType
+          }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardTransaction.amount">Amount</span></dt>
+        <dd>
+          <span>{{ giftCardTransaction.amount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardTransaction.balanceAfter">Balance After</span></dt>
+        <dd>
+          <span>{{ giftCardTransaction.balanceAfter }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardTransaction.transactionDate">Transaction Date</span></dt>
+        <dd>
+          <span>{{ giftCardTransaction.transactionDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardTransaction.description">Description</span></dt>
+        <dd>
+          <span>{{ giftCardTransaction.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardTransaction.referenceNumber">Reference Number</span></dt>
+        <dd>
+          <span>{{ giftCardTransaction.referenceNumber }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardTransaction.notes">Notes</span></dt>
+        <dd>
+          <span>{{ giftCardTransaction.notes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardTransaction.reversalReason">Reversal Reason</span></dt>
+        <dd>
+          <span>{{ giftCardTransaction.reversalReason }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardTransaction.isReversed">Is Reversed</span></dt>
+        <dd>
+          <span>{{ giftCardTransaction.isReversed }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardTransaction.reversedAt">Reversed At</span></dt>
+        <dd>
+          <span>{{ giftCardTransaction.reversedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardTransaction.authorizationCode">Authorization Code</span></dt>
+        <dd>
+          <span>{{ giftCardTransaction.authorizationCode }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardTransaction.merchantReference">Merchant Reference</span></dt>
+        <dd>
+          <span>{{ giftCardTransaction.merchantReference }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardTransaction.order">Order</span></dt>
+        <dd>
+          <div *ngIf="giftCardTransaction.order">
+            <a [routerLink]="['/order', giftCardTransaction.order.id, 'view']">{{ giftCardTransaction.order.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardTransaction.user">User</span></dt>
+        <dd>
+          <div *ngIf="giftCardTransaction.user">
+            <a [routerLink]="['/user-profile', giftCardTransaction.user.id, 'view']">{{ giftCardTransaction.user.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardTransaction.reversedBy">Reversed By</span></dt>
+        <dd>
+          <span>{{ giftCardTransaction.reversedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardTransaction.giftCard">Gift Card</span></dt>
+        <dd>
+          <div *ngIf="giftCardTransaction.giftCard">
+            <a [routerLink]="['/gift-card', giftCardTransaction.giftCard.id, 'view']">{{ giftCardTransaction.giftCard.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/gift-card-transaction', giftCardTransaction.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

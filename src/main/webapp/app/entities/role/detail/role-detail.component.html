@@ -1,0 +1,108 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="role">
+      <h2 data-cy="roleDetailsHeading"><span sysTranslate="ecomApp.role.detail.title">Role</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ role.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.code">Code</span></dt>
+        <dd>
+          <span>{{ role.code }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.name">Name</span></dt>
+        <dd>
+          <span>{{ role.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.displayName">Display Name</span></dt>
+        <dd>
+          <span>{{ role.displayName }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.description">Description</span></dt>
+        <dd>
+          <span>{{ role.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.category">Category</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.RoleCategory.' + role.category }}">{{ role.category }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.level">Level</span></dt>
+        <dd>
+          <span>{{ role.level }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ role.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.isDefault">Is Default</span></dt>
+        <dd>
+          <span>{{ role.isDefault }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.requiresApproval">Requires Approval</span></dt>
+        <dd>
+          <span>{{ role.requiresApproval }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.permissions">Permissions</span></dt>
+        <dd>
+          <span>{{ role.permissions }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.restrictions">Restrictions</span></dt>
+        <dd>
+          <span>{{ role.restrictions }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.validityPeriod">Validity Period</span></dt>
+        <dd>
+          <span>{{ role.validityPeriod }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.maxUsers">Max Users</span></dt>
+        <dd>
+          <span>{{ role.maxUsers }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.currentUsers">Current Users</span></dt>
+        <dd>
+          <span>{{ role.currentUsers }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.canBeRevoked">Can Be Revoked</span></dt>
+        <dd>
+          <span>{{ role.canBeRevoked }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.revokeReason">Revoke Reason</span></dt>
+        <dd>
+          <span>{{ role.revokeReason }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ role.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ role.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ role.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.role.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ role.modifiedBy?.id }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/role', role.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

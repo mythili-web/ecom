@@ -1,0 +1,200 @@
+<div>
+  <h2 id="page-heading" data-cy="ProductMediaVariantHeading">
+    <span sysTranslate="ecomApp.productMediaVariant.home.title">Product Media Variants</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.productMediaVariant.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-product-media-variant"
+        [routerLink]="['/product-media-variant/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.productMediaVariant.home.createLabel"> Create a new Product Media Variant </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.productMediaVariant.home.search"
+          >Search for Product Media Variant</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.productMediaVariant.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="productMediaVariants?.length === 0">
+    <span sysTranslate="ecomApp.productMediaVariant.home.notFound">No Product Media Variants found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="productMediaVariants && productMediaVariants.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="variantAttributeValues">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productMediaVariant.variantAttributeValues">Variant Attribute Values</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isMain">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productMediaVariant.isMain">Is Main</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="sortOrder">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productMediaVariant.sortOrder">Sort Order</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productMediaVariant.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productMediaVariant.modifiedDate">Modified Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productMediaVariant.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productMediaVariant.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="media.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productMediaVariant.media">Media</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="variant.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productMediaVariant.variant">Variant</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let productMediaVariant of productMediaVariants; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/product-media-variant', productMediaVariant.id, 'view']">{{ productMediaVariant.id }}</a>
+          </td>
+          <td>{{ productMediaVariant.variantAttributeValues }}</td>
+          <td>{{ productMediaVariant.isMain }}</td>
+          <td>{{ productMediaVariant.sortOrder }}</td>
+          <td>{{ productMediaVariant.createdDate | formatMediumDatetime }}</td>
+          <td>{{ productMediaVariant.modifiedDate | formatMediumDatetime }}</td>
+          <td>
+            {{ productMediaVariant.createdBy?.id }}
+          </td>
+          <td>
+            {{ productMediaVariant.modifiedBy?.id }}
+          </td>
+          <td>
+            <div *ngIf="productMediaVariant.media">
+              <a [routerLink]="['/product-media', productMediaVariant.media.id, 'view']">{{ productMediaVariant.media.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="productMediaVariant.variant">
+              <a [routerLink]="['/product-variant', productMediaVariant.variant.id, 'view']">{{ productMediaVariant.variant.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/product-media-variant', productMediaVariant.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/product-media-variant', productMediaVariant.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(productMediaVariant)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="productMediaVariants && productMediaVariants.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

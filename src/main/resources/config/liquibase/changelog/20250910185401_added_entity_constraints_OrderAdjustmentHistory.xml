@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the constraints for entity OrderAdjustmentHistory.
+    -->
+    <changeSet id="20250910185401-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="applied_by_id"
+                                 baseTableName="order_adjustment_history"
+                                 constraintName="fk_order_adjustment_history__applied_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="reversed_by_id"
+                                 baseTableName="order_adjustment_history"
+                                 constraintName="fk_order_adjustment_history__reversed_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="created_by_id"
+                                 baseTableName="order_adjustment_history"
+                                 constraintName="fk_order_adjustment_history__created_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="modified_by_id"
+                                 baseTableName="order_adjustment_history"
+                                 constraintName="fk_order_adjustment_history__modified_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="order_adjustment_id"
+                                 baseTableName="order_adjustment_history"
+                                 constraintName="fk_order_adjustment_history__order_adjustment_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="order_adjustment"/>
+    </changeSet>
+</databaseChangeLog>

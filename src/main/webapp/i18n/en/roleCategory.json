@@ -1,0 +1,13 @@
+{
+  "ecomApp": {
+    "RoleCategory": {
+      "null": "",
+      "BUSINESS": "BUSINESS",
+      "SYSTEM": "SYSTEM",
+      "SUPPORT": "SUPPORT",
+      "OPERATIONS": "OPERATIONS",
+      "FINANCE": "FINANCE",
+      "MARKETING": "MARKETING"
+    }
+  }
+}

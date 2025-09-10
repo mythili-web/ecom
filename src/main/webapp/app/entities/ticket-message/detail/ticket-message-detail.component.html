@@ -1,0 +1,102 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="ticketMessage">
+      <h2 data-cy="ticketMessageDetailsHeading"><span sysTranslate="ecomApp.ticketMessage.detail.title">Ticket Message</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ ticketMessage.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.messageText">Message Text</span></dt>
+        <dd>
+          <span>{{ ticketMessage.messageText }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.messageType">Message Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.MessageType.' + ticketMessage.messageType }}">{{ ticketMessage.messageType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.senderType">Sender Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.SenderType.' + ticketMessage.senderType }}">{{ ticketMessage.senderType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.senderName">Sender Name</span></dt>
+        <dd>
+          <span>{{ ticketMessage.senderName }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.isInternal">Is Internal</span></dt>
+        <dd>
+          <span>{{ ticketMessage.isInternal }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.attachments">Attachments</span></dt>
+        <dd>
+          <span>{{ ticketMessage.attachments }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.readByCustomer">Read By Customer</span></dt>
+        <dd>
+          <span>{{ ticketMessage.readByCustomer }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.readByAgent">Read By Agent</span></dt>
+        <dd>
+          <span>{{ ticketMessage.readByAgent }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.readDate">Read Date</span></dt>
+        <dd>
+          <span>{{ ticketMessage.readDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.isEdited">Is Edited</span></dt>
+        <dd>
+          <span>{{ ticketMessage.isEdited }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.editedDate">Edited Date</span></dt>
+        <dd>
+          <span>{{ ticketMessage.editedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ ticketMessage.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ ticketMessage.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ ticketMessage.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ ticketMessage.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.sender">Sender</span></dt>
+        <dd>
+          <span>{{ ticketMessage.sender?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.editedByUser">Edited By User</span></dt>
+        <dd>
+          <span>{{ ticketMessage.editedByUser?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketMessage.ticket">Ticket</span></dt>
+        <dd>
+          <div *ngIf="ticketMessage.ticket">
+            <a [routerLink]="['/support-ticket', ticketMessage.ticket.id, 'view']">{{ ticketMessage.ticket.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/ticket-message', ticketMessage.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

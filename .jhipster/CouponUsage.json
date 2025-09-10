@@ -1,0 +1,51 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910184501",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "coupon_usage",
+  "fields": [
+    {
+      "fieldName": "usageDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "discountAmount",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "orderAmount",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "microserviceName": "paymentService",
+  "name": "CouponUsage",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "userProfile",
+      "relationshipName": "user",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "order",
+      "relationshipName": "order",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "coupon",
+      "otherEntityRelationshipName": "usages",
+      "relationshipName": "coupon",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

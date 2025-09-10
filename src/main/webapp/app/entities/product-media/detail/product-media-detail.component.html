@@ -1,0 +1,110 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="productMedia">
+      <h2 data-cy="productMediaDetailsHeading"><span sysTranslate="ecomApp.productMedia.detail.title">Product Media</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ productMedia.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.mediaUrl">Media Url</span></dt>
+        <dd>
+          <span>{{ productMedia.mediaUrl }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.mediaType">Media Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.MediaType.' + productMedia.mediaType }}">{{ productMedia.mediaType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.altText">Alt Text</span></dt>
+        <dd>
+          <span>{{ productMedia.altText }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.title">Title</span></dt>
+        <dd>
+          <span>{{ productMedia.title }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.description">Description</span></dt>
+        <dd>
+          <span>{{ productMedia.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.isMain">Is Main</span></dt>
+        <dd>
+          <span>{{ productMedia.isMain }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.sortOrder">Sort Order</span></dt>
+        <dd>
+          <span>{{ productMedia.sortOrder }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.fileSize">File Size</span></dt>
+        <dd>
+          <span>{{ productMedia.fileSize }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.mimeType">Mime Type</span></dt>
+        <dd>
+          <span>{{ productMedia.mimeType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.width">Width</span></dt>
+        <dd>
+          <span>{{ productMedia.width }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.height">Height</span></dt>
+        <dd>
+          <span>{{ productMedia.height }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.duration">Duration</span></dt>
+        <dd>
+          <span>{{ productMedia.duration }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.thumbnailUrl">Thumbnail Url</span></dt>
+        <dd>
+          <span>{{ productMedia.thumbnailUrl }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ productMedia.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.isVariantSpecific">Is Variant Specific</span></dt>
+        <dd>
+          <span>{{ productMedia.isVariantSpecific }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ productMedia.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ productMedia.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ productMedia.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ productMedia.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMedia.product">Product</span></dt>
+        <dd>
+          <div *ngIf="productMedia.product">
+            <a [routerLink]="['/product', productMedia.product.id, 'view']">{{ productMedia.product.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/product-media', productMedia.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

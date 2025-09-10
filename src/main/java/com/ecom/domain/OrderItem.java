@@ -1,0 +1,336 @@
+package com.ecom.domain;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import java.io.Serializable;
+import java.math.BigDecimal;
+import javax.persistence.*;
+import javax.validation.constraints.*;
+import org.hibernate.annotations.Cache;
+import org.hibernate.annotations.CacheConcurrencyStrategy;
+
+/**
+ * A OrderItem.
+ */
+@Entity
+@Table(name = "order_item")
+@Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@org.springframework.data.elasticsearch.annotations.Document(indexName = "orderitem")
+@SuppressWarnings("common-java:DuplicatedBlocks")
+public class OrderItem implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "sequenceGenerator")
+    @SequenceGenerator(name = "sequenceGenerator")
+    @Column(name = "id")
+    private Long id;
+
+    @NotNull
+    @Min(value = 1)
+    @Column(name = "quantity", nullable = false)
+    private Integer quantity;
+
+    @NotNull
+    @DecimalMin(value = "0")
+    @Column(name = "unit_price", precision = 21, scale = 2, nullable = false)
+    private BigDecimal unitPrice;
+
+    @NotNull
+    @DecimalMin(value = "0")
+    @Column(name = "total_price", precision = 21, scale = 2, nullable = false)
+    private BigDecimal totalPrice;
+
+    @DecimalMin(value = "0")
+    @Column(name = "discount_amount", precision = 21, scale = 2)
+    private BigDecimal discountAmount;
+
+    @DecimalMin(value = "0")
+    @Column(name = "tax_amount", precision = 21, scale = 2)
+    private BigDecimal taxAmount;
+
+    @NotNull
+    @Size(max = 200)
+    @Column(name = "product_name", length = 200, nullable = false)
+    private String productName;
+
+    @NotNull
+    @Size(max = 50)
+    @Column(name = "product_sku", length = 50, nullable = false)
+    private String productSku;
+
+    @Column(name = "product_main_image")
+    private String productMainImage;
+
+    @Column(name = "product_thumbnail")
+    private String productThumbnail;
+
+    @Column(name = "variant_info")
+    private String variantInfo;
+
+    @ManyToOne
+    @JsonIgnoreProperties(
+        value = {
+            "media",
+            "variants",
+            "attributes",
+            "inventories",
+            "prices",
+            "availabilities",
+            "regionalInventories",
+            "reviews",
+            "cartItems",
+            "wishlistItems",
+            "supportTickets",
+            "createdBy",
+            "modifiedBy",
+            "category",
+            "vendor",
+        },
+        allowSetters = true
+    )
+    private Product product;
+
+    @ManyToOne
+    @JsonIgnoreProperties(value = { "mediaAssociations", "createdBy", "modifiedBy", "product" }, allowSetters = true)
+    private ProductVariant variant;
+
+    @ManyToOne
+    @JsonIgnoreProperties(
+        value = {
+            "items",
+            "addresses",
+            "payments",
+            "returnOrders",
+            "adjustments",
+            "orderHistories",
+            "shipments",
+            "deliveryAttempts",
+            "supportTickets",
+            "customer",
+        },
+        allowSetters = true
+    )
+    private Order order;
+
+    // jhipster-needle-entity-add-field - JHipster will add fields here
+
+    public Long getId() {
+        return this.id;
+    }
+
+    public OrderItem id(Long id) {
+        this.setId(id);
+        return this;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Integer getQuantity() {
+        return this.quantity;
+    }
+
+    public OrderItem quantity(Integer quantity) {
+        this.setQuantity(quantity);
+        return this;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
+    }
+
+    public BigDecimal getUnitPrice() {
+        return this.unitPrice;
+    }
+
+    public OrderItem unitPrice(BigDecimal unitPrice) {
+        this.setUnitPrice(unitPrice);
+        return this;
+    }
+
+    public void setUnitPrice(BigDecimal unitPrice) {
+        this.unitPrice = unitPrice;
+    }
+
+    public BigDecimal getTotalPrice() {
+        return this.totalPrice;
+    }
+
+    public OrderItem totalPrice(BigDecimal totalPrice) {
+        this.setTotalPrice(totalPrice);
+        return this;
+    }
+
+    public void setTotalPrice(BigDecimal totalPrice) {
+        this.totalPrice = totalPrice;
+    }
+
+    public BigDecimal getDiscountAmount() {
+        return this.discountAmount;
+    }
+
+    public OrderItem discountAmount(BigDecimal discountAmount) {
+        this.setDiscountAmount(discountAmount);
+        return this;
+    }
+
+    public void setDiscountAmount(BigDecimal discountAmount) {
+        this.discountAmount = discountAmount;
+    }
+
+    public BigDecimal getTaxAmount() {
+        return this.taxAmount;
+    }
+
+    public OrderItem taxAmount(BigDecimal taxAmount) {
+        this.setTaxAmount(taxAmount);
+        return this;
+    }
+
+    public void setTaxAmount(BigDecimal taxAmount) {
+        this.taxAmount = taxAmount;
+    }
+
+    public String getProductName() {
+        return this.productName;
+    }
+
+    public OrderItem productName(String productName) {
+        this.setProductName(productName);
+        return this;
+    }
+
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+
+    public String getProductSku() {
+        return this.productSku;
+    }
+
+    public OrderItem productSku(String productSku) {
+        this.setProductSku(productSku);
+        return this;
+    }
+
+    public void setProductSku(String productSku) {
+        this.productSku = productSku;
+    }
+
+    public String getProductMainImage() {
+        return this.productMainImage;
+    }
+
+    public OrderItem productMainImage(String productMainImage) {
+        this.setProductMainImage(productMainImage);
+        return this;
+    }
+
+    public void setProductMainImage(String productMainImage) {
+        this.productMainImage = productMainImage;
+    }
+
+    public String getProductThumbnail() {
+        return this.productThumbnail;
+    }
+
+    public OrderItem productThumbnail(String productThumbnail) {
+        this.setProductThumbnail(productThumbnail);
+        return this;
+    }
+
+    public void setProductThumbnail(String productThumbnail) {
+        this.productThumbnail = productThumbnail;
+    }
+
+    public String getVariantInfo() {
+        return this.variantInfo;
+    }
+
+    public OrderItem variantInfo(String variantInfo) {
+        this.setVariantInfo(variantInfo);
+        return this;
+    }
+
+    public void setVariantInfo(String variantInfo) {
+        this.variantInfo = variantInfo;
+    }
+
+    public Product getProduct() {
+        return this.product;
+    }
+
+    public void setProduct(Product product) {
+        this.product = product;
+    }
+
+    public OrderItem product(Product product) {
+        this.setProduct(product);
+        return this;
+    }
+
+    public ProductVariant getVariant() {
+        return this.variant;
+    }
+
+    public void setVariant(ProductVariant productVariant) {
+        this.variant = productVariant;
+    }
+
+    public OrderItem variant(ProductVariant productVariant) {
+        this.setVariant(productVariant);
+        return this;
+    }
+
+    public Order getOrder() {
+        return this.order;
+    }
+
+    public void setOrder(Order order) {
+        this.order = order;
+    }
+
+    public OrderItem order(Order order) {
+        this.setOrder(order);
+        return this;
+    }
+
+    // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof OrderItem)) {
+            return false;
+        }
+        return id != null && id.equals(((OrderItem) o).id);
+    }
+
+    @Override
+    public int hashCode() {
+        // see https://vladmihalcea.com/how-to-implement-equals-and-hashcode-using-the-jpa-entity-identifier/
+        return getClass().hashCode();
+    }
+
+    // prettier-ignore
+    @Override
+    public String toString() {
+        return "OrderItem{" +
+            "id=" + getId() +
+            ", quantity=" + getQuantity() +
+            ", unitPrice=" + getUnitPrice() +
+            ", totalPrice=" + getTotalPrice() +
+            ", discountAmount=" + getDiscountAmount() +
+            ", taxAmount=" + getTaxAmount() +
+            ", productName='" + getProductName() + "'" +
+            ", productSku='" + getProductSku() + "'" +
+            ", productMainImage='" + getProductMainImage() + "'" +
+            ", productThumbnail='" + getProductThumbnail() + "'" +
+            ", variantInfo='" + getVariantInfo() + "'" +
+            "}";
+    }
+}

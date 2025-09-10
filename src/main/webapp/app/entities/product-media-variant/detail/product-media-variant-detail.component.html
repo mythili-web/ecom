@@ -1,0 +1,70 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="productMediaVariant">
+      <h2 data-cy="productMediaVariantDetailsHeading">
+        <span sysTranslate="ecomApp.productMediaVariant.detail.title">Product Media Variant</span>
+      </h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ productMediaVariant.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMediaVariant.variantAttributeValues">Variant Attribute Values</span></dt>
+        <dd>
+          <span>{{ productMediaVariant.variantAttributeValues }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMediaVariant.isMain">Is Main</span></dt>
+        <dd>
+          <span>{{ productMediaVariant.isMain }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMediaVariant.sortOrder">Sort Order</span></dt>
+        <dd>
+          <span>{{ productMediaVariant.sortOrder }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMediaVariant.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ productMediaVariant.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMediaVariant.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ productMediaVariant.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMediaVariant.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ productMediaVariant.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMediaVariant.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ productMediaVariant.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMediaVariant.media">Media</span></dt>
+        <dd>
+          <div *ngIf="productMediaVariant.media">
+            <a [routerLink]="['/product-media', productMediaVariant.media.id, 'view']">{{ productMediaVariant.media.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productMediaVariant.variant">Variant</span></dt>
+        <dd>
+          <div *ngIf="productMediaVariant.variant">
+            <a [routerLink]="['/product-variant', productMediaVariant.variant.id, 'view']">{{ productMediaVariant.variant.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/product-media-variant', productMediaVariant.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,126 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="regionalInventory">
+      <h2 data-cy="regionalInventoryDetailsHeading">
+        <span sysTranslate="ecomApp.regionalInventory.detail.title">Regional Inventory</span>
+      </h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ regionalInventory.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.sku">Sku</span></dt>
+        <dd>
+          <span>{{ regionalInventory.sku }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.quantity">Quantity</span></dt>
+        <dd>
+          <span>{{ regionalInventory.quantity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.reservedQuantity">Reserved Quantity</span></dt>
+        <dd>
+          <span>{{ regionalInventory.reservedQuantity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.availableQuantity">Available Quantity</span></dt>
+        <dd>
+          <span>{{ regionalInventory.availableQuantity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.inTransitQuantity">In Transit Quantity</span></dt>
+        <dd>
+          <span>{{ regionalInventory.inTransitQuantity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.reorderLevel">Reorder Level</span></dt>
+        <dd>
+          <span>{{ regionalInventory.reorderLevel }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.maxStockLevel">Max Stock Level</span></dt>
+        <dd>
+          <span>{{ regionalInventory.maxStockLevel }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.safetyStock">Safety Stock</span></dt>
+        <dd>
+          <span>{{ regionalInventory.safetyStock }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.leadTime">Lead Time</span></dt>
+        <dd>
+          <span>{{ regionalInventory.leadTime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.lastRestockedAt">Last Restocked At</span></dt>
+        <dd>
+          <span>{{ regionalInventory.lastRestockedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.lastSoldAt">Last Sold At</span></dt>
+        <dd>
+          <span>{{ regionalInventory.lastSoldAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.warehouseCode">Warehouse Code</span></dt>
+        <dd>
+          <span>{{ regionalInventory.warehouseCode }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.binLocation">Bin Location</span></dt>
+        <dd>
+          <span>{{ regionalInventory.binLocation }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.batchNumber">Batch Number</span></dt>
+        <dd>
+          <span>{{ regionalInventory.batchNumber }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.expiryDate">Expiry Date</span></dt>
+        <dd>
+          <span>{{ regionalInventory.expiryDate | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.costPrice">Cost Price</span></dt>
+        <dd>
+          <span>{{ regionalInventory.costPrice }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.supplierLeadTime">Supplier Lead Time</span></dt>
+        <dd>
+          <span>{{ regionalInventory.supplierLeadTime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ regionalInventory.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.variant">Variant</span></dt>
+        <dd>
+          <div *ngIf="regionalInventory.variant">
+            <a [routerLink]="['/product-variant', regionalInventory.variant.id, 'view']">{{ regionalInventory.variant.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.product">Product</span></dt>
+        <dd>
+          <div *ngIf="regionalInventory.product">
+            <a [routerLink]="['/product', regionalInventory.product.id, 'view']">{{ regionalInventory.product.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.state">State</span></dt>
+        <dd>
+          <div *ngIf="regionalInventory.state">
+            <a [routerLink]="['/state', regionalInventory.state.id, 'view']">{{ regionalInventory.state.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalInventory.city">City</span></dt>
+        <dd>
+          <div *ngIf="regionalInventory.city">
+            <a [routerLink]="['/city', regionalInventory.city.id, 'view']">{{ regionalInventory.city.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/regional-inventory', regionalInventory.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

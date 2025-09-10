@@ -1,0 +1,66 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="cartItem">
+      <h2 data-cy="cartItemDetailsHeading"><span sysTranslate="ecomApp.cartItem.detail.title">Cart Item</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ cartItem.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.cartItem.quantity">Quantity</span></dt>
+        <dd>
+          <span>{{ cartItem.quantity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.cartItem.unitPrice">Unit Price</span></dt>
+        <dd>
+          <span>{{ cartItem.unitPrice }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.cartItem.totalPrice">Total Price</span></dt>
+        <dd>
+          <span>{{ cartItem.totalPrice }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.cartItem.addedAt">Added At</span></dt>
+        <dd>
+          <span>{{ cartItem.addedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.cartItem.variantInfo">Variant Info</span></dt>
+        <dd>
+          <span>{{ cartItem.variantInfo }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.cartItem.variant">Variant</span></dt>
+        <dd>
+          <div *ngIf="cartItem.variant">
+            <a [routerLink]="['/product-variant', cartItem.variant.id, 'view']">{{ cartItem.variant.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.cartItem.product">Product</span></dt>
+        <dd>
+          <div *ngIf="cartItem.product">
+            <a [routerLink]="['/product', cartItem.product.id, 'view']">{{ cartItem.product.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.cartItem.cart">Cart</span></dt>
+        <dd>
+          <div *ngIf="cartItem.cart">
+            <a [routerLink]="['/cart', cartItem.cart.id, 'view']">{{ cartItem.cart.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/cart-item', cartItem.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+{
+  "ecomApp": {
+    "paymentMethodType": {
+      "home": {
+        "title": "Payment Method Types",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Payment Method Type",
+        "createOrEditLabel": "Create or edit a Payment Method Type",
+        "search": "Search for Payment Method Type",
+        "notFound": "No Payment Method Types found"
+      },
+      "created": "A new Payment Method Type is created with identifier {{ param }}",
+      "updated": "A Payment Method Type is updated with identifier {{ param }}",
+      "deleted": "A Payment Method Type is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Payment Method Type {{ id }}?"
+      },
+      "detail": {
+        "title": "Payment Method Type"
+      },
+      "id": "ID",
+      "code": "Code",
+      "name": "Name",
+      "displayName": "Display Name",
+      "description": "Description",
+      "isDigital": "Is Digital",
+      "requiresKyc": "Requires Kyc",
+      "isInstant": "Is Instant",
+      "logoUrl": "Logo Url",
+      "iconUrl": "Icon Url",
+      "isActive": "Is Active",
+      "supportedCurrencies": "Supported Currencies",
+      "minimumAmount": "Minimum Amount",
+      "maximumAmount": "Maximum Amount",
+      "processingTime": "Processing Time",
+      "fees": "Fees",
+      "popularity": "Popularity",
+      "ageRestriction": "Age Restriction",
+      "sortOrder": "Sort Order",
+      "createdAt": "Created At",
+      "updatedAt": "Updated At",
+      "regionalMethods": "Regional Methods",
+      "payments": "Payments",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "category": "Category",
+      "securityLevel": "Security Level"
+    }
+  }
+}

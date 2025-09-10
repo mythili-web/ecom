@@ -1,0 +1,11 @@
+id;address_type;address_line_1;address_line_2;landmark;latitude;longitude;is_default;is_active;created_date;modified_date;city_id;state_id;country_id;created_by_id
+1;OFFICE;contingency Corporate SMTP;optimize Home invoice;Granite haptic;49811;23328;true;true;2025-09-09T22:53:39;2025-09-10T14:07:59;1;1;1;1
+2;BILLING;Clothing;navigate Mauritius Developer;Jewelery;84344;47994;true;false;2025-09-10T09:59:08;2025-09-10T05:56:08;2;2;2;2
+3;WAREHOUSE;Dollar Fresh;intuitive task-force Wooden;Georgia Arkansas;54327;94901;true;true;2025-09-10T11:42:42;2025-09-10T17:09:50;3;3;3;2
+4;SHIPPING;Granite;composite bypass;incentivize Executive Shoes;68442;33894;false;false;2025-09-09T23:20:07;2025-09-09T19:13:06;4;4;4;1
+5;SHIPPING;PNG conglomeration Director;Carolina;virtual Fantastic;26182;22333;true;true;2025-09-10T14:42:16;2025-09-10T15:46:34;5;5;5;1
+6;OFFICE;Pound invoice;reboot;architecture panel;18821;30713;true;true;2025-09-10T15:59:31;2025-09-10T05:22:12;6;6;6;1
+7;SHIPPING;hierarchy;maximized Soap;scalable system RAM;13941;20047;true;false;2025-09-10T04:01:09;2025-09-09T18:53:55;7;7;7;2
+8;SHIPPING;Intelligent Vanuatu;calculating generating Croatian;driver;49795;72689;true;true;2025-09-10T01:03:52;2025-09-10T17:50:43;8;8;8;1
+9;HOME;turquoise Sweden;SDR;Programmable;79275;42957;true;true;2025-09-10T10:03:40;2025-09-10T07:48:37;9;9;9;2
+10;OFFICE;Pizza Steel Global;Lilangeni;Account 1080p;72094;94249;false;true;2025-09-10T11:02:16;2025-09-10T17:41:52;10;10;10;2

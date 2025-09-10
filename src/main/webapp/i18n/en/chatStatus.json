@@ -1,0 +1,13 @@
+{
+  "ecomApp": {
+    "ChatStatus": {
+      "null": "",
+      "QUEUED": "QUEUED",
+      "ACTIVE": "ACTIVE",
+      "TRANSFERRED": "TRANSFERRED",
+      "ENDED": "ENDED",
+      "ABANDONED": "ABANDONED",
+      "TIMEOUT": "TIMEOUT"
+    }
+  }
+}

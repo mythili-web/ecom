@@ -1,0 +1,88 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="ticketEscalation">
+      <h2 data-cy="ticketEscalationDetailsHeading"><span sysTranslate="ecomApp.ticketEscalation.detail.title">Ticket Escalation</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ ticketEscalation.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketEscalation.escalationReason">Escalation Reason</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.EscalationReason.' + ticketEscalation.escalationReason }}">{{
+            ticketEscalation.escalationReason
+          }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketEscalation.escalationLevel">Escalation Level</span></dt>
+        <dd>
+          <span>{{ ticketEscalation.escalationLevel }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketEscalation.description">Description</span></dt>
+        <dd>
+          <span>{{ ticketEscalation.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketEscalation.priority">Priority</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.TicketPriority.' + ticketEscalation.priority }}">{{ ticketEscalation.priority }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketEscalation.escalatedDate">Escalated Date</span></dt>
+        <dd>
+          <span>{{ ticketEscalation.escalatedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketEscalation.acknowledgedDate">Acknowledged Date</span></dt>
+        <dd>
+          <span>{{ ticketEscalation.acknowledgedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketEscalation.resolvedDate">Resolved Date</span></dt>
+        <dd>
+          <span>{{ ticketEscalation.resolvedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketEscalation.notes">Notes</span></dt>
+        <dd>
+          <span>{{ ticketEscalation.notes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketEscalation.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ ticketEscalation.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketEscalation.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ ticketEscalation.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketEscalation.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ ticketEscalation.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketEscalation.escalatedByUser">Escalated By User</span></dt>
+        <dd>
+          <span>{{ ticketEscalation.escalatedByUser?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketEscalation.acknowledgedByUser">Acknowledged By User</span></dt>
+        <dd>
+          <span>{{ ticketEscalation.acknowledgedByUser?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.ticketEscalation.ticket">Ticket</span></dt>
+        <dd>
+          <div *ngIf="ticketEscalation.ticket">
+            <a [routerLink]="['/support-ticket', ticketEscalation.ticket.id, 'view']">{{ ticketEscalation.ticket.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/ticket-escalation', ticketEscalation.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

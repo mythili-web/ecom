@@ -1,0 +1,40 @@
+{
+  "ecomApp": {
+    "giftCardTransaction": {
+      "home": {
+        "title": "Gift Card Transactions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Gift Card Transaction",
+        "createOrEditLabel": "Create or edit a Gift Card Transaction",
+        "search": "Search for Gift Card Transaction",
+        "notFound": "No Gift Card Transactions found"
+      },
+      "created": "A new Gift Card Transaction is created with identifier {{ param }}",
+      "updated": "A Gift Card Transaction is updated with identifier {{ param }}",
+      "deleted": "A Gift Card Transaction is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Gift Card Transaction {{ id }}?"
+      },
+      "detail": {
+        "title": "Gift Card Transaction"
+      },
+      "id": "ID",
+      "transactionType": "Transaction Type",
+      "amount": "Amount",
+      "balanceAfter": "Balance After",
+      "transactionDate": "Transaction Date",
+      "description": "Description",
+      "referenceNumber": "Reference Number",
+      "notes": "Notes",
+      "reversalReason": "Reversal Reason",
+      "isReversed": "Is Reversed",
+      "reversedAt": "Reversed At",
+      "authorizationCode": "Authorization Code",
+      "merchantReference": "Merchant Reference",
+      "order": "Order",
+      "user": "User",
+      "reversedBy": "Reversed By",
+      "giftCard": "Gift Card"
+    }
+  }
+}

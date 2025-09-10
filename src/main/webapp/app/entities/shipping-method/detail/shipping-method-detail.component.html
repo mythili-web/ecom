@@ -1,0 +1,110 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="shippingMethod">
+      <h2 data-cy="shippingMethodDetailsHeading"><span sysTranslate="ecomApp.shippingMethod.detail.title">Shipping Method</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ shippingMethod.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.name">Name</span></dt>
+        <dd>
+          <span>{{ shippingMethod.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.code">Code</span></dt>
+        <dd>
+          <span>{{ shippingMethod.code }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.description">Description</span></dt>
+        <dd>
+          <span>{{ shippingMethod.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.carrier">Carrier</span></dt>
+        <dd>
+          <span>{{ shippingMethod.carrier }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.deliveryTime">Delivery Time</span></dt>
+        <dd>
+          <span>{{ shippingMethod.deliveryTime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.trackingRequired">Tracking Required</span></dt>
+        <dd>
+          <span>{{ shippingMethod.trackingRequired }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.signatureRequired">Signature Required</span></dt>
+        <dd>
+          <span>{{ shippingMethod.signatureRequired }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.insuranceAvailable">Insurance Available</span></dt>
+        <dd>
+          <span>{{ shippingMethod.insuranceAvailable }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ shippingMethod.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.sortOrder">Sort Order</span></dt>
+        <dd>
+          <span>{{ shippingMethod.sortOrder }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.estimatedMinDays">Estimated Min Days</span></dt>
+        <dd>
+          <span>{{ shippingMethod.estimatedMinDays }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.estimatedMaxDays">Estimated Max Days</span></dt>
+        <dd>
+          <span>{{ shippingMethod.estimatedMaxDays }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.isDefault">Is Default</span></dt>
+        <dd>
+          <span>{{ shippingMethod.isDefault }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.availableForCod">Available For Cod</span></dt>
+        <dd>
+          <span>{{ shippingMethod.availableForCod }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.maxWeight">Max Weight</span></dt>
+        <dd>
+          <span>{{ shippingMethod.maxWeight }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.maxDimensions">Max Dimensions</span></dt>
+        <dd>
+          <span>{{ shippingMethod.maxDimensions }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.serviceLevel">Service Level</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.ServiceLevel.' + shippingMethod.serviceLevel }}">{{ shippingMethod.serviceLevel }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.createdAt">Created At</span></dt>
+        <dd>
+          <span>{{ shippingMethod.createdAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.updatedAt">Updated At</span></dt>
+        <dd>
+          <span>{{ shippingMethod.updatedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingMethod.country">Country</span></dt>
+        <dd>
+          <div *ngIf="shippingMethod.country">
+            <a [routerLink]="['/country', shippingMethod.country.id, 'view']">{{ shippingMethod.country.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/shipping-method', shippingMethod.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

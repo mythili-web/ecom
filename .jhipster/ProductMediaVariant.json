@@ -1,0 +1,63 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910181601",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "product_media_variant",
+  "fields": [
+    {
+      "fieldName": "variantAttributeValues",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "isMain",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "sortOrder",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "modifiedDate",
+      "fieldType": "Instant"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "microserviceName": "productService",
+  "name": "ProductMediaVariant",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "user",
+      "relationshipName": "createdBy",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "modifiedBy",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "productMedia",
+      "otherEntityRelationshipName": "variantAssociations",
+      "relationshipName": "media",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "productVariant",
+      "otherEntityRelationshipName": "mediaAssociations",
+      "relationshipName": "variant",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

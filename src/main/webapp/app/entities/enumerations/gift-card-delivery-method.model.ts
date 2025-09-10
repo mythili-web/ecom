@@ -1,0 +1,13 @@
+export enum GiftCardDeliveryMethod {
+  EMAIL = 'EMAIL',
+
+  SMS = 'SMS',
+
+  PHYSICAL_MAIL = 'PHYSICAL_MAIL',
+
+  PRINT_AT_HOME = 'PRINT_AT_HOME',
+
+  IN_STORE_PICKUP = 'IN_STORE_PICKUP',
+
+  SCHEDULED_EMAIL = 'SCHEDULED_EMAIL',
+}

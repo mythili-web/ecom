@@ -1,0 +1,112 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="shippingRate">
+      <h2 data-cy="shippingRateDetailsHeading"><span sysTranslate="ecomApp.shippingRate.detail.title">Shipping Rate</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ shippingRate.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.minWeight">Min Weight</span></dt>
+        <dd>
+          <span>{{ shippingRate.minWeight }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.maxWeight">Max Weight</span></dt>
+        <dd>
+          <span>{{ shippingRate.maxWeight }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.minOrderValue">Min Order Value</span></dt>
+        <dd>
+          <span>{{ shippingRate.minOrderValue }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.maxOrderValue">Max Order Value</span></dt>
+        <dd>
+          <span>{{ shippingRate.maxOrderValue }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.rate">Rate</span></dt>
+        <dd>
+          <span>{{ shippingRate.rate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.freeShippingThreshold">Free Shipping Threshold</span></dt>
+        <dd>
+          <span>{{ shippingRate.freeShippingThreshold }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.additionalItemRate">Additional Item Rate</span></dt>
+        <dd>
+          <span>{{ shippingRate.additionalItemRate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.handlingFee">Handling Fee</span></dt>
+        <dd>
+          <span>{{ shippingRate.handlingFee }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.fuelSurcharge">Fuel Surcharge</span></dt>
+        <dd>
+          <span>{{ shippingRate.fuelSurcharge }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ shippingRate.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.priority">Priority</span></dt>
+        <dd>
+          <span>{{ shippingRate.priority }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.conditions">Conditions</span></dt>
+        <dd>
+          <span>{{ shippingRate.conditions }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.validFrom">Valid From</span></dt>
+        <dd>
+          <span>{{ shippingRate.validFrom | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.validUntil">Valid Until</span></dt>
+        <dd>
+          <span>{{ shippingRate.validUntil | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.createdAt">Created At</span></dt>
+        <dd>
+          <span>{{ shippingRate.createdAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.country">Country</span></dt>
+        <dd>
+          <div *ngIf="shippingRate.country">
+            <a [routerLink]="['/country', shippingRate.country.id, 'view']">{{ shippingRate.country.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.state">State</span></dt>
+        <dd>
+          <div *ngIf="shippingRate.state">
+            <a [routerLink]="['/state', shippingRate.state.id, 'view']">{{ shippingRate.state.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.city">City</span></dt>
+        <dd>
+          <div *ngIf="shippingRate.city">
+            <a [routerLink]="['/city', shippingRate.city.id, 'view']">{{ shippingRate.city.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shippingRate.shippingMethod">Shipping Method</span></dt>
+        <dd>
+          <div *ngIf="shippingRate.shippingMethod">
+            <a [routerLink]="['/shipping-method', shippingRate.shippingMethod.id, 'view']">{{ shippingRate.shippingMethod.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/shipping-rate', shippingRate.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

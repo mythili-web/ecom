@@ -1,0 +1,246 @@
+<div>
+  <h2 id="page-heading" data-cy="CouponHeading">
+    <span sysTranslate="ecomApp.coupon.home.title">Coupons</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.coupon.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-coupon"
+        [routerLink]="['/coupon/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.coupon.home.createLabel"> Create a new Coupon </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.coupon.home.search">Search for Coupon</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.coupon.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="coupons?.length === 0">
+    <span sysTranslate="ecomApp.coupon.home.notFound">No Coupons found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="coupons && coupons.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="code">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.code">Code</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="name">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.name">Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="description">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.description">Description</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="discountType">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.discountType">Discount Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="discountValue">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.discountValue">Discount Value</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="minimumAmount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.minimumAmount">Minimum Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="maximumDiscount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.maximumDiscount">Maximum Discount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="usageLimit">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.usageLimit">Usage Limit</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="usageCount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.usageCount">Usage Count</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="userUsageLimit">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.userUsageLimit">User Usage Limit</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="startDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.startDate">Start Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="endDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.endDate">End Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="applicableProducts">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.applicableProducts">Applicable Products</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="applicableCategories">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.applicableCategories">Applicable Categories</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="excludedProducts">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.excludedProducts">Excluded Products</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="customerType">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.customerType">Customer Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="firstTimeOnly">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.firstTimeOnly">First Time Only</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="stackable">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.coupon.stackable">Stackable</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let coupon of coupons; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/coupon', coupon.id, 'view']">{{ coupon.id }}</a>
+          </td>
+          <td>{{ coupon.code }}</td>
+          <td>{{ coupon.name }}</td>
+          <td>{{ coupon.description }}</td>
+          <td sysTranslate="{{ 'ecomApp.DiscountType.' + coupon.discountType }}">{{ coupon.discountType }}</td>
+          <td>{{ coupon.discountValue }}</td>
+          <td>{{ coupon.minimumAmount }}</td>
+          <td>{{ coupon.maximumDiscount }}</td>
+          <td>{{ coupon.usageLimit }}</td>
+          <td>{{ coupon.usageCount }}</td>
+          <td>{{ coupon.userUsageLimit }}</td>
+          <td>{{ coupon.startDate | formatMediumDatetime }}</td>
+          <td>{{ coupon.endDate | formatMediumDatetime }}</td>
+          <td>{{ coupon.isActive }}</td>
+          <td>{{ coupon.applicableProducts }}</td>
+          <td>{{ coupon.applicableCategories }}</td>
+          <td>{{ coupon.excludedProducts }}</td>
+          <td sysTranslate="{{ 'ecomApp.CustomerType.' + coupon.customerType }}">{{ coupon.customerType }}</td>
+          <td>{{ coupon.firstTimeOnly }}</td>
+          <td>{{ coupon.stackable }}</td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button type="submit" [routerLink]="['/coupon', coupon.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button type="submit" [routerLink]="['/coupon', coupon.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(coupon)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="coupons && coupons.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

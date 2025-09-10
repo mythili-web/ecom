@@ -1,0 +1,92 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910181101",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "city",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "code",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "10"
+    },
+    {
+      "fieldName": "isActive",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "deliveryAvailable",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "codAvailable",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "modifiedDate",
+      "fieldType": "Instant"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "City",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "regionalPaymentMethod",
+      "otherEntityRelationshipName": "city",
+      "relationshipName": "regionalPaymentMethods",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "productAvailability",
+      "otherEntityRelationshipName": "city",
+      "relationshipName": "productAvailabilities",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "regionalInventory",
+      "otherEntityRelationshipName": "city",
+      "relationshipName": "regionalInventories",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "pincode",
+      "otherEntityRelationshipName": "city",
+      "relationshipName": "pincodes",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "createdBy",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "modifiedBy",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "state",
+      "otherEntityRelationshipName": "cities",
+      "relationshipName": "state",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

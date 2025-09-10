@@ -1,0 +1,33 @@
+{
+  "ecomApp": {
+    "productMediaVariant": {
+      "home": {
+        "title": "Product Media Variants",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Product Media Variant",
+        "createOrEditLabel": "Create or edit a Product Media Variant",
+        "search": "Search for Product Media Variant",
+        "notFound": "No Product Media Variants found"
+      },
+      "created": "A new Product Media Variant is created with identifier {{ param }}",
+      "updated": "A Product Media Variant is updated with identifier {{ param }}",
+      "deleted": "A Product Media Variant is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Product Media Variant {{ id }}?"
+      },
+      "detail": {
+        "title": "Product Media Variant"
+      },
+      "id": "ID",
+      "variantAttributeValues": "Variant Attribute Values",
+      "isMain": "Is Main",
+      "sortOrder": "Sort Order",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "media": "Media",
+      "variant": "Variant"
+    }
+  }
+}

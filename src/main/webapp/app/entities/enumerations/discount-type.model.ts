@@ -1,0 +1,9 @@
+export enum DiscountType {
+  PERCENTAGE = 'PERCENTAGE',
+
+  FIXED_AMOUNT = 'FIXED_AMOUNT',
+
+  FREE_SHIPPING = 'FREE_SHIPPING',
+
+  BUY_X_GET_Y = 'BUY_X_GET_Y',
+}

@@ -1,0 +1,120 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="country">
+      <h2 data-cy="countryDetailsHeading"><span sysTranslate="ecomApp.country.detail.title">Country</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ country.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.name">Name</span></dt>
+        <dd>
+          <span>{{ country.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.code">Code</span></dt>
+        <dd>
+          <span>{{ country.code }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.phoneCode">Phone Code</span></dt>
+        <dd>
+          <span>{{ country.phoneCode }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.currency">Currency</span></dt>
+        <dd>
+          <span>{{ country.currency }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.timezone">Timezone</span></dt>
+        <dd>
+          <span>{{ country.timezone }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.dateFormat">Date Format</span></dt>
+        <dd>
+          <span>{{ country.dateFormat }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ country.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.supportedPaymentGateways">Supported Payment Gateways</span></dt>
+        <dd>
+          <span>{{ country.supportedPaymentGateways }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.supportedLanguages">Supported Languages</span></dt>
+        <dd>
+          <span>{{ country.supportedLanguages }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.taxRate">Tax Rate</span></dt>
+        <dd>
+          <span>{{ country.taxRate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.primaryAuthMethod">Primary Auth Method</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.AuthMethod.' + country.primaryAuthMethod }}">{{ country.primaryAuthMethod }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.secondaryAuthMethod">Secondary Auth Method</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.AuthMethod.' + country.secondaryAuthMethod }}">{{ country.secondaryAuthMethod }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.phoneNumberFormat">Phone Number Format</span></dt>
+        <dd>
+          <span>{{ country.phoneNumberFormat }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.requirePhoneVerification">Require Phone Verification</span></dt>
+        <dd>
+          <span>{{ country.requirePhoneVerification }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.requireEmailVerification">Require Email Verification</span></dt>
+        <dd>
+          <span>{{ country.requireEmailVerification }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.allowSocialLogin">Allow Social Login</span></dt>
+        <dd>
+          <span>{{ country.allowSocialLogin }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.supportedSocialProviders">Supported Social Providers</span></dt>
+        <dd>
+          <span>{{ country.supportedSocialProviders }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.otpLength">Otp Length</span></dt>
+        <dd>
+          <span>{{ country.otpLength }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.otpExpiryMinutes">Otp Expiry Minutes</span></dt>
+        <dd>
+          <span>{{ country.otpExpiryMinutes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ country.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ country.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ country.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.country.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ country.modifiedBy?.id }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/country', country.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

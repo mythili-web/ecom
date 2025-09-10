@@ -1,0 +1,62 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="state">
+      <h2 data-cy="stateDetailsHeading"><span sysTranslate="ecomApp.state.detail.title">State</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ state.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.state.name">Name</span></dt>
+        <dd>
+          <span>{{ state.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.state.code">Code</span></dt>
+        <dd>
+          <span>{{ state.code }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.state.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ state.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.state.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ state.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.state.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ state.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.state.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ state.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.state.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ state.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.state.country">Country</span></dt>
+        <dd>
+          <div *ngIf="state.country">
+            <a [routerLink]="['/country', state.country.id, 'view']">{{ state.country.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/state', state.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

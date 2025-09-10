@@ -1,0 +1,17 @@
+{
+  "ecomApp": {
+    "TicketSource": {
+      "null": "",
+      "EMAIL": "EMAIL",
+      "PHONE": "PHONE",
+      "CHAT": "CHAT",
+      "WEB_FORM": "WEB_FORM",
+      "MOBILE_APP": "MOBILE_APP",
+      "SOCIAL_MEDIA": "SOCIAL_MEDIA",
+      "WALK_IN": "WALK_IN",
+      "PARTNER_PORTAL": "PARTNER_PORTAL",
+      "API": "API",
+      "AUTOMATED_SYSTEM": "AUTOMATED_SYSTEM"
+    }
+  }
+}

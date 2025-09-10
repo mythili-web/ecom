@@ -1,0 +1,45 @@
+{
+  "ecomApp": {
+    "shippingMethod": {
+      "home": {
+        "title": "Shipping Methods",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Shipping Method",
+        "createOrEditLabel": "Create or edit a Shipping Method",
+        "search": "Search for Shipping Method",
+        "notFound": "No Shipping Methods found"
+      },
+      "created": "A new Shipping Method is created with identifier {{ param }}",
+      "updated": "A Shipping Method is updated with identifier {{ param }}",
+      "deleted": "A Shipping Method is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Shipping Method {{ id }}?"
+      },
+      "detail": {
+        "title": "Shipping Method"
+      },
+      "id": "ID",
+      "name": "Name",
+      "code": "Code",
+      "description": "Description",
+      "carrier": "Carrier",
+      "deliveryTime": "Delivery Time",
+      "trackingRequired": "Tracking Required",
+      "signatureRequired": "Signature Required",
+      "insuranceAvailable": "Insurance Available",
+      "isActive": "Is Active",
+      "sortOrder": "Sort Order",
+      "estimatedMinDays": "Estimated Min Days",
+      "estimatedMaxDays": "Estimated Max Days",
+      "isDefault": "Is Default",
+      "availableForCod": "Available For Cod",
+      "maxWeight": "Max Weight",
+      "maxDimensions": "Max Dimensions",
+      "serviceLevel": "Service Level",
+      "createdAt": "Created At",
+      "updatedAt": "Updated At",
+      "rates": "Rates",
+      "country": "Country"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910183201",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "review_response",
+  "fields": [
+    {
+      "fieldName": "response",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "text",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "responseDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "responderType",
+      "fieldType": "ResponderType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "VENDOR,ADMIN,CUSTOMER_SERVICE"
+    },
+    {
+      "fieldName": "isPublic",
+      "fieldType": "Boolean"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "microserviceName": "reviewService",
+  "name": "ReviewResponse",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "userProfile",
+      "relationshipName": "user",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "review",
+      "otherEntityRelationshipName": "responses",
+      "relationshipName": "review",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

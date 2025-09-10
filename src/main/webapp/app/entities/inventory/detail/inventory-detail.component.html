@@ -1,0 +1,98 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="inventory">
+      <h2 data-cy="inventoryDetailsHeading"><span sysTranslate="ecomApp.inventory.detail.title">Inventory</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ inventory.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.sku">Sku</span></dt>
+        <dd>
+          <span>{{ inventory.sku }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.quantity">Quantity</span></dt>
+        <dd>
+          <span>{{ inventory.quantity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.reservedQuantity">Reserved Quantity</span></dt>
+        <dd>
+          <span>{{ inventory.reservedQuantity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.availableQuantity">Available Quantity</span></dt>
+        <dd>
+          <span>{{ inventory.availableQuantity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.reorderLevel">Reorder Level</span></dt>
+        <dd>
+          <span>{{ inventory.reorderLevel }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.maxStockLevel">Max Stock Level</span></dt>
+        <dd>
+          <span>{{ inventory.maxStockLevel }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.lastRestockedAt">Last Restocked At</span></dt>
+        <dd>
+          <span>{{ inventory.lastRestockedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.lastSoldAt">Last Sold At</span></dt>
+        <dd>
+          <span>{{ inventory.lastSoldAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.location">Location</span></dt>
+        <dd>
+          <span>{{ inventory.location }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.batchNumber">Batch Number</span></dt>
+        <dd>
+          <span>{{ inventory.batchNumber }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.expiryDate">Expiry Date</span></dt>
+        <dd>
+          <span>{{ inventory.expiryDate | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.costPrice">Cost Price</span></dt>
+        <dd>
+          <span>{{ inventory.costPrice }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ inventory.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ inventory.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ inventory.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ inventory.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.inventory.product">Product</span></dt>
+        <dd>
+          <div *ngIf="inventory.product">
+            <a [routerLink]="['/product', inventory.product.id, 'view']">{{ inventory.product.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/inventory', inventory.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

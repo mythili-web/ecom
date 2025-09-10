@@ -1,0 +1,201 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910182601",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "sys_order",
+  "fields": [
+    {
+      "fieldName": "orderNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "orderDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "OrderStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PENDING,CONFIRMED,PROCESSING,SHIPPED,DELIVERED,CANCELLED,RETURNED,REFUNDED"
+    },
+    {
+      "fieldName": "totalAmount",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "discountAmount",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "taxAmount",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "shippingAmount",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "finalAmount",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "currency",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "3"
+    },
+    {
+      "fieldName": "paymentStatus",
+      "fieldType": "PaymentStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PENDING,PROCESSING,COMPLETED,FAILED,CANCELLED,REFUNDED,PARTIALLY_REFUNDED"
+    },
+    {
+      "fieldName": "shippingMethod",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "trackingNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "estimatedDelivery",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "actualDelivery",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "text"
+    },
+    {
+      "fieldName": "customerType",
+      "fieldType": "CustomerType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "B2C,B2B,WHOLESALE,DISTRIBUTOR"
+    },
+    {
+      "fieldName": "isGift",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "giftMessage",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "couponCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "source",
+      "fieldType": "OrderSource",
+      "fieldValues": "WEB,MOBILE_APP,MARKETPLACE,PHONE,EMAIL,SOCIAL_COMMERCE"
+    },
+    {
+      "fieldName": "deviceType",
+      "fieldType": "DeviceType",
+      "fieldValues": "DESKTOP,MOBILE,TABLET,OTHER"
+    },
+    {
+      "fieldName": "ipAddress",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "45"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": true,
+  "microserviceName": "orderService",
+  "name": "Order",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "orderItem",
+      "otherEntityRelationshipName": "order",
+      "relationshipName": "items",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "orderAddress",
+      "otherEntityRelationshipName": "order",
+      "relationshipName": "addresses",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "payment",
+      "otherEntityRelationshipName": "order",
+      "relationshipName": "payments",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "returnOrder",
+      "otherEntityRelationshipName": "order",
+      "relationshipName": "returnOrders",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "orderAdjustment",
+      "otherEntityRelationshipName": "order",
+      "relationshipName": "adjustments",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "orderHistory",
+      "otherEntityRelationshipName": "order",
+      "relationshipName": "orderHistory",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "shipment",
+      "otherEntityRelationshipName": "order",
+      "relationshipName": "shipments",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "deliveryAttempt",
+      "otherEntityRelationshipName": "order",
+      "relationshipName": "deliveryAttempts",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "supportTicket",
+      "otherEntityRelationshipName": "order",
+      "relationshipName": "supportTickets",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "userProfile",
+      "otherEntityRelationshipName": "orders",
+      "relationshipName": "customer",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "elasticsearch",
+  "service": "serviceClass"
+}

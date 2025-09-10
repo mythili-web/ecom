@@ -1,0 +1,106 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="category">
+      <h2 data-cy="categoryDetailsHeading"><span sysTranslate="ecomApp.category.detail.title">Category</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ category.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.name">Name</span></dt>
+        <dd>
+          <span>{{ category.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.description">Description</span></dt>
+        <dd>
+          <span>{{ category.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.slug">Slug</span></dt>
+        <dd>
+          <span>{{ category.slug }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.image">Image</span></dt>
+        <dd>
+          <span>{{ category.image }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.icon">Icon</span></dt>
+        <dd>
+          <span>{{ category.icon }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ category.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.sortOrder">Sort Order</span></dt>
+        <dd>
+          <span>{{ category.sortOrder }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.metaTitle">Meta Title</span></dt>
+        <dd>
+          <span>{{ category.metaTitle }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.metaDescription">Meta Description</span></dt>
+        <dd>
+          <span>{{ category.metaDescription }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.metaKeywords">Meta Keywords</span></dt>
+        <dd>
+          <span>{{ category.metaKeywords }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.level">Level</span></dt>
+        <dd>
+          <span>{{ category.level }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.path">Path</span></dt>
+        <dd>
+          <span>{{ category.path }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.categoryType">Category Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.CategoryType.' + category.categoryType }}">{{ category.categoryType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.status">Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.StatusType.' + category.status }}">{{ category.status }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ category.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ category.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ category.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ category.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.category.parent">Parent</span></dt>
+        <dd>
+          <div *ngIf="category.parent">
+            <a [routerLink]="['/category', category.parent.id, 'view']">{{ category.parent.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/category', category.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

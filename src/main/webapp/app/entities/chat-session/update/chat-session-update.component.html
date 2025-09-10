@@ -1,0 +1,566 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="sys-chat-session-heading" data-cy="ChatSessionCreateUpdateHeading" sysTranslate="ecomApp.chatSession.home.createOrEditLabel">
+        Create or edit a Chat Session
+      </h2>
+
+      <div>
+        <sys-alert-error></sys-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" sysTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.sessionId" for="field_sessionId">Session Id</label>
+          <input type="text" class="form-control" name="sessionId" id="field_sessionId" data-cy="sessionId" formControlName="sessionId" />
+          <div *ngIf="editForm.get('sessionId')!.invalid && (editForm.get('sessionId')!.dirty || editForm.get('sessionId')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('sessionId')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('sessionId')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 50 }"
+            >
+              This field cannot be longer than 50 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.sessionStatus" for="field_sessionStatus">Session Status</label>
+          <select
+            class="form-control"
+            name="sessionStatus"
+            formControlName="sessionStatus"
+            id="field_sessionStatus"
+            data-cy="sessionStatus"
+          >
+            <option [ngValue]="null">{{ 'ecomApp.ChatStatus.null' | translate }}</option>
+            <option *ngFor="let chatStatus of chatStatusValues" [value]="chatStatus">
+              {{ 'ecomApp.ChatStatus.' + chatStatus | translate }}
+            </option>
+          </select>
+          <div
+            *ngIf="
+              editForm.get('sessionStatus')!.invalid && (editForm.get('sessionStatus')!.dirty || editForm.get('sessionStatus')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('sessionStatus')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.startTime" for="field_startTime">Start Time</label>
+          <div class="d-flex">
+            <input
+              id="field_startTime"
+              data-cy="startTime"
+              type="datetime-local"
+              class="form-control"
+              name="startTime"
+              formControlName="startTime"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          <div *ngIf="editForm.get('startTime')!.invalid && (editForm.get('startTime')!.dirty || editForm.get('startTime')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('startTime')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('startTime')?.errors?.datetimelocal"
+              sysTranslate="entity.validation.datetimelocal"
+            >
+              This field should be a date and time.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.endTime" for="field_endTime">End Time</label>
+          <div class="d-flex">
+            <input
+              id="field_endTime"
+              data-cy="endTime"
+              type="datetime-local"
+              class="form-control"
+              name="endTime"
+              formControlName="endTime"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.waitTime" for="field_waitTime">Wait Time</label>
+          <input type="number" class="form-control" name="waitTime" id="field_waitTime" data-cy="waitTime" formControlName="waitTime" />
+          <div *ngIf="editForm.get('waitTime')!.invalid && (editForm.get('waitTime')!.dirty || editForm.get('waitTime')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('waitTime')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('waitTime')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.responseTime" for="field_responseTime">Response Time</label>
+          <input
+            type="number"
+            class="form-control"
+            name="responseTime"
+            id="field_responseTime"
+            data-cy="responseTime"
+            formControlName="responseTime"
+          />
+          <div
+            *ngIf="editForm.get('responseTime')!.invalid && (editForm.get('responseTime')!.dirty || editForm.get('responseTime')!.touched)"
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('responseTime')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('responseTime')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.customerSatisfactionRating" for="field_customerSatisfactionRating"
+            >Customer Satisfaction Rating</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="customerSatisfactionRating"
+            id="field_customerSatisfactionRating"
+            data-cy="customerSatisfactionRating"
+            formControlName="customerSatisfactionRating"
+          />
+          <div
+            *ngIf="
+              editForm.get('customerSatisfactionRating')!.invalid &&
+              (editForm.get('customerSatisfactionRating')!.dirty || editForm.get('customerSatisfactionRating')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('customerSatisfactionRating')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 1 }"
+            >
+              This field should be at least 1.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('customerSatisfactionRating')?.errors?.max"
+              sysTranslate="entity.validation.max"
+              [translateValues]="{ max: 5 }"
+            >
+              This field cannot be more than 5.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('customerSatisfactionRating')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.chatTranscript" for="field_chatTranscript">Chat Transcript</label>
+          <input
+            type="text"
+            class="form-control"
+            name="chatTranscript"
+            id="field_chatTranscript"
+            data-cy="chatTranscript"
+            formControlName="chatTranscript"
+          />
+          <div
+            *ngIf="
+              editForm.get('chatTranscript')!.invalid && (editForm.get('chatTranscript')!.dirty || editForm.get('chatTranscript')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('chatTranscript')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 20000 }"
+            >
+              This field cannot be longer than 20000 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.tags" for="field_tags">Tags</label>
+          <input type="text" class="form-control" name="tags" id="field_tags" data-cy="tags" formControlName="tags" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.transferCount" for="field_transferCount">Transfer Count</label>
+          <input
+            type="number"
+            class="form-control"
+            name="transferCount"
+            id="field_transferCount"
+            data-cy="transferCount"
+            formControlName="transferCount"
+          />
+          <div
+            *ngIf="
+              editForm.get('transferCount')!.invalid && (editForm.get('transferCount')!.dirty || editForm.get('transferCount')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('transferCount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('transferCount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.transferReason" for="field_transferReason">Transfer Reason</label>
+          <input
+            type="text"
+            class="form-control"
+            name="transferReason"
+            id="field_transferReason"
+            data-cy="transferReason"
+            formControlName="transferReason"
+          />
+          <div
+            *ngIf="
+              editForm.get('transferReason')!.invalid && (editForm.get('transferReason')!.dirty || editForm.get('transferReason')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('transferReason')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.isProactive" for="field_isProactive">Is Proactive</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="isProactive"
+            id="field_isProactive"
+            data-cy="isProactive"
+            formControlName="isProactive"
+          />
+          <div *ngIf="editForm.get('isProactive')!.invalid && (editForm.get('isProactive')!.dirty || editForm.get('isProactive')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('isProactive')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.source" for="field_source">Source</label>
+          <select class="form-control" name="source" formControlName="source" id="field_source" data-cy="source">
+            <option [ngValue]="null">{{ 'ecomApp.ChatSource.null' | translate }}</option>
+            <option *ngFor="let chatSource of chatSourceValues" [value]="chatSource">
+              {{ 'ecomApp.ChatSource.' + chatSource | translate }}
+            </option>
+          </select>
+          <div *ngIf="editForm.get('source')!.invalid && (editForm.get('source')!.dirty || editForm.get('source')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('source')?.errors?.required" sysTranslate="entity.validation.required">
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.ipAddress" for="field_ipAddress">Ip Address</label>
+          <input type="text" class="form-control" name="ipAddress" id="field_ipAddress" data-cy="ipAddress" formControlName="ipAddress" />
+          <div *ngIf="editForm.get('ipAddress')!.invalid && (editForm.get('ipAddress')!.dirty || editForm.get('ipAddress')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('ipAddress')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 45 }"
+            >
+              This field cannot be longer than 45 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.userAgent" for="field_userAgent">User Agent</label>
+          <input type="text" class="form-control" name="userAgent" id="field_userAgent" data-cy="userAgent" formControlName="userAgent" />
+          <div *ngIf="editForm.get('userAgent')!.invalid && (editForm.get('userAgent')!.dirty || editForm.get('userAgent')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('userAgent')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.referrerUrl" for="field_referrerUrl">Referrer Url</label>
+          <input
+            type="text"
+            class="form-control"
+            name="referrerUrl"
+            id="field_referrerUrl"
+            data-cy="referrerUrl"
+            formControlName="referrerUrl"
+          />
+          <div *ngIf="editForm.get('referrerUrl')!.invalid && (editForm.get('referrerUrl')!.dirty || editForm.get('referrerUrl')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('referrerUrl')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 1000 }"
+            >
+              This field cannot be longer than 1000 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.geoLocationId" for="field_geoLocationId">Geo Location Id</label>
+          <input
+            type="number"
+            class="form-control"
+            name="geoLocationId"
+            id="field_geoLocationId"
+            data-cy="geoLocationId"
+            formControlName="geoLocationId"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.language" for="field_language">Language</label>
+          <input type="text" class="form-control" name="language" id="field_language" data-cy="language" formControlName="language" />
+          <div *ngIf="editForm.get('language')!.invalid && (editForm.get('language')!.dirty || editForm.get('language')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('language')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 10 }"
+            >
+              This field cannot be longer than 10 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.isActive" for="field_isActive">Is Active</label>
+          <input type="checkbox" class="form-check" name="isActive" id="field_isActive" data-cy="isActive" formControlName="isActive" />
+          <div *ngIf="editForm.get('isActive')!.invalid && (editForm.get('isActive')!.dirty || editForm.get('isActive')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('isActive')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.createdDate" for="field_createdDate">Created Date</label>
+          <div class="d-flex">
+            <input
+              id="field_createdDate"
+              data-cy="createdDate"
+              type="datetime-local"
+              class="form-control"
+              name="createdDate"
+              formControlName="createdDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          <div *ngIf="editForm.get('createdDate')!.invalid && (editForm.get('createdDate')!.dirty || editForm.get('createdDate')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('createdDate')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('createdDate')?.errors?.datetimelocal"
+              sysTranslate="entity.validation.datetimelocal"
+            >
+              This field should be a date and time.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.updatedDate" for="field_updatedDate">Updated Date</label>
+          <div class="d-flex">
+            <input
+              id="field_updatedDate"
+              data-cy="updatedDate"
+              type="datetime-local"
+              class="form-control"
+              name="updatedDate"
+              formControlName="updatedDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.createdBy" for="field_createdBy">Created By</label>
+          <select
+            class="form-control"
+            id="field_createdBy"
+            data-cy="createdBy"
+            name="createdBy"
+            formControlName="createdBy"
+            [compareWith]="compareUser"
+          >
+            <option *ngIf="!editForm.get('createdBy')!.value" [ngValue]="null" selected></option>
+            <option [ngValue]="userOption" *ngFor="let userOption of usersSharedCollection">{{ userOption.id }}</option>
+          </select>
+        </div>
+        <div *ngIf="editForm.get(['createdBy'])!.invalid && (editForm.get(['createdBy'])!.dirty || editForm.get(['createdBy'])!.touched)">
+          <small
+            class="form-text text-danger"
+            *ngIf="editForm.get(['createdBy'])?.errors?.required"
+            sysTranslate="entity.validation.required"
+          >
+            This field is required.
+          </small>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.modifiedBy" for="field_modifiedBy">Modified By</label>
+          <select
+            class="form-control"
+            id="field_modifiedBy"
+            data-cy="modifiedBy"
+            name="modifiedBy"
+            formControlName="modifiedBy"
+            [compareWith]="compareUser"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userOption" *ngFor="let userOption of usersSharedCollection">{{ userOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.customer" for="field_customer">Customer</label>
+          <select
+            class="form-control"
+            id="field_customer"
+            data-cy="customer"
+            name="customer"
+            formControlName="customer"
+            [compareWith]="compareUserProfile"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userProfileOption" *ngFor="let userProfileOption of userProfilesSharedCollection">
+              {{ userProfileOption.id }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.chatSession.agent" for="field_agent">Agent</label>
+          <select
+            class="form-control"
+            id="field_agent"
+            data-cy="agent"
+            name="agent"
+            formControlName="agent"
+            [compareWith]="compareSupportAgent"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="supportAgentOption" *ngFor="let supportAgentOption of supportAgentsSharedCollection">
+              {{ supportAgentOption.id }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span sysTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span sysTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

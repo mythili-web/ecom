@@ -1,0 +1,56 @@
+{
+  "ecomApp": {
+    "order": {
+      "home": {
+        "title": "Orders",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Order",
+        "createOrEditLabel": "Create or edit a Order",
+        "search": "Search for Order",
+        "notFound": "No Orders found"
+      },
+      "created": "A new Order is created with identifier {{ param }}",
+      "updated": "A Order is updated with identifier {{ param }}",
+      "deleted": "A Order is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Order {{ id }}?"
+      },
+      "detail": {
+        "title": "Order"
+      },
+      "id": "ID",
+      "orderNumber": "Order Number",
+      "orderDate": "Order Date",
+      "status": "Status",
+      "totalAmount": "Total Amount",
+      "discountAmount": "Discount Amount",
+      "taxAmount": "Tax Amount",
+      "shippingAmount": "Shipping Amount",
+      "finalAmount": "Final Amount",
+      "currency": "Currency",
+      "paymentStatus": "Payment Status",
+      "shippingMethod": "Shipping Method",
+      "trackingNumber": "Tracking Number",
+      "estimatedDelivery": "Estimated Delivery",
+      "actualDelivery": "Actual Delivery",
+      "notes": "Notes",
+      "customerType": "Customer Type",
+      "isGift": "Is Gift",
+      "giftMessage": "Gift Message",
+      "couponCode": "Coupon Code",
+      "source": "Source",
+      "deviceType": "Device Type",
+      "ipAddress": "Ip Address",
+      "items": "Items",
+      "addresses": "Addresses",
+      "payments": "Payments",
+      "returnOrders": "Return Orders",
+      "adjustments": "Adjustments",
+      "orderHistory": "Order History",
+      "shipments": "Shipments",
+      "deliveryAttempts": "Delivery Attempts",
+      "supportTickets": "Support Tickets",
+      "customer": "Customer"
+    }
+  }
+}

@@ -1,0 +1,264 @@
+<div>
+  <h2 id="page-heading" data-cy="ProductPriceHeading">
+    <span sysTranslate="ecomApp.productPrice.home.title">Product Prices</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.productPrice.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-product-price"
+        [routerLink]="['/product-price/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.productPrice.home.createLabel"> Create a new Product Price </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.productPrice.home.search">Search for Product Price</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.productPrice.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <sys-filter [filters]="filters"></sys-filter>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="productPrices?.length === 0">
+    <span sysTranslate="ecomApp.productPrice.home.notFound">No Product Prices found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="productPrices && productPrices.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="basePrice">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.basePrice">Base Price</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="salePrice">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.salePrice">Sale Price</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="currency">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.currency">Currency</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="startDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.startDate">Start Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="endDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.endDate">End Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="priceType">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.priceType">Price Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="minimumQuantity">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.minimumQuantity">Minimum Quantity</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="maximumQuantity">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.maximumQuantity">Maximum Quantity</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.modifiedDate">Modified Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="variant.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.variant">Variant</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="product.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.product">Product</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="country.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.country">Country</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="state.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.productPrice.state">State</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let productPrice of productPrices; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/product-price', productPrice.id, 'view']">{{ productPrice.id }}</a>
+          </td>
+          <td>{{ productPrice.basePrice }}</td>
+          <td>{{ productPrice.salePrice }}</td>
+          <td>{{ productPrice.currency }}</td>
+          <td>{{ productPrice.isActive }}</td>
+          <td>{{ productPrice.startDate | formatMediumDatetime }}</td>
+          <td>{{ productPrice.endDate | formatMediumDatetime }}</td>
+          <td sysTranslate="{{ 'ecomApp.PriceType.' + productPrice.priceType }}">{{ productPrice.priceType }}</td>
+          <td>{{ productPrice.minimumQuantity }}</td>
+          <td>{{ productPrice.maximumQuantity }}</td>
+          <td>{{ productPrice.createdDate | formatMediumDatetime }}</td>
+          <td>{{ productPrice.modifiedDate | formatMediumDatetime }}</td>
+          <td>
+            <div *ngIf="productPrice.variant">
+              <a [routerLink]="['/product-variant', productPrice.variant.id, 'view']">{{ productPrice.variant.id }}</a>
+            </div>
+          </td>
+          <td>
+            {{ productPrice.createdBy?.id }}
+          </td>
+          <td>
+            {{ productPrice.modifiedBy?.id }}
+          </td>
+          <td>
+            <div *ngIf="productPrice.product">
+              <a [routerLink]="['/product', productPrice.product.id, 'view']">{{ productPrice.product.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="productPrice.country">
+              <a [routerLink]="['/country', productPrice.country.id, 'view']">{{ productPrice.country.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="productPrice.state">
+              <a [routerLink]="['/state', productPrice.state.id, 'view']">{{ productPrice.state.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/product-price', productPrice.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/product-price', productPrice.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(productPrice)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="productPrices && productPrices.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

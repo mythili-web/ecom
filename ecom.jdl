@@ -1193,7 +1193,7 @@ entity DeliveryAttempt {
   status DeliveryAttemptStatus required            // SUCCESS, FAILED, RESCHEDULED, CANCELLED
   
   // Attempt Details
-  deliveryAgent String maxlength(200)              // Name of delivery person
+  deliveryAgentName String maxlength(200)          // Name of delivery person
   agentPhone String maxlength(20)                  // Contact number of agent
   vehicleNumber String maxlength(20)               // Delivery vehicle number
   attemptLocation String maxlength(500)            // Exact attempt location
@@ -2077,7 +2077,6 @@ relationship ManyToOne {
   OrderAdjustmentHistory{modifiedBy} to User
   
   // Support System ManyToOne Relationships
-  SupportAgent{team} to SupportTeam
   TicketMessage{sender} to User
   TicketMessage{editedByUser} to User
   TicketEscalation{escalatedByUser} to User

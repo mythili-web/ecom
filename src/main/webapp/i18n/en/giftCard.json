@@ -1,0 +1,53 @@
+{
+  "ecomApp": {
+    "giftCard": {
+      "home": {
+        "title": "Gift Cards",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Gift Card",
+        "createOrEditLabel": "Create or edit a Gift Card",
+        "search": "Search for Gift Card",
+        "notFound": "No Gift Cards found"
+      },
+      "created": "A new Gift Card is created with identifier {{ param }}",
+      "updated": "A Gift Card is updated with identifier {{ param }}",
+      "deleted": "A Gift Card is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Gift Card {{ id }}?"
+      },
+      "detail": {
+        "title": "Gift Card"
+      },
+      "id": "ID",
+      "code": "Code",
+      "balance": "Balance",
+      "originalAmount": "Original Amount",
+      "issuedDate": "Issued Date",
+      "activationDate": "Activation Date",
+      "expiryDate": "Expiry Date",
+      "isActive": "Is Active",
+      "recipientEmail": "Recipient Email",
+      "recipientName": "Recipient Name",
+      "recipientPhone": "Recipient Phone",
+      "message": "Message",
+      "purchaserEmail": "Purchaser Email",
+      "purchaserName": "Purchaser Name",
+      "purchaserPhone": "Purchaser Phone",
+      "deliveryMethod": "Delivery Method",
+      "scheduledDeliveryDate": "Scheduled Delivery Date",
+      "isDelivered": "Is Delivered",
+      "deliveredAt": "Delivered At",
+      "lastUsedAt": "Last Used At",
+      "usageCount": "Usage Count",
+      "pin": "Pin",
+      "isRedeemable": "Is Redeemable",
+      "restrictedCategories": "Restricted Categories",
+      "minimumOrderValue": "Minimum Order Value",
+      "createdAt": "Created At",
+      "updatedAt": "Updated At",
+      "transactions": "Transactions",
+      "design": "Design",
+      "purchaser": "Purchaser"
+    }
+  }
+}

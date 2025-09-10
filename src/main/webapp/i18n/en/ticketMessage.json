@@ -1,0 +1,42 @@
+{
+  "ecomApp": {
+    "ticketMessage": {
+      "home": {
+        "title": "Ticket Messages",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Ticket Message",
+        "createOrEditLabel": "Create or edit a Ticket Message",
+        "search": "Search for Ticket Message",
+        "notFound": "No Ticket Messages found"
+      },
+      "created": "A new Ticket Message is created with identifier {{ param }}",
+      "updated": "A Ticket Message is updated with identifier {{ param }}",
+      "deleted": "A Ticket Message is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Ticket Message {{ id }}?"
+      },
+      "detail": {
+        "title": "Ticket Message"
+      },
+      "id": "ID",
+      "messageText": "Message Text",
+      "messageType": "Message Type",
+      "senderType": "Sender Type",
+      "senderName": "Sender Name",
+      "isInternal": "Is Internal",
+      "attachments": "Attachments",
+      "readByCustomer": "Read By Customer",
+      "readByAgent": "Read By Agent",
+      "readDate": "Read Date",
+      "isEdited": "Is Edited",
+      "editedDate": "Edited Date",
+      "createdDate": "Created Date",
+      "isActive": "Is Active",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "sender": "Sender",
+      "editedByUser": "Edited By User",
+      "ticket": "Ticket"
+    }
+  }
+}

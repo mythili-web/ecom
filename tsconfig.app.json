@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./build/resources/main/static/app",
+    "types": []
+  },
+  "files": ["src/main/webapp/main.ts", "src/main/webapp/polyfills.ts"],
+  "include": ["src/main/webapp/**/*.d.ts", "src/main/webapp/**/*.ts"],
+  "exclude": [
+    "src/main/webapp/**/*.spec.ts",
+    "src/main/webapp/**/*.test-samples.ts",
+    "src/main/webapp/app/config/uib-pagination.config.ts",
+    "src/main/webapp/app/core/util/parse-links.service.ts"
+  ]
+}

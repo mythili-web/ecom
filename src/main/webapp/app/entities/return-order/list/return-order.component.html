@@ -1,0 +1,275 @@
+<div>
+  <h2 id="page-heading" data-cy="ReturnOrderHeading">
+    <span sysTranslate="ecomApp.returnOrder.home.title">Return Orders</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.returnOrder.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-return-order"
+        [routerLink]="['/return-order/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.returnOrder.home.createLabel"> Create a new Return Order </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.returnOrder.home.search">Search for Return Order</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.returnOrder.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="returnOrders?.length === 0">
+    <span sysTranslate="ecomApp.returnOrder.home.notFound">No Return Orders found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="returnOrders && returnOrders.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="returnNumber">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.returnNumber">Return Number</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="returnDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.returnDate">Return Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="reason">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.reason">Reason</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="status">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.status">Status</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="returnAmount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.returnAmount">Return Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="refundAmount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.refundAmount">Refund Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="refundMethod">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.refundMethod">Refund Method</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="refundDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.refundDate">Refund Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isPickupRequired">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.isPickupRequired">Is Pickup Required</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="pickupDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.pickupDate">Pickup Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="notes">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.notes">Notes</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="images">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.images">Images</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="adminNotes">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.adminNotes">Admin Notes</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="processedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.processedDate">Processed Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.modifiedDate">Modified Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="order.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.order">Order</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="processedByUser.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.returnOrder.processedByUser">Processed By User</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let returnOrder of returnOrders; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/return-order', returnOrder.id, 'view']">{{ returnOrder.id }}</a>
+          </td>
+          <td>{{ returnOrder.returnNumber }}</td>
+          <td>{{ returnOrder.returnDate | formatMediumDatetime }}</td>
+          <td sysTranslate="{{ 'ecomApp.ReturnReason.' + returnOrder.reason }}">{{ returnOrder.reason }}</td>
+          <td sysTranslate="{{ 'ecomApp.ReturnStatus.' + returnOrder.status }}">{{ returnOrder.status }}</td>
+          <td>{{ returnOrder.returnAmount }}</td>
+          <td>{{ returnOrder.refundAmount }}</td>
+          <td sysTranslate="{{ 'ecomApp.RefundMethod.' + returnOrder.refundMethod }}">{{ returnOrder.refundMethod }}</td>
+          <td>{{ returnOrder.refundDate | formatMediumDatetime }}</td>
+          <td>{{ returnOrder.isPickupRequired }}</td>
+          <td>{{ returnOrder.pickupDate | formatMediumDate }}</td>
+          <td>{{ returnOrder.notes }}</td>
+          <td>{{ returnOrder.images }}</td>
+          <td>{{ returnOrder.adminNotes }}</td>
+          <td>{{ returnOrder.processedDate | formatMediumDatetime }}</td>
+          <td>{{ returnOrder.createdDate | formatMediumDatetime }}</td>
+          <td>{{ returnOrder.modifiedDate | formatMediumDatetime }}</td>
+          <td>
+            {{ returnOrder.createdBy?.id }}
+          </td>
+          <td>
+            {{ returnOrder.modifiedBy?.id }}
+          </td>
+          <td>
+            <div *ngIf="returnOrder.order">
+              <a [routerLink]="['/order', returnOrder.order.id, 'view']">{{ returnOrder.order.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="returnOrder.processedByUser">
+              <a [routerLink]="['/user-profile', returnOrder.processedByUser.id, 'view']">{{ returnOrder.processedByUser.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/return-order', returnOrder.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/return-order', returnOrder.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(returnOrder)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="returnOrders && returnOrders.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

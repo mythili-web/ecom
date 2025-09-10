@@ -1,0 +1,49 @@
+{
+  "ecomApp": {
+    "payment": {
+      "home": {
+        "title": "Payments",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Payment",
+        "createOrEditLabel": "Create or edit a Payment",
+        "search": "Search for Payment",
+        "notFound": "No Payments found"
+      },
+      "created": "A new Payment is created with identifier {{ param }}",
+      "updated": "A Payment is updated with identifier {{ param }}",
+      "deleted": "A Payment is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Payment {{ id }}?"
+      },
+      "detail": {
+        "title": "Payment"
+      },
+      "id": "ID",
+      "gatewayTransactionId": "Gateway Transaction Id",
+      "amount": "Amount",
+      "currency": "Currency",
+      "status": "Status",
+      "paymentDate": "Payment Date",
+      "gatewayResponse": "Gateway Response",
+      "failureReason": "Failure Reason",
+      "refundAmount": "Refund Amount",
+      "refundDate": "Refund Date",
+      "processingFee": "Processing Fee",
+      "netAmount": "Net Amount",
+      "regionCode": "Region Code",
+      "customerIpAddress": "Customer Ip Address",
+      "deviceType": "Device Type",
+      "paymentMetadata": "Payment Metadata",
+      "riskScore": "Risk Score",
+      "fraudFlags": "Fraud Flags",
+      "verificationLevel": "Verification Level",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "order": "Order",
+      "gateway": "Gateway",
+      "paymentMethodType": "Payment Method Type"
+    }
+  }
+}

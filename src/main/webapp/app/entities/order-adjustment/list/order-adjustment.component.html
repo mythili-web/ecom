@@ -1,0 +1,301 @@
+<div>
+  <h2 id="page-heading" data-cy="OrderAdjustmentHeading">
+    <span sysTranslate="ecomApp.orderAdjustment.home.title">Order Adjustments</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.orderAdjustment.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-order-adjustment"
+        [routerLink]="['/order-adjustment/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.orderAdjustment.home.createLabel"> Create a new Order Adjustment </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.orderAdjustment.home.search"
+          >Search for Order Adjustment</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.orderAdjustment.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="orderAdjustments?.length === 0">
+    <span sysTranslate="ecomApp.orderAdjustment.home.notFound">No Order Adjustments found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="orderAdjustments && orderAdjustments.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="adjustmentType">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.adjustmentType">Adjustment Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="name">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.name">Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="description">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.description">Description</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="amount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.amount">Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="percentage">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.percentage">Percentage</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isPercentage">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.isPercentage">Is Percentage</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="adjustmentScope">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.adjustmentScope">Adjustment Scope</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="priority">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.priority">Priority</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isAutoApplied">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.isAutoApplied">Is Auto Applied</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="conditions">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.conditions">Conditions</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="maxUsageCount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.maxUsageCount">Max Usage Count</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="currentUsageCount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.currentUsageCount">Current Usage Count</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="applicableUserTypes">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.applicableUserTypes">Applicable User Types</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="minimumOrderValue">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.minimumOrderValue">Minimum Order Value</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="maximumDiscountAmount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.maximumDiscountAmount">Maximum Discount Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="startDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.startDate">Start Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="endDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.endDate">End Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="approvedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.approvedAt">Approved At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.modifiedDate">Modified Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="approvedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.approvedBy">Approved By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="order.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAdjustment.order">Order</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let orderAdjustment of orderAdjustments; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/order-adjustment', orderAdjustment.id, 'view']">{{ orderAdjustment.id }}</a>
+          </td>
+          <td sysTranslate="{{ 'ecomApp.AdjustmentType.' + orderAdjustment.adjustmentType }}">{{ orderAdjustment.adjustmentType }}</td>
+          <td>{{ orderAdjustment.name }}</td>
+          <td>{{ orderAdjustment.description }}</td>
+          <td>{{ orderAdjustment.amount }}</td>
+          <td>{{ orderAdjustment.percentage }}</td>
+          <td>{{ orderAdjustment.isPercentage }}</td>
+          <td sysTranslate="{{ 'ecomApp.AdjustmentScope.' + orderAdjustment.adjustmentScope }}">{{ orderAdjustment.adjustmentScope }}</td>
+          <td>{{ orderAdjustment.priority }}</td>
+          <td>{{ orderAdjustment.isActive }}</td>
+          <td>{{ orderAdjustment.isAutoApplied }}</td>
+          <td>{{ orderAdjustment.conditions }}</td>
+          <td>{{ orderAdjustment.maxUsageCount }}</td>
+          <td>{{ orderAdjustment.currentUsageCount }}</td>
+          <td>{{ orderAdjustment.applicableUserTypes }}</td>
+          <td>{{ orderAdjustment.minimumOrderValue }}</td>
+          <td>{{ orderAdjustment.maximumDiscountAmount }}</td>
+          <td>{{ orderAdjustment.startDate | formatMediumDatetime }}</td>
+          <td>{{ orderAdjustment.endDate | formatMediumDatetime }}</td>
+          <td>{{ orderAdjustment.approvedAt | formatMediumDatetime }}</td>
+          <td>{{ orderAdjustment.createdDate | formatMediumDatetime }}</td>
+          <td>{{ orderAdjustment.modifiedDate | formatMediumDatetime }}</td>
+          <td>
+            {{ orderAdjustment.createdBy?.id }}
+          </td>
+          <td>
+            {{ orderAdjustment.approvedBy?.id }}
+          </td>
+          <td>
+            <div *ngIf="orderAdjustment.order">
+              <a [routerLink]="['/order', orderAdjustment.order.id, 'view']">{{ orderAdjustment.order.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/order-adjustment', orderAdjustment.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/order-adjustment', orderAdjustment.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(orderAdjustment)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="orderAdjustments && orderAdjustments.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

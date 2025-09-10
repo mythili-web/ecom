@@ -1,0 +1,30 @@
+{
+  "ecomApp": {
+    "reviewResponse": {
+      "home": {
+        "title": "Review Responses",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Review Response",
+        "createOrEditLabel": "Create or edit a Review Response",
+        "search": "Search for Review Response",
+        "notFound": "No Review Responses found"
+      },
+      "created": "A new Review Response is created with identifier {{ param }}",
+      "updated": "A Review Response is updated with identifier {{ param }}",
+      "deleted": "A Review Response is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Review Response {{ id }}?"
+      },
+      "detail": {
+        "title": "Review Response"
+      },
+      "id": "ID",
+      "response": "Response",
+      "responseDate": "Response Date",
+      "responderType": "Responder Type",
+      "isPublic": "Is Public",
+      "user": "User",
+      "review": "Review"
+    }
+  }
+}

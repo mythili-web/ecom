@@ -1,0 +1,13 @@
+{
+  "ecomApp": {
+    "PriceType": {
+      "null": "",
+      "REGULAR": "REGULAR",
+      "WHOLESALE": "WHOLESALE",
+      "BULK": "BULK",
+      "PROMOTIONAL": "PROMOTIONAL",
+      "MEMBER_DISCOUNT": "MEMBER_DISCOUNT",
+      "REGIONAL_DISCOUNT": "REGIONAL_DISCOUNT"
+    }
+  }
+}

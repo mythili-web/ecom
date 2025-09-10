@@ -1,0 +1,11 @@
+id;transaction_type;amount;balance_after;transaction_date;description;reference_number;notes;reversal_reason;is_reversed;reversed_at;authorization_code;merchant_reference
+1;ACTIVATION;87234;83318;2025-09-09T20:59:29;Electronics;HDD Security encompassing;Borders;Pants;true;2025-09-10T12:26:48;matrix lime;Direct
+2;REDEMPTION;55617;47400;2025-09-10T16:24:55;Concrete Interactions paradigms;withdrawal;Towels Garden;Product;true;2025-09-10T13:23:31;invoice non-volatile open-source;Krone Associate
+3;EXPIRY_ADJUSTMENT;35723;17648;2025-09-10T08:12:36;Sausages e-tailers;Cambridgeshire Representative;firewall programming Cambridgeshire;Pizza Lebanese;true;2025-09-10T01:03:11;override Gorgeous navigate;Home portals plug-and-play
+4;REDEMPTION;42439;90884;2025-09-09T22:43:57;back-end Direct;web-readiness asymmetric;Loop Orchestrator integrated;Shirt;false;2025-09-10T07:47:59;Kansas virtual;Loan Networked
+5;TRANSFER;73343;80068;2025-09-10T15:56:28;Beauty system;Licensed orchid 24/7;Human Operations Exclusive;Profound Mill compressing;true;2025-09-09T21:37:14;deposit;mobile
+6;REDEMPTION;33674;2208;2025-09-09T22:40:20;Executive;Michigan Proactive;EXE;strategize Clothing web;true;2025-09-10T12:03:50;Louisiana Communications Metal;local Cross-group
+7;REDEMPTION;34698;37270;2025-09-10T09:22:47;Chips Versatile;invoice hub;Hat;Account;false;2025-09-09T20:43:07;hacking;17(E.U.A.-17)
+8;RELOAD;866;57511;2025-09-10T02:45:29;indexing;Managed;Loan;Graphical New;false;2025-09-10T03:53:57;Persevering;sensor
+9;CANCELLATION;57296;5703;2025-09-10T10:30:39;action-items violet;transmitter;Pants;blue Producer Triple-buffered;true;2025-09-10T16:50:38;Forward transmit;homogeneous Lebanon
+10;EXPIRY_ADJUSTMENT;39555;57503;2025-09-09T22:45:07;Investment Handmade Customizable;Computer Peru Intelligent;grey Executive Identity;Personal;true;2025-09-10T03:47:43;Rhode input;parse Outdoors Wooden

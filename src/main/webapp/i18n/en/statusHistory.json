@@ -1,0 +1,45 @@
+{
+  "ecomApp": {
+    "statusHistory": {
+      "home": {
+        "title": "Status Histories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Status History",
+        "createOrEditLabel": "Create or edit a Status History",
+        "search": "Search for Status History",
+        "notFound": "No Status Histories found"
+      },
+      "created": "A new Status History is created with identifier {{ param }}",
+      "updated": "A Status History is updated with identifier {{ param }}",
+      "deleted": "A Status History is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Status History {{ id }}?"
+      },
+      "detail": {
+        "title": "Status History"
+      },
+      "id": "ID",
+      "entityType": "Entity Type",
+      "previousStatus": "Previous Status",
+      "newStatus": "New Status",
+      "changedAt": "Changed At",
+      "reason": "Reason",
+      "notes": "Notes",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "order": "Order",
+      "product": "Product",
+      "user": "User",
+      "vendor": "Vendor",
+      "payment": "Payment",
+      "returnOrder": "Return Order",
+      "category": "Category",
+      "inventory": "Inventory",
+      "cart": "Cart",
+      "wishlist": "Wishlist",
+      "changedBy": "Changed By"
+    }
+  }
+}

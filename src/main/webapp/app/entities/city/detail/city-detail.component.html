@@ -1,0 +1,70 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="city">
+      <h2 data-cy="cityDetailsHeading"><span sysTranslate="ecomApp.city.detail.title">City</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ city.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.city.name">Name</span></dt>
+        <dd>
+          <span>{{ city.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.city.code">Code</span></dt>
+        <dd>
+          <span>{{ city.code }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.city.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ city.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.city.deliveryAvailable">Delivery Available</span></dt>
+        <dd>
+          <span>{{ city.deliveryAvailable }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.city.codAvailable">Cod Available</span></dt>
+        <dd>
+          <span>{{ city.codAvailable }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.city.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ city.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.city.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ city.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.city.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ city.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.city.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ city.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.city.state">State</span></dt>
+        <dd>
+          <div *ngIf="city.state">
+            <a [routerLink]="['/state', city.state.id, 'view']">{{ city.state.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/city', city.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

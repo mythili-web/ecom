@@ -1,0 +1,125 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910182901",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "return_order",
+  "fields": [
+    {
+      "fieldName": "returnNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "returnDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "reason",
+      "fieldType": "ReturnReason",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DEFECTIVE_PRODUCT,DAMAGED_PRODUCT,NOT_AS_DESCRIBED,POOR_QUALITY,MANUFACTURING_DEFECT,BROKEN_ON_ARRIVAL,MISSING_PARTS,WRONG_SPECIFICATIONS,SIZE_TOO_SMALL,SIZE_TOO_LARGE,WRONG_SIZE_SENT,DOESNT_FIT_PROPERLY,SIZE_CHART_INACCURATE,UNCOMFORTABLE_FIT,COLOR_DIFFERENT,DESIGN_DIFFERENT,STYLE_NOT_EXPECTED,PATTERN_DIFFERENT,MATERIAL_DIFFERENT,FINISH_NOT_AS_SHOWN,DAMAGED_IN_SHIPPING,PACKAGE_DAMAGED,LATE_DELIVERY,WRONG_ADDRESS_DELIVERY,DELIVERY_FAILED,INCOMPLETE_ORDER,MISSING_ITEMS,WRONG_ITEM_SENT,WRONG_COLOR_SENT,WRONG_MODEL_SENT,DUPLICATE_ITEM_SENT,EXPIRED_PRODUCT,USED_PRODUCT_SENT,CHANGED_MIND,NO_LONGER_NEEDED,FOUND_BETTER_PRICE,DONT_LIKE_PRODUCT,ORDERED_BY_MISTAKE,DUPLICATE_ORDER,DOESNT_WORK,COMPATIBILITY_ISSUE,SOFTWARE_PROBLEM,HARDWARE_FAILURE,BATTERY_ISSUE,PERFORMANCE_ISSUE,GIFT_NOT_LIKED,ALREADY_HAVE_ITEM,WRONG_GIFT_SIZE,RECIPIENT_PREFERENCE,BUSINESS_REQUIREMENTS_CHANGED,BUDGET_CONSTRAINTS,PROJECT_CANCELLED,VENDOR_CHANGE_REQUIRED,ALLERGIC_REACTION,SAFETY_CONCERNS,HEALTH_ISSUES,MEDICAL_REASONS,REGULATORY_ISSUE,RECALL_NOTICE,LEGAL_RESTRICTION,COMPLIANCE_ISSUE,BETTER_ALTERNATIVE_FOUND,SEASONAL_PREFERENCE,LIFESTYLE_CHANGE,FINANCIAL_CONSTRAINTS,DELIVERY_DELAY_TOO_LONG,CUSTOMER_SERVICE_ISSUE,WEBSITE_ERROR,APP_ERROR,DESCRIPTION_MISLEADING,REVIEWS_MISLEADING,UNAUTHORIZED_PURCHASE,CREDIT_CARD_FRAUD,IDENTITY_THEFT,OTHER,NOT_SPECIFIED"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "ReturnStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "REQUESTED,APPROVED,REJECTED,PICKUP_SCHEDULED,PICKED_UP,RECEIVED,INSPECTED,REFUNDED,EXCHANGED"
+    },
+    {
+      "fieldName": "returnAmount",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "refundAmount",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "refundMethod",
+      "fieldType": "RefundMethod",
+      "fieldValues": "ORIGINAL_PAYMENT,STORE_CREDIT,BANK_TRANSFER,CASH"
+    },
+    {
+      "fieldName": "refundDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "isPickupRequired",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "pickupDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "text"
+    },
+    {
+      "fieldName": "images",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "adminNotes",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "text"
+    },
+    {
+      "fieldName": "processedDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "modifiedDate",
+      "fieldType": "Instant"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "ReturnOrder",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "returnOrderItem",
+      "otherEntityRelationshipName": "returnOrder",
+      "relationshipName": "items",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "createdBy",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "modifiedBy",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "order",
+      "otherEntityRelationshipName": "returnOrders",
+      "relationshipName": "order",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "userProfile",
+      "otherEntityRelationshipName": "processedReturnOrders",
+      "relationshipName": "processedByUser",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

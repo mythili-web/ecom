@@ -1,0 +1,145 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910185301",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "order_adjustment",
+  "fields": [
+    {
+      "fieldName": "adjustmentType",
+      "fieldType": "AdjustmentType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DISCOUNT,SURCHARGE,TAX,SHIPPING_DISCOUNT,SHIPPING_FEE,HANDLING_FEE,LOYALTY_DISCOUNT,BULK_DISCOUNT,PROMOTIONAL_DISCOUNT,PROCESSING_FEE,CONVENIENCE_FEE,INSURANCE_FEE,MEMBERSHIP_DISCOUNT,COUPON_DISCOUNT"
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "amount",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "percentage",
+      "fieldType": "Double",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "100",
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "isPercentage",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "adjustmentScope",
+      "fieldType": "AdjustmentScope",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ORDER_LEVEL,ITEM_LEVEL,SHIPPING_LEVEL,TAX_LEVEL,TOTAL_LEVEL"
+    },
+    {
+      "fieldName": "priority",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "isActive",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "isAutoApplied",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "conditions",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "maxUsageCount",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "currentUsageCount",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "applicableUserTypes",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "minimumOrderValue",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "maximumDiscountAmount",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "startDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "endDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "approvedAt",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "modifiedDate",
+      "fieldType": "Instant"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "OrderAdjustment",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "orderAdjustmentHistory",
+      "otherEntityRelationshipName": "orderAdjustment",
+      "relationshipName": "adjustmentHistory",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "createdBy",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "approvedBy",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "order",
+      "otherEntityRelationshipName": "adjustments",
+      "relationshipName": "order",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

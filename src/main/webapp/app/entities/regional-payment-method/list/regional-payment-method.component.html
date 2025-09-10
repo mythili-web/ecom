@@ -1,0 +1,296 @@
+<div>
+  <h2 id="page-heading" data-cy="RegionalPaymentMethodHeading">
+    <span sysTranslate="ecomApp.regionalPaymentMethod.home.title">Regional Payment Methods</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.regionalPaymentMethod.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-regional-payment-method"
+        [routerLink]="['/regional-payment-method/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.regionalPaymentMethod.home.createLabel">
+          Create a new Regional Payment Method
+        </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.regionalPaymentMethod.home.search"
+          >Search for Regional Payment Method</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.regionalPaymentMethod.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="regionalPaymentMethods?.length === 0">
+    <span sysTranslate="ecomApp.regionalPaymentMethod.home.notFound">No Regional Payment Methods found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="regionalPaymentMethods && regionalPaymentMethods.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isDefault">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.isDefault">Is Default</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isPopular">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.isPopular">Is Popular</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="displayOrder">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.displayOrder">Display Order</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="localName">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.localName">Local Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="localDescription">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.localDescription">Local Description</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="minimumAmount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.minimumAmount">Minimum Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="maximumAmount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.maximumAmount">Maximum Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="dailyLimit">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.dailyLimit">Daily Limit</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="monthlyLimit">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.monthlyLimit">Monthly Limit</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="fees">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.fees">Fees</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="promotionalOffer">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.promotionalOffer">Promotional Offer</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="complianceNotes">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.complianceNotes">Compliance Notes</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="kycRequired">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.kycRequired">Kyc Required</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="taxApplicable">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.taxApplicable">Tax Applicable</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="holidayRestrictions">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.holidayRestrictions">Holiday Restrictions</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="country.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.country">Country</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="state.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.state">State</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="city.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.city">City</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="paymentMethodType.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.paymentMethodType">Payment Method Type</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="gateway.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalPaymentMethod.gateway">Gateway</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let regionalPaymentMethod of regionalPaymentMethods; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/regional-payment-method', regionalPaymentMethod.id, 'view']">{{ regionalPaymentMethod.id }}</a>
+          </td>
+          <td>{{ regionalPaymentMethod.isActive }}</td>
+          <td>{{ regionalPaymentMethod.isDefault }}</td>
+          <td>{{ regionalPaymentMethod.isPopular }}</td>
+          <td>{{ regionalPaymentMethod.displayOrder }}</td>
+          <td>{{ regionalPaymentMethod.localName }}</td>
+          <td>{{ regionalPaymentMethod.localDescription }}</td>
+          <td>{{ regionalPaymentMethod.minimumAmount }}</td>
+          <td>{{ regionalPaymentMethod.maximumAmount }}</td>
+          <td>{{ regionalPaymentMethod.dailyLimit }}</td>
+          <td>{{ regionalPaymentMethod.monthlyLimit }}</td>
+          <td>{{ regionalPaymentMethod.fees }}</td>
+          <td>{{ regionalPaymentMethod.promotionalOffer }}</td>
+          <td>{{ regionalPaymentMethod.complianceNotes }}</td>
+          <td>{{ regionalPaymentMethod.kycRequired }}</td>
+          <td>{{ regionalPaymentMethod.taxApplicable }}</td>
+          <td>{{ regionalPaymentMethod.holidayRestrictions }}</td>
+          <td>
+            <div *ngIf="regionalPaymentMethod.country">
+              <a [routerLink]="['/country', regionalPaymentMethod.country.id, 'view']">{{ regionalPaymentMethod.country.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="regionalPaymentMethod.state">
+              <a [routerLink]="['/state', regionalPaymentMethod.state.id, 'view']">{{ regionalPaymentMethod.state.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="regionalPaymentMethod.city">
+              <a [routerLink]="['/city', regionalPaymentMethod.city.id, 'view']">{{ regionalPaymentMethod.city.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="regionalPaymentMethod.paymentMethodType">
+              <a [routerLink]="['/payment-method-type', regionalPaymentMethod.paymentMethodType.id, 'view']">{{
+                regionalPaymentMethod.paymentMethodType.id
+              }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="regionalPaymentMethod.gateway">
+              <a [routerLink]="['/payment-gateway', regionalPaymentMethod.gateway.id, 'view']">{{ regionalPaymentMethod.gateway.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/regional-payment-method', regionalPaymentMethod.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/regional-payment-method', regionalPaymentMethod.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(regionalPaymentMethod)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="regionalPaymentMethods && regionalPaymentMethods.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

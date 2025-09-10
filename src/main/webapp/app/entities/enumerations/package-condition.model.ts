@@ -1,0 +1,25 @@
+export enum PackageCondition {
+  PERFECT = 'PERFECT',
+
+  GOOD = 'GOOD',
+
+  MINOR_DAMAGE = 'MINOR_DAMAGE',
+
+  MAJOR_DAMAGE = 'MAJOR_DAMAGE',
+
+  OPENED = 'OPENED',
+
+  TAMPERED = 'TAMPERED',
+
+  MISSING_ITEMS = 'MISSING_ITEMS',
+
+  WRONG_ITEM = 'WRONG_ITEM',
+
+  EXTRA_ITEMS = 'EXTRA_ITEMS',
+
+  SOGGY = 'SOGGY',
+
+  CRUSHED = 'CRUSHED',
+
+  OTHER = 'OTHER',
+}

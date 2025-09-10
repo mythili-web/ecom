@@ -1,0 +1,82 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910190201",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "gift_card_design",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "imageUrl",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "thumbnailUrl",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "category",
+      "fieldType": "GiftCardCategory",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "BIRTHDAY,CHRISTMAS,WEDDING,ANNIVERSARY,GRADUATION,BABY_SHOWER,VALENTINES,MOTHERS_DAY,FATHERS_DAY,GENERAL,CORPORATE,THANK_YOU"
+    },
+    {
+      "fieldName": "isActive",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "isDefault",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "sortOrder",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "occasionTags",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "colorScheme",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "designTemplate",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "createdAt",
+      "fieldType": "Instant"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "microserviceName": "catalogService",
+  "name": "GiftCardDesign",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "giftCard",
+      "otherEntityRelationshipName": "design",
+      "relationshipName": "giftCard",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

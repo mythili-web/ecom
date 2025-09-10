@@ -1,0 +1,165 @@
+<div>
+  <h2 id="page-heading" data-cy="NotificationTemplateHeading">
+    <span sysTranslate="ecomApp.notificationTemplate.home.title">Notification Templates</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.notificationTemplate.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-notification-template"
+        [routerLink]="['/notification-template/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.notificationTemplate.home.createLabel">
+          Create a new Notification Template
+        </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.notificationTemplate.home.search"
+          >Search for Notification Template</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.notificationTemplate.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="notificationTemplates?.length === 0">
+    <span sysTranslate="ecomApp.notificationTemplate.home.notFound">No Notification Templates found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="notificationTemplates && notificationTemplates.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="name">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.notificationTemplate.name">Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="type">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.notificationTemplate.type">Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="channel">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.notificationTemplate.channel">Channel</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="subject">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.notificationTemplate.subject">Subject</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="content">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.notificationTemplate.content">Content</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="variables">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.notificationTemplate.variables">Variables</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.notificationTemplate.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="language">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.notificationTemplate.language">Language</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let notificationTemplate of notificationTemplates; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/notification-template', notificationTemplate.id, 'view']">{{ notificationTemplate.id }}</a>
+          </td>
+          <td>{{ notificationTemplate.name }}</td>
+          <td sysTranslate="{{ 'ecomApp.NotificationType.' + notificationTemplate.type }}">{{ notificationTemplate.type }}</td>
+          <td sysTranslate="{{ 'ecomApp.NotificationChannel.' + notificationTemplate.channel }}">{{ notificationTemplate.channel }}</td>
+          <td>{{ notificationTemplate.subject }}</td>
+          <td>{{ notificationTemplate.content }}</td>
+          <td>{{ notificationTemplate.variables }}</td>
+          <td>{{ notificationTemplate.isActive }}</td>
+          <td>{{ notificationTemplate.language }}</td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/notification-template', notificationTemplate.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/notification-template', notificationTemplate.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(notificationTemplate)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

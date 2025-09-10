@@ -1,0 +1,44 @@
+{
+  "ecomApp": {
+    "contactForm": {
+      "home": {
+        "title": "Contact Forms",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Contact Form",
+        "createOrEditLabel": "Create or edit a Contact Form",
+        "search": "Search for Contact Form",
+        "notFound": "No Contact Forms found"
+      },
+      "created": "A new Contact Form is created with identifier {{ param }}",
+      "updated": "A Contact Form is updated with identifier {{ param }}",
+      "deleted": "A Contact Form is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Contact Form {{ id }}?"
+      },
+      "detail": {
+        "title": "Contact Form"
+      },
+      "id": "ID",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "subject": "Subject",
+      "message": "Message",
+      "type": "Type",
+      "status": "Status",
+      "priority": "Priority",
+      "submittedAt": "Submitted At",
+      "respondedAt": "Responded At",
+      "response": "Response",
+      "ipAddress": "Ip Address",
+      "userAgent": "User Agent",
+      "source": "Source",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "user": "User",
+      "assignedToUser": "Assigned To User"
+    }
+  }
+}

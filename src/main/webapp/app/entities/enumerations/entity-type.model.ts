@@ -1,0 +1,21 @@
+export enum EntityType {
+  ORDER = 'ORDER',
+
+  PRODUCT = 'PRODUCT',
+
+  USER = 'USER',
+
+  VENDOR = 'VENDOR',
+
+  PAYMENT = 'PAYMENT',
+
+  RETURN_ORDER = 'RETURN_ORDER',
+
+  CATEGORY = 'CATEGORY',
+
+  INVENTORY = 'INVENTORY',
+
+  CART = 'CART',
+
+  WISHLIST = 'WISHLIST',
+}

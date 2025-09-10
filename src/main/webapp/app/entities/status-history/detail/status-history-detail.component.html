@@ -1,0 +1,132 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="statusHistory">
+      <h2 data-cy="statusHistoryDetailsHeading"><span sysTranslate="ecomApp.statusHistory.detail.title">Status History</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ statusHistory.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.entityType">Entity Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.EntityType.' + statusHistory.entityType }}">{{ statusHistory.entityType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.previousStatus">Previous Status</span></dt>
+        <dd>
+          <span>{{ statusHistory.previousStatus }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.newStatus">New Status</span></dt>
+        <dd>
+          <span>{{ statusHistory.newStatus }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.changedAt">Changed At</span></dt>
+        <dd>
+          <span>{{ statusHistory.changedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.reason">Reason</span></dt>
+        <dd>
+          <span>{{ statusHistory.reason }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.notes">Notes</span></dt>
+        <dd>
+          <span>{{ statusHistory.notes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ statusHistory.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ statusHistory.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ statusHistory.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ statusHistory.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.order">Order</span></dt>
+        <dd>
+          <div *ngIf="statusHistory.order">
+            <a [routerLink]="['/order', statusHistory.order.id, 'view']">{{ statusHistory.order.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.product">Product</span></dt>
+        <dd>
+          <div *ngIf="statusHistory.product">
+            <a [routerLink]="['/product', statusHistory.product.id, 'view']">{{ statusHistory.product.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.user">User</span></dt>
+        <dd>
+          <div *ngIf="statusHistory.user">
+            <a [routerLink]="['/user-profile', statusHistory.user.id, 'view']">{{ statusHistory.user.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.vendor">Vendor</span></dt>
+        <dd>
+          <div *ngIf="statusHistory.vendor">
+            <a [routerLink]="['/vendor', statusHistory.vendor.id, 'view']">{{ statusHistory.vendor.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.payment">Payment</span></dt>
+        <dd>
+          <div *ngIf="statusHistory.payment">
+            <a [routerLink]="['/payment', statusHistory.payment.id, 'view']">{{ statusHistory.payment.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.returnOrder">Return Order</span></dt>
+        <dd>
+          <div *ngIf="statusHistory.returnOrder">
+            <a [routerLink]="['/return-order', statusHistory.returnOrder.id, 'view']">{{ statusHistory.returnOrder.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.category">Category</span></dt>
+        <dd>
+          <div *ngIf="statusHistory.category">
+            <a [routerLink]="['/category', statusHistory.category.id, 'view']">{{ statusHistory.category.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.inventory">Inventory</span></dt>
+        <dd>
+          <div *ngIf="statusHistory.inventory">
+            <a [routerLink]="['/inventory', statusHistory.inventory.id, 'view']">{{ statusHistory.inventory.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.cart">Cart</span></dt>
+        <dd>
+          <div *ngIf="statusHistory.cart">
+            <a [routerLink]="['/cart', statusHistory.cart.id, 'view']">{{ statusHistory.cart.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.wishlist">Wishlist</span></dt>
+        <dd>
+          <div *ngIf="statusHistory.wishlist">
+            <a [routerLink]="['/wishlist', statusHistory.wishlist.id, 'view']">{{ statusHistory.wishlist.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.statusHistory.changedBy">Changed By</span></dt>
+        <dd>
+          <span>{{ statusHistory.changedBy?.id }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/status-history', statusHistory.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

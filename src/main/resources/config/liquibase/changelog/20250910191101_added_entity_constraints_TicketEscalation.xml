@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the constraints for entity TicketEscalation.
+    -->
+    <changeSet id="20250910191101-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="created_by_id"
+                                 baseTableName="ticket_escalation"
+                                 constraintName="fk_ticket_escalation__created_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="modified_by_id"
+                                 baseTableName="ticket_escalation"
+                                 constraintName="fk_ticket_escalation__modified_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="escalated_by_user_id"
+                                 baseTableName="ticket_escalation"
+                                 constraintName="fk_ticket_escalation__escalated_by_user_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="acknowledged_by_user_id"
+                                 baseTableName="ticket_escalation"
+                                 constraintName="fk_ticket_escalation__acknowledged_by_user_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="ticket_id"
+                                 baseTableName="ticket_escalation"
+                                 constraintName="fk_ticket_escalation__ticket_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="support_ticket"/>
+    </changeSet>
+</databaseChangeLog>

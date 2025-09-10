@@ -1,0 +1,11 @@
+export enum AdjustmentScope {
+  ORDER_LEVEL = 'ORDER_LEVEL',
+
+  ITEM_LEVEL = 'ITEM_LEVEL',
+
+  SHIPPING_LEVEL = 'SHIPPING_LEVEL',
+
+  TAX_LEVEL = 'TAX_LEVEL',
+
+  TOTAL_LEVEL = 'TOTAL_LEVEL',
+}

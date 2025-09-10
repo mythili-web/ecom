@@ -1,0 +1,86 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910182301",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "stock_movement",
+  "fields": [
+    {
+      "fieldName": "movementType",
+      "fieldType": "MovementType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "STOCK_IN,STOCK_OUT,TRANSFER,ADJUSTMENT,RETURN,DAMAGE,EXPIRED"
+    },
+    {
+      "fieldName": "quantity",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "previousStock",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "currentStock",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "reason",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "200"
+    },
+    {
+      "fieldName": "referenceNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "movementDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "modifiedDate",
+      "fieldType": "Instant"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "microserviceName": "productService",
+  "name": "StockMovement",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "user",
+      "relationshipName": "createdBy",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "modifiedBy",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "inventory",
+      "otherEntityRelationshipName": "movements",
+      "relationshipName": "inventory",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

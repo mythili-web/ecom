@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="vendorAddress">
+      <h2 data-cy="vendorAddressDetailsHeading"><span sysTranslate="ecomApp.vendorAddress.detail.title">Vendor Address</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ vendorAddress.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.vendorAddress.addressType">Address Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.AddressType.' + vendorAddress.addressType }}">{{ vendorAddress.addressType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.vendorAddress.addressLine1">Address Line 1</span></dt>
+        <dd>
+          <span>{{ vendorAddress.addressLine1 }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.vendorAddress.addressLine2">Address Line 2</span></dt>
+        <dd>
+          <span>{{ vendorAddress.addressLine2 }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.vendorAddress.isDefault">Is Default</span></dt>
+        <dd>
+          <span>{{ vendorAddress.isDefault }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.vendorAddress.city">City</span></dt>
+        <dd>
+          <div *ngIf="vendorAddress.city">
+            <a [routerLink]="['/city', vendorAddress.city.id, 'view']">{{ vendorAddress.city.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.vendorAddress.state">State</span></dt>
+        <dd>
+          <div *ngIf="vendorAddress.state">
+            <a [routerLink]="['/state', vendorAddress.state.id, 'view']">{{ vendorAddress.state.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.vendorAddress.country">Country</span></dt>
+        <dd>
+          <div *ngIf="vendorAddress.country">
+            <a [routerLink]="['/country', vendorAddress.country.id, 'view']">{{ vendorAddress.country.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.vendorAddress.pincode">Pincode</span></dt>
+        <dd>
+          <div *ngIf="vendorAddress.pincode">
+            <a [routerLink]="['/pincode', vendorAddress.pincode.id, 'view']">{{ vendorAddress.pincode.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.vendorAddress.vendor">Vendor</span></dt>
+        <dd>
+          <div *ngIf="vendorAddress.vendor">
+            <a [routerLink]="['/vendor', vendorAddress.vendor.id, 'view']">{{ vendorAddress.vendor.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/vendor-address', vendorAddress.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

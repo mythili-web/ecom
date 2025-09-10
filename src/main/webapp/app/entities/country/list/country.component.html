@@ -1,0 +1,333 @@
+<div>
+  <h2 id="page-heading" data-cy="CountryHeading">
+    <span sysTranslate="ecomApp.country.home.title">Countries</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.country.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-country"
+        [routerLink]="['/country/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.country.home.createLabel"> Create a new Country </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.country.home.search">Search for Country</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.country.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="countries?.length === 0">
+    <span sysTranslate="ecomApp.country.home.notFound">No Countries found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="countries && countries.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="name">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.name">Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="code">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.code">Code</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="phoneCode">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.phoneCode">Phone Code</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="currency">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.currency">Currency</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="timezone">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.timezone">Timezone</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="dateFormat">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.dateFormat">Date Format</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="supportedPaymentGateways">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.supportedPaymentGateways">Supported Payment Gateways</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="supportedLanguages">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.supportedLanguages">Supported Languages</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="taxRate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.taxRate">Tax Rate</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="primaryAuthMethod">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.primaryAuthMethod">Primary Auth Method</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="secondaryAuthMethod">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.secondaryAuthMethod">Secondary Auth Method</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="phoneNumberFormat">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.phoneNumberFormat">Phone Number Format</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="requirePhoneVerification">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.requirePhoneVerification">Require Phone Verification</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="requireEmailVerification">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.requireEmailVerification">Require Email Verification</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="allowSocialLogin">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.allowSocialLogin">Allow Social Login</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="supportedSocialProviders">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.supportedSocialProviders">Supported Social Providers</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="otpLength">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.otpLength">Otp Length</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="otpExpiryMinutes">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.otpExpiryMinutes">Otp Expiry Minutes</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.modifiedDate">Modified Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.country.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let country of countries; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/country', country.id, 'view']">{{ country.id }}</a>
+          </td>
+          <td>{{ country.name }}</td>
+          <td>{{ country.code }}</td>
+          <td>{{ country.phoneCode }}</td>
+          <td>{{ country.currency }}</td>
+          <td>{{ country.timezone }}</td>
+          <td>{{ country.dateFormat }}</td>
+          <td>{{ country.isActive }}</td>
+          <td>{{ country.supportedPaymentGateways }}</td>
+          <td>{{ country.supportedLanguages }}</td>
+          <td>{{ country.taxRate }}</td>
+          <td sysTranslate="{{ 'ecomApp.AuthMethod.' + country.primaryAuthMethod }}">{{ country.primaryAuthMethod }}</td>
+          <td sysTranslate="{{ 'ecomApp.AuthMethod.' + country.secondaryAuthMethod }}">{{ country.secondaryAuthMethod }}</td>
+          <td>{{ country.phoneNumberFormat }}</td>
+          <td>{{ country.requirePhoneVerification }}</td>
+          <td>{{ country.requireEmailVerification }}</td>
+          <td>{{ country.allowSocialLogin }}</td>
+          <td>{{ country.supportedSocialProviders }}</td>
+          <td>{{ country.otpLength }}</td>
+          <td>{{ country.otpExpiryMinutes }}</td>
+          <td>{{ country.createdDate | formatMediumDatetime }}</td>
+          <td>{{ country.modifiedDate | formatMediumDatetime }}</td>
+          <td>
+            {{ country.createdBy?.id }}
+          </td>
+          <td>
+            {{ country.modifiedBy?.id }}
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/product-price']"
+                [queryParams]="{ 'filter[countryId.in]': country.id }"
+                class="btn btn-info btn-sm"
+                data-cy="filterOtherEntityButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span
+                  class="d-none d-md-inline"
+                  sysTranslate="entity.action.show"
+                  [translateValues]="{ otherEntity: ('ecomApp.country.productPrices' | translate) }"
+                  >Show Product Price</span
+                >
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/product-availability']"
+                [queryParams]="{ 'filter[countryId.in]': country.id }"
+                class="btn btn-info btn-sm"
+                data-cy="filterOtherEntityButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span
+                  class="d-none d-md-inline"
+                  sysTranslate="entity.action.show"
+                  [translateValues]="{ otherEntity: ('ecomApp.country.productAvailabilities' | translate) }"
+                  >Show Product Availability</span
+                >
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/shipping-method']"
+                [queryParams]="{ 'filter[countryId.in]': country.id }"
+                class="btn btn-info btn-sm"
+                data-cy="filterOtherEntityButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span
+                  class="d-none d-md-inline"
+                  sysTranslate="entity.action.show"
+                  [translateValues]="{ otherEntity: ('ecomApp.country.shippingMethods' | translate) }"
+                  >Show Shipping Method</span
+                >
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/country', country.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/country', country.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(country)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="countries && countries.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

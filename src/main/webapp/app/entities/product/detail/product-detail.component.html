@@ -1,0 +1,160 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="product">
+      <h2 data-cy="productDetailsHeading"><span sysTranslate="ecomApp.product.detail.title">Product</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ product.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.name">Name</span></dt>
+        <dd>
+          <span>{{ product.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.description">Description</span></dt>
+        <dd>
+          <span>{{ product.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.shortDescription">Short Description</span></dt>
+        <dd>
+          <span>{{ product.shortDescription }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.sku">Sku</span></dt>
+        <dd>
+          <span>{{ product.sku }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.barcode">Barcode</span></dt>
+        <dd>
+          <span>{{ product.barcode }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.price">Price</span></dt>
+        <dd>
+          <span>{{ product.price }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.discountPrice">Discount Price</span></dt>
+        <dd>
+          <span>{{ product.discountPrice }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.weight">Weight</span></dt>
+        <dd>
+          <span>{{ product.weight }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.dimensions">Dimensions</span></dt>
+        <dd>
+          <span>{{ product.dimensions }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ product.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.isFeatured">Is Featured</span></dt>
+        <dd>
+          <span>{{ product.isFeatured }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.isDigital">Is Digital</span></dt>
+        <dd>
+          <span>{{ product.isDigital }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.isVirtual">Is Virtual</span></dt>
+        <dd>
+          <span>{{ product.isVirtual }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.allowBackorder">Allow Backorder</span></dt>
+        <dd>
+          <span>{{ product.allowBackorder }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.trackQuantity">Track Quantity</span></dt>
+        <dd>
+          <span>{{ product.trackQuantity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.minimumQuantity">Minimum Quantity</span></dt>
+        <dd>
+          <span>{{ product.minimumQuantity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.maximumQuantity">Maximum Quantity</span></dt>
+        <dd>
+          <span>{{ product.maximumQuantity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.stockStatus">Stock Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.StockStatus.' + product.stockStatus }}">{{ product.stockStatus }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.visibility">Visibility</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.ProductVisibility.' + product.visibility }}">{{ product.visibility }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.metaTitle">Meta Title</span></dt>
+        <dd>
+          <span>{{ product.metaTitle }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.metaDescription">Meta Description</span></dt>
+        <dd>
+          <span>{{ product.metaDescription }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.metaKeywords">Meta Keywords</span></dt>
+        <dd>
+          <span>{{ product.metaKeywords }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.tags">Tags</span></dt>
+        <dd>
+          <span>{{ product.tags }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.averageRating">Average Rating</span></dt>
+        <dd>
+          <span>{{ product.averageRating }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.totalReviews">Total Reviews</span></dt>
+        <dd>
+          <span>{{ product.totalReviews }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.totalSales">Total Sales</span></dt>
+        <dd>
+          <span>{{ product.totalSales }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ product.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ product.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ product.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ product.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.category">Category</span></dt>
+        <dd>
+          <div *ngIf="product.category">
+            <a [routerLink]="['/category', product.category.id, 'view']">{{ product.category.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.product.vendor">Vendor</span></dt>
+        <dd>
+          <div *ngIf="product.vendor">
+            <a [routerLink]="['/vendor', product.vendor.id, 'view']">{{ product.vendor.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/product', product.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

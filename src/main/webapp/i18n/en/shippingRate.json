@@ -1,0 +1,43 @@
+{
+  "ecomApp": {
+    "shippingRate": {
+      "home": {
+        "title": "Shipping Rates",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Shipping Rate",
+        "createOrEditLabel": "Create or edit a Shipping Rate",
+        "search": "Search for Shipping Rate",
+        "notFound": "No Shipping Rates found"
+      },
+      "created": "A new Shipping Rate is created with identifier {{ param }}",
+      "updated": "A Shipping Rate is updated with identifier {{ param }}",
+      "deleted": "A Shipping Rate is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Shipping Rate {{ id }}?"
+      },
+      "detail": {
+        "title": "Shipping Rate"
+      },
+      "id": "ID",
+      "minWeight": "Min Weight",
+      "maxWeight": "Max Weight",
+      "minOrderValue": "Min Order Value",
+      "maxOrderValue": "Max Order Value",
+      "rate": "Rate",
+      "freeShippingThreshold": "Free Shipping Threshold",
+      "additionalItemRate": "Additional Item Rate",
+      "handlingFee": "Handling Fee",
+      "fuelSurcharge": "Fuel Surcharge",
+      "isActive": "Is Active",
+      "priority": "Priority",
+      "conditions": "Conditions",
+      "validFrom": "Valid From",
+      "validUntil": "Valid Until",
+      "createdAt": "Created At",
+      "country": "Country",
+      "state": "State",
+      "city": "City",
+      "shippingMethod": "Shipping Method"
+    }
+  }
+}

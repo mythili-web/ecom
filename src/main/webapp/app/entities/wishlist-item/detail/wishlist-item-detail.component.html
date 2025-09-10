@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="wishlistItem">
+      <h2 data-cy="wishlistItemDetailsHeading"><span sysTranslate="ecomApp.wishlistItem.detail.title">Wishlist Item</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ wishlistItem.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.wishlistItem.addedAt">Added At</span></dt>
+        <dd>
+          <span>{{ wishlistItem.addedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.wishlistItem.priority">Priority</span></dt>
+        <dd>
+          <span>{{ wishlistItem.priority }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.wishlistItem.notes">Notes</span></dt>
+        <dd>
+          <span>{{ wishlistItem.notes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.wishlistItem.variant">Variant</span></dt>
+        <dd>
+          <div *ngIf="wishlistItem.variant">
+            <a [routerLink]="['/product-variant', wishlistItem.variant.id, 'view']">{{ wishlistItem.variant.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.wishlistItem.product">Product</span></dt>
+        <dd>
+          <div *ngIf="wishlistItem.product">
+            <a [routerLink]="['/product', wishlistItem.product.id, 'view']">{{ wishlistItem.product.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.wishlistItem.wishlist">Wishlist</span></dt>
+        <dd>
+          <div *ngIf="wishlistItem.wishlist">
+            <a [routerLink]="['/wishlist', wishlistItem.wishlist.id, 'view']">{{ wishlistItem.wishlist.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/wishlist-item', wishlistItem.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

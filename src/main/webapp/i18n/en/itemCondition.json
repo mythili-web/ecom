@@ -1,0 +1,11 @@
+{
+  "ecomApp": {
+    "ItemCondition": {
+      "null": "",
+      "NEW": "NEW",
+      "OPENED": "OPENED",
+      "USED": "USED",
+      "DAMAGED": "DAMAGED"
+    }
+  }
+}

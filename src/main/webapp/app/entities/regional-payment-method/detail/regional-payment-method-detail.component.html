@@ -1,0 +1,126 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="regionalPaymentMethod">
+      <h2 data-cy="regionalPaymentMethodDetailsHeading">
+        <span sysTranslate="ecomApp.regionalPaymentMethod.detail.title">Regional Payment Method</span>
+      </h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.isDefault">Is Default</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.isDefault }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.isPopular">Is Popular</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.isPopular }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.displayOrder">Display Order</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.displayOrder }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.localName">Local Name</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.localName }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.localDescription">Local Description</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.localDescription }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.minimumAmount">Minimum Amount</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.minimumAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.maximumAmount">Maximum Amount</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.maximumAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.dailyLimit">Daily Limit</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.dailyLimit }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.monthlyLimit">Monthly Limit</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.monthlyLimit }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.fees">Fees</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.fees }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.promotionalOffer">Promotional Offer</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.promotionalOffer }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.complianceNotes">Compliance Notes</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.complianceNotes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.kycRequired">Kyc Required</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.kycRequired }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.taxApplicable">Tax Applicable</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.taxApplicable }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.holidayRestrictions">Holiday Restrictions</span></dt>
+        <dd>
+          <span>{{ regionalPaymentMethod.holidayRestrictions }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.country">Country</span></dt>
+        <dd>
+          <div *ngIf="regionalPaymentMethod.country">
+            <a [routerLink]="['/country', regionalPaymentMethod.country.id, 'view']">{{ regionalPaymentMethod.country.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.state">State</span></dt>
+        <dd>
+          <div *ngIf="regionalPaymentMethod.state">
+            <a [routerLink]="['/state', regionalPaymentMethod.state.id, 'view']">{{ regionalPaymentMethod.state.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.city">City</span></dt>
+        <dd>
+          <div *ngIf="regionalPaymentMethod.city">
+            <a [routerLink]="['/city', regionalPaymentMethod.city.id, 'view']">{{ regionalPaymentMethod.city.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.paymentMethodType">Payment Method Type</span></dt>
+        <dd>
+          <div *ngIf="regionalPaymentMethod.paymentMethodType">
+            <a [routerLink]="['/payment-method-type', regionalPaymentMethod.paymentMethodType.id, 'view']">{{
+              regionalPaymentMethod.paymentMethodType.id
+            }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.regionalPaymentMethod.gateway">Gateway</span></dt>
+        <dd>
+          <div *ngIf="regionalPaymentMethod.gateway">
+            <a [routerLink]="['/payment-gateway', regionalPaymentMethod.gateway.id, 'view']">{{ regionalPaymentMethod.gateway.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/regional-payment-method', regionalPaymentMethod.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+{
+  "ecomApp": {
+    "banner": {
+      "home": {
+        "title": "Banners",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Banner",
+        "createOrEditLabel": "Create or edit a Banner",
+        "search": "Search for Banner",
+        "notFound": "No Banners found"
+      },
+      "created": "A new Banner is created with identifier {{ param }}",
+      "updated": "A Banner is updated with identifier {{ param }}",
+      "deleted": "A Banner is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Banner {{ id }}?"
+      },
+      "detail": {
+        "title": "Banner"
+      },
+      "id": "ID",
+      "title": "Title",
+      "description": "Description",
+      "imageUrl": "Image Url",
+      "mobileImageUrl": "Mobile Image Url",
+      "linkUrl": "Link Url",
+      "linkType": "Link Type",
+      "position": "Position",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "isActive": "Is Active",
+      "priority": "Priority",
+      "clickCount": "Click Count",
+      "impressionCount": "Impression Count",
+      "targetAudience": "Target Audience",
+      "deviceType": "Device Type"
+    }
+  }
+}

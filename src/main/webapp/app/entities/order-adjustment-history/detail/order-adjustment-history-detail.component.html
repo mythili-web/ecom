@@ -1,0 +1,98 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="orderAdjustmentHistory">
+      <h2 data-cy="orderAdjustmentHistoryDetailsHeading">
+        <span sysTranslate="ecomApp.orderAdjustmentHistory.detail.title">Order Adjustment History</span>
+      </h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ orderAdjustmentHistory.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustmentHistory.originalAmount">Original Amount</span></dt>
+        <dd>
+          <span>{{ orderAdjustmentHistory.originalAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustmentHistory.adjustedAmount">Adjusted Amount</span></dt>
+        <dd>
+          <span>{{ orderAdjustmentHistory.adjustedAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustmentHistory.adjustmentValue">Adjustment Value</span></dt>
+        <dd>
+          <span>{{ orderAdjustmentHistory.adjustmentValue }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustmentHistory.calculationDetails">Calculation Details</span></dt>
+        <dd>
+          <span>{{ orderAdjustmentHistory.calculationDetails }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustmentHistory.appliedAt">Applied At</span></dt>
+        <dd>
+          <span>{{ orderAdjustmentHistory.appliedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustmentHistory.reason">Reason</span></dt>
+        <dd>
+          <span>{{ orderAdjustmentHistory.reason }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustmentHistory.isReversed">Is Reversed</span></dt>
+        <dd>
+          <span>{{ orderAdjustmentHistory.isReversed }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustmentHistory.reversedAt">Reversed At</span></dt>
+        <dd>
+          <span>{{ orderAdjustmentHistory.reversedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustmentHistory.reversalReason">Reversal Reason</span></dt>
+        <dd>
+          <span>{{ orderAdjustmentHistory.reversalReason }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustmentHistory.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ orderAdjustmentHistory.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustmentHistory.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ orderAdjustmentHistory.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustmentHistory.appliedBy">Applied By</span></dt>
+        <dd>
+          <span>{{ orderAdjustmentHistory.appliedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustmentHistory.reversedBy">Reversed By</span></dt>
+        <dd>
+          <span>{{ orderAdjustmentHistory.reversedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustmentHistory.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ orderAdjustmentHistory.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustmentHistory.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ orderAdjustmentHistory.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustmentHistory.orderAdjustment">Order Adjustment</span></dt>
+        <dd>
+          <div *ngIf="orderAdjustmentHistory.orderAdjustment">
+            <a [routerLink]="['/order-adjustment', orderAdjustmentHistory.orderAdjustment.id, 'view']">{{
+              orderAdjustmentHistory.orderAdjustment.id
+            }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/order-adjustment-history', orderAdjustmentHistory.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

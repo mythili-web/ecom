@@ -1,0 +1,11 @@
+{
+  "ecomApp": {
+    "RecipientType": {
+      "null": "",
+      "USER": "USER",
+      "VENDOR": "VENDOR",
+      "ADMIN": "ADMIN",
+      "SYSTEM": "SYSTEM"
+    }
+  }
+}

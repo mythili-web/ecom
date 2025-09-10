@@ -1,0 +1,88 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="banner">
+      <h2 data-cy="bannerDetailsHeading"><span sysTranslate="ecomApp.banner.detail.title">Banner</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ banner.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.banner.title">Title</span></dt>
+        <dd>
+          <span>{{ banner.title }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.banner.description">Description</span></dt>
+        <dd>
+          <span>{{ banner.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.banner.imageUrl">Image Url</span></dt>
+        <dd>
+          <span>{{ banner.imageUrl }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.banner.mobileImageUrl">Mobile Image Url</span></dt>
+        <dd>
+          <span>{{ banner.mobileImageUrl }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.banner.linkUrl">Link Url</span></dt>
+        <dd>
+          <span>{{ banner.linkUrl }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.banner.linkType">Link Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.LinkType.' + banner.linkType }}">{{ banner.linkType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.banner.position">Position</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.BannerPosition.' + banner.position }}">{{ banner.position }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.banner.startDate">Start Date</span></dt>
+        <dd>
+          <span>{{ banner.startDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.banner.endDate">End Date</span></dt>
+        <dd>
+          <span>{{ banner.endDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.banner.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ banner.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.banner.priority">Priority</span></dt>
+        <dd>
+          <span>{{ banner.priority }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.banner.clickCount">Click Count</span></dt>
+        <dd>
+          <span>{{ banner.clickCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.banner.impressionCount">Impression Count</span></dt>
+        <dd>
+          <span>{{ banner.impressionCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.banner.targetAudience">Target Audience</span></dt>
+        <dd>
+          <span>{{ banner.targetAudience }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.banner.deviceType">Device Type</span></dt>
+        <dd>
+          <span>{{ banner.deviceType }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/banner', banner.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

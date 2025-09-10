@@ -1,0 +1,194 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="pincode">
+      <h2 data-cy="pincodeDetailsHeading"><span sysTranslate="ecomApp.pincode.detail.title">Pincode</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ pincode.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.code">Code</span></dt>
+        <dd>
+          <span>{{ pincode.code }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.area">Area</span></dt>
+        <dd>
+          <span>{{ pincode.area }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.district">District</span></dt>
+        <dd>
+          <span>{{ pincode.district }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ pincode.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.deliveryAvailable">Delivery Available</span></dt>
+        <dd>
+          <span>{{ pincode.deliveryAvailable }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.expressDeliveryAvailable">Express Delivery Available</span></dt>
+        <dd>
+          <span>{{ pincode.expressDeliveryAvailable }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.sameDayDeliveryAvailable">Same Day Delivery Available</span></dt>
+        <dd>
+          <span>{{ pincode.sameDayDeliveryAvailable }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.codAvailable">Cod Available</span></dt>
+        <dd>
+          <span>{{ pincode.codAvailable }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.standardDeliveryDays">Standard Delivery Days</span></dt>
+        <dd>
+          <span>{{ pincode.standardDeliveryDays }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.expressDeliveryDays">Express Delivery Days</span></dt>
+        <dd>
+          <span>{{ pincode.expressDeliveryDays }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.sameDayDeliveryCutoff">Same Day Delivery Cutoff</span></dt>
+        <dd>
+          <span>{{ pincode.sameDayDeliveryCutoff }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.isUrban">Is Urban</span></dt>
+        <dd>
+          <span>{{ pincode.isUrban }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.serviceLevel">Service Level</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.ServiceQuality.' + pincode.serviceLevel }}">{{ pincode.serviceLevel }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.lastMilePartner">Last Mile Partner</span></dt>
+        <dd>
+          <span>{{ pincode.lastMilePartner }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.hubDistance">Hub Distance</span></dt>
+        <dd>
+          <span>{{ pincode.hubDistance }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.standardDeliveryCharge">Standard Delivery Charge</span></dt>
+        <dd>
+          <span>{{ pincode.standardDeliveryCharge }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.expressDeliveryCharge">Express Delivery Charge</span></dt>
+        <dd>
+          <span>{{ pincode.expressDeliveryCharge }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.sameDayDeliveryCharge">Same Day Delivery Charge</span></dt>
+        <dd>
+          <span>{{ pincode.sameDayDeliveryCharge }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.freeDeliveryThreshold">Free Delivery Threshold</span></dt>
+        <dd>
+          <span>{{ pincode.freeDeliveryThreshold }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.codCharge">Cod Charge</span></dt>
+        <dd>
+          <span>{{ pincode.codCharge }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.latitude">Latitude</span></dt>
+        <dd>
+          <span>{{ pincode.latitude }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.longitude">Longitude</span></dt>
+        <dd>
+          <span>{{ pincode.longitude }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.deliveryRestrictions">Delivery Restrictions</span></dt>
+        <dd>
+          <span>{{ pincode.deliveryRestrictions }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.specialInstructions">Special Instructions</span></dt>
+        <dd>
+          <span>{{ pincode.specialInstructions }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.blacklistedCategories">Blacklisted Categories</span></dt>
+        <dd>
+          <span>{{ pincode.blacklistedCategories }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.holidayDelivery">Holiday Delivery</span></dt>
+        <dd>
+          <span>{{ pincode.holidayDelivery }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.weekendDelivery">Weekend Delivery</span></dt>
+        <dd>
+          <span>{{ pincode.weekendDelivery }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.deliveryTimeSlots">Delivery Time Slots</span></dt>
+        <dd>
+          <span>{{ pincode.deliveryTimeSlots }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.highRiskArea">High Risk Area</span></dt>
+        <dd>
+          <span>{{ pincode.highRiskArea }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.securityDeposit">Security Deposit</span></dt>
+        <dd>
+          <span>{{ pincode.securityDeposit }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.verificationRequired">Verification Required</span></dt>
+        <dd>
+          <span>{{ pincode.verificationRequired }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.averageDeliveryRating">Average Delivery Rating</span></dt>
+        <dd>
+          <span>{{ pincode.averageDeliveryRating }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.deliveryAttempts">Delivery Attempts</span></dt>
+        <dd>
+          <span>{{ pincode.deliveryAttempts }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.successfulDeliveries">Successful Deliveries</span></dt>
+        <dd>
+          <span>{{ pincode.successfulDeliveries }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.rtoRate">Rto Rate</span></dt>
+        <dd>
+          <span>{{ pincode.rtoRate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.customerComplaintRate">Customer Complaint Rate</span></dt>
+        <dd>
+          <span>{{ pincode.customerComplaintRate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ pincode.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ pincode.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ pincode.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ pincode.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.pincode.city">City</span></dt>
+        <dd>
+          <div *ngIf="pincode.city">
+            <a [routerLink]="['/city', pincode.city.id, 'view']">{{ pincode.city.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/pincode', pincode.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

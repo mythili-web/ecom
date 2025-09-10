@@ -1,0 +1,90 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910181001",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "state",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "code",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "10"
+    },
+    {
+      "fieldName": "isActive",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "modifiedDate",
+      "fieldType": "Instant"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "State",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "city",
+      "otherEntityRelationshipName": "state",
+      "relationshipName": "cities",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "regionalPaymentMethod",
+      "otherEntityRelationshipName": "state",
+      "relationshipName": "regionalPaymentMethods",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "productPrice",
+      "otherEntityRelationshipName": "state",
+      "relationshipName": "productPrices",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "productAvailability",
+      "otherEntityRelationshipName": "state",
+      "relationshipName": "productAvailabilities",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "regionalInventory",
+      "otherEntityRelationshipName": "state",
+      "relationshipName": "regionalInventories",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "createdBy",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "modifiedBy",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "country",
+      "otherEntityRelationshipName": "states",
+      "relationshipName": "country",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

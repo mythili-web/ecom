@@ -1,0 +1,507 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="sys-order-history-heading"
+        data-cy="OrderHistoryCreateUpdateHeading"
+        sysTranslate="ecomApp.orderHistory.home.createOrEditLabel"
+      >
+        Create or edit a Order History
+      </h2>
+
+      <div>
+        <sys-alert-error></sys-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" sysTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.eventType" for="field_eventType">Event Type</label>
+          <select class="form-control" name="eventType" formControlName="eventType" id="field_eventType" data-cy="eventType">
+            <option [ngValue]="null">{{ 'ecomApp.OrderEventType.null' | translate }}</option>
+            <option *ngFor="let orderEventType of orderEventTypeValues" [value]="orderEventType">
+              {{ 'ecomApp.OrderEventType.' + orderEventType | translate }}
+            </option>
+          </select>
+          <div *ngIf="editForm.get('eventType')!.invalid && (editForm.get('eventType')!.dirty || editForm.get('eventType')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('eventType')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.previousStatus" for="field_previousStatus">Previous Status</label>
+          <select
+            class="form-control"
+            name="previousStatus"
+            formControlName="previousStatus"
+            id="field_previousStatus"
+            data-cy="previousStatus"
+          >
+            <option [ngValue]="null">{{ 'ecomApp.OrderStatus.null' | translate }}</option>
+            <option *ngFor="let orderStatus of orderStatusValues" [value]="orderStatus">
+              {{ 'ecomApp.OrderStatus.' + orderStatus | translate }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.newStatus" for="field_newStatus">New Status</label>
+          <select class="form-control" name="newStatus" formControlName="newStatus" id="field_newStatus" data-cy="newStatus">
+            <option [ngValue]="null">{{ 'ecomApp.OrderStatus.null' | translate }}</option>
+            <option *ngFor="let orderStatus of orderStatusValues" [value]="orderStatus">
+              {{ 'ecomApp.OrderStatus.' + orderStatus | translate }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.eventDate" for="field_eventDate">Event Date</label>
+          <div class="d-flex">
+            <input
+              id="field_eventDate"
+              data-cy="eventDate"
+              type="datetime-local"
+              class="form-control"
+              name="eventDate"
+              formControlName="eventDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          <div *ngIf="editForm.get('eventDate')!.invalid && (editForm.get('eventDate')!.dirty || editForm.get('eventDate')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('eventDate')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('eventDate')?.errors?.datetimelocal"
+              sysTranslate="entity.validation.datetimelocal"
+            >
+              This field should be a date and time.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.eventSource" for="field_eventSource">Event Source</label>
+          <select class="form-control" name="eventSource" formControlName="eventSource" id="field_eventSource" data-cy="eventSource">
+            <option [ngValue]="null">{{ 'ecomApp.EventSource.null' | translate }}</option>
+            <option *ngFor="let eventSource of eventSourceValues" [value]="eventSource">
+              {{ 'ecomApp.EventSource.' + eventSource | translate }}
+            </option>
+          </select>
+          <div *ngIf="editForm.get('eventSource')!.invalid && (editForm.get('eventSource')!.dirty || editForm.get('eventSource')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('eventSource')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.description" for="field_description">Description</label>
+          <input
+            type="text"
+            class="form-control"
+            name="description"
+            id="field_description"
+            data-cy="description"
+            formControlName="description"
+          />
+          <div *ngIf="editForm.get('description')!.invalid && (editForm.get('description')!.dirty || editForm.get('description')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('description')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('description')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.notes" for="field_notes">Notes</label>
+          <textarea class="form-control" name="notes" id="field_notes" data-cy="notes" formControlName="notes"></textarea>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.metadata" for="field_metadata">Metadata</label>
+          <input type="text" class="form-control" name="metadata" id="field_metadata" data-cy="metadata" formControlName="metadata" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.ipAddress" for="field_ipAddress">Ip Address</label>
+          <input type="text" class="form-control" name="ipAddress" id="field_ipAddress" data-cy="ipAddress" formControlName="ipAddress" />
+          <div *ngIf="editForm.get('ipAddress')!.invalid && (editForm.get('ipAddress')!.dirty || editForm.get('ipAddress')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('ipAddress')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 45 }"
+            >
+              This field cannot be longer than 45 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.userAgent" for="field_userAgent">User Agent</label>
+          <input type="text" class="form-control" name="userAgent" id="field_userAgent" data-cy="userAgent" formControlName="userAgent" />
+          <div *ngIf="editForm.get('userAgent')!.invalid && (editForm.get('userAgent')!.dirty || editForm.get('userAgent')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('userAgent')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.location" for="field_location">Location</label>
+          <input type="text" class="form-control" name="location" id="field_location" data-cy="location" formControlName="location" />
+          <div *ngIf="editForm.get('location')!.invalid && (editForm.get('location')!.dirty || editForm.get('location')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('location')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 200 }"
+            >
+              This field cannot be longer than 200 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.isSystemEvent" for="field_isSystemEvent">Is System Event</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="isSystemEvent"
+            id="field_isSystemEvent"
+            data-cy="isSystemEvent"
+            formControlName="isSystemEvent"
+          />
+          <div
+            *ngIf="
+              editForm.get('isSystemEvent')!.invalid && (editForm.get('isSystemEvent')!.dirty || editForm.get('isSystemEvent')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('isSystemEvent')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.isPublicVisible" for="field_isPublicVisible"
+            >Is Public Visible</label
+          >
+          <input
+            type="checkbox"
+            class="form-check"
+            name="isPublicVisible"
+            id="field_isPublicVisible"
+            data-cy="isPublicVisible"
+            formControlName="isPublicVisible"
+          />
+          <div
+            *ngIf="
+              editForm.get('isPublicVisible')!.invalid &&
+              (editForm.get('isPublicVisible')!.dirty || editForm.get('isPublicVisible')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('isPublicVisible')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.notificationSent" for="field_notificationSent"
+            >Notification Sent</label
+          >
+          <input
+            type="checkbox"
+            class="form-check"
+            name="notificationSent"
+            id="field_notificationSent"
+            data-cy="notificationSent"
+            formControlName="notificationSent"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.referenceNumber" for="field_referenceNumber">Reference Number</label>
+          <input
+            type="text"
+            class="form-control"
+            name="referenceNumber"
+            id="field_referenceNumber"
+            data-cy="referenceNumber"
+            formControlName="referenceNumber"
+          />
+          <div
+            *ngIf="
+              editForm.get('referenceNumber')!.invalid &&
+              (editForm.get('referenceNumber')!.dirty || editForm.get('referenceNumber')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('referenceNumber')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 100 }"
+            >
+              This field cannot be longer than 100 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.amount" for="field_amount">Amount</label>
+          <input type="number" class="form-control" name="amount" id="field_amount" data-cy="amount" formControlName="amount" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.currency" for="field_currency">Currency</label>
+          <input type="text" class="form-control" name="currency" id="field_currency" data-cy="currency" formControlName="currency" />
+          <div *ngIf="editForm.get('currency')!.invalid && (editForm.get('currency')!.dirty || editForm.get('currency')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('currency')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 3 }"
+            >
+              This field cannot be longer than 3 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.attachments" for="field_attachments">Attachments</label>
+          <input
+            type="text"
+            class="form-control"
+            name="attachments"
+            id="field_attachments"
+            data-cy="attachments"
+            formControlName="attachments"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.duration" for="field_duration">Duration</label>
+          <input type="number" class="form-control" name="duration" id="field_duration" data-cy="duration" formControlName="duration" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.errorCode" for="field_errorCode">Error Code</label>
+          <input type="text" class="form-control" name="errorCode" id="field_errorCode" data-cy="errorCode" formControlName="errorCode" />
+          <div *ngIf="editForm.get('errorCode')!.invalid && (editForm.get('errorCode')!.dirty || editForm.get('errorCode')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('errorCode')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 50 }"
+            >
+              This field cannot be longer than 50 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.errorMessage" for="field_errorMessage">Error Message</label>
+          <input
+            type="text"
+            class="form-control"
+            name="errorMessage"
+            id="field_errorMessage"
+            data-cy="errorMessage"
+            formControlName="errorMessage"
+          />
+          <div
+            *ngIf="editForm.get('errorMessage')!.invalid && (editForm.get('errorMessage')!.dirty || editForm.get('errorMessage')!.touched)"
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('errorMessage')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.retryCount" for="field_retryCount">Retry Count</label>
+          <input
+            type="number"
+            class="form-control"
+            name="retryCount"
+            id="field_retryCount"
+            data-cy="retryCount"
+            formControlName="retryCount"
+          />
+          <div *ngIf="editForm.get('retryCount')!.invalid && (editForm.get('retryCount')!.dirty || editForm.get('retryCount')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('retryCount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('retryCount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.isReversible" for="field_isReversible">Is Reversible</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="isReversible"
+            id="field_isReversible"
+            data-cy="isReversible"
+            formControlName="isReversible"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.reversedAt" for="field_reversedAt">Reversed At</label>
+          <div class="d-flex">
+            <input
+              id="field_reversedAt"
+              data-cy="reversedAt"
+              type="datetime-local"
+              class="form-control"
+              name="reversedAt"
+              formControlName="reversedAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.reversalReason" for="field_reversalReason">Reversal Reason</label>
+          <input
+            type="text"
+            class="form-control"
+            name="reversalReason"
+            id="field_reversalReason"
+            data-cy="reversalReason"
+            formControlName="reversalReason"
+          />
+          <div
+            *ngIf="
+              editForm.get('reversalReason')!.invalid && (editForm.get('reversalReason')!.dirty || editForm.get('reversalReason')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('reversalReason')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.eventBy" for="field_eventBy">Event By</label>
+          <select
+            class="form-control"
+            id="field_eventBy"
+            data-cy="eventBy"
+            name="eventBy"
+            formControlName="eventBy"
+            [compareWith]="compareUser"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userOption" *ngFor="let userOption of usersSharedCollection">{{ userOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.reversedBy" for="field_reversedBy">Reversed By</label>
+          <select
+            class="form-control"
+            id="field_reversedBy"
+            data-cy="reversedBy"
+            name="reversedBy"
+            formControlName="reversedBy"
+            [compareWith]="compareUser"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userOption" *ngFor="let userOption of usersSharedCollection">{{ userOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderHistory.order" for="field_order">Order</label>
+          <select class="form-control" id="field_order" data-cy="order" name="order" formControlName="order" [compareWith]="compareOrder">
+            <option [ngValue]="null"></option>
+            <option [ngValue]="orderOption" *ngFor="let orderOption of ordersSharedCollection">{{ orderOption.id }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span sysTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span sysTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

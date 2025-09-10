@@ -1,0 +1,416 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="sys-coupon-heading" data-cy="CouponCreateUpdateHeading" sysTranslate="ecomApp.coupon.home.createOrEditLabel">
+        Create or edit a Coupon
+      </h2>
+
+      <div>
+        <sys-alert-error></sys-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" sysTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.code" for="field_code">Code</label>
+          <input type="text" class="form-control" name="code" id="field_code" data-cy="code" formControlName="code" />
+          <div *ngIf="editForm.get('code')!.invalid && (editForm.get('code')!.dirty || editForm.get('code')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('code')?.errors?.required" sysTranslate="entity.validation.required">
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('code')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 50 }"
+            >
+              This field cannot be longer than 50 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.name" for="field_name">Name</label>
+          <input type="text" class="form-control" name="name" id="field_name" data-cy="name" formControlName="name" />
+          <div *ngIf="editForm.get('name')!.invalid && (editForm.get('name')!.dirty || editForm.get('name')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('name')?.errors?.required" sysTranslate="entity.validation.required">
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('name')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 200 }"
+            >
+              This field cannot be longer than 200 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.description" for="field_description">Description</label>
+          <input
+            type="text"
+            class="form-control"
+            name="description"
+            id="field_description"
+            data-cy="description"
+            formControlName="description"
+          />
+          <div *ngIf="editForm.get('description')!.invalid && (editForm.get('description')!.dirty || editForm.get('description')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('description')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.discountType" for="field_discountType">Discount Type</label>
+          <select class="form-control" name="discountType" formControlName="discountType" id="field_discountType" data-cy="discountType">
+            <option [ngValue]="null">{{ 'ecomApp.DiscountType.null' | translate }}</option>
+            <option *ngFor="let discountType of discountTypeValues" [value]="discountType">
+              {{ 'ecomApp.DiscountType.' + discountType | translate }}
+            </option>
+          </select>
+          <div
+            *ngIf="editForm.get('discountType')!.invalid && (editForm.get('discountType')!.dirty || editForm.get('discountType')!.touched)"
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('discountType')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.discountValue" for="field_discountValue">Discount Value</label>
+          <input
+            type="number"
+            class="form-control"
+            name="discountValue"
+            id="field_discountValue"
+            data-cy="discountValue"
+            formControlName="discountValue"
+          />
+          <div
+            *ngIf="
+              editForm.get('discountValue')!.invalid && (editForm.get('discountValue')!.dirty || editForm.get('discountValue')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('discountValue')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('discountValue')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('discountValue')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.minimumAmount" for="field_minimumAmount">Minimum Amount</label>
+          <input
+            type="number"
+            class="form-control"
+            name="minimumAmount"
+            id="field_minimumAmount"
+            data-cy="minimumAmount"
+            formControlName="minimumAmount"
+          />
+          <div
+            *ngIf="
+              editForm.get('minimumAmount')!.invalid && (editForm.get('minimumAmount')!.dirty || editForm.get('minimumAmount')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('minimumAmount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('minimumAmount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.maximumDiscount" for="field_maximumDiscount">Maximum Discount</label>
+          <input
+            type="number"
+            class="form-control"
+            name="maximumDiscount"
+            id="field_maximumDiscount"
+            data-cy="maximumDiscount"
+            formControlName="maximumDiscount"
+          />
+          <div
+            *ngIf="
+              editForm.get('maximumDiscount')!.invalid &&
+              (editForm.get('maximumDiscount')!.dirty || editForm.get('maximumDiscount')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('maximumDiscount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('maximumDiscount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.usageLimit" for="field_usageLimit">Usage Limit</label>
+          <input
+            type="number"
+            class="form-control"
+            name="usageLimit"
+            id="field_usageLimit"
+            data-cy="usageLimit"
+            formControlName="usageLimit"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.usageCount" for="field_usageCount">Usage Count</label>
+          <input
+            type="number"
+            class="form-control"
+            name="usageCount"
+            id="field_usageCount"
+            data-cy="usageCount"
+            formControlName="usageCount"
+          />
+          <div *ngIf="editForm.get('usageCount')!.invalid && (editForm.get('usageCount')!.dirty || editForm.get('usageCount')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('usageCount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('usageCount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.userUsageLimit" for="field_userUsageLimit">User Usage Limit</label>
+          <input
+            type="number"
+            class="form-control"
+            name="userUsageLimit"
+            id="field_userUsageLimit"
+            data-cy="userUsageLimit"
+            formControlName="userUsageLimit"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.startDate" for="field_startDate">Start Date</label>
+          <div class="d-flex">
+            <input
+              id="field_startDate"
+              data-cy="startDate"
+              type="datetime-local"
+              class="form-control"
+              name="startDate"
+              formControlName="startDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          <div *ngIf="editForm.get('startDate')!.invalid && (editForm.get('startDate')!.dirty || editForm.get('startDate')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('startDate')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('startDate')?.errors?.datetimelocal"
+              sysTranslate="entity.validation.datetimelocal"
+            >
+              This field should be a date and time.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.endDate" for="field_endDate">End Date</label>
+          <div class="d-flex">
+            <input
+              id="field_endDate"
+              data-cy="endDate"
+              type="datetime-local"
+              class="form-control"
+              name="endDate"
+              formControlName="endDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          <div *ngIf="editForm.get('endDate')!.invalid && (editForm.get('endDate')!.dirty || editForm.get('endDate')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('endDate')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('endDate')?.errors?.datetimelocal"
+              sysTranslate="entity.validation.datetimelocal"
+            >
+              This field should be a date and time.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.isActive" for="field_isActive">Is Active</label>
+          <input type="checkbox" class="form-check" name="isActive" id="field_isActive" data-cy="isActive" formControlName="isActive" />
+          <div *ngIf="editForm.get('isActive')!.invalid && (editForm.get('isActive')!.dirty || editForm.get('isActive')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('isActive')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.applicableProducts" for="field_applicableProducts"
+            >Applicable Products</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="applicableProducts"
+            id="field_applicableProducts"
+            data-cy="applicableProducts"
+            formControlName="applicableProducts"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.applicableCategories" for="field_applicableCategories"
+            >Applicable Categories</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="applicableCategories"
+            id="field_applicableCategories"
+            data-cy="applicableCategories"
+            formControlName="applicableCategories"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.excludedProducts" for="field_excludedProducts">Excluded Products</label>
+          <input
+            type="text"
+            class="form-control"
+            name="excludedProducts"
+            id="field_excludedProducts"
+            data-cy="excludedProducts"
+            formControlName="excludedProducts"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.customerType" for="field_customerType">Customer Type</label>
+          <select class="form-control" name="customerType" formControlName="customerType" id="field_customerType" data-cy="customerType">
+            <option [ngValue]="null">{{ 'ecomApp.CustomerType.null' | translate }}</option>
+            <option *ngFor="let customerType of customerTypeValues" [value]="customerType">
+              {{ 'ecomApp.CustomerType.' + customerType | translate }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.firstTimeOnly" for="field_firstTimeOnly">First Time Only</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="firstTimeOnly"
+            id="field_firstTimeOnly"
+            data-cy="firstTimeOnly"
+            formControlName="firstTimeOnly"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.coupon.stackable" for="field_stackable">Stackable</label>
+          <input type="checkbox" class="form-check" name="stackable" id="field_stackable" data-cy="stackable" formControlName="stackable" />
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span sysTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span sysTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

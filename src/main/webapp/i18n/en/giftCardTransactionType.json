@@ -1,0 +1,16 @@
+{
+  "ecomApp": {
+    "GiftCardTransactionType": {
+      "null": "",
+      "PURCHASE": "PURCHASE",
+      "REDEMPTION": "REDEMPTION",
+      "REFUND": "REFUND",
+      "EXPIRY_ADJUSTMENT": "EXPIRY_ADJUSTMENT",
+      "BALANCE_INQUIRY": "BALANCE_INQUIRY",
+      "ACTIVATION": "ACTIVATION",
+      "TRANSFER": "TRANSFER",
+      "CANCELLATION": "CANCELLATION",
+      "RELOAD": "RELOAD"
+    }
+  }
+}

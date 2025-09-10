@@ -1,0 +1,45 @@
+{
+  "ecomApp": {
+    "role": {
+      "home": {
+        "title": "Roles",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Role",
+        "createOrEditLabel": "Create or edit a Role",
+        "search": "Search for Role",
+        "notFound": "No Roles found"
+      },
+      "created": "A new Role is created with identifier {{ param }}",
+      "updated": "A Role is updated with identifier {{ param }}",
+      "deleted": "A Role is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Role {{ id }}?"
+      },
+      "detail": {
+        "title": "Role"
+      },
+      "id": "ID",
+      "code": "Code",
+      "name": "Name",
+      "displayName": "Display Name",
+      "description": "Description",
+      "category": "Category",
+      "level": "Level",
+      "isActive": "Is Active",
+      "isDefault": "Is Default",
+      "requiresApproval": "Requires Approval",
+      "permissions": "Permissions",
+      "restrictions": "Restrictions",
+      "validityPeriod": "Validity Period",
+      "maxUsers": "Max Users",
+      "currentUsers": "Current Users",
+      "canBeRevoked": "Can Be Revoked",
+      "revokeReason": "Revoke Reason",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "userRoles": "User Roles",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By"
+    }
+  }
+}

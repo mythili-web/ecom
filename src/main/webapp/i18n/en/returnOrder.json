@@ -1,0 +1,45 @@
+{
+  "ecomApp": {
+    "returnOrder": {
+      "home": {
+        "title": "Return Orders",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Return Order",
+        "createOrEditLabel": "Create or edit a Return Order",
+        "search": "Search for Return Order",
+        "notFound": "No Return Orders found"
+      },
+      "created": "A new Return Order is created with identifier {{ param }}",
+      "updated": "A Return Order is updated with identifier {{ param }}",
+      "deleted": "A Return Order is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Return Order {{ id }}?"
+      },
+      "detail": {
+        "title": "Return Order"
+      },
+      "id": "ID",
+      "returnNumber": "Return Number",
+      "returnDate": "Return Date",
+      "reason": "Reason",
+      "status": "Status",
+      "returnAmount": "Return Amount",
+      "refundAmount": "Refund Amount",
+      "refundMethod": "Refund Method",
+      "refundDate": "Refund Date",
+      "isPickupRequired": "Is Pickup Required",
+      "pickupDate": "Pickup Date",
+      "notes": "Notes",
+      "images": "Images",
+      "adminNotes": "Admin Notes",
+      "processedDate": "Processed Date",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "items": "Items",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "order": "Order",
+      "processedByUser": "Processed By User"
+    }
+  }
+}

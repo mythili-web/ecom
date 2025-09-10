@@ -1,0 +1,11 @@
+id;type;channel;recipient_type;title;message;data;status;scheduled_at;sent_at;read_at;retry_count;error_message
+1;DELIVERY_CONFIRMATION;EMAIL;USER;Throughway Jewelery;../fake-data/blob/hipster.txt;port;FAILED;2025-09-10T05:34:27;2025-09-09T22:02:19;2025-09-10T14:17:24;13551;program next-generation
+2;SHIPPING_UPDATE;EMAIL;SYSTEM;Dakota;../fake-data/blob/hipster.txt;Tuna bluetooth Yen;DELIVERED;2025-09-10T18:14:27;2025-09-09T23:06:06;2025-09-10T00:15:21;64245;partnerships Virtual Strategist
+3;DELIVERY_CONFIRMATION;SMS;SYSTEM;Intelligent;../fake-data/blob/hipster.txt;alarm compressing;CANCELLED;2025-09-10T15:18:15;2025-09-09T21:46:01;2025-09-09T22:08:26;66166;Avon FTP
+4;DELIVERY_CONFIRMATION;IN_APP;USER;Berkshire AGP;../fake-data/blob/hipster.txt;multi-byte Specialist;FAILED;2025-09-10T00:56:46;2025-09-10T06:25:31;2025-09-10T08:06:50;77847;Ameliorated
+5;SECURITY_ALERT;EMAIL;USER;workforce;../fake-data/blob/hipster.txt;system;DELIVERED;2025-09-09T23:31:52;2025-09-09T18:56:13;2025-09-10T12:22:59;62047;Skyway bluetooth
+6;PROMOTIONAL;PUSH;ADMIN;architectures;../fake-data/blob/hipster.txt;Licensed infrastructures Litas;CANCELLED;2025-09-10T04:09:15;2025-09-10T09:58:08;2025-09-09T21:20:22;51530;architectures visualize
+7;SYSTEM_ALERT;SMS;ADMIN;Kwanza Granite HDD;../fake-data/blob/hipster.txt;Wooden navigate;FAILED;2025-09-10T13:28:02;2025-09-10T00:51:47;2025-09-10T05:18:12;87665;Analyst
+8;SECURITY_ALERT;SMS;ADMIN;Open-source compressing;../fake-data/blob/hipster.txt;deposit Incredible;PENDING;2025-09-10T18:32:17;2025-09-10T01:50:26;2025-09-10T12:28:55;70956;Tasty panel Handcrafted
+9;SHIPPING_UPDATE;SMS;ADMIN;Unbranded;../fake-data/blob/hipster.txt;Tennessee Franc;SENT;2025-09-10T00:20:42;2025-09-10T13:40:35;2025-09-10T07:57:22;68190;Specialist
+10;PROMOTIONAL;IN_APP;ADMIN;Account incentivize;../fake-data/blob/hipster.txt;Reactive;READ;2025-09-10T02:19:13;2025-09-10T13:17:29;2025-09-10T13:01:02;18308;Buckinghamshire withdrawal

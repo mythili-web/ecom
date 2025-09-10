@@ -1,0 +1,310 @@
+<div>
+  <h2 id="page-heading" data-cy="OrderHeading">
+    <span sysTranslate="ecomApp.order.home.title">Orders</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.order.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-order"
+        [routerLink]="['/order/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.order.home.createLabel"> Create a new Order </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.order.home.search">Search for Order</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.order.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <sys-filter [filters]="filters"></sys-filter>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="orders?.length === 0">
+    <span sysTranslate="ecomApp.order.home.notFound">No Orders found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="orders && orders.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="orderNumber">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.orderNumber">Order Number</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="orderDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.orderDate">Order Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="status">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.status">Status</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="totalAmount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.totalAmount">Total Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="discountAmount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.discountAmount">Discount Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="taxAmount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.taxAmount">Tax Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="shippingAmount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.shippingAmount">Shipping Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="finalAmount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.finalAmount">Final Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="currency">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.currency">Currency</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="paymentStatus">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.paymentStatus">Payment Status</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="shippingMethod">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.shippingMethod">Shipping Method</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="trackingNumber">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.trackingNumber">Tracking Number</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="estimatedDelivery">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.estimatedDelivery">Estimated Delivery</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="actualDelivery">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.actualDelivery">Actual Delivery</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="notes">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.notes">Notes</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="customerType">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.customerType">Customer Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isGift">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.isGift">Is Gift</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="giftMessage">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.giftMessage">Gift Message</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="couponCode">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.couponCode">Coupon Code</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="source">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.source">Source</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deviceType">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.deviceType">Device Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="ipAddress">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.ipAddress">Ip Address</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="customer.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.order.customer">Customer</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/order', order.id, 'view']">{{ order.id }}</a>
+          </td>
+          <td>{{ order.orderNumber }}</td>
+          <td>{{ order.orderDate | formatMediumDatetime }}</td>
+          <td sysTranslate="{{ 'ecomApp.OrderStatus.' + order.status }}">{{ order.status }}</td>
+          <td>{{ order.totalAmount }}</td>
+          <td>{{ order.discountAmount }}</td>
+          <td>{{ order.taxAmount }}</td>
+          <td>{{ order.shippingAmount }}</td>
+          <td>{{ order.finalAmount }}</td>
+          <td>{{ order.currency }}</td>
+          <td sysTranslate="{{ 'ecomApp.PaymentStatus.' + order.paymentStatus }}">{{ order.paymentStatus }}</td>
+          <td>{{ order.shippingMethod }}</td>
+          <td>{{ order.trackingNumber }}</td>
+          <td>{{ order.estimatedDelivery | formatMediumDate }}</td>
+          <td>{{ order.actualDelivery | formatMediumDate }}</td>
+          <td>{{ order.notes }}</td>
+          <td sysTranslate="{{ 'ecomApp.CustomerType.' + order.customerType }}">{{ order.customerType }}</td>
+          <td>{{ order.isGift }}</td>
+          <td>{{ order.giftMessage }}</td>
+          <td>{{ order.couponCode }}</td>
+          <td sysTranslate="{{ 'ecomApp.OrderSource.' + order.source }}">{{ order.source }}</td>
+          <td sysTranslate="{{ 'ecomApp.DeviceType.' + order.deviceType }}">{{ order.deviceType }}</td>
+          <td>{{ order.ipAddress }}</td>
+          <td>
+            <div *ngIf="order.customer">
+              <a [routerLink]="['/user-profile', order.customer.id, 'view']">{{ order.customer.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/shipment']"
+                [queryParams]="{ 'filter[orderId.in]': order.id }"
+                class="btn btn-info btn-sm"
+                data-cy="filterOtherEntityButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span
+                  class="d-none d-md-inline"
+                  sysTranslate="entity.action.show"
+                  [translateValues]="{ otherEntity: ('ecomApp.order.shipments' | translate) }"
+                  >Show Shipment</span
+                >
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/support-ticket']"
+                [queryParams]="{ 'filter[orderId.in]': order.id }"
+                class="btn btn-info btn-sm"
+                data-cy="filterOtherEntityButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span
+                  class="d-none d-md-inline"
+                  sysTranslate="entity.action.show"
+                  [translateValues]="{ otherEntity: ('ecomApp.order.supportTickets' | translate) }"
+                  >Show Support Ticket</span
+                >
+              </button>
+              <button type="submit" [routerLink]="['/order', order.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button type="submit" [routerLink]="['/order', order.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(order)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="orders && orders.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

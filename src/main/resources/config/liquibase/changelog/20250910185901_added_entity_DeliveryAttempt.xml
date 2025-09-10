@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity DeliveryAttempt.
+    -->
+    <changeSet id="20250910185901-1" author="jhipster">
+        <createTable tableName="delivery_attempt">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="attempt_number" type="integer">
+                <constraints nullable="false" />
+            </column>
+            <column name="attempt_date" type="date">
+                <constraints nullable="false" />
+            </column>
+            <column name="attempt_time" type="varchar(10)">
+                <constraints nullable="true" />
+            </column>
+            <column name="status" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="delivery_agent" type="varchar(200)">
+                <constraints nullable="true" />
+            </column>
+            <column name="agent_phone" type="varchar(20)">
+                <constraints nullable="true" />
+            </column>
+            <column name="vehicle_number" type="varchar(20)">
+                <constraints nullable="true" />
+            </column>
+            <column name="attempt_location" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="gps_coordinates" type="varchar(100)">
+                <constraints nullable="true" />
+            </column>
+            <column name="failure_reason" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="failure_description" type="varchar(1000)">
+                <constraints nullable="true" />
+            </column>
+            <column name="customer_available" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="customer_contact_attempts" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="alternate_person_received" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="alternate_person_name" type="varchar(200)">
+                <constraints nullable="true" />
+            </column>
+            <column name="alternate_person_relation" type="varchar(100)">
+                <constraints nullable="true" />
+            </column>
+            <column name="alternate_person_id" type="varchar(50)">
+                <constraints nullable="true" />
+            </column>
+            <column name="delivery_proof_type" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="signature_image" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="delivery_photo" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="otp_verified" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="id_verification_done" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="verification_details" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_rescheduled" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="next_attempt_date" type="date">
+                <constraints nullable="true" />
+            </column>
+            <column name="next_attempt_time_slot" type="varchar(50)">
+                <constraints nullable="true" />
+            </column>
+            <column name="reschedule_reason" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="customer_requested_reschedule" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="max_attempts_reached" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="address_accessible" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="building_type" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="floor_number" type="varchar(10)">
+                <constraints nullable="true" />
+            </column>
+            <column name="has_elevator" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="security_available" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="access_instructions" type="varchar(1000)">
+                <constraints nullable="true" />
+            </column>
+            <column name="landmark_nearby" type="varchar(200)">
+                <constraints nullable="true" />
+            </column>
+            <column name="customer_notified" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="notification_method" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="customer_response" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="language_used" type="varchar(20)">
+                <constraints nullable="true" />
+            </column>
+            <column name="communication_barrier" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="package_condition" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="package_tampered" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="tampering_details" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="weight_verified" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="actual_weight" type="double">
+                <constraints nullable="true" />
+            </column>
+            <column name="expected_weight" type="double">
+                <constraints nullable="true" />
+            </column>
+            <column name="weather_condition" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="traffic_condition" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="holiday_or_event" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="area_restrictions" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="external_factors" type="varchar(1000)">
+                <constraints nullable="true" />
+            </column>
+            <column name="attempt_duration" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="travel_time_to_location" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="waiting_time" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="return_journey_time" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="fuel_cost" type="decimal(21,2)">
+                <constraints nullable="true" />
+            </column>
+            <column name="attempt_cost" type="decimal(21,2)">
+                <constraints nullable="true" />
+            </column>
+            <column name="supervisor_verified" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="supervisor_comments" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="customer_satisfaction_rating" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="agent_performance_rating" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="quality_score" type="double">
+                <constraints nullable="true" />
+            </column>
+            <column name="follow_up_required" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="follow_up_date" type="date">
+                <constraints nullable="true" />
+            </column>
+            <column name="follow_up_assigned_to" type="varchar(200)">
+                <constraints nullable="true" />
+            </column>
+            <column name="escalation_level" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="manager_notified" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="app_version" type="varchar(50)">
+                <constraints nullable="true" />
+            </column>
+            <column name="device_info" type="varchar(200)">
+                <constraints nullable="true" />
+            </column>
+            <column name="internet_connectivity" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="gps_accuracy" type="double">
+                <constraints nullable="true" />
+            </column>
+            <column name="battery_level" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="data_sync" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="attempt_start_time" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="attempt_end_time" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="created_at" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="updated_at" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="ip_address" type="varchar(45)">
+                <constraints nullable="true" />
+            </column>
+            <column name="location_tracked" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="compliance_checked" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="agent_notes" type="${clobType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="customer_comments" type="${clobType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="internal_notes" type="${clobType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="attachments" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="audio_recording" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="video_recording" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="delivery_agent_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="pincode_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="created_by_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <column name="modified_by_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="order_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="shipment_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="delivery_attempt" columnName="attempt_start_time" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="delivery_attempt" columnName="attempt_end_time" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="delivery_attempt" columnName="created_at" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="delivery_attempt" columnName="updated_at" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20250910185901-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="config/liquibase/fake-data/delivery_attempt.csv"
+                  separator=";"
+                  tableName="delivery_attempt"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="attempt_number" type="numeric"/>
+            <column name="attempt_date" type="date"/>
+            <column name="attempt_time" type="string"/>
+            <column name="status" type="string"/>
+            <column name="delivery_agent" type="string"/>
+            <column name="agent_phone" type="string"/>
+            <column name="vehicle_number" type="string"/>
+            <column name="attempt_location" type="string"/>
+            <column name="gps_coordinates" type="string"/>
+            <column name="failure_reason" type="string"/>
+            <column name="failure_description" type="string"/>
+            <column name="customer_available" type="boolean"/>
+            <column name="customer_contact_attempts" type="numeric"/>
+            <column name="alternate_person_received" type="boolean"/>
+            <column name="alternate_person_name" type="string"/>
+            <column name="alternate_person_relation" type="string"/>
+            <column name="alternate_person_id" type="string"/>
+            <column name="delivery_proof_type" type="string"/>
+            <column name="signature_image" type="string"/>
+            <column name="delivery_photo" type="string"/>
+            <column name="otp_verified" type="boolean"/>
+            <column name="id_verification_done" type="boolean"/>
+            <column name="verification_details" type="string"/>
+            <column name="is_rescheduled" type="boolean"/>
+            <column name="next_attempt_date" type="date"/>
+            <column name="next_attempt_time_slot" type="string"/>
+            <column name="reschedule_reason" type="string"/>
+            <column name="customer_requested_reschedule" type="boolean"/>
+            <column name="max_attempts_reached" type="boolean"/>
+            <column name="address_accessible" type="boolean"/>
+            <column name="building_type" type="string"/>
+            <column name="floor_number" type="string"/>
+            <column name="has_elevator" type="boolean"/>
+            <column name="security_available" type="boolean"/>
+            <column name="access_instructions" type="string"/>
+            <column name="landmark_nearby" type="string"/>
+            <column name="customer_notified" type="boolean"/>
+            <column name="notification_method" type="string"/>
+            <column name="customer_response" type="string"/>
+            <column name="language_used" type="string"/>
+            <column name="communication_barrier" type="boolean"/>
+            <column name="package_condition" type="string"/>
+            <column name="package_tampered" type="boolean"/>
+            <column name="tampering_details" type="string"/>
+            <column name="weight_verified" type="boolean"/>
+            <column name="actual_weight" type="numeric"/>
+            <column name="expected_weight" type="numeric"/>
+            <column name="weather_condition" type="string"/>
+            <column name="traffic_condition" type="string"/>
+            <column name="holiday_or_event" type="boolean"/>
+            <column name="area_restrictions" type="string"/>
+            <column name="external_factors" type="string"/>
+            <column name="attempt_duration" type="numeric"/>
+            <column name="travel_time_to_location" type="numeric"/>
+            <column name="waiting_time" type="numeric"/>
+            <column name="return_journey_time" type="numeric"/>
+            <column name="fuel_cost" type="numeric"/>
+            <column name="attempt_cost" type="numeric"/>
+            <column name="supervisor_verified" type="boolean"/>
+            <column name="supervisor_comments" type="string"/>
+            <column name="customer_satisfaction_rating" type="numeric"/>
+            <column name="agent_performance_rating" type="numeric"/>
+            <column name="quality_score" type="numeric"/>
+            <column name="follow_up_required" type="boolean"/>
+            <column name="follow_up_date" type="date"/>
+            <column name="follow_up_assigned_to" type="string"/>
+            <column name="escalation_level" type="string"/>
+            <column name="manager_notified" type="boolean"/>
+            <column name="app_version" type="string"/>
+            <column name="device_info" type="string"/>
+            <column name="internet_connectivity" type="boolean"/>
+            <column name="gps_accuracy" type="numeric"/>
+            <column name="battery_level" type="numeric"/>
+            <column name="data_sync" type="boolean"/>
+            <column name="attempt_start_time" type="date"/>
+            <column name="attempt_end_time" type="date"/>
+            <column name="created_at" type="date"/>
+            <column name="updated_at" type="date"/>
+            <column name="ip_address" type="string"/>
+            <column name="location_tracked" type="boolean"/>
+            <column name="compliance_checked" type="boolean"/>
+            <column name="agent_notes" type="clob"/>
+            <column name="customer_comments" type="clob"/>
+            <column name="internal_notes" type="clob"/>
+            <column name="attachments" type="string"/>
+            <column name="audio_recording" type="string"/>
+            <column name="video_recording" type="string"/>
+            <column name="created_by_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

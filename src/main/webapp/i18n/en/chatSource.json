@@ -1,0 +1,12 @@
+{
+  "ecomApp": {
+    "ChatSource": {
+      "null": "",
+      "WEBSITE": "WEBSITE",
+      "MOBILE_APP": "MOBILE_APP",
+      "SOCIAL_MEDIA": "SOCIAL_MEDIA",
+      "EMAIL_EMBEDDED": "EMAIL_EMBEDDED",
+      "PROACTIVE_POPUP": "PROACTIVE_POPUP"
+    }
+  }
+}

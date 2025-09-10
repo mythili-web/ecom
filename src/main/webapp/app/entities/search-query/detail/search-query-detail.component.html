@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="searchQuery">
+      <h2 data-cy="searchQueryDetailsHeading"><span sysTranslate="ecomApp.searchQuery.detail.title">Search Query</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ searchQuery.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.searchQuery.query">Query</span></dt>
+        <dd>
+          <span>{{ searchQuery.query }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.searchQuery.results">Results</span></dt>
+        <dd>
+          <span>{{ searchQuery.results }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.searchQuery.clickthrough">Clickthrough</span></dt>
+        <dd>
+          <span>{{ searchQuery.clickthrough }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.searchQuery.searchDate">Search Date</span></dt>
+        <dd>
+          <span>{{ searchQuery.searchDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.searchQuery.sessionId">Session Id</span></dt>
+        <dd>
+          <span>{{ searchQuery.sessionId }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.searchQuery.filters">Filters</span></dt>
+        <dd>
+          <span>{{ searchQuery.filters }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.searchQuery.sortBy">Sort By</span></dt>
+        <dd>
+          <span>{{ searchQuery.sortBy }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.searchQuery.pageNumber">Page Number</span></dt>
+        <dd>
+          <span>{{ searchQuery.pageNumber }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.searchQuery.ipAddress">Ip Address</span></dt>
+        <dd>
+          <span>{{ searchQuery.ipAddress }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.searchQuery.userAgent">User Agent</span></dt>
+        <dd>
+          <span>{{ searchQuery.userAgent }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.searchQuery.user">User</span></dt>
+        <dd>
+          <div *ngIf="searchQuery.user">
+            <a [routerLink]="['/user-profile', searchQuery.user.id, 'view']">{{ searchQuery.user.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/search-query', searchQuery.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

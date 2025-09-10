@@ -1,0 +1,266 @@
+<div>
+  <h2 id="page-heading" data-cy="UserAddressHeading">
+    <span sysTranslate="ecomApp.userAddress.home.title">User Addresses</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.userAddress.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-user-address"
+        [routerLink]="['/user-address/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.userAddress.home.createLabel"> Create a new User Address </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.userAddress.home.search">Search for User Address</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.userAddress.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="userAddresses?.length === 0">
+    <span sysTranslate="ecomApp.userAddress.home.notFound">No User Addresses found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="userAddresses && userAddresses.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="addressType">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.addressType">Address Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="addressLine1">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.addressLine1">Address Line 1</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="addressLine2">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.addressLine2">Address Line 2</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="landmark">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.landmark">Landmark</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="latitude">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.latitude">Latitude</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="longitude">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.longitude">Longitude</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isDefault">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.isDefault">Is Default</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.modifiedDate">Modified Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="city.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.city">City</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="state.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.state">State</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="country.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.country">Country</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="pincode.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.pincode">Pincode</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="user.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userAddress.user">User</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let userAddress of userAddresses; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/user-address', userAddress.id, 'view']">{{ userAddress.id }}</a>
+          </td>
+          <td sysTranslate="{{ 'ecomApp.AddressType.' + userAddress.addressType }}">{{ userAddress.addressType }}</td>
+          <td>{{ userAddress.addressLine1 }}</td>
+          <td>{{ userAddress.addressLine2 }}</td>
+          <td>{{ userAddress.landmark }}</td>
+          <td>{{ userAddress.latitude }}</td>
+          <td>{{ userAddress.longitude }}</td>
+          <td>{{ userAddress.isDefault }}</td>
+          <td>{{ userAddress.isActive }}</td>
+          <td>{{ userAddress.createdDate | formatMediumDatetime }}</td>
+          <td>{{ userAddress.modifiedDate | formatMediumDatetime }}</td>
+          <td>
+            <div *ngIf="userAddress.city">
+              <a [routerLink]="['/city', userAddress.city.id, 'view']">{{ userAddress.city.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="userAddress.state">
+              <a [routerLink]="['/state', userAddress.state.id, 'view']">{{ userAddress.state.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="userAddress.country">
+              <a [routerLink]="['/country', userAddress.country.id, 'view']">{{ userAddress.country.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="userAddress.pincode">
+              <a [routerLink]="['/pincode', userAddress.pincode.id, 'view']">{{ userAddress.pincode.id }}</a>
+            </div>
+          </td>
+          <td>
+            {{ userAddress.createdBy?.id }}
+          </td>
+          <td>
+            {{ userAddress.modifiedBy?.id }}
+          </td>
+          <td>
+            <div *ngIf="userAddress.user">
+              <a [routerLink]="['/user-profile', userAddress.user.id, 'view']">{{ userAddress.user.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/user-address', userAddress.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/user-address', userAddress.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(userAddress)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="userAddresses && userAddresses.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+{
+  "ecomApp": {
+    "productPrice": {
+      "home": {
+        "title": "Product Prices",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Product Price",
+        "createOrEditLabel": "Create or edit a Product Price",
+        "search": "Search for Product Price",
+        "notFound": "No Product Prices found"
+      },
+      "created": "A new Product Price is created with identifier {{ param }}",
+      "updated": "A Product Price is updated with identifier {{ param }}",
+      "deleted": "A Product Price is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Product Price {{ id }}?"
+      },
+      "detail": {
+        "title": "Product Price"
+      },
+      "id": "ID",
+      "basePrice": "Base Price",
+      "salePrice": "Sale Price",
+      "currency": "Currency",
+      "isActive": "Is Active",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "priceType": "Price Type",
+      "minimumQuantity": "Minimum Quantity",
+      "maximumQuantity": "Maximum Quantity",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "variant": "Variant",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "product": "Product",
+      "country": "Country",
+      "state": "State"
+    }
+  }
+}

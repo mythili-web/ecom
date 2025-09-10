@@ -1,0 +1,104 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="coupon">
+      <h2 data-cy="couponDetailsHeading"><span sysTranslate="ecomApp.coupon.detail.title">Coupon</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ coupon.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.code">Code</span></dt>
+        <dd>
+          <span>{{ coupon.code }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.name">Name</span></dt>
+        <dd>
+          <span>{{ coupon.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.description">Description</span></dt>
+        <dd>
+          <span>{{ coupon.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.discountType">Discount Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.DiscountType.' + coupon.discountType }}">{{ coupon.discountType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.discountValue">Discount Value</span></dt>
+        <dd>
+          <span>{{ coupon.discountValue }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.minimumAmount">Minimum Amount</span></dt>
+        <dd>
+          <span>{{ coupon.minimumAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.maximumDiscount">Maximum Discount</span></dt>
+        <dd>
+          <span>{{ coupon.maximumDiscount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.usageLimit">Usage Limit</span></dt>
+        <dd>
+          <span>{{ coupon.usageLimit }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.usageCount">Usage Count</span></dt>
+        <dd>
+          <span>{{ coupon.usageCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.userUsageLimit">User Usage Limit</span></dt>
+        <dd>
+          <span>{{ coupon.userUsageLimit }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.startDate">Start Date</span></dt>
+        <dd>
+          <span>{{ coupon.startDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.endDate">End Date</span></dt>
+        <dd>
+          <span>{{ coupon.endDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ coupon.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.applicableProducts">Applicable Products</span></dt>
+        <dd>
+          <span>{{ coupon.applicableProducts }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.applicableCategories">Applicable Categories</span></dt>
+        <dd>
+          <span>{{ coupon.applicableCategories }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.excludedProducts">Excluded Products</span></dt>
+        <dd>
+          <span>{{ coupon.excludedProducts }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.customerType">Customer Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.CustomerType.' + coupon.customerType }}">{{ coupon.customerType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.firstTimeOnly">First Time Only</span></dt>
+        <dd>
+          <span>{{ coupon.firstTimeOnly }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.coupon.stackable">Stackable</span></dt>
+        <dd>
+          <span>{{ coupon.stackable }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/coupon', coupon.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

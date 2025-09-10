@@ -1,0 +1,96 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="supportTeam">
+      <h2 data-cy="supportTeamDetailsHeading"><span sysTranslate="ecomApp.supportTeam.detail.title">Support Team</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ supportTeam.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.teamName">Team Name</span></dt>
+        <dd>
+          <span>{{ supportTeam.teamName }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.description">Description</span></dt>
+        <dd>
+          <span>{{ supportTeam.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.teamType">Team Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.TeamType.' + supportTeam.teamType }}">{{ supportTeam.teamType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.maxMembers">Max Members</span></dt>
+        <dd>
+          <span>{{ supportTeam.maxMembers }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.currentMemberCount">Current Member Count</span></dt>
+        <dd>
+          <span>{{ supportTeam.currentMemberCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.managerIds">Manager Ids</span></dt>
+        <dd>
+          <span>{{ supportTeam.managerIds }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.skills">Skills</span></dt>
+        <dd>
+          <span>{{ supportTeam.skills }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.categories">Categories</span></dt>
+        <dd>
+          <span>{{ supportTeam.categories }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.operatingHours">Operating Hours</span></dt>
+        <dd>
+          <span>{{ supportTeam.operatingHours }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.averageResolutionTime">Average Resolution Time</span></dt>
+        <dd>
+          <span>{{ supportTeam.averageResolutionTime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.customerSatisfactionRating">Customer Satisfaction Rating</span></dt>
+        <dd>
+          <span>{{ supportTeam.customerSatisfactionRating }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ supportTeam.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ supportTeam.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.updatedDate">Updated Date</span></dt>
+        <dd>
+          <span>{{ supportTeam.updatedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.geoLocationIds">Geo Location Ids</span></dt>
+        <dd>
+          <span>{{ supportTeam.geoLocationIds }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ supportTeam.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTeam.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ supportTeam.modifiedBy?.id }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/support-team', supportTeam.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

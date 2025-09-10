@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the constraints for entity CouponUsage.
+    -->
+    <changeSet id="20250910184501-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="user_id"
+                                 baseTableName="coupon_usage"
+                                 constraintName="fk_coupon_usage__user_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="user_profile"/>
+
+        <addForeignKeyConstraint baseColumnNames="order_id"
+                                 baseTableName="coupon_usage"
+                                 constraintName="fk_coupon_usage__order_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_order"/>
+
+        <addForeignKeyConstraint baseColumnNames="coupon_id"
+                                 baseTableName="coupon_usage"
+                                 constraintName="fk_coupon_usage__coupon_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="coupon"/>
+    </changeSet>
+</databaseChangeLog>

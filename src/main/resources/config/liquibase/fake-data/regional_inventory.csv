@@ -1,0 +1,11 @@
+id;sku;quantity;reserved_quantity;available_quantity;in_transit_quantity;reorder_level;max_stock_level;safety_stock;lead_time;last_restocked_at;last_sold_at;warehouse_code;bin_location;batch_number;expiry_date;cost_price;supplier_lead_time;is_active
+1;bandwidth Dynamic;85108;86675;50176;54146;14639;98282;49266;3279;2025-09-10T17:54:33;2025-09-09T23:53:13;bi-directional;EXE vertical Chicken;Drive;2025-09-09;93817;41398;false
+2;withdrawal;34955;28770;71309;52832;63180;47885;43352;30617;2025-09-10T04:41:29;2025-09-10T04:50:33;JSON;Product Checking Taiwan;New indexing intuitive;2025-09-10;32745;15413;true
+3;Riyal Bike deposit;96716;68527;47027;15931;49066;24399;47213;11642;2025-09-10T18:02:28;2025-09-10T09:19:31;Intelligent Canadian;Designer Ergonomic;niches;2025-09-10;68272;97784;true
+4;up;53567;26013;10611;55550;91088;87419;25924;86945;2025-09-10T13:35:46;2025-09-09T23:38:15;infrastructure aggre;Sausages;invoice firewall;2025-09-10;64162;18733;true
+5;RSS non-volatile open-source;58887;26210;63773;79407;54875;52339;19898;39069;2025-09-10T13:35:00;2025-09-10T02:54:17;Paradigm Forge bench;Plastic;Ball payment 1080p;2025-09-10;82847;60557;false
+6;Berkshire SQL;37969;94296;37533;89747;23829;57106;87115;8740;2025-09-10T12:30:07;2025-09-10T15:17:47;Oro;Music Ergonomic orchestrate;to;2025-09-09;5699;22810;false
+7;feed;95751;42982;69304;91378;47077;67826;76344;23848;2025-09-09T20:14:26;2025-09-10T13:07:27;Tala deliverables;Up-sized;Lilangeni;2025-09-10;9237;73239;true
+8;navigate SMS Colorado;85200;27732;78119;6308;90189;96565;41039;30055;2025-09-10T13:53:32;2025-09-10T07:35:42;connecting Corporate;functionalities Ergonomic white;drive PCI;2025-09-09;29880;381;true
+9;navigating;82614;43147;7078;58809;80575;74696;40623;96485;2025-09-10T14:51:31;2025-09-09T20:13:04;synergies Gorgeous;platforms black Kansas;SMTP indexing protocol;2025-09-10;60336;14320;true
+10;Account Refined Streamlined;29413;74481;13823;63813;67334;64165;94757;56249;2025-09-10T09:25:04;2025-09-09T20:06:37;bypass Zloty;generate Australia;Chips enable;2025-09-10;88781;35841;true

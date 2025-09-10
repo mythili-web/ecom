@@ -1,0 +1,94 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="paymentCategory">
+      <h2 data-cy="paymentCategoryDetailsHeading"><span sysTranslate="ecomApp.paymentCategory.detail.title">Payment Category</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ paymentCategory.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentCategory.code">Code</span></dt>
+        <dd>
+          <span>{{ paymentCategory.code }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentCategory.name">Name</span></dt>
+        <dd>
+          <span>{{ paymentCategory.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentCategory.displayName">Display Name</span></dt>
+        <dd>
+          <span>{{ paymentCategory.displayName }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentCategory.description">Description</span></dt>
+        <dd>
+          <span>{{ paymentCategory.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentCategory.icon">Icon</span></dt>
+        <dd>
+          <span>{{ paymentCategory.icon }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentCategory.color">Color</span></dt>
+        <dd>
+          <span>{{ paymentCategory.color }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentCategory.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ paymentCategory.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentCategory.sortOrder">Sort Order</span></dt>
+        <dd>
+          <span>{{ paymentCategory.sortOrder }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentCategory.isPopular">Is Popular</span></dt>
+        <dd>
+          <span>{{ paymentCategory.isPopular }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentCategory.regionSpecific">Region Specific</span></dt>
+        <dd>
+          <span>{{ paymentCategory.regionSpecific }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentCategory.supportedRegions">Supported Regions</span></dt>
+        <dd>
+          <span>{{ paymentCategory.supportedRegions }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentCategory.createdAt">Created At</span></dt>
+        <dd>
+          <span>{{ paymentCategory.createdAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentCategory.updatedAt">Updated At</span></dt>
+        <dd>
+          <span>{{ paymentCategory.updatedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentCategory.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ paymentCategory.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentCategory.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ paymentCategory.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentCategory.parent">Parent</span></dt>
+        <dd>
+          <div *ngIf="paymentCategory.parent">
+            <a [routerLink]="['/payment-category', paymentCategory.parent.id, 'view']">{{ paymentCategory.parent.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/payment-category', paymentCategory.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

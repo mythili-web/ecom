@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="wishlist">
+      <h2 data-cy="wishlistDetailsHeading"><span sysTranslate="ecomApp.wishlist.detail.title">Wishlist</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ wishlist.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.wishlist.name">Name</span></dt>
+        <dd>
+          <span>{{ wishlist.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.wishlist.isDefault">Is Default</span></dt>
+        <dd>
+          <span>{{ wishlist.isDefault }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.wishlist.isPublic">Is Public</span></dt>
+        <dd>
+          <span>{{ wishlist.isPublic }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.wishlist.createdAt">Created At</span></dt>
+        <dd>
+          <span>{{ wishlist.createdAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.wishlist.updatedAt">Updated At</span></dt>
+        <dd>
+          <span>{{ wishlist.updatedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.wishlist.user">User</span></dt>
+        <dd>
+          <div *ngIf="wishlist.user">
+            <a [routerLink]="['/user-profile', wishlist.user.id, 'view']">{{ wishlist.user.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/wishlist', wishlist.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

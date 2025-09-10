@@ -1,0 +1,11 @@
+id;status;location;timestamp;description;is_public;carrier_code;facility_name;next_expected_update;delivery_exception;exception_reason
+1;FAILED_DELIVERY;Directives driver Customer;2025-09-10T06:03:55;Congolese Investor;true;Awesome Germany payment;e-markets up Metal;2025-09-10T00:31:21;true;Supervisor
+2;DELIVERED;bifurcated Kids;2025-09-10T12:44:50;Self-enabling;false;fresh-thinking payment;Account collaborative Handcrafted;2025-09-09T22:29:22;true;Nigeria Coves client-driven
+3;DAMAGED;PCI quantifying;2025-09-10T02:24:14;engage Loan;true;CSS silver;Plastic Identity;2025-09-10T09:08:32;true;Licensed Account alarm
+4;DAMAGED;Automotive wireless Soap;2025-09-10T15:30:13;extend Ergonomic;false;USB;index;2025-09-10T16:44:34;false;Factors
+5;CANCELLED;back-end sensor;2025-09-09T23:01:22;deposit well-modulated Developer;false;B2C Handcrafted 17(E.U.A.-17);withdrawal withdrawal;2025-09-10T01:57:35;true;turn-key
+6;IN_TRANSIT;AI Handmade;2025-09-09T19:01:07;Executive Shoes;false;Venezuela;Computer Rubber hardware;2025-09-09T20:38:28;true;invoice services ivory
+7;DELIVERY_ATTEMPTED;plum Cotton;2025-09-10T03:50:50;capability Berkshire Loan;true;bypassing THX;Generic;2025-09-10T08:34:50;true;Operations definition
+8;CANCELLED;Isle;2025-09-10T01:02:39;synthesizing Internal;false;synthesizing;Personal;2025-09-10T02:36:32;true;sky
+9;DELIVERY_ATTEMPTED;customized Games;2025-09-10T04:42:10;Associate systems mindshare;false;payment;Metal ivory AI;2025-09-10T11:59:13;false;overriding
+10;DELIVERED;digital synthesize portals;2025-09-10T16:17:40;Crossroad Small Wooden;false;overriding;withdrawal Savings Borders;2025-09-09T22:47:15;true;Prairie Towels

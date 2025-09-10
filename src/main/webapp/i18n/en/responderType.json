@@ -1,0 +1,10 @@
+{
+  "ecomApp": {
+    "ResponderType": {
+      "null": "",
+      "VENDOR": "VENDOR",
+      "ADMIN": "ADMIN",
+      "CUSTOMER_SERVICE": "CUSTOMER_SERVICE"
+    }
+  }
+}

@@ -1,0 +1,294 @@
+<div>
+  <h2 id="page-heading" data-cy="PaymentGatewayHeading">
+    <span sysTranslate="ecomApp.paymentGateway.home.title">Payment Gateways</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.paymentGateway.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-payment-gateway"
+        [routerLink]="['/payment-gateway/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.paymentGateway.home.createLabel"> Create a new Payment Gateway </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.paymentGateway.home.search"
+          >Search for Payment Gateway</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.paymentGateway.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="paymentGateways?.length === 0">
+    <span sysTranslate="ecomApp.paymentGateway.home.notFound">No Payment Gateways found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="paymentGateways && paymentGateways.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="name">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.name">Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="code">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.code">Code</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="description">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.description">Description</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="supportedCurrencies">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.supportedCurrencies">Supported Currencies</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="supportedCountries">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.supportedCountries">Supported Countries</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="logoUrl">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.logoUrl">Logo Url</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="websiteUrl">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.websiteUrl">Website Url</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="apiVersion">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.apiVersion">Api Version</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="testMode">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.testMode">Test Mode</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="configuration">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.configuration">Configuration</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="processingTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.processingTime">Processing Time</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="sortOrder">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.sortOrder">Sort Order</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="globalFees">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.globalFees">Global Fees</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="requiresSsl">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.requiresSsl">Requires Ssl</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="webhookUrl">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.webhookUrl">Webhook Url</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="supportEmail">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.supportEmail">Support Email</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="supportPhone">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.supportPhone">Support Phone</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.modifiedDate">Modified Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="country.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentGateway.country">Country</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let paymentGateway of paymentGateways; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/payment-gateway', paymentGateway.id, 'view']">{{ paymentGateway.id }}</a>
+          </td>
+          <td>{{ paymentGateway.name }}</td>
+          <td>{{ paymentGateway.code }}</td>
+          <td>{{ paymentGateway.description }}</td>
+          <td>{{ paymentGateway.isActive }}</td>
+          <td>{{ paymentGateway.supportedCurrencies }}</td>
+          <td>{{ paymentGateway.supportedCountries }}</td>
+          <td>{{ paymentGateway.logoUrl }}</td>
+          <td>{{ paymentGateway.websiteUrl }}</td>
+          <td>{{ paymentGateway.apiVersion }}</td>
+          <td>{{ paymentGateway.testMode }}</td>
+          <td>{{ paymentGateway.configuration }}</td>
+          <td>{{ paymentGateway.processingTime }}</td>
+          <td>{{ paymentGateway.sortOrder }}</td>
+          <td>{{ paymentGateway.globalFees }}</td>
+          <td>{{ paymentGateway.requiresSsl }}</td>
+          <td>{{ paymentGateway.webhookUrl }}</td>
+          <td>{{ paymentGateway.supportEmail }}</td>
+          <td>{{ paymentGateway.supportPhone }}</td>
+          <td>{{ paymentGateway.createdDate | formatMediumDatetime }}</td>
+          <td>{{ paymentGateway.modifiedDate | formatMediumDatetime }}</td>
+          <td>
+            {{ paymentGateway.createdBy?.id }}
+          </td>
+          <td>
+            {{ paymentGateway.modifiedBy?.id }}
+          </td>
+          <td>
+            <div *ngIf="paymentGateway.country">
+              <a [routerLink]="['/country', paymentGateway.country.id, 'view']">{{ paymentGateway.country.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/payment-gateway', paymentGateway.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/payment-gateway', paymentGateway.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(paymentGateway)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="paymentGateways && paymentGateways.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

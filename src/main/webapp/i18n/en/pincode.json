@@ -1,0 +1,65 @@
+{
+  "ecomApp": {
+    "pincode": {
+      "home": {
+        "title": "Pincodes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Pincode",
+        "createOrEditLabel": "Create or edit a Pincode",
+        "search": "Search for Pincode",
+        "notFound": "No Pincodes found"
+      },
+      "created": "A new Pincode is created with identifier {{ param }}",
+      "updated": "A Pincode is updated with identifier {{ param }}",
+      "deleted": "A Pincode is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Pincode {{ id }}?"
+      },
+      "detail": {
+        "title": "Pincode"
+      },
+      "id": "ID",
+      "code": "Code",
+      "area": "Area",
+      "district": "District",
+      "isActive": "Is Active",
+      "deliveryAvailable": "Delivery Available",
+      "expressDeliveryAvailable": "Express Delivery Available",
+      "sameDayDeliveryAvailable": "Same Day Delivery Available",
+      "codAvailable": "Cod Available",
+      "standardDeliveryDays": "Standard Delivery Days",
+      "expressDeliveryDays": "Express Delivery Days",
+      "sameDayDeliveryCutoff": "Same Day Delivery Cutoff",
+      "isUrban": "Is Urban",
+      "serviceLevel": "Service Level",
+      "lastMilePartner": "Last Mile Partner",
+      "hubDistance": "Hub Distance",
+      "standardDeliveryCharge": "Standard Delivery Charge",
+      "expressDeliveryCharge": "Express Delivery Charge",
+      "sameDayDeliveryCharge": "Same Day Delivery Charge",
+      "freeDeliveryThreshold": "Free Delivery Threshold",
+      "codCharge": "Cod Charge",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "deliveryRestrictions": "Delivery Restrictions",
+      "specialInstructions": "Special Instructions",
+      "blacklistedCategories": "Blacklisted Categories",
+      "holidayDelivery": "Holiday Delivery",
+      "weekendDelivery": "Weekend Delivery",
+      "deliveryTimeSlots": "Delivery Time Slots",
+      "highRiskArea": "High Risk Area",
+      "securityDeposit": "Security Deposit",
+      "verificationRequired": "Verification Required",
+      "averageDeliveryRating": "Average Delivery Rating",
+      "deliveryAttempts": "Delivery Attempts",
+      "successfulDeliveries": "Successful Deliveries",
+      "rtoRate": "Rto Rate",
+      "customerComplaintRate": "Customer Complaint Rate",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "city": "City"
+    }
+  }
+}

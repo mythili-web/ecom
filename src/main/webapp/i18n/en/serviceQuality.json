@@ -1,0 +1,11 @@
+{
+  "ecomApp": {
+    "ServiceQuality": {
+      "null": "",
+      "PREMIUM": "PREMIUM",
+      "STANDARD": "STANDARD",
+      "BASIC": "BASIC",
+      "LIMITED": "LIMITED"
+    }
+  }
+}

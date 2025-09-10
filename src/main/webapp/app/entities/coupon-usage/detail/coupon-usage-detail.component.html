@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="couponUsage">
+      <h2 data-cy="couponUsageDetailsHeading"><span sysTranslate="ecomApp.couponUsage.detail.title">Coupon Usage</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ couponUsage.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.couponUsage.usageDate">Usage Date</span></dt>
+        <dd>
+          <span>{{ couponUsage.usageDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.couponUsage.discountAmount">Discount Amount</span></dt>
+        <dd>
+          <span>{{ couponUsage.discountAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.couponUsage.orderAmount">Order Amount</span></dt>
+        <dd>
+          <span>{{ couponUsage.orderAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.couponUsage.user">User</span></dt>
+        <dd>
+          <div *ngIf="couponUsage.user">
+            <a [routerLink]="['/user-profile', couponUsage.user.id, 'view']">{{ couponUsage.user.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.couponUsage.order">Order</span></dt>
+        <dd>
+          <div *ngIf="couponUsage.order">
+            <a [routerLink]="['/order', couponUsage.order.id, 'view']">{{ couponUsage.order.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.couponUsage.coupon">Coupon</span></dt>
+        <dd>
+          <div *ngIf="couponUsage.coupon">
+            <a [routerLink]="['/coupon', couponUsage.coupon.id, 'view']">{{ couponUsage.coupon.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/coupon-usage', couponUsage.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

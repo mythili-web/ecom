@@ -1,0 +1,11 @@
+id;message_text;message_type;sender_type;sender_name;is_internal;attachments;read_by_customer;read_by_agent;read_date;is_edited;edited_date;created_date;is_active;created_by_id
+1;Outdoors;ESCALATION_NOTE;CUSTOMER;Division;true;Minnesota Bulgarian next-generation;true;true;2025-09-09T19:33:49;true;2025-09-09T19:50:08;2025-09-09T21:11:30;false;1
+2;Checking Soft;ATTACHMENT;AGENT;innovate;false;Divide Facilitator;false;true;2025-09-10T18:52:47;true;2025-09-09T23:59:06;2025-09-10T11:19:47;false;2
+3;project Stravenue Customizable;TEXT;SYSTEM;orchid Somalia Checking;false;back Home;false;true;2025-09-10T17:05:50;false;2025-09-10T11:53:32;2025-09-09T22:19:33;false;1
+4;Regional bluetooth orange;AUTO_RESPONSE;CUSTOMER;FTP;true;Mountain Cambridgeshire;true;true;2025-09-09T23:11:37;false;2025-09-10T13:25:25;2025-09-10T04:20:35;true;1
+5;grey;ESCALATION_NOTE;SYSTEM;Rubber Metrics olive;false;Handcrafted transmitting;true;true;2025-09-10T11:25:09;true;2025-09-10T01:59:23;2025-09-10T14:46:33;true;2
+6;input;ATTACHMENT;CUSTOMER;intermediate;false;multi-state JSON deposit;false;true;2025-09-10T10:58:26;false;2025-09-10T13:44:17;2025-09-10T16:14:05;false;1
+7;AGP bypassing;ESCALATION_NOTE;SYSTEM;Ergonomic;false;New;true;true;2025-09-10T13:52:54;true;2025-09-09T20:45:54;2025-09-09T21:06:31;false;2
+8;Central olive;RESOLUTION_NOTE;SYSTEM;digital North;true;Producer navigating clicks-and-mortar;false;true;2025-09-10T15:21:00;true;2025-09-09T19:29:19;2025-09-10T06:15:05;true;1
+9;Savings Pre-emptive Senior;ESCALATION_NOTE;ESCALATION_TEAM;solid;false;optimal;false;false;2025-09-10T05:12:21;false;2025-09-10T06:14:08;2025-09-10T13:19:21;true;1
+10;engage systems;TEXT;ESCALATION_TEAM;Grocery Representative;true;local;true;false;2025-09-09T20:19:51;true;2025-09-09T20:21:29;2025-09-10T02:10:29;true;2

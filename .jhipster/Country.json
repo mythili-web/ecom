@@ -1,0 +1,174 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910180901",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "country",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "code",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "3"
+    },
+    {
+      "fieldName": "phoneCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "5"
+    },
+    {
+      "fieldName": "currency",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "3"
+    },
+    {
+      "fieldName": "timezone",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "dateFormat",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "isActive",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "supportedPaymentGateways",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "supportedLanguages",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "taxRate",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "primaryAuthMethod",
+      "fieldType": "AuthMethod",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "EMAIL,PHONE,SOCIAL_GOOGLE,SOCIAL_FACEBOOK,SOCIAL_APPLE,USERNAME,TWO_FACTOR"
+    },
+    {
+      "fieldName": "secondaryAuthMethod",
+      "fieldType": "AuthMethod",
+      "fieldValues": "EMAIL,PHONE,SOCIAL_GOOGLE,SOCIAL_FACEBOOK,SOCIAL_APPLE,USERNAME,TWO_FACTOR"
+    },
+    {
+      "fieldName": "phoneNumberFormat",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "requirePhoneVerification",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "requireEmailVerification",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "allowSocialLogin",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "supportedSocialProviders",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "otpLength",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "8",
+      "fieldValidateRulesMin": "4"
+    },
+    {
+      "fieldName": "otpExpiryMinutes",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "30",
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "modifiedDate",
+      "fieldType": "Instant"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "Country",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "state",
+      "otherEntityRelationshipName": "country",
+      "relationshipName": "states",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "paymentGateway",
+      "otherEntityRelationshipName": "country",
+      "relationshipName": "paymentGateways",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "regionalPaymentMethod",
+      "otherEntityRelationshipName": "country",
+      "relationshipName": "regionalPaymentMethods",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "productPrice",
+      "otherEntityRelationshipName": "country",
+      "relationshipName": "productPrices",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "productAvailability",
+      "otherEntityRelationshipName": "country",
+      "relationshipName": "productAvailabilities",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "shippingMethod",
+      "otherEntityRelationshipName": "country",
+      "relationshipName": "shippingMethods",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "createdBy",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "modifiedBy",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

@@ -1,0 +1,422 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="deliveryAttempt">
+      <h2 data-cy="deliveryAttemptDetailsHeading"><span sysTranslate="ecomApp.deliveryAttempt.detail.title">Delivery Attempt</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.attemptNumber">Attempt Number</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.attemptNumber }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.attemptDate">Attempt Date</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.attemptDate | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.attemptTime">Attempt Time</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.attemptTime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.status">Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.DeliveryAttemptStatus.' + deliveryAttempt.status }}">{{ deliveryAttempt.status }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.deliveryAgent">Delivery Agent</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.deliveryAgent }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.agentPhone">Agent Phone</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.agentPhone }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.vehicleNumber">Vehicle Number</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.vehicleNumber }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.attemptLocation">Attempt Location</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.attemptLocation }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.gpsCoordinates">Gps Coordinates</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.gpsCoordinates }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.failureReason">Failure Reason</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.DeliveryFailureReason.' + deliveryAttempt.failureReason }}">{{
+            deliveryAttempt.failureReason
+          }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.failureDescription">Failure Description</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.failureDescription }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.customerAvailable">Customer Available</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.customerAvailable }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.customerContactAttempts">Customer Contact Attempts</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.customerContactAttempts }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.alternatePersonReceived">Alternate Person Received</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.alternatePersonReceived }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.alternatePersonName">Alternate Person Name</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.alternatePersonName }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.alternatePersonRelation">Alternate Person Relation</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.alternatePersonRelation }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.alternatePersonId">Alternate Person Id</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.alternatePersonId }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.deliveryProofType">Delivery Proof Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.DeliveryProofType.' + deliveryAttempt.deliveryProofType }}">{{
+            deliveryAttempt.deliveryProofType
+          }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.signatureImage">Signature Image</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.signatureImage }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.deliveryPhoto">Delivery Photo</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.deliveryPhoto }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.otpVerified">Otp Verified</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.otpVerified }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.idVerificationDone">Id Verification Done</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.idVerificationDone }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.verificationDetails">Verification Details</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.verificationDetails }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.isRescheduled">Is Rescheduled</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.isRescheduled }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.nextAttemptDate">Next Attempt Date</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.nextAttemptDate | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.nextAttemptTimeSlot">Next Attempt Time Slot</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.nextAttemptTimeSlot }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.rescheduleReason">Reschedule Reason</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.rescheduleReason }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.customerRequestedReschedule">Customer Requested Reschedule</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.customerRequestedReschedule }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.maxAttemptsReached">Max Attempts Reached</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.maxAttemptsReached }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.addressAccessible">Address Accessible</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.addressAccessible }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.buildingType">Building Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.BuildingType.' + deliveryAttempt.buildingType }}">{{ deliveryAttempt.buildingType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.floorNumber">Floor Number</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.floorNumber }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.hasElevator">Has Elevator</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.hasElevator }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.securityAvailable">Security Available</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.securityAvailable }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.accessInstructions">Access Instructions</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.accessInstructions }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.landmarkNearby">Landmark Nearby</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.landmarkNearby }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.customerNotified">Customer Notified</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.customerNotified }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.notificationMethod">Notification Method</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.NotificationChannel.' + deliveryAttempt.notificationMethod }}">{{
+            deliveryAttempt.notificationMethod
+          }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.customerResponse">Customer Response</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.customerResponse }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.languageUsed">Language Used</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.languageUsed }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.communicationBarrier">Communication Barrier</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.communicationBarrier }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.packageCondition">Package Condition</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.PackageCondition.' + deliveryAttempt.packageCondition }}">{{
+            deliveryAttempt.packageCondition
+          }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.packageTampered">Package Tampered</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.packageTampered }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.tamperingDetails">Tampering Details</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.tamperingDetails }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.weightVerified">Weight Verified</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.weightVerified }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.actualWeight">Actual Weight</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.actualWeight }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.expectedWeight">Expected Weight</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.expectedWeight }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.weatherCondition">Weather Condition</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.WeatherCondition.' + deliveryAttempt.weatherCondition }}">{{
+            deliveryAttempt.weatherCondition
+          }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.trafficCondition">Traffic Condition</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.TrafficCondition.' + deliveryAttempt.trafficCondition }}">{{
+            deliveryAttempt.trafficCondition
+          }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.holidayOrEvent">Holiday Or Event</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.holidayOrEvent }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.areaRestrictions">Area Restrictions</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.areaRestrictions }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.externalFactors">External Factors</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.externalFactors }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.attemptDuration">Attempt Duration</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.attemptDuration }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.travelTimeToLocation">Travel Time To Location</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.travelTimeToLocation }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.waitingTime">Waiting Time</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.waitingTime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.returnJourneyTime">Return Journey Time</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.returnJourneyTime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.fuelCost">Fuel Cost</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.fuelCost }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.attemptCost">Attempt Cost</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.attemptCost }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.supervisorVerified">Supervisor Verified</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.supervisorVerified }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.supervisorComments">Supervisor Comments</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.supervisorComments }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.customerSatisfactionRating">Customer Satisfaction Rating</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.customerSatisfactionRating }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.agentPerformanceRating">Agent Performance Rating</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.agentPerformanceRating }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.qualityScore">Quality Score</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.qualityScore }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.followUpRequired">Follow Up Required</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.followUpRequired }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.followUpDate">Follow Up Date</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.followUpDate | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.followUpAssignedTo">Follow Up Assigned To</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.followUpAssignedTo }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.escalationLevel">Escalation Level</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.EscalationLevel.' + deliveryAttempt.escalationLevel }}">{{
+            deliveryAttempt.escalationLevel
+          }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.managerNotified">Manager Notified</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.managerNotified }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.appVersion">App Version</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.appVersion }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.deviceInfo">Device Info</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.deviceInfo }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.internetConnectivity">Internet Connectivity</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.internetConnectivity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.gpsAccuracy">Gps Accuracy</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.gpsAccuracy }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.batteryLevel">Battery Level</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.batteryLevel }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.dataSync">Data Sync</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.dataSync }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.attemptStartTime">Attempt Start Time</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.attemptStartTime | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.attemptEndTime">Attempt End Time</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.attemptEndTime | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.createdAt">Created At</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.createdAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.updatedAt">Updated At</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.updatedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.ipAddress">Ip Address</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.ipAddress }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.locationTracked">Location Tracked</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.locationTracked }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.complianceChecked">Compliance Checked</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.complianceChecked }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.agentNotes">Agent Notes</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.agentNotes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.customerComments">Customer Comments</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.customerComments }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.internalNotes">Internal Notes</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.internalNotes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.attachments">Attachments</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.attachments }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.audioRecording">Audio Recording</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.audioRecording }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.videoRecording">Video Recording</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.videoRecording }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.deliveryAgent">Delivery Agent</span></dt>
+        <dd>
+          <div *ngIf="deliveryAttempt.deliveryAgent">
+            <a [routerLink]="['/user-profile', deliveryAttempt.deliveryAgent.id, 'view']">{{ deliveryAttempt.deliveryAgent.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.pincode">Pincode</span></dt>
+        <dd>
+          <div *ngIf="deliveryAttempt.pincode">
+            <a [routerLink]="['/pincode', deliveryAttempt.pincode.id, 'view']">{{ deliveryAttempt.pincode.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ deliveryAttempt.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.order">Order</span></dt>
+        <dd>
+          <div *ngIf="deliveryAttempt.order">
+            <a [routerLink]="['/order', deliveryAttempt.order.id, 'view']">{{ deliveryAttempt.order.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.deliveryAttempt.shipment">Shipment</span></dt>
+        <dd>
+          <div *ngIf="deliveryAttempt.shipment">
+            <a [routerLink]="['/shipment', deliveryAttempt.shipment.id, 'view']">{{ deliveryAttempt.shipment.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/delivery-attempt', deliveryAttempt.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

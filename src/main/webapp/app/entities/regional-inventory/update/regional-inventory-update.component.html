@@ -1,0 +1,487 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="sys-regional-inventory-heading"
+        data-cy="RegionalInventoryCreateUpdateHeading"
+        sysTranslate="ecomApp.regionalInventory.home.createOrEditLabel"
+      >
+        Create or edit a Regional Inventory
+      </h2>
+
+      <div>
+        <sys-alert-error></sys-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" sysTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.sku" for="field_sku">Sku</label>
+          <input type="text" class="form-control" name="sku" id="field_sku" data-cy="sku" formControlName="sku" />
+          <div *ngIf="editForm.get('sku')!.invalid && (editForm.get('sku')!.dirty || editForm.get('sku')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('sku')?.errors?.required" sysTranslate="entity.validation.required">
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('sku')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 50 }"
+            >
+              This field cannot be longer than 50 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.quantity" for="field_quantity">Quantity</label>
+          <input type="number" class="form-control" name="quantity" id="field_quantity" data-cy="quantity" formControlName="quantity" />
+          <div *ngIf="editForm.get('quantity')!.invalid && (editForm.get('quantity')!.dirty || editForm.get('quantity')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('quantity')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('quantity')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('quantity')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.reservedQuantity" for="field_reservedQuantity"
+            >Reserved Quantity</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="reservedQuantity"
+            id="field_reservedQuantity"
+            data-cy="reservedQuantity"
+            formControlName="reservedQuantity"
+          />
+          <div
+            *ngIf="
+              editForm.get('reservedQuantity')!.invalid &&
+              (editForm.get('reservedQuantity')!.dirty || editForm.get('reservedQuantity')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('reservedQuantity')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('reservedQuantity')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.availableQuantity" for="field_availableQuantity"
+            >Available Quantity</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="availableQuantity"
+            id="field_availableQuantity"
+            data-cy="availableQuantity"
+            formControlName="availableQuantity"
+          />
+          <div
+            *ngIf="
+              editForm.get('availableQuantity')!.invalid &&
+              (editForm.get('availableQuantity')!.dirty || editForm.get('availableQuantity')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('availableQuantity')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('availableQuantity')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.inTransitQuantity" for="field_inTransitQuantity"
+            >In Transit Quantity</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="inTransitQuantity"
+            id="field_inTransitQuantity"
+            data-cy="inTransitQuantity"
+            formControlName="inTransitQuantity"
+          />
+          <div
+            *ngIf="
+              editForm.get('inTransitQuantity')!.invalid &&
+              (editForm.get('inTransitQuantity')!.dirty || editForm.get('inTransitQuantity')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('inTransitQuantity')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('inTransitQuantity')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.reorderLevel" for="field_reorderLevel">Reorder Level</label>
+          <input
+            type="number"
+            class="form-control"
+            name="reorderLevel"
+            id="field_reorderLevel"
+            data-cy="reorderLevel"
+            formControlName="reorderLevel"
+          />
+          <div
+            *ngIf="editForm.get('reorderLevel')!.invalid && (editForm.get('reorderLevel')!.dirty || editForm.get('reorderLevel')!.touched)"
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('reorderLevel')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('reorderLevel')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.maxStockLevel" for="field_maxStockLevel">Max Stock Level</label>
+          <input
+            type="number"
+            class="form-control"
+            name="maxStockLevel"
+            id="field_maxStockLevel"
+            data-cy="maxStockLevel"
+            formControlName="maxStockLevel"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.safetyStock" for="field_safetyStock">Safety Stock</label>
+          <input
+            type="number"
+            class="form-control"
+            name="safetyStock"
+            id="field_safetyStock"
+            data-cy="safetyStock"
+            formControlName="safetyStock"
+          />
+          <div *ngIf="editForm.get('safetyStock')!.invalid && (editForm.get('safetyStock')!.dirty || editForm.get('safetyStock')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('safetyStock')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('safetyStock')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.leadTime" for="field_leadTime">Lead Time</label>
+          <input type="number" class="form-control" name="leadTime" id="field_leadTime" data-cy="leadTime" formControlName="leadTime" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.lastRestockedAt" for="field_lastRestockedAt"
+            >Last Restocked At</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_lastRestockedAt"
+              data-cy="lastRestockedAt"
+              type="datetime-local"
+              class="form-control"
+              name="lastRestockedAt"
+              formControlName="lastRestockedAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.lastSoldAt" for="field_lastSoldAt">Last Sold At</label>
+          <div class="d-flex">
+            <input
+              id="field_lastSoldAt"
+              data-cy="lastSoldAt"
+              type="datetime-local"
+              class="form-control"
+              name="lastSoldAt"
+              formControlName="lastSoldAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.warehouseCode" for="field_warehouseCode">Warehouse Code</label>
+          <input
+            type="text"
+            class="form-control"
+            name="warehouseCode"
+            id="field_warehouseCode"
+            data-cy="warehouseCode"
+            formControlName="warehouseCode"
+          />
+          <div
+            *ngIf="
+              editForm.get('warehouseCode')!.invalid && (editForm.get('warehouseCode')!.dirty || editForm.get('warehouseCode')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('warehouseCode')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 20 }"
+            >
+              This field cannot be longer than 20 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.binLocation" for="field_binLocation">Bin Location</label>
+          <input
+            type="text"
+            class="form-control"
+            name="binLocation"
+            id="field_binLocation"
+            data-cy="binLocation"
+            formControlName="binLocation"
+          />
+          <div *ngIf="editForm.get('binLocation')!.invalid && (editForm.get('binLocation')!.dirty || editForm.get('binLocation')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('binLocation')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 50 }"
+            >
+              This field cannot be longer than 50 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.batchNumber" for="field_batchNumber">Batch Number</label>
+          <input
+            type="text"
+            class="form-control"
+            name="batchNumber"
+            id="field_batchNumber"
+            data-cy="batchNumber"
+            formControlName="batchNumber"
+          />
+          <div *ngIf="editForm.get('batchNumber')!.invalid && (editForm.get('batchNumber')!.dirty || editForm.get('batchNumber')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('batchNumber')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 50 }"
+            >
+              This field cannot be longer than 50 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.expiryDate" for="field_expiryDate">Expiry Date</label>
+          <div class="input-group">
+            <input
+              id="field_expiryDate"
+              data-cy="expiryDate"
+              type="text"
+              class="form-control"
+              name="expiryDate"
+              ngbDatepicker
+              #expiryDateDp="ngbDatepicker"
+              formControlName="expiryDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="expiryDateDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.costPrice" for="field_costPrice">Cost Price</label>
+          <input type="number" class="form-control" name="costPrice" id="field_costPrice" data-cy="costPrice" formControlName="costPrice" />
+          <div *ngIf="editForm.get('costPrice')!.invalid && (editForm.get('costPrice')!.dirty || editForm.get('costPrice')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('costPrice')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('costPrice')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.supplierLeadTime" for="field_supplierLeadTime"
+            >Supplier Lead Time</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="supplierLeadTime"
+            id="field_supplierLeadTime"
+            data-cy="supplierLeadTime"
+            formControlName="supplierLeadTime"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.isActive" for="field_isActive">Is Active</label>
+          <input type="checkbox" class="form-check" name="isActive" id="field_isActive" data-cy="isActive" formControlName="isActive" />
+          <div *ngIf="editForm.get('isActive')!.invalid && (editForm.get('isActive')!.dirty || editForm.get('isActive')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('isActive')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.variant" for="field_variant">Variant</label>
+          <select
+            class="form-control"
+            id="field_variant"
+            data-cy="variant"
+            name="variant"
+            formControlName="variant"
+            [compareWith]="compareProductVariant"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="productVariantOption" *ngFor="let productVariantOption of productVariantsSharedCollection">
+              {{ productVariantOption.id }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.product" for="field_product">Product</label>
+          <select
+            class="form-control"
+            id="field_product"
+            data-cy="product"
+            name="product"
+            formControlName="product"
+            [compareWith]="compareProduct"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="productOption" *ngFor="let productOption of productsSharedCollection">{{ productOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.state" for="field_state">State</label>
+          <select class="form-control" id="field_state" data-cy="state" name="state" formControlName="state" [compareWith]="compareState">
+            <option [ngValue]="null"></option>
+            <option [ngValue]="stateOption" *ngFor="let stateOption of statesSharedCollection">{{ stateOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalInventory.city" for="field_city">City</label>
+          <select class="form-control" id="field_city" data-cy="city" name="city" formControlName="city" [compareWith]="compareCity">
+            <option [ngValue]="null"></option>
+            <option [ngValue]="cityOption" *ngFor="let cityOption of citiesSharedCollection">{{ cityOption.id }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span sysTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span sysTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

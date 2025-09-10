@@ -1,0 +1,13 @@
+export enum DeliveryAttemptStatus {
+  SUCCESS = 'SUCCESS',
+
+  FAILED = 'FAILED',
+
+  RESCHEDULED = 'RESCHEDULED',
+
+  CANCELLED = 'CANCELLED',
+
+  IN_PROGRESS = 'IN_PROGRESS',
+
+  PENDING = 'PENDING',
+}

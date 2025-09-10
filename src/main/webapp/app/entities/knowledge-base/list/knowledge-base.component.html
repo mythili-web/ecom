@@ -1,0 +1,347 @@
+<div>
+  <h2 id="page-heading" data-cy="KnowledgeBaseHeading">
+    <span sysTranslate="ecomApp.knowledgeBase.home.title">Knowledge Bases</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.knowledgeBase.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-knowledge-base"
+        [routerLink]="['/knowledge-base/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.knowledgeBase.home.createLabel"> Create a new Knowledge Base </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.knowledgeBase.home.search"
+          >Search for Knowledge Base</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.knowledgeBase.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <sys-filter [filters]="filters"></sys-filter>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="knowledgeBases?.length === 0">
+    <span sysTranslate="ecomApp.knowledgeBase.home.notFound">No Knowledge Bases found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="knowledgeBases && knowledgeBases.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="title">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.title">Title</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="content">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.content">Content</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="summary">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.summary">Summary</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="category">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.category">Category</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="subCategory">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.subCategory">Sub Category</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="tags">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.tags">Tags</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="keywords">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.keywords">Keywords</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="difficulty">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.difficulty">Difficulty</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="viewCount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.viewCount">View Count</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="likeCount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.likeCount">Like Count</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="dislikeCount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.dislikeCount">Dislike Count</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isPublic">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.isPublic">Is Public</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isPinned">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.isPinned">Is Pinned</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isFeatured">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.isFeatured">Is Featured</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="attachments">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.attachments">Attachments</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="relatedArticles">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.relatedArticles">Related Articles</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="reviewStatus">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.reviewStatus">Review Status</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="reviewNotes">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.reviewNotes">Review Notes</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="lastReviewDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.lastReviewDate">Last Review Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="publishDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.publishDate">Publish Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="expiryDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.expiryDate">Expiry Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="version">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.version">Version</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="language">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.language">Language</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="geoRestrictions">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.geoRestrictions">Geo Restrictions</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="updatedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.updatedDate">Updated Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="author.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.author">Author</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="reviewer.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.knowledgeBase.reviewer">Reviewer</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let knowledgeBase of knowledgeBases; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/knowledge-base', knowledgeBase.id, 'view']">{{ knowledgeBase.id }}</a>
+          </td>
+          <td>{{ knowledgeBase.title }}</td>
+          <td>{{ knowledgeBase.content }}</td>
+          <td>{{ knowledgeBase.summary }}</td>
+          <td sysTranslate="{{ 'ecomApp.KBCategory.' + knowledgeBase.category }}">{{ knowledgeBase.category }}</td>
+          <td>{{ knowledgeBase.subCategory }}</td>
+          <td>{{ knowledgeBase.tags }}</td>
+          <td>{{ knowledgeBase.keywords }}</td>
+          <td sysTranslate="{{ 'ecomApp.KBDifficulty.' + knowledgeBase.difficulty }}">{{ knowledgeBase.difficulty }}</td>
+          <td>{{ knowledgeBase.viewCount }}</td>
+          <td>{{ knowledgeBase.likeCount }}</td>
+          <td>{{ knowledgeBase.dislikeCount }}</td>
+          <td>{{ knowledgeBase.isPublic }}</td>
+          <td>{{ knowledgeBase.isPinned }}</td>
+          <td>{{ knowledgeBase.isFeatured }}</td>
+          <td>{{ knowledgeBase.attachments }}</td>
+          <td>{{ knowledgeBase.relatedArticles }}</td>
+          <td sysTranslate="{{ 'ecomApp.ReviewStatus.' + knowledgeBase.reviewStatus }}">{{ knowledgeBase.reviewStatus }}</td>
+          <td>{{ knowledgeBase.reviewNotes }}</td>
+          <td>{{ knowledgeBase.lastReviewDate | formatMediumDatetime }}</td>
+          <td>{{ knowledgeBase.publishDate | formatMediumDatetime }}</td>
+          <td>{{ knowledgeBase.expiryDate | formatMediumDatetime }}</td>
+          <td>{{ knowledgeBase.version }}</td>
+          <td>{{ knowledgeBase.language }}</td>
+          <td>{{ knowledgeBase.geoRestrictions }}</td>
+          <td>{{ knowledgeBase.createdDate | formatMediumDatetime }}</td>
+          <td>{{ knowledgeBase.updatedDate | formatMediumDatetime }}</td>
+          <td>{{ knowledgeBase.isActive }}</td>
+          <td>
+            {{ knowledgeBase.createdBy?.id }}
+          </td>
+          <td>
+            <div *ngIf="knowledgeBase.author">
+              <a [routerLink]="['/user-profile', knowledgeBase.author.id, 'view']">{{ knowledgeBase.author.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="knowledgeBase.reviewer">
+              <a [routerLink]="['/user-profile', knowledgeBase.reviewer.id, 'view']">{{ knowledgeBase.reviewer.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/knowledge-base', knowledgeBase.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/knowledge-base', knowledgeBase.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(knowledgeBase)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="knowledgeBases && knowledgeBases.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

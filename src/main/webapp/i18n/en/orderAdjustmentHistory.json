@@ -1,0 +1,40 @@
+{
+  "ecomApp": {
+    "orderAdjustmentHistory": {
+      "home": {
+        "title": "Order Adjustment Histories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Order Adjustment History",
+        "createOrEditLabel": "Create or edit a Order Adjustment History",
+        "search": "Search for Order Adjustment History",
+        "notFound": "No Order Adjustment Histories found"
+      },
+      "created": "A new Order Adjustment History is created with identifier {{ param }}",
+      "updated": "A Order Adjustment History is updated with identifier {{ param }}",
+      "deleted": "A Order Adjustment History is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Order Adjustment History {{ id }}?"
+      },
+      "detail": {
+        "title": "Order Adjustment History"
+      },
+      "id": "ID",
+      "originalAmount": "Original Amount",
+      "adjustedAmount": "Adjusted Amount",
+      "adjustmentValue": "Adjustment Value",
+      "calculationDetails": "Calculation Details",
+      "appliedAt": "Applied At",
+      "reason": "Reason",
+      "isReversed": "Is Reversed",
+      "reversedAt": "Reversed At",
+      "reversalReason": "Reversal Reason",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "appliedBy": "Applied By",
+      "reversedBy": "Reversed By",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "orderAdjustment": "Order Adjustment"
+    }
+  }
+}

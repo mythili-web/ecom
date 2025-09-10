@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="productVariant">
+      <h2 data-cy="productVariantDetailsHeading"><span sysTranslate="ecomApp.productVariant.detail.title">Product Variant</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ productVariant.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productVariant.sku">Sku</span></dt>
+        <dd>
+          <span>{{ productVariant.sku }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productVariant.price">Price</span></dt>
+        <dd>
+          <span>{{ productVariant.price }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productVariant.discountPrice">Discount Price</span></dt>
+        <dd>
+          <span>{{ productVariant.discountPrice }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productVariant.stockQuantity">Stock Quantity</span></dt>
+        <dd>
+          <span>{{ productVariant.stockQuantity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productVariant.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ productVariant.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productVariant.variantValues">Variant Values</span></dt>
+        <dd>
+          <span>{{ productVariant.variantValues }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productVariant.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ productVariant.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productVariant.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ productVariant.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productVariant.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ productVariant.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productVariant.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ productVariant.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productVariant.product">Product</span></dt>
+        <dd>
+          <div *ngIf="productVariant.product">
+            <a [routerLink]="['/product', productVariant.product.id, 'view']">{{ productVariant.product.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/product-variant', productVariant.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

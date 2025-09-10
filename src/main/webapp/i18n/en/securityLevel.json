@@ -1,0 +1,34 @@
+{
+  "ecomApp": {
+    "securityLevel": {
+      "home": {
+        "title": "Security Levels",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Security Level",
+        "createOrEditLabel": "Create or edit a Security Level",
+        "search": "Search for Security Level",
+        "notFound": "No Security Levels found"
+      },
+      "created": "A new Security Level is created with identifier {{ param }}",
+      "updated": "A Security Level is updated with identifier {{ param }}",
+      "deleted": "A Security Level is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Security Level {{ id }}?"
+      },
+      "detail": {
+        "title": "Security Level"
+      },
+      "id": "ID",
+      "code": "Code",
+      "name": "Name",
+      "description": "Description",
+      "requirementsList": "Requirements List",
+      "riskScore": "Risk Score",
+      "isActive": "Is Active",
+      "sortOrder": "Sort Order",
+      "createdAt": "Created At",
+      "updatedAt": "Updated At",
+      "paymentMethods": "Payment Methods"
+    }
+  }
+}

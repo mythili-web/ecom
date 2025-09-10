@@ -1,0 +1,582 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="sys-user-profile-heading" data-cy="UserProfileCreateUpdateHeading" sysTranslate="ecomApp.userProfile.home.createOrEditLabel">
+        Create or edit a User Profile
+      </h2>
+
+      <div>
+        <sys-alert-error></sys-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" sysTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.phoneNumber" for="field_phoneNumber">Phone Number</label>
+          <input
+            type="text"
+            class="form-control"
+            name="phoneNumber"
+            id="field_phoneNumber"
+            data-cy="phoneNumber"
+            formControlName="phoneNumber"
+          />
+          <div *ngIf="editForm.get('phoneNumber')!.invalid && (editForm.get('phoneNumber')!.dirty || editForm.get('phoneNumber')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('phoneNumber')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 20 }"
+            >
+              This field cannot be longer than 20 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.alternateEmail" for="field_alternateEmail">Alternate Email</label>
+          <input
+            type="text"
+            class="form-control"
+            name="alternateEmail"
+            id="field_alternateEmail"
+            data-cy="alternateEmail"
+            formControlName="alternateEmail"
+          />
+          <div
+            *ngIf="
+              editForm.get('alternateEmail')!.invalid && (editForm.get('alternateEmail')!.dirty || editForm.get('alternateEmail')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('alternateEmail')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 255 }"
+            >
+              This field cannot be longer than 255 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.dateOfBirth" for="field_dateOfBirth">Date Of Birth</label>
+          <div class="input-group">
+            <input
+              id="field_dateOfBirth"
+              data-cy="dateOfBirth"
+              type="text"
+              class="form-control"
+              name="dateOfBirth"
+              ngbDatepicker
+              #dateOfBirthDp="ngbDatepicker"
+              formControlName="dateOfBirth"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dateOfBirthDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.gender" for="field_gender">Gender</label>
+          <select class="form-control" name="gender" formControlName="gender" id="field_gender" data-cy="gender">
+            <option [ngValue]="null">{{ 'ecomApp.Gender.null' | translate }}</option>
+            <option *ngFor="let gender of genderValues" [value]="gender">{{ 'ecomApp.Gender.' + gender | translate }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.profilePicture" for="field_profilePicture">Profile Picture</label>
+          <input
+            type="text"
+            class="form-control"
+            name="profilePicture"
+            id="field_profilePicture"
+            data-cy="profilePicture"
+            formControlName="profilePicture"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.isEmailVerified" for="field_isEmailVerified">Is Email Verified</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="isEmailVerified"
+            id="field_isEmailVerified"
+            data-cy="isEmailVerified"
+            formControlName="isEmailVerified"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.isPhoneVerified" for="field_isPhoneVerified">Is Phone Verified</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="isPhoneVerified"
+            id="field_isPhoneVerified"
+            data-cy="isPhoneVerified"
+            formControlName="isPhoneVerified"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.preferredLanguage" for="field_preferredLanguage"
+            >Preferred Language</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="preferredLanguage"
+            id="field_preferredLanguage"
+            data-cy="preferredLanguage"
+            formControlName="preferredLanguage"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.timezone" for="field_timezone">Timezone</label>
+          <input type="text" class="form-control" name="timezone" id="field_timezone" data-cy="timezone" formControlName="timezone" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.lastLoginAt" for="field_lastLoginAt">Last Login At</label>
+          <div class="d-flex">
+            <input
+              id="field_lastLoginAt"
+              data-cy="lastLoginAt"
+              type="datetime-local"
+              class="form-control"
+              name="lastLoginAt"
+              formControlName="lastLoginAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.isActive" for="field_isActive">Is Active</label>
+          <input type="checkbox" class="form-check" name="isActive" id="field_isActive" data-cy="isActive" formControlName="isActive" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.primaryRole" for="field_primaryRole">Primary Role</label>
+          <input
+            type="text"
+            class="form-control"
+            name="primaryRole"
+            id="field_primaryRole"
+            data-cy="primaryRole"
+            formControlName="primaryRole"
+          />
+          <div *ngIf="editForm.get('primaryRole')!.invalid && (editForm.get('primaryRole')!.dirty || editForm.get('primaryRole')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('primaryRole')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 20 }"
+            >
+              This field cannot be longer than 20 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.registrationSource" for="field_registrationSource"
+            >Registration Source</label
+          >
+          <select
+            class="form-control"
+            name="registrationSource"
+            formControlName="registrationSource"
+            id="field_registrationSource"
+            data-cy="registrationSource"
+          >
+            <option [ngValue]="null">{{ 'ecomApp.RegistrationSource.null' | translate }}</option>
+            <option *ngFor="let registrationSource of registrationSourceValues" [value]="registrationSource">
+              {{ 'ecomApp.RegistrationSource.' + registrationSource | translate }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.preferredAuthMethod" for="field_preferredAuthMethod"
+            >Preferred Auth Method</label
+          >
+          <select
+            class="form-control"
+            name="preferredAuthMethod"
+            formControlName="preferredAuthMethod"
+            id="field_preferredAuthMethod"
+            data-cy="preferredAuthMethod"
+          >
+            <option [ngValue]="null">{{ 'ecomApp.AuthMethod.null' | translate }}</option>
+            <option *ngFor="let authMethod of authMethodValues" [value]="authMethod">
+              {{ 'ecomApp.AuthMethod.' + authMethod | translate }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.countryCode" for="field_countryCode">Country Code</label>
+          <input
+            type="text"
+            class="form-control"
+            name="countryCode"
+            id="field_countryCode"
+            data-cy="countryCode"
+            formControlName="countryCode"
+          />
+          <div *ngIf="editForm.get('countryCode')!.invalid && (editForm.get('countryCode')!.dirty || editForm.get('countryCode')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('countryCode')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 3 }"
+            >
+              This field cannot be longer than 3 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.phoneCountryCode" for="field_phoneCountryCode"
+            >Phone Country Code</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="phoneCountryCode"
+            id="field_phoneCountryCode"
+            data-cy="phoneCountryCode"
+            formControlName="phoneCountryCode"
+          />
+          <div
+            *ngIf="
+              editForm.get('phoneCountryCode')!.invalid &&
+              (editForm.get('phoneCountryCode')!.dirty || editForm.get('phoneCountryCode')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('phoneCountryCode')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 5 }"
+            >
+              This field cannot be longer than 5 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.formattedPhoneNumber" for="field_formattedPhoneNumber"
+            >Formatted Phone Number</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="formattedPhoneNumber"
+            id="field_formattedPhoneNumber"
+            data-cy="formattedPhoneNumber"
+            formControlName="formattedPhoneNumber"
+          />
+          <div
+            *ngIf="
+              editForm.get('formattedPhoneNumber')!.invalid &&
+              (editForm.get('formattedPhoneNumber')!.dirty || editForm.get('formattedPhoneNumber')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('formattedPhoneNumber')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 20 }"
+            >
+              This field cannot be longer than 20 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.phoneVerifiedAt" for="field_phoneVerifiedAt">Phone Verified At</label>
+          <div class="d-flex">
+            <input
+              id="field_phoneVerifiedAt"
+              data-cy="phoneVerifiedAt"
+              type="datetime-local"
+              class="form-control"
+              name="phoneVerifiedAt"
+              formControlName="phoneVerifiedAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.emailVerifiedAt" for="field_emailVerifiedAt">Email Verified At</label>
+          <div class="d-flex">
+            <input
+              id="field_emailVerifiedAt"
+              data-cy="emailVerifiedAt"
+              type="datetime-local"
+              class="form-control"
+              name="emailVerifiedAt"
+              formControlName="emailVerifiedAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.lastLoginMethod" for="field_lastLoginMethod">Last Login Method</label>
+          <select
+            class="form-control"
+            name="lastLoginMethod"
+            formControlName="lastLoginMethod"
+            id="field_lastLoginMethod"
+            data-cy="lastLoginMethod"
+          >
+            <option [ngValue]="null">{{ 'ecomApp.AuthMethod.null' | translate }}</option>
+            <option *ngFor="let authMethod of authMethodValues" [value]="authMethod">
+              {{ 'ecomApp.AuthMethod.' + authMethod | translate }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.failedLoginAttempts" for="field_failedLoginAttempts"
+            >Failed Login Attempts</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="failedLoginAttempts"
+            id="field_failedLoginAttempts"
+            data-cy="failedLoginAttempts"
+            formControlName="failedLoginAttempts"
+          />
+          <div
+            *ngIf="
+              editForm.get('failedLoginAttempts')!.invalid &&
+              (editForm.get('failedLoginAttempts')!.dirty || editForm.get('failedLoginAttempts')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('failedLoginAttempts')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('failedLoginAttempts')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.accountLockedUntil" for="field_accountLockedUntil"
+            >Account Locked Until</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_accountLockedUntil"
+              data-cy="accountLockedUntil"
+              type="datetime-local"
+              class="form-control"
+              name="accountLockedUntil"
+              formControlName="accountLockedUntil"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.twoFactorEnabled" for="field_twoFactorEnabled"
+            >Two Factor Enabled</label
+          >
+          <input
+            type="checkbox"
+            class="form-check"
+            name="twoFactorEnabled"
+            id="field_twoFactorEnabled"
+            data-cy="twoFactorEnabled"
+            formControlName="twoFactorEnabled"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.twoFactorSecret" for="field_twoFactorSecret">Two Factor Secret</label>
+          <input
+            type="text"
+            class="form-control"
+            name="twoFactorSecret"
+            id="field_twoFactorSecret"
+            data-cy="twoFactorSecret"
+            formControlName="twoFactorSecret"
+          />
+          <div
+            *ngIf="
+              editForm.get('twoFactorSecret')!.invalid &&
+              (editForm.get('twoFactorSecret')!.dirty || editForm.get('twoFactorSecret')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('twoFactorSecret')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 100 }"
+            >
+              This field cannot be longer than 100 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.backupCodes" for="field_backupCodes">Backup Codes</label>
+          <input
+            type="text"
+            class="form-control"
+            name="backupCodes"
+            id="field_backupCodes"
+            data-cy="backupCodes"
+            formControlName="backupCodes"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.createdDate" for="field_createdDate">Created Date</label>
+          <div class="d-flex">
+            <input
+              id="field_createdDate"
+              data-cy="createdDate"
+              type="datetime-local"
+              class="form-control"
+              name="createdDate"
+              formControlName="createdDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          <div *ngIf="editForm.get('createdDate')!.invalid && (editForm.get('createdDate')!.dirty || editForm.get('createdDate')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('createdDate')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('createdDate')?.errors?.datetimelocal"
+              sysTranslate="entity.validation.datetimelocal"
+            >
+              This field should be a date and time.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.modifiedDate" for="field_modifiedDate">Modified Date</label>
+          <div class="d-flex">
+            <input
+              id="field_modifiedDate"
+              data-cy="modifiedDate"
+              type="datetime-local"
+              class="form-control"
+              name="modifiedDate"
+              formControlName="modifiedDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.user" for="field_user">User</label>
+          <select class="form-control" id="field_user" data-cy="user" name="user" formControlName="user" [compareWith]="compareUser">
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userOption" *ngFor="let userOption of usersSharedCollection">{{ userOption.login }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.country" for="field_country">Country</label>
+          <select
+            class="form-control"
+            id="field_country"
+            data-cy="country"
+            name="country"
+            formControlName="country"
+            [compareWith]="compareCountry"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="countryOption" *ngFor="let countryOption of countriesSharedCollection">{{ countryOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.createdBy" for="field_createdBy">Created By</label>
+          <select
+            class="form-control"
+            id="field_createdBy"
+            data-cy="createdBy"
+            name="createdBy"
+            formControlName="createdBy"
+            [compareWith]="compareUser"
+          >
+            <option *ngIf="!editForm.get('createdBy')!.value" [ngValue]="null" selected></option>
+            <option [ngValue]="userOption" *ngFor="let userOption of usersSharedCollection">{{ userOption.id }}</option>
+          </select>
+        </div>
+        <div *ngIf="editForm.get(['createdBy'])!.invalid && (editForm.get(['createdBy'])!.dirty || editForm.get(['createdBy'])!.touched)">
+          <small
+            class="form-text text-danger"
+            *ngIf="editForm.get(['createdBy'])?.errors?.required"
+            sysTranslate="entity.validation.required"
+          >
+            This field is required.
+          </small>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.userProfile.modifiedBy" for="field_modifiedBy">Modified By</label>
+          <select
+            class="form-control"
+            id="field_modifiedBy"
+            data-cy="modifiedBy"
+            name="modifiedBy"
+            formControlName="modifiedBy"
+            [compareWith]="compareUser"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userOption" *ngFor="let userOption of usersSharedCollection">{{ userOption.id }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span sysTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span sysTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

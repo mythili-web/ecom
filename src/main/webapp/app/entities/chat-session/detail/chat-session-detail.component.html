@@ -1,0 +1,132 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="chatSession">
+      <h2 data-cy="chatSessionDetailsHeading"><span sysTranslate="ecomApp.chatSession.detail.title">Chat Session</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ chatSession.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.sessionId">Session Id</span></dt>
+        <dd>
+          <span>{{ chatSession.sessionId }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.sessionStatus">Session Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.ChatStatus.' + chatSession.sessionStatus }}">{{ chatSession.sessionStatus }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.startTime">Start Time</span></dt>
+        <dd>
+          <span>{{ chatSession.startTime | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.endTime">End Time</span></dt>
+        <dd>
+          <span>{{ chatSession.endTime | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.waitTime">Wait Time</span></dt>
+        <dd>
+          <span>{{ chatSession.waitTime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.responseTime">Response Time</span></dt>
+        <dd>
+          <span>{{ chatSession.responseTime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.customerSatisfactionRating">Customer Satisfaction Rating</span></dt>
+        <dd>
+          <span>{{ chatSession.customerSatisfactionRating }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.chatTranscript">Chat Transcript</span></dt>
+        <dd>
+          <span>{{ chatSession.chatTranscript }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.tags">Tags</span></dt>
+        <dd>
+          <span>{{ chatSession.tags }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.transferCount">Transfer Count</span></dt>
+        <dd>
+          <span>{{ chatSession.transferCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.transferReason">Transfer Reason</span></dt>
+        <dd>
+          <span>{{ chatSession.transferReason }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.isProactive">Is Proactive</span></dt>
+        <dd>
+          <span>{{ chatSession.isProactive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.source">Source</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.ChatSource.' + chatSession.source }}">{{ chatSession.source }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.ipAddress">Ip Address</span></dt>
+        <dd>
+          <span>{{ chatSession.ipAddress }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.userAgent">User Agent</span></dt>
+        <dd>
+          <span>{{ chatSession.userAgent }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.referrerUrl">Referrer Url</span></dt>
+        <dd>
+          <span>{{ chatSession.referrerUrl }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.geoLocationId">Geo Location Id</span></dt>
+        <dd>
+          <span>{{ chatSession.geoLocationId }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.language">Language</span></dt>
+        <dd>
+          <span>{{ chatSession.language }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ chatSession.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ chatSession.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.updatedDate">Updated Date</span></dt>
+        <dd>
+          <span>{{ chatSession.updatedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ chatSession.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ chatSession.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.customer">Customer</span></dt>
+        <dd>
+          <div *ngIf="chatSession.customer">
+            <a [routerLink]="['/user-profile', chatSession.customer.id, 'view']">{{ chatSession.customer.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.chatSession.agent">Agent</span></dt>
+        <dd>
+          <div *ngIf="chatSession.agent">
+            <a [routerLink]="['/support-agent', chatSession.agent.id, 'view']">{{ chatSession.agent.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/chat-session', chatSession.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

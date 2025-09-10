@@ -1,0 +1,16 @@
+{
+  "ecomApp": {
+    "ReturnStatus": {
+      "null": "",
+      "REQUESTED": "REQUESTED",
+      "APPROVED": "APPROVED",
+      "REJECTED": "REJECTED",
+      "PICKUP_SCHEDULED": "PICKUP_SCHEDULED",
+      "PICKED_UP": "PICKED_UP",
+      "RECEIVED": "RECEIVED",
+      "INSPECTED": "INSPECTED",
+      "REFUNDED": "REFUNDED",
+      "EXCHANGED": "EXCHANGED"
+    }
+  }
+}

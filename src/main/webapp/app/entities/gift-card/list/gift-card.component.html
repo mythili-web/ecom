@@ -1,0 +1,318 @@
+<div>
+  <h2 id="page-heading" data-cy="GiftCardHeading">
+    <span sysTranslate="ecomApp.giftCard.home.title">Gift Cards</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.giftCard.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-gift-card"
+        [routerLink]="['/gift-card/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.giftCard.home.createLabel"> Create a new Gift Card </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.giftCard.home.search">Search for Gift Card</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.giftCard.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <sys-filter [filters]="filters"></sys-filter>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="giftCards?.length === 0">
+    <span sysTranslate="ecomApp.giftCard.home.notFound">No Gift Cards found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="giftCards && giftCards.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="code">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.code">Code</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="balance">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.balance">Balance</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="originalAmount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.originalAmount">Original Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="issuedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.issuedDate">Issued Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="activationDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.activationDate">Activation Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="expiryDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.expiryDate">Expiry Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="recipientEmail">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.recipientEmail">Recipient Email</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="recipientName">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.recipientName">Recipient Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="recipientPhone">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.recipientPhone">Recipient Phone</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="message">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.message">Message</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="purchaserEmail">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.purchaserEmail">Purchaser Email</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="purchaserName">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.purchaserName">Purchaser Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="purchaserPhone">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.purchaserPhone">Purchaser Phone</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deliveryMethod">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.deliveryMethod">Delivery Method</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="scheduledDeliveryDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.scheduledDeliveryDate">Scheduled Delivery Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isDelivered">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.isDelivered">Is Delivered</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deliveredAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.deliveredAt">Delivered At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="lastUsedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.lastUsedAt">Last Used At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="usageCount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.usageCount">Usage Count</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="pin">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.pin">Pin</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isRedeemable">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.isRedeemable">Is Redeemable</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="restrictedCategories">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.restrictedCategories">Restricted Categories</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="minimumOrderValue">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.minimumOrderValue">Minimum Order Value</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.createdAt">Created At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="updatedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.updatedAt">Updated At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="purchaser.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.giftCard.purchaser">Purchaser</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let giftCard of giftCards; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/gift-card', giftCard.id, 'view']">{{ giftCard.id }}</a>
+          </td>
+          <td>{{ giftCard.code }}</td>
+          <td>{{ giftCard.balance }}</td>
+          <td>{{ giftCard.originalAmount }}</td>
+          <td>{{ giftCard.issuedDate | formatMediumDatetime }}</td>
+          <td>{{ giftCard.activationDate | formatMediumDatetime }}</td>
+          <td>{{ giftCard.expiryDate | formatMediumDate }}</td>
+          <td>{{ giftCard.isActive }}</td>
+          <td>{{ giftCard.recipientEmail }}</td>
+          <td>{{ giftCard.recipientName }}</td>
+          <td>{{ giftCard.recipientPhone }}</td>
+          <td>{{ giftCard.message }}</td>
+          <td>{{ giftCard.purchaserEmail }}</td>
+          <td>{{ giftCard.purchaserName }}</td>
+          <td>{{ giftCard.purchaserPhone }}</td>
+          <td sysTranslate="{{ 'ecomApp.GiftCardDeliveryMethod.' + giftCard.deliveryMethod }}">{{ giftCard.deliveryMethod }}</td>
+          <td>{{ giftCard.scheduledDeliveryDate | formatMediumDate }}</td>
+          <td>{{ giftCard.isDelivered }}</td>
+          <td>{{ giftCard.deliveredAt | formatMediumDatetime }}</td>
+          <td>{{ giftCard.lastUsedAt | formatMediumDatetime }}</td>
+          <td>{{ giftCard.usageCount }}</td>
+          <td>{{ giftCard.pin }}</td>
+          <td>{{ giftCard.isRedeemable }}</td>
+          <td>{{ giftCard.restrictedCategories }}</td>
+          <td>{{ giftCard.minimumOrderValue }}</td>
+          <td>{{ giftCard.createdAt | formatMediumDatetime }}</td>
+          <td>{{ giftCard.updatedAt | formatMediumDatetime }}</td>
+          <td>
+            <div *ngIf="giftCard.purchaser">
+              <a [routerLink]="['/user-profile', giftCard.purchaser.id, 'view']">{{ giftCard.purchaser.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/gift-card', giftCard.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/gift-card', giftCard.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(giftCard)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="giftCards && giftCards.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

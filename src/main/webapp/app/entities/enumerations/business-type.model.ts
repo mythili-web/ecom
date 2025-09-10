@@ -1,0 +1,11 @@
+export enum BusinessType {
+  INDIVIDUAL = 'INDIVIDUAL',
+
+  PARTNERSHIP = 'PARTNERSHIP',
+
+  CORPORATION = 'CORPORATION',
+
+  LLC = 'LLC',
+
+  GOVERNMENT = 'GOVERNMENT',
+}

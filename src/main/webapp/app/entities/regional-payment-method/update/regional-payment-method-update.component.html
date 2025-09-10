@@ -1,0 +1,437 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="sys-regional-payment-method-heading"
+        data-cy="RegionalPaymentMethodCreateUpdateHeading"
+        sysTranslate="ecomApp.regionalPaymentMethod.home.createOrEditLabel"
+      >
+        Create or edit a Regional Payment Method
+      </h2>
+
+      <div>
+        <sys-alert-error></sys-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" sysTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.isActive" for="field_isActive">Is Active</label>
+          <input type="checkbox" class="form-check" name="isActive" id="field_isActive" data-cy="isActive" formControlName="isActive" />
+          <div *ngIf="editForm.get('isActive')!.invalid && (editForm.get('isActive')!.dirty || editForm.get('isActive')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('isActive')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.isDefault" for="field_isDefault">Is Default</label>
+          <input type="checkbox" class="form-check" name="isDefault" id="field_isDefault" data-cy="isDefault" formControlName="isDefault" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.isPopular" for="field_isPopular">Is Popular</label>
+          <input type="checkbox" class="form-check" name="isPopular" id="field_isPopular" data-cy="isPopular" formControlName="isPopular" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.displayOrder" for="field_displayOrder">Display Order</label>
+          <input
+            type="number"
+            class="form-control"
+            name="displayOrder"
+            id="field_displayOrder"
+            data-cy="displayOrder"
+            formControlName="displayOrder"
+          />
+          <div
+            *ngIf="editForm.get('displayOrder')!.invalid && (editForm.get('displayOrder')!.dirty || editForm.get('displayOrder')!.touched)"
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('displayOrder')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 1 }"
+            >
+              This field should be at least 1.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('displayOrder')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.localName" for="field_localName">Local Name</label>
+          <input type="text" class="form-control" name="localName" id="field_localName" data-cy="localName" formControlName="localName" />
+          <div *ngIf="editForm.get('localName')!.invalid && (editForm.get('localName')!.dirty || editForm.get('localName')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('localName')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 100 }"
+            >
+              This field cannot be longer than 100 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.localDescription" for="field_localDescription"
+            >Local Description</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="localDescription"
+            id="field_localDescription"
+            data-cy="localDescription"
+            formControlName="localDescription"
+          />
+          <div
+            *ngIf="
+              editForm.get('localDescription')!.invalid &&
+              (editForm.get('localDescription')!.dirty || editForm.get('localDescription')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('localDescription')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.minimumAmount" for="field_minimumAmount"
+            >Minimum Amount</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="minimumAmount"
+            id="field_minimumAmount"
+            data-cy="minimumAmount"
+            formControlName="minimumAmount"
+          />
+          <div
+            *ngIf="
+              editForm.get('minimumAmount')!.invalid && (editForm.get('minimumAmount')!.dirty || editForm.get('minimumAmount')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('minimumAmount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('minimumAmount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.maximumAmount" for="field_maximumAmount"
+            >Maximum Amount</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="maximumAmount"
+            id="field_maximumAmount"
+            data-cy="maximumAmount"
+            formControlName="maximumAmount"
+          />
+          <div
+            *ngIf="
+              editForm.get('maximumAmount')!.invalid && (editForm.get('maximumAmount')!.dirty || editForm.get('maximumAmount')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('maximumAmount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('maximumAmount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.dailyLimit" for="field_dailyLimit">Daily Limit</label>
+          <input
+            type="number"
+            class="form-control"
+            name="dailyLimit"
+            id="field_dailyLimit"
+            data-cy="dailyLimit"
+            formControlName="dailyLimit"
+          />
+          <div *ngIf="editForm.get('dailyLimit')!.invalid && (editForm.get('dailyLimit')!.dirty || editForm.get('dailyLimit')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('dailyLimit')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('dailyLimit')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.monthlyLimit" for="field_monthlyLimit">Monthly Limit</label>
+          <input
+            type="number"
+            class="form-control"
+            name="monthlyLimit"
+            id="field_monthlyLimit"
+            data-cy="monthlyLimit"
+            formControlName="monthlyLimit"
+          />
+          <div
+            *ngIf="editForm.get('monthlyLimit')!.invalid && (editForm.get('monthlyLimit')!.dirty || editForm.get('monthlyLimit')!.touched)"
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('monthlyLimit')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('monthlyLimit')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.fees" for="field_fees">Fees</label>
+          <input type="text" class="form-control" name="fees" id="field_fees" data-cy="fees" formControlName="fees" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.promotionalOffer" for="field_promotionalOffer"
+            >Promotional Offer</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="promotionalOffer"
+            id="field_promotionalOffer"
+            data-cy="promotionalOffer"
+            formControlName="promotionalOffer"
+          />
+          <div
+            *ngIf="
+              editForm.get('promotionalOffer')!.invalid &&
+              (editForm.get('promotionalOffer')!.dirty || editForm.get('promotionalOffer')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('promotionalOffer')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.complianceNotes" for="field_complianceNotes"
+            >Compliance Notes</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="complianceNotes"
+            id="field_complianceNotes"
+            data-cy="complianceNotes"
+            formControlName="complianceNotes"
+          />
+          <div
+            *ngIf="
+              editForm.get('complianceNotes')!.invalid &&
+              (editForm.get('complianceNotes')!.dirty || editForm.get('complianceNotes')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('complianceNotes')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 1000 }"
+            >
+              This field cannot be longer than 1000 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.kycRequired" for="field_kycRequired">Kyc Required</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="kycRequired"
+            id="field_kycRequired"
+            data-cy="kycRequired"
+            formControlName="kycRequired"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.taxApplicable" for="field_taxApplicable"
+            >Tax Applicable</label
+          >
+          <input
+            type="checkbox"
+            class="form-check"
+            name="taxApplicable"
+            id="field_taxApplicable"
+            data-cy="taxApplicable"
+            formControlName="taxApplicable"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.holidayRestrictions" for="field_holidayRestrictions"
+            >Holiday Restrictions</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="holidayRestrictions"
+            id="field_holidayRestrictions"
+            data-cy="holidayRestrictions"
+            formControlName="holidayRestrictions"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.country" for="field_country">Country</label>
+          <select
+            class="form-control"
+            id="field_country"
+            data-cy="country"
+            name="country"
+            formControlName="country"
+            [compareWith]="compareCountry"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="countryOption" *ngFor="let countryOption of countriesSharedCollection">{{ countryOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.state" for="field_state">State</label>
+          <select class="form-control" id="field_state" data-cy="state" name="state" formControlName="state" [compareWith]="compareState">
+            <option [ngValue]="null"></option>
+            <option [ngValue]="stateOption" *ngFor="let stateOption of statesSharedCollection">{{ stateOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.city" for="field_city">City</label>
+          <select class="form-control" id="field_city" data-cy="city" name="city" formControlName="city" [compareWith]="compareCity">
+            <option [ngValue]="null"></option>
+            <option [ngValue]="cityOption" *ngFor="let cityOption of citiesSharedCollection">{{ cityOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.paymentMethodType" for="field_paymentMethodType"
+            >Payment Method Type</label
+          >
+          <select
+            class="form-control"
+            id="field_paymentMethodType"
+            data-cy="paymentMethodType"
+            name="paymentMethodType"
+            formControlName="paymentMethodType"
+            [compareWith]="comparePaymentMethodType"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="paymentMethodTypeOption" *ngFor="let paymentMethodTypeOption of paymentMethodTypesSharedCollection">
+              {{ paymentMethodTypeOption.id }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.regionalPaymentMethod.gateway" for="field_gateway">Gateway</label>
+          <select
+            class="form-control"
+            id="field_gateway"
+            data-cy="gateway"
+            name="gateway"
+            formControlName="gateway"
+            [compareWith]="comparePaymentGateway"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="paymentGatewayOption" *ngFor="let paymentGatewayOption of paymentGatewaysSharedCollection">
+              {{ paymentGatewayOption.id }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span sysTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span sysTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

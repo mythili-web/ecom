@@ -1,0 +1,45 @@
+{
+  "ecomApp": {
+    "authenticationLog": {
+      "home": {
+        "title": "Authentication Logs",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Authentication Log",
+        "createOrEditLabel": "Create or edit a Authentication Log",
+        "search": "Search for Authentication Log",
+        "notFound": "No Authentication Logs found"
+      },
+      "created": "A new Authentication Log is created with identifier {{ param }}",
+      "updated": "A Authentication Log is updated with identifier {{ param }}",
+      "deleted": "A Authentication Log is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Authentication Log {{ id }}?"
+      },
+      "detail": {
+        "title": "Authentication Log"
+      },
+      "id": "ID",
+      "username": "Username",
+      "authMethod": "Auth Method",
+      "provider": "Provider",
+      "status": "Status",
+      "ipAddress": "Ip Address",
+      "userAgent": "User Agent",
+      "location": "Location",
+      "deviceInfo": "Device Info",
+      "failureReason": "Failure Reason",
+      "sessionId": "Session Id",
+      "attemptedAt": "Attempted At",
+      "completedAt": "Completed At",
+      "isSuccessful": "Is Successful",
+      "twoFactorUsed": "Two Factor Used",
+      "riskScore": "Risk Score",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "country": "Country",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "user": "User"
+    }
+  }
+}

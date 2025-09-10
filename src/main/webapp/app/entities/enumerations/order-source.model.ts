@@ -1,0 +1,13 @@
+export enum OrderSource {
+  WEB = 'WEB',
+
+  MOBILE_APP = 'MOBILE_APP',
+
+  MARKETPLACE = 'MARKETPLACE',
+
+  PHONE = 'PHONE',
+
+  EMAIL = 'EMAIL',
+
+  SOCIAL_COMMERCE = 'SOCIAL_COMMERCE',
+}

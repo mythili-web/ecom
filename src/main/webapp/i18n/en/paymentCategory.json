@@ -1,0 +1,42 @@
+{
+  "ecomApp": {
+    "paymentCategory": {
+      "home": {
+        "title": "Payment Categories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Payment Category",
+        "createOrEditLabel": "Create or edit a Payment Category",
+        "search": "Search for Payment Category",
+        "notFound": "No Payment Categories found"
+      },
+      "created": "A new Payment Category is created with identifier {{ param }}",
+      "updated": "A Payment Category is updated with identifier {{ param }}",
+      "deleted": "A Payment Category is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Payment Category {{ id }}?"
+      },
+      "detail": {
+        "title": "Payment Category"
+      },
+      "id": "ID",
+      "code": "Code",
+      "name": "Name",
+      "displayName": "Display Name",
+      "description": "Description",
+      "icon": "Icon",
+      "color": "Color",
+      "isActive": "Is Active",
+      "sortOrder": "Sort Order",
+      "isPopular": "Is Popular",
+      "regionSpecific": "Region Specific",
+      "supportedRegions": "Supported Regions",
+      "createdAt": "Created At",
+      "updatedAt": "Updated At",
+      "paymentMethods": "Payment Methods",
+      "children": "Children",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "parent": "Parent"
+    }
+  }
+}

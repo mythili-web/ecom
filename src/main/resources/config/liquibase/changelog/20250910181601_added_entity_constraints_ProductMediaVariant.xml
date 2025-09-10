@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the constraints for entity ProductMediaVariant.
+    -->
+    <changeSet id="20250910181601-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="created_by_id"
+                                 baseTableName="product_media_variant"
+                                 constraintName="fk_product_media_variant__created_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="modified_by_id"
+                                 baseTableName="product_media_variant"
+                                 constraintName="fk_product_media_variant__modified_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="media_id"
+                                 baseTableName="product_media_variant"
+                                 constraintName="fk_product_media_variant__media_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="product_media"/>
+
+        <addForeignKeyConstraint baseColumnNames="variant_id"
+                                 baseTableName="product_media_variant"
+                                 constraintName="fk_product_media_variant__variant_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="product_variant"/>
+    </changeSet>
+</databaseChangeLog>

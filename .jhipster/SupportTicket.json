@@ -1,0 +1,192 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910190401",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "support_ticket",
+  "fields": [
+    {
+      "fieldName": "ticketNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "20"
+    },
+    {
+      "fieldName": "subject",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "2000"
+    },
+    {
+      "fieldName": "priority",
+      "fieldType": "TicketPriority",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "LOW,MEDIUM,HIGH,CRITICAL,URGENT"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "TicketStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "OPEN,IN_PROGRESS,PENDING_CUSTOMER,PENDING_INTERNAL,ON_HOLD,ESCALATED,RESOLVED,CLOSED,CANCELLED"
+    },
+    {
+      "fieldName": "category",
+      "fieldType": "SupportCategory",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PRODUCT_INQUIRY,ORDER_ISSUE,PAYMENT_PROBLEM,SHIPPING_DELIVERY,RETURN_REFUND,TECHNICAL_SUPPORT,ACCOUNT_ACCESS,BILLING_INQUIRY,COMPLAINT,COMPLIMENT,FEATURE_REQUEST,BUG_REPORT,GENERAL_INQUIRY"
+    },
+    {
+      "fieldName": "subCategory",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "source",
+      "fieldType": "TicketSource",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "EMAIL,PHONE,CHAT,WEB_FORM,MOBILE_APP,SOCIAL_MEDIA,WALK_IN,PARTNER_PORTAL,API,AUTOMATED_SYSTEM"
+    },
+    {
+      "fieldName": "estimatedResolutionTime",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "actualResolutionTime",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "customerSatisfactionRating",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "5",
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "customerFeedback",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "1000"
+    },
+    {
+      "fieldName": "internalNotes",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "2000"
+    },
+    {
+      "fieldName": "tags",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "attachments",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "escalationLevel",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "5",
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "isEscalated",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "lastActivity",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "updatedDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "resolvedDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "closedDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "isActive",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "geoLocationId",
+      "fieldType": "Long"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": true,
+  "microserviceName": "supportService",
+  "name": "SupportTicket",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "ticketMessage",
+      "otherEntityRelationshipName": "ticket",
+      "relationshipName": "messages",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "ticketEscalation",
+      "otherEntityRelationshipName": "ticket",
+      "relationshipName": "escalations",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "createdBy",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "supportAgent",
+      "otherEntityRelationshipName": "assignedTickets",
+      "relationshipName": "assignedAgent",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "supportTeam",
+      "otherEntityRelationshipName": "tickets",
+      "relationshipName": "assignedTeam",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "userProfile",
+      "otherEntityRelationshipName": "supportTickets",
+      "relationshipName": "customer",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "product",
+      "otherEntityRelationshipName": "supportTickets",
+      "relationshipName": "product",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "order",
+      "otherEntityRelationshipName": "supportTickets",
+      "relationshipName": "order",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "elasticsearch",
+  "service": "serviceClass"
+}

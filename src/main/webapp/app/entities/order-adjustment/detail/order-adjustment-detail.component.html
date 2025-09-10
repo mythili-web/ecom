@@ -1,0 +1,128 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="orderAdjustment">
+      <h2 data-cy="orderAdjustmentDetailsHeading"><span sysTranslate="ecomApp.orderAdjustment.detail.title">Order Adjustment</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.adjustmentType">Adjustment Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.AdjustmentType.' + orderAdjustment.adjustmentType }}">{{ orderAdjustment.adjustmentType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.name">Name</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.description">Description</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.amount">Amount</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.amount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.percentage">Percentage</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.percentage }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.isPercentage">Is Percentage</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.isPercentage }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.adjustmentScope">Adjustment Scope</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.AdjustmentScope.' + orderAdjustment.adjustmentScope }}">{{
+            orderAdjustment.adjustmentScope
+          }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.priority">Priority</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.priority }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.isAutoApplied">Is Auto Applied</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.isAutoApplied }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.conditions">Conditions</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.conditions }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.maxUsageCount">Max Usage Count</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.maxUsageCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.currentUsageCount">Current Usage Count</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.currentUsageCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.applicableUserTypes">Applicable User Types</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.applicableUserTypes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.minimumOrderValue">Minimum Order Value</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.minimumOrderValue }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.maximumDiscountAmount">Maximum Discount Amount</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.maximumDiscountAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.startDate">Start Date</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.startDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.endDate">End Date</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.endDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.approvedAt">Approved At</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.approvedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.approvedBy">Approved By</span></dt>
+        <dd>
+          <span>{{ orderAdjustment.approvedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAdjustment.order">Order</span></dt>
+        <dd>
+          <div *ngIf="orderAdjustment.order">
+            <a [routerLink]="['/order', orderAdjustment.order.id, 'view']">{{ orderAdjustment.order.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/order-adjustment', orderAdjustment.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

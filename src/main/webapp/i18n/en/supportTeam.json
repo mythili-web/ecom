@@ -1,0 +1,44 @@
+{
+  "ecomApp": {
+    "supportTeam": {
+      "home": {
+        "title": "Support Teams",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Support Team",
+        "createOrEditLabel": "Create or edit a Support Team",
+        "search": "Search for Support Team",
+        "notFound": "No Support Teams found"
+      },
+      "created": "A new Support Team is created with identifier {{ param }}",
+      "updated": "A Support Team is updated with identifier {{ param }}",
+      "deleted": "A Support Team is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Support Team {{ id }}?"
+      },
+      "detail": {
+        "title": "Support Team"
+      },
+      "id": "ID",
+      "teamName": "Team Name",
+      "description": "Description",
+      "teamType": "Team Type",
+      "maxMembers": "Max Members",
+      "currentMemberCount": "Current Member Count",
+      "managerIds": "Manager Ids",
+      "skills": "Skills",
+      "categories": "Categories",
+      "operatingHours": "Operating Hours",
+      "averageResolutionTime": "Average Resolution Time",
+      "customerSatisfactionRating": "Customer Satisfaction Rating",
+      "isActive": "Is Active",
+      "createdDate": "Created Date",
+      "updatedDate": "Updated Date",
+      "geoLocationIds": "Geo Location Ids",
+      "tickets": "Tickets",
+      "agents": "Agents",
+      "teamMetrics": "Team Metrics",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By"
+    }
+  }
+}

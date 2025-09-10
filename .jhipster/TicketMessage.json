@@ -1,0 +1,111 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910190701",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "ticket_message",
+  "fields": [
+    {
+      "fieldName": "messageText",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "2000"
+    },
+    {
+      "fieldName": "messageType",
+      "fieldType": "MessageType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "TEXT,ATTACHMENT,AUTO_RESPONSE,SYSTEM_UPDATE,ESCALATION_NOTE,RESOLUTION_NOTE"
+    },
+    {
+      "fieldName": "senderType",
+      "fieldType": "SenderType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "CUSTOMER,AGENT,SYSTEM,MANAGER,ESCALATION_TEAM"
+    },
+    {
+      "fieldName": "senderName",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "isInternal",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "attachments",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "readByCustomer",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "readByAgent",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "readDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "isEdited",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "editedDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "isActive",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "microserviceName": "supportService",
+  "name": "TicketMessage",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "user",
+      "relationshipName": "createdBy",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "modifiedBy",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "sender",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "editedByUser",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "supportTicket",
+      "otherEntityRelationshipName": "messages",
+      "relationshipName": "ticket",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

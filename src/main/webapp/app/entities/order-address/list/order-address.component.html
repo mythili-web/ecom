@@ -1,0 +1,234 @@
+<div>
+  <h2 id="page-heading" data-cy="OrderAddressHeading">
+    <span sysTranslate="ecomApp.orderAddress.home.title">Order Addresses</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.orderAddress.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-order-address"
+        [routerLink]="['/order-address/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.orderAddress.home.createLabel"> Create a new Order Address </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.orderAddress.home.search">Search for Order Address</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.orderAddress.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="orderAddresses?.length === 0">
+    <span sysTranslate="ecomApp.orderAddress.home.notFound">No Order Addresses found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="orderAddresses && orderAddresses.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="type">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAddress.type">Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="firstName">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAddress.firstName">First Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="lastName">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAddress.lastName">Last Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="email">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAddress.email">Email</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="phone">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAddress.phone">Phone</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="addressLine1">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAddress.addressLine1">Address Line 1</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="addressLine2">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAddress.addressLine2">Address Line 2</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="landmark">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAddress.landmark">Landmark</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="city.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAddress.city">City</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="state.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAddress.state">State</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="country.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAddress.country">Country</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="pincode.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAddress.pincode">Pincode</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="order.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderAddress.order">Order</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let orderAddress of orderAddresses; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/order-address', orderAddress.id, 'view']">{{ orderAddress.id }}</a>
+          </td>
+          <td sysTranslate="{{ 'ecomApp.AddressType.' + orderAddress.type }}">{{ orderAddress.type }}</td>
+          <td>{{ orderAddress.firstName }}</td>
+          <td>{{ orderAddress.lastName }}</td>
+          <td>{{ orderAddress.email }}</td>
+          <td>{{ orderAddress.phone }}</td>
+          <td>{{ orderAddress.addressLine1 }}</td>
+          <td>{{ orderAddress.addressLine2 }}</td>
+          <td>{{ orderAddress.landmark }}</td>
+          <td>
+            <div *ngIf="orderAddress.city">
+              <a [routerLink]="['/city', orderAddress.city.id, 'view']">{{ orderAddress.city.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="orderAddress.state">
+              <a [routerLink]="['/state', orderAddress.state.id, 'view']">{{ orderAddress.state.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="orderAddress.country">
+              <a [routerLink]="['/country', orderAddress.country.id, 'view']">{{ orderAddress.country.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="orderAddress.pincode">
+              <a [routerLink]="['/pincode', orderAddress.pincode.id, 'view']">{{ orderAddress.pincode.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="orderAddress.order">
+              <a [routerLink]="['/order', orderAddress.order.id, 'view']">{{ orderAddress.order.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/order-address', orderAddress.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/order-address', orderAddress.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(orderAddress)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="orderAddresses && orderAddresses.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

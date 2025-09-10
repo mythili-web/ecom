@@ -1,0 +1,392 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="sys-order-adjustment-history-heading"
+        data-cy="OrderAdjustmentHistoryCreateUpdateHeading"
+        sysTranslate="ecomApp.orderAdjustmentHistory.home.createOrEditLabel"
+      >
+        Create or edit a Order Adjustment History
+      </h2>
+
+      <div>
+        <sys-alert-error></sys-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" sysTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderAdjustmentHistory.originalAmount" for="field_originalAmount"
+            >Original Amount</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="originalAmount"
+            id="field_originalAmount"
+            data-cy="originalAmount"
+            formControlName="originalAmount"
+          />
+          <div
+            *ngIf="
+              editForm.get('originalAmount')!.invalid && (editForm.get('originalAmount')!.dirty || editForm.get('originalAmount')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('originalAmount')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('originalAmount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderAdjustmentHistory.adjustedAmount" for="field_adjustedAmount"
+            >Adjusted Amount</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="adjustedAmount"
+            id="field_adjustedAmount"
+            data-cy="adjustedAmount"
+            formControlName="adjustedAmount"
+          />
+          <div
+            *ngIf="
+              editForm.get('adjustedAmount')!.invalid && (editForm.get('adjustedAmount')!.dirty || editForm.get('adjustedAmount')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('adjustedAmount')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('adjustedAmount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderAdjustmentHistory.adjustmentValue" for="field_adjustmentValue"
+            >Adjustment Value</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="adjustmentValue"
+            id="field_adjustmentValue"
+            data-cy="adjustmentValue"
+            formControlName="adjustmentValue"
+          />
+          <div
+            *ngIf="
+              editForm.get('adjustmentValue')!.invalid &&
+              (editForm.get('adjustmentValue')!.dirty || editForm.get('adjustmentValue')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('adjustmentValue')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('adjustmentValue')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderAdjustmentHistory.calculationDetails" for="field_calculationDetails"
+            >Calculation Details</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="calculationDetails"
+            id="field_calculationDetails"
+            data-cy="calculationDetails"
+            formControlName="calculationDetails"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderAdjustmentHistory.appliedAt" for="field_appliedAt">Applied At</label>
+          <div class="d-flex">
+            <input
+              id="field_appliedAt"
+              data-cy="appliedAt"
+              type="datetime-local"
+              class="form-control"
+              name="appliedAt"
+              formControlName="appliedAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          <div *ngIf="editForm.get('appliedAt')!.invalid && (editForm.get('appliedAt')!.dirty || editForm.get('appliedAt')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('appliedAt')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('appliedAt')?.errors?.datetimelocal"
+              sysTranslate="entity.validation.datetimelocal"
+            >
+              This field should be a date and time.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderAdjustmentHistory.reason" for="field_reason">Reason</label>
+          <input type="text" class="form-control" name="reason" id="field_reason" data-cy="reason" formControlName="reason" />
+          <div *ngIf="editForm.get('reason')!.invalid && (editForm.get('reason')!.dirty || editForm.get('reason')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('reason')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderAdjustmentHistory.isReversed" for="field_isReversed">Is Reversed</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="isReversed"
+            id="field_isReversed"
+            data-cy="isReversed"
+            formControlName="isReversed"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderAdjustmentHistory.reversedAt" for="field_reversedAt">Reversed At</label>
+          <div class="d-flex">
+            <input
+              id="field_reversedAt"
+              data-cy="reversedAt"
+              type="datetime-local"
+              class="form-control"
+              name="reversedAt"
+              formControlName="reversedAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderAdjustmentHistory.reversalReason" for="field_reversalReason"
+            >Reversal Reason</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="reversalReason"
+            id="field_reversalReason"
+            data-cy="reversalReason"
+            formControlName="reversalReason"
+          />
+          <div
+            *ngIf="
+              editForm.get('reversalReason')!.invalid && (editForm.get('reversalReason')!.dirty || editForm.get('reversalReason')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('reversalReason')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderAdjustmentHistory.createdDate" for="field_createdDate">Created Date</label>
+          <div class="d-flex">
+            <input
+              id="field_createdDate"
+              data-cy="createdDate"
+              type="datetime-local"
+              class="form-control"
+              name="createdDate"
+              formControlName="createdDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          <div *ngIf="editForm.get('createdDate')!.invalid && (editForm.get('createdDate')!.dirty || editForm.get('createdDate')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('createdDate')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('createdDate')?.errors?.datetimelocal"
+              sysTranslate="entity.validation.datetimelocal"
+            >
+              This field should be a date and time.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderAdjustmentHistory.modifiedDate" for="field_modifiedDate"
+            >Modified Date</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_modifiedDate"
+              data-cy="modifiedDate"
+              type="datetime-local"
+              class="form-control"
+              name="modifiedDate"
+              formControlName="modifiedDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderAdjustmentHistory.appliedBy" for="field_appliedBy">Applied By</label>
+          <select
+            class="form-control"
+            id="field_appliedBy"
+            data-cy="appliedBy"
+            name="appliedBy"
+            formControlName="appliedBy"
+            [compareWith]="compareUser"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userOption" *ngFor="let userOption of usersSharedCollection">{{ userOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderAdjustmentHistory.reversedBy" for="field_reversedBy">Reversed By</label>
+          <select
+            class="form-control"
+            id="field_reversedBy"
+            data-cy="reversedBy"
+            name="reversedBy"
+            formControlName="reversedBy"
+            [compareWith]="compareUser"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userOption" *ngFor="let userOption of usersSharedCollection">{{ userOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderAdjustmentHistory.createdBy" for="field_createdBy">Created By</label>
+          <select
+            class="form-control"
+            id="field_createdBy"
+            data-cy="createdBy"
+            name="createdBy"
+            formControlName="createdBy"
+            [compareWith]="compareUser"
+          >
+            <option *ngIf="!editForm.get('createdBy')!.value" [ngValue]="null" selected></option>
+            <option [ngValue]="userOption" *ngFor="let userOption of usersSharedCollection">{{ userOption.id }}</option>
+          </select>
+        </div>
+        <div *ngIf="editForm.get(['createdBy'])!.invalid && (editForm.get(['createdBy'])!.dirty || editForm.get(['createdBy'])!.touched)">
+          <small
+            class="form-text text-danger"
+            *ngIf="editForm.get(['createdBy'])?.errors?.required"
+            sysTranslate="entity.validation.required"
+          >
+            This field is required.
+          </small>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderAdjustmentHistory.modifiedBy" for="field_modifiedBy">Modified By</label>
+          <select
+            class="form-control"
+            id="field_modifiedBy"
+            data-cy="modifiedBy"
+            name="modifiedBy"
+            formControlName="modifiedBy"
+            [compareWith]="compareUser"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userOption" *ngFor="let userOption of usersSharedCollection">{{ userOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.orderAdjustmentHistory.orderAdjustment" for="field_orderAdjustment"
+            >Order Adjustment</label
+          >
+          <select
+            class="form-control"
+            id="field_orderAdjustment"
+            data-cy="orderAdjustment"
+            name="orderAdjustment"
+            formControlName="orderAdjustment"
+            [compareWith]="compareOrderAdjustment"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="orderAdjustmentOption" *ngFor="let orderAdjustmentOption of orderAdjustmentsSharedCollection">
+              {{ orderAdjustmentOption.id }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span sysTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span sysTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

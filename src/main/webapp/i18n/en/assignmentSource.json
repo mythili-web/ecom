@@ -1,0 +1,14 @@
+{
+  "ecomApp": {
+    "AssignmentSource": {
+      "null": "",
+      "ADMIN_ASSIGNED": "ADMIN_ASSIGNED",
+      "SELF_REGISTERED": "SELF_REGISTERED",
+      "AUTO_ASSIGNED": "AUTO_ASSIGNED",
+      "BULK_IMPORT": "BULK_IMPORT",
+      "API_INTEGRATION": "API_INTEGRATION",
+      "PROMOTION": "PROMOTION",
+      "INHERITANCE": "INHERITANCE"
+    }
+  }
+}

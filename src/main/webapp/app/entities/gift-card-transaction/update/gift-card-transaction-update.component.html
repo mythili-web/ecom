@@ -1,0 +1,394 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="sys-gift-card-transaction-heading"
+        data-cy="GiftCardTransactionCreateUpdateHeading"
+        sysTranslate="ecomApp.giftCardTransaction.home.createOrEditLabel"
+      >
+        Create or edit a Gift Card Transaction
+      </h2>
+
+      <div>
+        <sys-alert-error></sys-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" sysTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCardTransaction.transactionType" for="field_transactionType"
+            >Transaction Type</label
+          >
+          <select
+            class="form-control"
+            name="transactionType"
+            formControlName="transactionType"
+            id="field_transactionType"
+            data-cy="transactionType"
+          >
+            <option [ngValue]="null">{{ 'ecomApp.GiftCardTransactionType.null' | translate }}</option>
+            <option *ngFor="let giftCardTransactionType of giftCardTransactionTypeValues" [value]="giftCardTransactionType">
+              {{ 'ecomApp.GiftCardTransactionType.' + giftCardTransactionType | translate }}
+            </option>
+          </select>
+          <div
+            *ngIf="
+              editForm.get('transactionType')!.invalid &&
+              (editForm.get('transactionType')!.dirty || editForm.get('transactionType')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('transactionType')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCardTransaction.amount" for="field_amount">Amount</label>
+          <input type="number" class="form-control" name="amount" id="field_amount" data-cy="amount" formControlName="amount" />
+          <div *ngIf="editForm.get('amount')!.invalid && (editForm.get('amount')!.dirty || editForm.get('amount')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('amount')?.errors?.required" sysTranslate="entity.validation.required">
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('amount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small class="form-text text-danger" [hidden]="!editForm.get('amount')?.errors?.number" sysTranslate="entity.validation.number">
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCardTransaction.balanceAfter" for="field_balanceAfter">Balance After</label>
+          <input
+            type="number"
+            class="form-control"
+            name="balanceAfter"
+            id="field_balanceAfter"
+            data-cy="balanceAfter"
+            formControlName="balanceAfter"
+          />
+          <div
+            *ngIf="editForm.get('balanceAfter')!.invalid && (editForm.get('balanceAfter')!.dirty || editForm.get('balanceAfter')!.touched)"
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('balanceAfter')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('balanceAfter')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('balanceAfter')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCardTransaction.transactionDate" for="field_transactionDate"
+            >Transaction Date</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_transactionDate"
+              data-cy="transactionDate"
+              type="datetime-local"
+              class="form-control"
+              name="transactionDate"
+              formControlName="transactionDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          <div
+            *ngIf="
+              editForm.get('transactionDate')!.invalid &&
+              (editForm.get('transactionDate')!.dirty || editForm.get('transactionDate')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('transactionDate')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('transactionDate')?.errors?.datetimelocal"
+              sysTranslate="entity.validation.datetimelocal"
+            >
+              This field should be a date and time.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCardTransaction.description" for="field_description">Description</label>
+          <input
+            type="text"
+            class="form-control"
+            name="description"
+            id="field_description"
+            data-cy="description"
+            formControlName="description"
+          />
+          <div *ngIf="editForm.get('description')!.invalid && (editForm.get('description')!.dirty || editForm.get('description')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('description')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCardTransaction.referenceNumber" for="field_referenceNumber"
+            >Reference Number</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="referenceNumber"
+            id="field_referenceNumber"
+            data-cy="referenceNumber"
+            formControlName="referenceNumber"
+          />
+          <div
+            *ngIf="
+              editForm.get('referenceNumber')!.invalid &&
+              (editForm.get('referenceNumber')!.dirty || editForm.get('referenceNumber')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('referenceNumber')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 100 }"
+            >
+              This field cannot be longer than 100 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCardTransaction.notes" for="field_notes">Notes</label>
+          <input type="text" class="form-control" name="notes" id="field_notes" data-cy="notes" formControlName="notes" />
+          <div *ngIf="editForm.get('notes')!.invalid && (editForm.get('notes')!.dirty || editForm.get('notes')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('notes')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 1000 }"
+            >
+              This field cannot be longer than 1000 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCardTransaction.reversalReason" for="field_reversalReason"
+            >Reversal Reason</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="reversalReason"
+            id="field_reversalReason"
+            data-cy="reversalReason"
+            formControlName="reversalReason"
+          />
+          <div
+            *ngIf="
+              editForm.get('reversalReason')!.invalid && (editForm.get('reversalReason')!.dirty || editForm.get('reversalReason')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('reversalReason')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCardTransaction.isReversed" for="field_isReversed">Is Reversed</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="isReversed"
+            id="field_isReversed"
+            data-cy="isReversed"
+            formControlName="isReversed"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCardTransaction.reversedAt" for="field_reversedAt">Reversed At</label>
+          <div class="d-flex">
+            <input
+              id="field_reversedAt"
+              data-cy="reversedAt"
+              type="datetime-local"
+              class="form-control"
+              name="reversedAt"
+              formControlName="reversedAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCardTransaction.authorizationCode" for="field_authorizationCode"
+            >Authorization Code</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="authorizationCode"
+            id="field_authorizationCode"
+            data-cy="authorizationCode"
+            formControlName="authorizationCode"
+          />
+          <div
+            *ngIf="
+              editForm.get('authorizationCode')!.invalid &&
+              (editForm.get('authorizationCode')!.dirty || editForm.get('authorizationCode')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('authorizationCode')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 100 }"
+            >
+              This field cannot be longer than 100 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCardTransaction.merchantReference" for="field_merchantReference"
+            >Merchant Reference</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="merchantReference"
+            id="field_merchantReference"
+            data-cy="merchantReference"
+            formControlName="merchantReference"
+          />
+          <div
+            *ngIf="
+              editForm.get('merchantReference')!.invalid &&
+              (editForm.get('merchantReference')!.dirty || editForm.get('merchantReference')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('merchantReference')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 100 }"
+            >
+              This field cannot be longer than 100 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCardTransaction.order" for="field_order">Order</label>
+          <select class="form-control" id="field_order" data-cy="order" name="order" formControlName="order" [compareWith]="compareOrder">
+            <option [ngValue]="null"></option>
+            <option [ngValue]="orderOption" *ngFor="let orderOption of ordersSharedCollection">{{ orderOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCardTransaction.user" for="field_user">User</label>
+          <select class="form-control" id="field_user" data-cy="user" name="user" formControlName="user" [compareWith]="compareUserProfile">
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userProfileOption" *ngFor="let userProfileOption of userProfilesSharedCollection">
+              {{ userProfileOption.id }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCardTransaction.reversedBy" for="field_reversedBy">Reversed By</label>
+          <select
+            class="form-control"
+            id="field_reversedBy"
+            data-cy="reversedBy"
+            name="reversedBy"
+            formControlName="reversedBy"
+            [compareWith]="compareUser"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userOption" *ngFor="let userOption of usersSharedCollection">{{ userOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCardTransaction.giftCard" for="field_giftCard">Gift Card</label>
+          <select
+            class="form-control"
+            id="field_giftCard"
+            data-cy="giftCard"
+            name="giftCard"
+            formControlName="giftCard"
+            [compareWith]="compareGiftCard"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="giftCardOption" *ngFor="let giftCardOption of giftCardsSharedCollection">{{ giftCardOption.id }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span sysTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span sysTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

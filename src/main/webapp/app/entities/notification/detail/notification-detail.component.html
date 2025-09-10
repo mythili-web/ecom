@@ -1,0 +1,88 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="notification">
+      <h2 data-cy="notificationDetailsHeading"><span sysTranslate="ecomApp.notification.detail.title">Notification</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ notification.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notification.type">Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.NotificationType.' + notification.type }}">{{ notification.type }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notification.channel">Channel</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.NotificationChannel.' + notification.channel }}">{{ notification.channel }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notification.recipientType">Recipient Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.RecipientType.' + notification.recipientType }}">{{ notification.recipientType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notification.title">Title</span></dt>
+        <dd>
+          <span>{{ notification.title }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notification.message">Message</span></dt>
+        <dd>
+          <span>{{ notification.message }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notification.data">Data</span></dt>
+        <dd>
+          <span>{{ notification.data }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notification.status">Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.NotificationStatus.' + notification.status }}">{{ notification.status }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notification.scheduledAt">Scheduled At</span></dt>
+        <dd>
+          <span>{{ notification.scheduledAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notification.sentAt">Sent At</span></dt>
+        <dd>
+          <span>{{ notification.sentAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notification.readAt">Read At</span></dt>
+        <dd>
+          <span>{{ notification.readAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notification.retryCount">Retry Count</span></dt>
+        <dd>
+          <span>{{ notification.retryCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notification.errorMessage">Error Message</span></dt>
+        <dd>
+          <span>{{ notification.errorMessage }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notification.user">User</span></dt>
+        <dd>
+          <div *ngIf="notification.user">
+            <a [routerLink]="['/user-profile', notification.user.id, 'view']">{{ notification.user.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notification.vendor">Vendor</span></dt>
+        <dd>
+          <div *ngIf="notification.vendor">
+            <a [routerLink]="['/vendor', notification.vendor.id, 'view']">{{ notification.vendor.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/notification', notification.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

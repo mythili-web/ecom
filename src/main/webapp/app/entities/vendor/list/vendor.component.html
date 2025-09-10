@@ -1,0 +1,256 @@
+<div>
+  <h2 id="page-heading" data-cy="VendorHeading">
+    <span sysTranslate="ecomApp.vendor.home.title">Vendors</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.vendor.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-vendor"
+        [routerLink]="['/vendor/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.vendor.home.createLabel"> Create a new Vendor </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.vendor.home.search">Search for Vendor</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.vendor.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <sys-filter [filters]="filters"></sys-filter>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="vendors?.length === 0">
+    <span sysTranslate="ecomApp.vendor.home.notFound">No Vendors found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="vendors && vendors.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="name">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.name">Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="companyName">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.companyName">Company Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="email">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.email">Email</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="phone">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.phone">Phone</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="website">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.website">Website</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="description">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.description">Description</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="logo">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.logo">Logo</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="rating">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.rating">Rating</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isVerified">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.isVerified">Is Verified</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="verificationDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.verificationDate">Verification Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="commissionRate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.commissionRate">Commission Rate</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="businessType">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.businessType">Business Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="taxNumber">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.taxNumber">Tax Number</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="businessLicense">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.businessLicense">Business License</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="bankAccountDetails">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.bankAccountDetails">Bank Account Details</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="joinedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.joinedDate">Joined Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="lastActiveDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.vendor.lastActiveDate">Last Active Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let vendor of vendors; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/vendor', vendor.id, 'view']">{{ vendor.id }}</a>
+          </td>
+          <td>{{ vendor.name }}</td>
+          <td>{{ vendor.companyName }}</td>
+          <td>{{ vendor.email }}</td>
+          <td>{{ vendor.phone }}</td>
+          <td>{{ vendor.website }}</td>
+          <td>{{ vendor.description }}</td>
+          <td>{{ vendor.logo }}</td>
+          <td>{{ vendor.rating }}</td>
+          <td>{{ vendor.isActive }}</td>
+          <td>{{ vendor.isVerified }}</td>
+          <td>{{ vendor.verificationDate | formatMediumDatetime }}</td>
+          <td>{{ vendor.commissionRate }}</td>
+          <td sysTranslate="{{ 'ecomApp.BusinessType.' + vendor.businessType }}">{{ vendor.businessType }}</td>
+          <td>{{ vendor.taxNumber }}</td>
+          <td>{{ vendor.businessLicense }}</td>
+          <td>{{ vendor.bankAccountDetails }}</td>
+          <td>{{ vendor.joinedDate | formatMediumDatetime }}</td>
+          <td>{{ vendor.lastActiveDate | formatMediumDatetime }}</td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/product']"
+                [queryParams]="{ 'filter[vendorId.in]': vendor.id }"
+                class="btn btn-info btn-sm"
+                data-cy="filterOtherEntityButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span
+                  class="d-none d-md-inline"
+                  sysTranslate="entity.action.show"
+                  [translateValues]="{ otherEntity: ('ecomApp.vendor.products' | translate) }"
+                  >Show Product</span
+                >
+              </button>
+              <button type="submit" [routerLink]="['/vendor', vendor.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button type="submit" [routerLink]="['/vendor', vendor.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(vendor)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="vendors && vendors.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

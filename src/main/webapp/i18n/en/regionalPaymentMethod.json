@@ -1,0 +1,45 @@
+{
+  "ecomApp": {
+    "regionalPaymentMethod": {
+      "home": {
+        "title": "Regional Payment Methods",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Regional Payment Method",
+        "createOrEditLabel": "Create or edit a Regional Payment Method",
+        "search": "Search for Regional Payment Method",
+        "notFound": "No Regional Payment Methods found"
+      },
+      "created": "A new Regional Payment Method is created with identifier {{ param }}",
+      "updated": "A Regional Payment Method is updated with identifier {{ param }}",
+      "deleted": "A Regional Payment Method is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Regional Payment Method {{ id }}?"
+      },
+      "detail": {
+        "title": "Regional Payment Method"
+      },
+      "id": "ID",
+      "isActive": "Is Active",
+      "isDefault": "Is Default",
+      "isPopular": "Is Popular",
+      "displayOrder": "Display Order",
+      "localName": "Local Name",
+      "localDescription": "Local Description",
+      "minimumAmount": "Minimum Amount",
+      "maximumAmount": "Maximum Amount",
+      "dailyLimit": "Daily Limit",
+      "monthlyLimit": "Monthly Limit",
+      "fees": "Fees",
+      "promotionalOffer": "Promotional Offer",
+      "complianceNotes": "Compliance Notes",
+      "kycRequired": "Kyc Required",
+      "taxApplicable": "Tax Applicable",
+      "holidayRestrictions": "Holiday Restrictions",
+      "country": "Country",
+      "state": "State",
+      "city": "City",
+      "paymentMethodType": "Payment Method Type",
+      "gateway": "Gateway"
+    }
+  }
+}

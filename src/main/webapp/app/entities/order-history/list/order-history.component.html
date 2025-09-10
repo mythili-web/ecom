@@ -1,0 +1,327 @@
+<div>
+  <h2 id="page-heading" data-cy="OrderHistoryHeading">
+    <span sysTranslate="ecomApp.orderHistory.home.title">Order Histories</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.orderHistory.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-order-history"
+        [routerLink]="['/order-history/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.orderHistory.home.createLabel"> Create a new Order History </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.orderHistory.home.search">Search for Order History</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.orderHistory.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="orderHistories?.length === 0">
+    <span sysTranslate="ecomApp.orderHistory.home.notFound">No Order Histories found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="orderHistories && orderHistories.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="eventType">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.eventType">Event Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="previousStatus">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.previousStatus">Previous Status</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="newStatus">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.newStatus">New Status</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="eventDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.eventDate">Event Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="eventSource">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.eventSource">Event Source</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="description">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.description">Description</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="notes">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.notes">Notes</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="metadata">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.metadata">Metadata</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="ipAddress">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.ipAddress">Ip Address</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="userAgent">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.userAgent">User Agent</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="location">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.location">Location</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isSystemEvent">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.isSystemEvent">Is System Event</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isPublicVisible">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.isPublicVisible">Is Public Visible</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="notificationSent">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.notificationSent">Notification Sent</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="referenceNumber">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.referenceNumber">Reference Number</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="amount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.amount">Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="currency">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.currency">Currency</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="attachments">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.attachments">Attachments</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="duration">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.duration">Duration</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="errorCode">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.errorCode">Error Code</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="errorMessage">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.errorMessage">Error Message</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="retryCount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.retryCount">Retry Count</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isReversible">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.isReversible">Is Reversible</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="reversedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.reversedAt">Reversed At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="reversalReason">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.reversalReason">Reversal Reason</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="eventBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.eventBy">Event By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="reversedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.reversedBy">Reversed By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="order.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.orderHistory.order">Order</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let orderHistory of orderHistories; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/order-history', orderHistory.id, 'view']">{{ orderHistory.id }}</a>
+          </td>
+          <td sysTranslate="{{ 'ecomApp.OrderEventType.' + orderHistory.eventType }}">{{ orderHistory.eventType }}</td>
+          <td sysTranslate="{{ 'ecomApp.OrderStatus.' + orderHistory.previousStatus }}">{{ orderHistory.previousStatus }}</td>
+          <td sysTranslate="{{ 'ecomApp.OrderStatus.' + orderHistory.newStatus }}">{{ orderHistory.newStatus }}</td>
+          <td>{{ orderHistory.eventDate | formatMediumDatetime }}</td>
+          <td sysTranslate="{{ 'ecomApp.EventSource.' + orderHistory.eventSource }}">{{ orderHistory.eventSource }}</td>
+          <td>{{ orderHistory.description }}</td>
+          <td>{{ orderHistory.notes }}</td>
+          <td>{{ orderHistory.metadata }}</td>
+          <td>{{ orderHistory.ipAddress }}</td>
+          <td>{{ orderHistory.userAgent }}</td>
+          <td>{{ orderHistory.location }}</td>
+          <td>{{ orderHistory.isSystemEvent }}</td>
+          <td>{{ orderHistory.isPublicVisible }}</td>
+          <td>{{ orderHistory.notificationSent }}</td>
+          <td>{{ orderHistory.referenceNumber }}</td>
+          <td>{{ orderHistory.amount }}</td>
+          <td>{{ orderHistory.currency }}</td>
+          <td>{{ orderHistory.attachments }}</td>
+          <td>{{ orderHistory.duration }}</td>
+          <td>{{ orderHistory.errorCode }}</td>
+          <td>{{ orderHistory.errorMessage }}</td>
+          <td>{{ orderHistory.retryCount }}</td>
+          <td>{{ orderHistory.isReversible }}</td>
+          <td>{{ orderHistory.reversedAt | formatMediumDatetime }}</td>
+          <td>{{ orderHistory.reversalReason }}</td>
+          <td>
+            {{ orderHistory.eventBy?.id }}
+          </td>
+          <td>
+            {{ orderHistory.reversedBy?.id }}
+          </td>
+          <td>
+            <div *ngIf="orderHistory.order">
+              <a [routerLink]="['/order', orderHistory.order.id, 'view']">{{ orderHistory.order.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/order-history', orderHistory.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/order-history', orderHistory.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(orderHistory)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="orderHistories && orderHistories.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

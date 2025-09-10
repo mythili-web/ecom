@@ -1,0 +1,240 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="sys-search-query-heading" data-cy="SearchQueryCreateUpdateHeading" sysTranslate="ecomApp.searchQuery.home.createOrEditLabel">
+        Create or edit a Search Query
+      </h2>
+
+      <div>
+        <sys-alert-error></sys-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" sysTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.searchQuery.query" for="field_query">Query</label>
+          <input type="text" class="form-control" name="query" id="field_query" data-cy="query" formControlName="query" />
+          <div *ngIf="editForm.get('query')!.invalid && (editForm.get('query')!.dirty || editForm.get('query')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('query')?.errors?.required" sysTranslate="entity.validation.required">
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('query')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.searchQuery.results" for="field_results">Results</label>
+          <input type="number" class="form-control" name="results" id="field_results" data-cy="results" formControlName="results" />
+          <div *ngIf="editForm.get('results')!.invalid && (editForm.get('results')!.dirty || editForm.get('results')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('results')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('results')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.searchQuery.clickthrough" for="field_clickthrough">Clickthrough</label>
+          <input
+            type="number"
+            class="form-control"
+            name="clickthrough"
+            id="field_clickthrough"
+            data-cy="clickthrough"
+            formControlName="clickthrough"
+          />
+          <div
+            *ngIf="editForm.get('clickthrough')!.invalid && (editForm.get('clickthrough')!.dirty || editForm.get('clickthrough')!.touched)"
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('clickthrough')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('clickthrough')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.searchQuery.searchDate" for="field_searchDate">Search Date</label>
+          <div class="d-flex">
+            <input
+              id="field_searchDate"
+              data-cy="searchDate"
+              type="datetime-local"
+              class="form-control"
+              name="searchDate"
+              formControlName="searchDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          <div *ngIf="editForm.get('searchDate')!.invalid && (editForm.get('searchDate')!.dirty || editForm.get('searchDate')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('searchDate')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('searchDate')?.errors?.datetimelocal"
+              sysTranslate="entity.validation.datetimelocal"
+            >
+              This field should be a date and time.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.searchQuery.sessionId" for="field_sessionId">Session Id</label>
+          <input type="text" class="form-control" name="sessionId" id="field_sessionId" data-cy="sessionId" formControlName="sessionId" />
+          <div *ngIf="editForm.get('sessionId')!.invalid && (editForm.get('sessionId')!.dirty || editForm.get('sessionId')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('sessionId')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 100 }"
+            >
+              This field cannot be longer than 100 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.searchQuery.filters" for="field_filters">Filters</label>
+          <input type="text" class="form-control" name="filters" id="field_filters" data-cy="filters" formControlName="filters" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.searchQuery.sortBy" for="field_sortBy">Sort By</label>
+          <input type="text" class="form-control" name="sortBy" id="field_sortBy" data-cy="sortBy" formControlName="sortBy" />
+          <div *ngIf="editForm.get('sortBy')!.invalid && (editForm.get('sortBy')!.dirty || editForm.get('sortBy')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('sortBy')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 50 }"
+            >
+              This field cannot be longer than 50 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.searchQuery.pageNumber" for="field_pageNumber">Page Number</label>
+          <input
+            type="number"
+            class="form-control"
+            name="pageNumber"
+            id="field_pageNumber"
+            data-cy="pageNumber"
+            formControlName="pageNumber"
+          />
+          <div *ngIf="editForm.get('pageNumber')!.invalid && (editForm.get('pageNumber')!.dirty || editForm.get('pageNumber')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('pageNumber')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 1 }"
+            >
+              This field should be at least 1.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('pageNumber')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.searchQuery.ipAddress" for="field_ipAddress">Ip Address</label>
+          <input type="text" class="form-control" name="ipAddress" id="field_ipAddress" data-cy="ipAddress" formControlName="ipAddress" />
+          <div *ngIf="editForm.get('ipAddress')!.invalid && (editForm.get('ipAddress')!.dirty || editForm.get('ipAddress')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('ipAddress')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 45 }"
+            >
+              This field cannot be longer than 45 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.searchQuery.userAgent" for="field_userAgent">User Agent</label>
+          <input type="text" class="form-control" name="userAgent" id="field_userAgent" data-cy="userAgent" formControlName="userAgent" />
+          <div *ngIf="editForm.get('userAgent')!.invalid && (editForm.get('userAgent')!.dirty || editForm.get('userAgent')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('userAgent')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.searchQuery.user" for="field_user">User</label>
+          <select class="form-control" id="field_user" data-cy="user" name="user" formControlName="user" [compareWith]="compareUserProfile">
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userProfileOption" *ngFor="let userProfileOption of userProfilesSharedCollection">
+              {{ userProfileOption.id }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span sysTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span sysTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

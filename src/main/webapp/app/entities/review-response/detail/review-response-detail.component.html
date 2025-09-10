@@ -1,0 +1,56 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="reviewResponse">
+      <h2 data-cy="reviewResponseDetailsHeading"><span sysTranslate="ecomApp.reviewResponse.detail.title">Review Response</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ reviewResponse.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.reviewResponse.response">Response</span></dt>
+        <dd>
+          <span>{{ reviewResponse.response }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.reviewResponse.responseDate">Response Date</span></dt>
+        <dd>
+          <span>{{ reviewResponse.responseDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.reviewResponse.responderType">Responder Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.ResponderType.' + reviewResponse.responderType }}">{{ reviewResponse.responderType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.reviewResponse.isPublic">Is Public</span></dt>
+        <dd>
+          <span>{{ reviewResponse.isPublic }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.reviewResponse.user">User</span></dt>
+        <dd>
+          <div *ngIf="reviewResponse.user">
+            <a [routerLink]="['/user-profile', reviewResponse.user.id, 'view']">{{ reviewResponse.user.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.reviewResponse.review">Review</span></dt>
+        <dd>
+          <div *ngIf="reviewResponse.review">
+            <a [routerLink]="['/review', reviewResponse.review.id, 'view']">{{ reviewResponse.review.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/review-response', reviewResponse.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

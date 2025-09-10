@@ -1,0 +1,108 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="otpVerification">
+      <h2 data-cy="otpVerificationDetailsHeading"><span sysTranslate="ecomApp.otpVerification.detail.title">Otp Verification</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ otpVerification.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.identifier">Identifier</span></dt>
+        <dd>
+          <span>{{ otpVerification.identifier }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.otp">Otp</span></dt>
+        <dd>
+          <span>{{ otpVerification.otp }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.otpType">Otp Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.OtpType.' + otpVerification.otpType }}">{{ otpVerification.otpType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.purpose">Purpose</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.OtpPurpose.' + otpVerification.purpose }}">{{ otpVerification.purpose }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.isUsed">Is Used</span></dt>
+        <dd>
+          <span>{{ otpVerification.isUsed }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.attemptsCount">Attempts Count</span></dt>
+        <dd>
+          <span>{{ otpVerification.attemptsCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.maxAttempts">Max Attempts</span></dt>
+        <dd>
+          <span>{{ otpVerification.maxAttempts }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.generatedAt">Generated At</span></dt>
+        <dd>
+          <span>{{ otpVerification.generatedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.expiresAt">Expires At</span></dt>
+        <dd>
+          <span>{{ otpVerification.expiresAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.verifiedAt">Verified At</span></dt>
+        <dd>
+          <span>{{ otpVerification.verifiedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.ipAddress">Ip Address</span></dt>
+        <dd>
+          <span>{{ otpVerification.ipAddress }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.userAgent">User Agent</span></dt>
+        <dd>
+          <span>{{ otpVerification.userAgent }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.deviceFingerprint">Device Fingerprint</span></dt>
+        <dd>
+          <span>{{ otpVerification.deviceFingerprint }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ otpVerification.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ otpVerification.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.country">Country</span></dt>
+        <dd>
+          <div *ngIf="otpVerification.country">
+            <a [routerLink]="['/country', otpVerification.country.id, 'view']">{{ otpVerification.country.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ otpVerification.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ otpVerification.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.otpVerification.user">User</span></dt>
+        <dd>
+          <div *ngIf="otpVerification.user">
+            <a [routerLink]="['/user-profile', otpVerification.user.id, 'view']">{{ otpVerification.user.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/otp-verification', otpVerification.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

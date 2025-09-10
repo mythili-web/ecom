@@ -1,0 +1,132 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="shipment">
+      <h2 data-cy="shipmentDetailsHeading"><span sysTranslate="ecomApp.shipment.detail.title">Shipment</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ shipment.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.trackingNumber">Tracking Number</span></dt>
+        <dd>
+          <span>{{ shipment.trackingNumber }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.carrier">Carrier</span></dt>
+        <dd>
+          <span>{{ shipment.carrier }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.carrierService">Carrier Service</span></dt>
+        <dd>
+          <span>{{ shipment.carrierService }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.status">Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.ShipmentStatus.' + shipment.status }}">{{ shipment.status }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.shippedDate">Shipped Date</span></dt>
+        <dd>
+          <span>{{ shipment.shippedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.estimatedDeliveryDate">Estimated Delivery Date</span></dt>
+        <dd>
+          <span>{{ shipment.estimatedDeliveryDate | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.actualDeliveryDate">Actual Delivery Date</span></dt>
+        <dd>
+          <span>{{ shipment.actualDeliveryDate | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.weight">Weight</span></dt>
+        <dd>
+          <span>{{ shipment.weight }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.dimensions">Dimensions</span></dt>
+        <dd>
+          <span>{{ shipment.dimensions }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.packageCount">Package Count</span></dt>
+        <dd>
+          <span>{{ shipment.packageCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.shippingCost">Shipping Cost</span></dt>
+        <dd>
+          <span>{{ shipment.shippingCost }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.insuranceValue">Insurance Value</span></dt>
+        <dd>
+          <span>{{ shipment.insuranceValue }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.codAmount">Cod Amount</span></dt>
+        <dd>
+          <span>{{ shipment.codAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.deliveryInstructions">Delivery Instructions</span></dt>
+        <dd>
+          <span>{{ shipment.deliveryInstructions }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.pickupLocation">Pickup Location</span></dt>
+        <dd>
+          <span>{{ shipment.pickupLocation }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.deliveryLocation">Delivery Location</span></dt>
+        <dd>
+          <span>{{ shipment.deliveryLocation }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.deliveredTo">Delivered To</span></dt>
+        <dd>
+          <span>{{ shipment.deliveredTo }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.deliverySignature">Delivery Signature</span></dt>
+        <dd>
+          <span>{{ shipment.deliverySignature }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.failureReason">Failure Reason</span></dt>
+        <dd>
+          <span>{{ shipment.failureReason }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.returnToSender">Return To Sender</span></dt>
+        <dd>
+          <span>{{ shipment.returnToSender }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.notes">Notes</span></dt>
+        <dd>
+          <span>{{ shipment.notes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.createdAt">Created At</span></dt>
+        <dd>
+          <span>{{ shipment.createdAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.updatedAt">Updated At</span></dt>
+        <dd>
+          <span>{{ shipment.updatedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.shippingMethod">Shipping Method</span></dt>
+        <dd>
+          <div *ngIf="shipment.shippingMethod">
+            <a [routerLink]="['/shipping-method', shipment.shippingMethod.id, 'view']">{{ shipment.shippingMethod.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.shipment.order">Order</span></dt>
+        <dd>
+          <div *ngIf="shipment.order">
+            <a [routerLink]="['/order', shipment.order.id, 'view']">{{ shipment.order.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/shipment', shipment.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

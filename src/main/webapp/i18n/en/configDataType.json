@@ -1,0 +1,13 @@
+{
+  "ecomApp": {
+    "ConfigDataType": {
+      "null": "",
+      "STRING": "STRING",
+      "INTEGER": "INTEGER",
+      "DECIMAL": "DECIMAL",
+      "BOOLEAN": "BOOLEAN",
+      "JSON": "JSON",
+      "TEXT": "TEXT"
+    }
+  }
+}

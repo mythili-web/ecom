@@ -1,0 +1,134 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="payment">
+      <h2 data-cy="paymentDetailsHeading"><span sysTranslate="ecomApp.payment.detail.title">Payment</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ payment.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.gatewayTransactionId">Gateway Transaction Id</span></dt>
+        <dd>
+          <span>{{ payment.gatewayTransactionId }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.amount">Amount</span></dt>
+        <dd>
+          <span>{{ payment.amount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.currency">Currency</span></dt>
+        <dd>
+          <span>{{ payment.currency }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.status">Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.PaymentStatus.' + payment.status }}">{{ payment.status }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.paymentDate">Payment Date</span></dt>
+        <dd>
+          <span>{{ payment.paymentDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.gatewayResponse">Gateway Response</span></dt>
+        <dd>
+          <span>{{ payment.gatewayResponse }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.failureReason">Failure Reason</span></dt>
+        <dd>
+          <span>{{ payment.failureReason }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.refundAmount">Refund Amount</span></dt>
+        <dd>
+          <span>{{ payment.refundAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.refundDate">Refund Date</span></dt>
+        <dd>
+          <span>{{ payment.refundDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.processingFee">Processing Fee</span></dt>
+        <dd>
+          <span>{{ payment.processingFee }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.netAmount">Net Amount</span></dt>
+        <dd>
+          <span>{{ payment.netAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.regionCode">Region Code</span></dt>
+        <dd>
+          <span>{{ payment.regionCode }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.customerIpAddress">Customer Ip Address</span></dt>
+        <dd>
+          <span>{{ payment.customerIpAddress }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.deviceType">Device Type</span></dt>
+        <dd>
+          <span>{{ payment.deviceType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.paymentMetadata">Payment Metadata</span></dt>
+        <dd>
+          <span>{{ payment.paymentMetadata }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.riskScore">Risk Score</span></dt>
+        <dd>
+          <span>{{ payment.riskScore }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.fraudFlags">Fraud Flags</span></dt>
+        <dd>
+          <span>{{ payment.fraudFlags }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.verificationLevel">Verification Level</span></dt>
+        <dd>
+          <span>{{ payment.verificationLevel }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ payment.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ payment.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ payment.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ payment.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.order">Order</span></dt>
+        <dd>
+          <div *ngIf="payment.order">
+            <a [routerLink]="['/order', payment.order.id, 'view']">{{ payment.order.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.gateway">Gateway</span></dt>
+        <dd>
+          <div *ngIf="payment.gateway">
+            <a [routerLink]="['/payment-gateway', payment.gateway.id, 'view']">{{ payment.gateway.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.payment.paymentMethodType">Payment Method Type</span></dt>
+        <dd>
+          <div *ngIf="payment.paymentMethodType">
+            <a [routerLink]="['/payment-method-type', payment.paymentMethodType.id, 'view']">{{ payment.paymentMethodType.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/payment', payment.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

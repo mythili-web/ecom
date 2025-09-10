@@ -1,0 +1,272 @@
+<div>
+  <h2 id="page-heading" data-cy="ShippingRateHeading">
+    <span sysTranslate="ecomApp.shippingRate.home.title">Shipping Rates</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.shippingRate.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-shipping-rate"
+        [routerLink]="['/shipping-rate/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.shippingRate.home.createLabel"> Create a new Shipping Rate </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.shippingRate.home.search">Search for Shipping Rate</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.shippingRate.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="shippingRates?.length === 0">
+    <span sysTranslate="ecomApp.shippingRate.home.notFound">No Shipping Rates found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="shippingRates && shippingRates.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="minWeight">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.minWeight">Min Weight</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="maxWeight">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.maxWeight">Max Weight</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="minOrderValue">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.minOrderValue">Min Order Value</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="maxOrderValue">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.maxOrderValue">Max Order Value</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="rate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.rate">Rate</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="freeShippingThreshold">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.freeShippingThreshold">Free Shipping Threshold</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="additionalItemRate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.additionalItemRate">Additional Item Rate</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="handlingFee">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.handlingFee">Handling Fee</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="fuelSurcharge">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.fuelSurcharge">Fuel Surcharge</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="priority">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.priority">Priority</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="conditions">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.conditions">Conditions</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="validFrom">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.validFrom">Valid From</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="validUntil">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.validUntil">Valid Until</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.createdAt">Created At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="country.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.country">Country</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="state.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.state">State</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="city.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.city">City</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="shippingMethod.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.shippingRate.shippingMethod">Shipping Method</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let shippingRate of shippingRates; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/shipping-rate', shippingRate.id, 'view']">{{ shippingRate.id }}</a>
+          </td>
+          <td>{{ shippingRate.minWeight }}</td>
+          <td>{{ shippingRate.maxWeight }}</td>
+          <td>{{ shippingRate.minOrderValue }}</td>
+          <td>{{ shippingRate.maxOrderValue }}</td>
+          <td>{{ shippingRate.rate }}</td>
+          <td>{{ shippingRate.freeShippingThreshold }}</td>
+          <td>{{ shippingRate.additionalItemRate }}</td>
+          <td>{{ shippingRate.handlingFee }}</td>
+          <td>{{ shippingRate.fuelSurcharge }}</td>
+          <td>{{ shippingRate.isActive }}</td>
+          <td>{{ shippingRate.priority }}</td>
+          <td>{{ shippingRate.conditions }}</td>
+          <td>{{ shippingRate.validFrom | formatMediumDate }}</td>
+          <td>{{ shippingRate.validUntil | formatMediumDate }}</td>
+          <td>{{ shippingRate.createdAt | formatMediumDatetime }}</td>
+          <td>
+            <div *ngIf="shippingRate.country">
+              <a [routerLink]="['/country', shippingRate.country.id, 'view']">{{ shippingRate.country.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="shippingRate.state">
+              <a [routerLink]="['/state', shippingRate.state.id, 'view']">{{ shippingRate.state.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="shippingRate.city">
+              <a [routerLink]="['/city', shippingRate.city.id, 'view']">{{ shippingRate.city.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="shippingRate.shippingMethod">
+              <a [routerLink]="['/shipping-method', shippingRate.shippingMethod.id, 'view']">{{ shippingRate.shippingMethod.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/shipping-rate', shippingRate.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/shipping-rate', shippingRate.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(shippingRate)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="shippingRates && shippingRates.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

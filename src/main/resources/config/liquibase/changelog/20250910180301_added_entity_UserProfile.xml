@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity UserProfile.
+    -->
+    <changeSet id="20250910180301-1" author="jhipster">
+        <createTable tableName="user_profile">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="phone_number" type="varchar(20)">
+                <constraints nullable="true" unique="true" uniqueConstraintName="ux_user_profile__phone_number" />
+            </column>
+            <column name="alternate_email" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="date_of_birth" type="date">
+                <constraints nullable="true" />
+            </column>
+            <column name="gender" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="profile_picture" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_email_verified" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_phone_verified" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="preferred_language" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="timezone" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="last_login_at" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_active" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="primary_role" type="varchar(20)">
+                <constraints nullable="true" />
+            </column>
+            <column name="registration_source" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="preferred_auth_method" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="country_code" type="varchar(3)">
+                <constraints nullable="true" />
+            </column>
+            <column name="phone_country_code" type="varchar(5)">
+                <constraints nullable="true" />
+            </column>
+            <column name="formatted_phone_number" type="varchar(20)">
+                <constraints nullable="true" />
+            </column>
+            <column name="phone_verified_at" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="email_verified_at" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="last_login_method" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="failed_login_attempts" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="account_locked_until" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="two_factor_enabled" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="two_factor_secret" type="varchar(100)">
+                <constraints nullable="true" />
+            </column>
+            <column name="backup_codes" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="created_date" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="modified_date" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="user_id" type="bigint">
+                <constraints nullable="true" unique="true" uniqueConstraintName="ux_user_profile__user_id" />
+            </column>
+            <column name="country_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="created_by_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <column name="modified_by_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="user_profile" columnName="last_login_at" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="user_profile" columnName="phone_verified_at" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="user_profile" columnName="email_verified_at" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="user_profile" columnName="account_locked_until" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="user_profile" columnName="created_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="user_profile" columnName="modified_date" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20250910180301-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="config/liquibase/fake-data/user_profile.csv"
+                  separator=";"
+                  tableName="user_profile"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="phone_number" type="string"/>
+            <column name="alternate_email" type="string"/>
+            <column name="date_of_birth" type="date"/>
+            <column name="gender" type="string"/>
+            <column name="profile_picture" type="string"/>
+            <column name="is_email_verified" type="boolean"/>
+            <column name="is_phone_verified" type="boolean"/>
+            <column name="preferred_language" type="string"/>
+            <column name="timezone" type="string"/>
+            <column name="last_login_at" type="date"/>
+            <column name="is_active" type="boolean"/>
+            <column name="primary_role" type="string"/>
+            <column name="registration_source" type="string"/>
+            <column name="preferred_auth_method" type="string"/>
+            <column name="country_code" type="string"/>
+            <column name="phone_country_code" type="string"/>
+            <column name="formatted_phone_number" type="string"/>
+            <column name="phone_verified_at" type="date"/>
+            <column name="email_verified_at" type="date"/>
+            <column name="last_login_method" type="string"/>
+            <column name="failed_login_attempts" type="numeric"/>
+            <column name="account_locked_until" type="date"/>
+            <column name="two_factor_enabled" type="boolean"/>
+            <column name="two_factor_secret" type="string"/>
+            <column name="backup_codes" type="string"/>
+            <column name="created_date" type="date"/>
+            <column name="modified_date" type="date"/>
+            <column name="created_by_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

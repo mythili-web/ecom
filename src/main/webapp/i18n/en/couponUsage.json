@@ -1,0 +1,30 @@
+{
+  "ecomApp": {
+    "couponUsage": {
+      "home": {
+        "title": "Coupon Usages",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Coupon Usage",
+        "createOrEditLabel": "Create or edit a Coupon Usage",
+        "search": "Search for Coupon Usage",
+        "notFound": "No Coupon Usages found"
+      },
+      "created": "A new Coupon Usage is created with identifier {{ param }}",
+      "updated": "A Coupon Usage is updated with identifier {{ param }}",
+      "deleted": "A Coupon Usage is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Coupon Usage {{ id }}?"
+      },
+      "detail": {
+        "title": "Coupon Usage"
+      },
+      "id": "ID",
+      "usageDate": "Usage Date",
+      "discountAmount": "Discount Amount",
+      "orderAmount": "Order Amount",
+      "user": "User",
+      "order": "Order",
+      "coupon": "Coupon"
+    }
+  }
+}

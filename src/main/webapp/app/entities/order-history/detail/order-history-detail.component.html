@@ -1,0 +1,142 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="orderHistory">
+      <h2 data-cy="orderHistoryDetailsHeading"><span sysTranslate="ecomApp.orderHistory.detail.title">Order History</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ orderHistory.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.eventType">Event Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.OrderEventType.' + orderHistory.eventType }}">{{ orderHistory.eventType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.previousStatus">Previous Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.OrderStatus.' + orderHistory.previousStatus }}">{{ orderHistory.previousStatus }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.newStatus">New Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.OrderStatus.' + orderHistory.newStatus }}">{{ orderHistory.newStatus }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.eventDate">Event Date</span></dt>
+        <dd>
+          <span>{{ orderHistory.eventDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.eventSource">Event Source</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.EventSource.' + orderHistory.eventSource }}">{{ orderHistory.eventSource }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.description">Description</span></dt>
+        <dd>
+          <span>{{ orderHistory.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.notes">Notes</span></dt>
+        <dd>
+          <span>{{ orderHistory.notes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.metadata">Metadata</span></dt>
+        <dd>
+          <span>{{ orderHistory.metadata }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.ipAddress">Ip Address</span></dt>
+        <dd>
+          <span>{{ orderHistory.ipAddress }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.userAgent">User Agent</span></dt>
+        <dd>
+          <span>{{ orderHistory.userAgent }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.location">Location</span></dt>
+        <dd>
+          <span>{{ orderHistory.location }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.isSystemEvent">Is System Event</span></dt>
+        <dd>
+          <span>{{ orderHistory.isSystemEvent }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.isPublicVisible">Is Public Visible</span></dt>
+        <dd>
+          <span>{{ orderHistory.isPublicVisible }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.notificationSent">Notification Sent</span></dt>
+        <dd>
+          <span>{{ orderHistory.notificationSent }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.referenceNumber">Reference Number</span></dt>
+        <dd>
+          <span>{{ orderHistory.referenceNumber }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.amount">Amount</span></dt>
+        <dd>
+          <span>{{ orderHistory.amount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.currency">Currency</span></dt>
+        <dd>
+          <span>{{ orderHistory.currency }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.attachments">Attachments</span></dt>
+        <dd>
+          <span>{{ orderHistory.attachments }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.duration">Duration</span></dt>
+        <dd>
+          <span>{{ orderHistory.duration }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.errorCode">Error Code</span></dt>
+        <dd>
+          <span>{{ orderHistory.errorCode }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.errorMessage">Error Message</span></dt>
+        <dd>
+          <span>{{ orderHistory.errorMessage }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.retryCount">Retry Count</span></dt>
+        <dd>
+          <span>{{ orderHistory.retryCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.isReversible">Is Reversible</span></dt>
+        <dd>
+          <span>{{ orderHistory.isReversible }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.reversedAt">Reversed At</span></dt>
+        <dd>
+          <span>{{ orderHistory.reversedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.reversalReason">Reversal Reason</span></dt>
+        <dd>
+          <span>{{ orderHistory.reversalReason }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.eventBy">Event By</span></dt>
+        <dd>
+          <span>{{ orderHistory.eventBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.reversedBy">Reversed By</span></dt>
+        <dd>
+          <span>{{ orderHistory.reversedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderHistory.order">Order</span></dt>
+        <dd>
+          <div *ngIf="orderHistory.order">
+            <a [routerLink]="['/order', orderHistory.order.id, 'view']">{{ orderHistory.order.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/order-history', orderHistory.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+export enum ChatStatus {
+  QUEUED = 'QUEUED',
+
+  ACTIVE = 'ACTIVE',
+
+  TRANSFERRED = 'TRANSFERRED',
+
+  ENDED = 'ENDED',
+
+  ABANDONED = 'ABANDONED',
+
+  TIMEOUT = 'TIMEOUT',
+}

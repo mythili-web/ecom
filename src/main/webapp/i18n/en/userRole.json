@@ -1,0 +1,46 @@
+{
+  "ecomApp": {
+    "userRole": {
+      "home": {
+        "title": "User Roles",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new User Role",
+        "createOrEditLabel": "Create or edit a User Role",
+        "search": "Search for User Role",
+        "notFound": "No User Roles found"
+      },
+      "created": "A new User Role is created with identifier {{ param }}",
+      "updated": "A User Role is updated with identifier {{ param }}",
+      "deleted": "A User Role is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete User Role {{ id }}?"
+      },
+      "detail": {
+        "title": "User Role"
+      },
+      "id": "ID",
+      "assignedAt": "Assigned At",
+      "isActive": "Is Active",
+      "priority": "Priority",
+      "expiresAt": "Expires At",
+      "suspendedAt": "Suspended At",
+      "suspensionReason": "Suspension Reason",
+      "notes": "Notes",
+      "source": "Source",
+      "approvedAt": "Approved At",
+      "revokedAt": "Revoked At",
+      "revocationReason": "Revocation Reason",
+      "metadata": "Metadata",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "assignedBy": "Assigned By",
+      "suspendedBy": "Suspended By",
+      "approvedBy": "Approved By",
+      "revokedBy": "Revoked By",
+      "user": "User",
+      "role": "Role"
+    }
+  }
+}

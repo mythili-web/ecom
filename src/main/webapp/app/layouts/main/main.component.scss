@@ -1,0 +1,43 @@
+.main-content {
+  min-height: calc(100vh - 200px); // Adjust based on header and footer height
+  padding: 0;
+  margin: 0;
+
+  // Remove the card styling that was previously used
+  .jh-card {
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  // Ensure tight spacing for first child elements
+  > :first-child {
+    margin-top: 0;
+    padding-top: 0;
+  }
+}
+
+// Ensure the page ribbon appears above the header
+sys-page-ribbon {
+  position: relative;
+  z-index: 1001;
+}
+
+sys-ecom-header {
+  position: relative;
+  z-index: 1000;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+sys-ecom-footer {
+  margin-top: auto;
+}
+
+// Make sure the body has proper layout
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}

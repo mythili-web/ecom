@@ -1,0 +1,37 @@
+{
+  "ecomApp": {
+    "giftCardDesign": {
+      "home": {
+        "title": "Gift Card Designs",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Gift Card Design",
+        "createOrEditLabel": "Create or edit a Gift Card Design",
+        "search": "Search for Gift Card Design",
+        "notFound": "No Gift Card Designs found"
+      },
+      "created": "A new Gift Card Design is created with identifier {{ param }}",
+      "updated": "A Gift Card Design is updated with identifier {{ param }}",
+      "deleted": "A Gift Card Design is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Gift Card Design {{ id }}?"
+      },
+      "detail": {
+        "title": "Gift Card Design"
+      },
+      "id": "ID",
+      "name": "Name",
+      "description": "Description",
+      "imageUrl": "Image Url",
+      "thumbnailUrl": "Thumbnail Url",
+      "category": "Category",
+      "isActive": "Is Active",
+      "isDefault": "Is Default",
+      "sortOrder": "Sort Order",
+      "occasionTags": "Occasion Tags",
+      "colorScheme": "Color Scheme",
+      "designTemplate": "Design Template",
+      "createdAt": "Created At",
+      "giftCard": "Gift Card"
+    }
+  }
+}

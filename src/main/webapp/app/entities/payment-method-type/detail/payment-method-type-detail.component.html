@@ -1,0 +1,130 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="paymentMethodType">
+      <h2 data-cy="paymentMethodTypeDetailsHeading">
+        <span sysTranslate="ecomApp.paymentMethodType.detail.title">Payment Method Type</span>
+      </h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.code">Code</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.code }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.name">Name</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.displayName">Display Name</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.displayName }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.description">Description</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.isDigital">Is Digital</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.isDigital }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.requiresKyc">Requires Kyc</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.requiresKyc }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.isInstant">Is Instant</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.isInstant }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.logoUrl">Logo Url</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.logoUrl }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.iconUrl">Icon Url</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.iconUrl }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.supportedCurrencies">Supported Currencies</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.supportedCurrencies }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.minimumAmount">Minimum Amount</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.minimumAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.maximumAmount">Maximum Amount</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.maximumAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.processingTime">Processing Time</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.processingTime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.fees">Fees</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.fees }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.popularity">Popularity</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.popularity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.ageRestriction">Age Restriction</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.ageRestriction }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.sortOrder">Sort Order</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.sortOrder }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.createdAt">Created At</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.createdAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.updatedAt">Updated At</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.updatedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ paymentMethodType.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.category">Category</span></dt>
+        <dd>
+          <div *ngIf="paymentMethodType.category">
+            <a [routerLink]="['/payment-category', paymentMethodType.category.id, 'view']">{{ paymentMethodType.category.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentMethodType.securityLevel">Security Level</span></dt>
+        <dd>
+          <div *ngIf="paymentMethodType.securityLevel">
+            <a [routerLink]="['/security-level', paymentMethodType.securityLevel.id, 'view']">{{ paymentMethodType.securityLevel.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/payment-method-type', paymentMethodType.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

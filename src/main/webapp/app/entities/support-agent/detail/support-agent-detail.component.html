@@ -1,0 +1,144 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="supportAgent">
+      <h2 data-cy="supportAgentDetailsHeading"><span sysTranslate="ecomApp.supportAgent.detail.title">Support Agent</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ supportAgent.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.firstName">First Name</span></dt>
+        <dd>
+          <span>{{ supportAgent.firstName }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.lastName">Last Name</span></dt>
+        <dd>
+          <span>{{ supportAgent.lastName }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.email">Email</span></dt>
+        <dd>
+          <span>{{ supportAgent.email }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.phone">Phone</span></dt>
+        <dd>
+          <span>{{ supportAgent.phone }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.skills">Skills</span></dt>
+        <dd>
+          <span>{{ supportAgent.skills }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.languages">Languages</span></dt>
+        <dd>
+          <span>{{ supportAgent.languages }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.specializations">Specializations</span></dt>
+        <dd>
+          <span>{{ supportAgent.specializations }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.maxConcurrentTickets">Max Concurrent Tickets</span></dt>
+        <dd>
+          <span>{{ supportAgent.maxConcurrentTickets }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.currentTicketCount">Current Ticket Count</span></dt>
+        <dd>
+          <span>{{ supportAgent.currentTicketCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.status">Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.AgentStatus.' + supportAgent.status }}">{{ supportAgent.status }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.shift">Shift</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.ShiftType.' + supportAgent.shift }}">{{ supportAgent.shift }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.timezone">Timezone</span></dt>
+        <dd>
+          <span>{{ supportAgent.timezone }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.averageResolutionTime">Average Resolution Time</span></dt>
+        <dd>
+          <span>{{ supportAgent.averageResolutionTime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.customerSatisfactionRating">Customer Satisfaction Rating</span></dt>
+        <dd>
+          <span>{{ supportAgent.customerSatisfactionRating }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.totalTicketsResolved">Total Tickets Resolved</span></dt>
+        <dd>
+          <span>{{ supportAgent.totalTicketsResolved }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.escalationRate">Escalation Rate</span></dt>
+        <dd>
+          <span>{{ supportAgent.escalationRate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.hireDate">Hire Date</span></dt>
+        <dd>
+          <span>{{ supportAgent.hireDate | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.lastLoginDate">Last Login Date</span></dt>
+        <dd>
+          <span>{{ supportAgent.lastLoginDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.isOnline">Is Online</span></dt>
+        <dd>
+          <span>{{ supportAgent.isOnline }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ supportAgent.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ supportAgent.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.updatedDate">Updated Date</span></dt>
+        <dd>
+          <span>{{ supportAgent.updatedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.geoLocationIds">Geo Location Ids</span></dt>
+        <dd>
+          <span>{{ supportAgent.geoLocationIds }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.user">User</span></dt>
+        <dd>
+          <span>{{ supportAgent.user?.login }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ supportAgent.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ supportAgent.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.team">Team</span></dt>
+        <dd>
+          <div *ngIf="supportAgent.team">
+            <a [routerLink]="['/support-team', supportAgent.team.id, 'view']">{{ supportAgent.team.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportAgent.team">Team</span></dt>
+        <dd>
+          <div *ngIf="supportAgent.team">
+            <a [routerLink]="['/support-team', supportAgent.team.id, 'view']">{{ supportAgent.team.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/support-agent', supportAgent.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

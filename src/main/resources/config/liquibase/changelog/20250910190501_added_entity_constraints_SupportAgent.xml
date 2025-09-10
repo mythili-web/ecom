@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the constraints for entity SupportAgent.
+    -->
+    <changeSet id="20250910190501-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="user_id"
+                                 baseTableName="support_agent"
+                                 constraintName="fk_support_agent__user_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="created_by_id"
+                                 baseTableName="support_agent"
+                                 constraintName="fk_support_agent__created_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="modified_by_id"
+                                 baseTableName="support_agent"
+                                 constraintName="fk_support_agent__modified_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="team_id"
+                                 baseTableName="support_agent"
+                                 constraintName="fk_support_agent__team_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="support_team"/>
+
+        <addForeignKeyConstraint baseColumnNames="team_id"
+                                 baseTableName="support_agent"
+                                 constraintName="fk_support_agent__team_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="support_team"/>
+    </changeSet>
+</databaseChangeLog>

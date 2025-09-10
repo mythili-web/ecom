@@ -1,0 +1,89 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910184301",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "banner",
+  "fields": [
+    {
+      "fieldName": "title",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "200"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "imageUrl",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "mobileImageUrl",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "linkUrl",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "linkType",
+      "fieldType": "LinkType",
+      "fieldValues": "PRODUCT,CATEGORY,PAGE,EXTERNAL,SEARCH"
+    },
+    {
+      "fieldName": "position",
+      "fieldType": "BannerPosition",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "HOME_HERO,HOME_SECONDARY,CATEGORY_TOP,PRODUCT_SIDEBAR,CHECKOUT,POPUP"
+    },
+    {
+      "fieldName": "startDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "endDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "isActive",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "priority",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "clickCount",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "impressionCount",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "targetAudience",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "deviceType",
+      "fieldType": "String"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "Banner",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [],
+  "service": "serviceClass"
+}

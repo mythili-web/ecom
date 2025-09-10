@@ -1,0 +1,52 @@
+{
+  "ecomApp": {
+    "orderHistory": {
+      "home": {
+        "title": "Order Histories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Order History",
+        "createOrEditLabel": "Create or edit a Order History",
+        "search": "Search for Order History",
+        "notFound": "No Order Histories found"
+      },
+      "created": "A new Order History is created with identifier {{ param }}",
+      "updated": "A Order History is updated with identifier {{ param }}",
+      "deleted": "A Order History is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Order History {{ id }}?"
+      },
+      "detail": {
+        "title": "Order History"
+      },
+      "id": "ID",
+      "eventType": "Event Type",
+      "previousStatus": "Previous Status",
+      "newStatus": "New Status",
+      "eventDate": "Event Date",
+      "eventSource": "Event Source",
+      "description": "Description",
+      "notes": "Notes",
+      "metadata": "Metadata",
+      "ipAddress": "Ip Address",
+      "userAgent": "User Agent",
+      "location": "Location",
+      "isSystemEvent": "Is System Event",
+      "isPublicVisible": "Is Public Visible",
+      "notificationSent": "Notification Sent",
+      "referenceNumber": "Reference Number",
+      "amount": "Amount",
+      "currency": "Currency",
+      "attachments": "Attachments",
+      "duration": "Duration",
+      "errorCode": "Error Code",
+      "errorMessage": "Error Message",
+      "retryCount": "Retry Count",
+      "isReversible": "Is Reversible",
+      "reversedAt": "Reversed At",
+      "reversalReason": "Reversal Reason",
+      "eventBy": "Event By",
+      "reversedBy": "Reversed By",
+      "order": "Order"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="notificationTemplate">
+      <h2 data-cy="notificationTemplateDetailsHeading">
+        <span sysTranslate="ecomApp.notificationTemplate.detail.title">Notification Template</span>
+      </h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ notificationTemplate.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notificationTemplate.name">Name</span></dt>
+        <dd>
+          <span>{{ notificationTemplate.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notificationTemplate.type">Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.NotificationType.' + notificationTemplate.type }}">{{ notificationTemplate.type }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notificationTemplate.channel">Channel</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.NotificationChannel.' + notificationTemplate.channel }}">{{ notificationTemplate.channel }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notificationTemplate.subject">Subject</span></dt>
+        <dd>
+          <span>{{ notificationTemplate.subject }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notificationTemplate.content">Content</span></dt>
+        <dd>
+          <span>{{ notificationTemplate.content }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notificationTemplate.variables">Variables</span></dt>
+        <dd>
+          <span>{{ notificationTemplate.variables }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notificationTemplate.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ notificationTemplate.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.notificationTemplate.language">Language</span></dt>
+        <dd>
+          <span>{{ notificationTemplate.language }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/notification-template', notificationTemplate.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,112 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="contactForm">
+      <h2 data-cy="contactFormDetailsHeading"><span sysTranslate="ecomApp.contactForm.detail.title">Contact Form</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ contactForm.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.name">Name</span></dt>
+        <dd>
+          <span>{{ contactForm.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.email">Email</span></dt>
+        <dd>
+          <span>{{ contactForm.email }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.phone">Phone</span></dt>
+        <dd>
+          <span>{{ contactForm.phone }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.subject">Subject</span></dt>
+        <dd>
+          <span>{{ contactForm.subject }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.message">Message</span></dt>
+        <dd>
+          <span>{{ contactForm.message }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.type">Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.ContactType.' + contactForm.type }}">{{ contactForm.type }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.status">Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.ContactStatus.' + contactForm.status }}">{{ contactForm.status }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.priority">Priority</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.Priority.' + contactForm.priority }}">{{ contactForm.priority }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.submittedAt">Submitted At</span></dt>
+        <dd>
+          <span>{{ contactForm.submittedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.respondedAt">Responded At</span></dt>
+        <dd>
+          <span>{{ contactForm.respondedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.response">Response</span></dt>
+        <dd>
+          <span>{{ contactForm.response }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.ipAddress">Ip Address</span></dt>
+        <dd>
+          <span>{{ contactForm.ipAddress }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.userAgent">User Agent</span></dt>
+        <dd>
+          <span>{{ contactForm.userAgent }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.source">Source</span></dt>
+        <dd>
+          <span>{{ contactForm.source }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ contactForm.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ contactForm.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ contactForm.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ contactForm.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.user">User</span></dt>
+        <dd>
+          <div *ngIf="contactForm.user">
+            <a [routerLink]="['/user-profile', contactForm.user.id, 'view']">{{ contactForm.user.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.contactForm.assignedToUser">Assigned To User</span></dt>
+        <dd>
+          <div *ngIf="contactForm.assignedToUser">
+            <a [routerLink]="['/user-profile', contactForm.assignedToUser.id, 'view']">{{ contactForm.assignedToUser.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/contact-form', contactForm.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

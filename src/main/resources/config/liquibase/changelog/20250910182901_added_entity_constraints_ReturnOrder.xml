@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the constraints for entity ReturnOrder.
+    -->
+    <changeSet id="20250910182901-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="created_by_id"
+                                 baseTableName="return_order"
+                                 constraintName="fk_return_order__created_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="modified_by_id"
+                                 baseTableName="return_order"
+                                 constraintName="fk_return_order__modified_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="order_id"
+                                 baseTableName="return_order"
+                                 constraintName="fk_return_order__order_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_order"/>
+
+        <addForeignKeyConstraint baseColumnNames="processed_by_user_id"
+                                 baseTableName="return_order"
+                                 constraintName="fk_return_order__processed_by_user_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="user_profile"/>
+    </changeSet>
+</databaseChangeLog>

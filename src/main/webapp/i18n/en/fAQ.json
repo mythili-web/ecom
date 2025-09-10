@@ -1,0 +1,33 @@
+{
+  "ecomApp": {
+    "fAQ": {
+      "home": {
+        "title": "FAQS",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new FAQ",
+        "createOrEditLabel": "Create or edit a FAQ",
+        "search": "Search for FAQ",
+        "notFound": "No FAQS found"
+      },
+      "created": "A new FAQ is created with identifier {{ param }}",
+      "updated": "A FAQ is updated with identifier {{ param }}",
+      "deleted": "A FAQ is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete FAQ {{ id }}?"
+      },
+      "detail": {
+        "title": "FAQ"
+      },
+      "id": "ID",
+      "question": "Question",
+      "answer": "Answer",
+      "category": "Category",
+      "tags": "Tags",
+      "isActive": "Is Active",
+      "viewCount": "View Count",
+      "helpfulCount": "Helpful Count",
+      "sortOrder": "Sort Order",
+      "language": "Language"
+    }
+  }
+}

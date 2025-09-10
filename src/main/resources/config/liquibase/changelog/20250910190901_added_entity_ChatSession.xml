@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity ChatSession.
+    -->
+    <changeSet id="20250910190901-1" author="jhipster">
+        <createTable tableName="chat_session">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="session_id" type="varchar(50)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_chat_session__session_id" />
+            </column>
+            <column name="session_status" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="start_time" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="end_time" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="wait_time" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="response_time" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="customer_satisfaction_rating" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="chat_transcript" type="varchar(20000)">
+                <constraints nullable="true" />
+            </column>
+            <column name="tags" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="transfer_count" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="transfer_reason" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_proactive" type="boolean">
+                <constraints nullable="false" />
+            </column>
+            <column name="source" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="ip_address" type="varchar(45)">
+                <constraints nullable="true" />
+            </column>
+            <column name="user_agent" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="referrer_url" type="varchar(1000)">
+                <constraints nullable="true" />
+            </column>
+            <column name="geo_location_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="language" type="varchar(10)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_active" type="boolean">
+                <constraints nullable="false" />
+            </column>
+            <column name="created_date" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="updated_date" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="created_by_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <column name="modified_by_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="customer_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="agent_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="chat_session" columnName="start_time" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="chat_session" columnName="end_time" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="chat_session" columnName="created_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="chat_session" columnName="updated_date" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20250910190901-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="config/liquibase/fake-data/chat_session.csv"
+                  separator=";"
+                  tableName="chat_session"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="session_id" type="string"/>
+            <column name="session_status" type="string"/>
+            <column name="start_time" type="date"/>
+            <column name="end_time" type="date"/>
+            <column name="wait_time" type="numeric"/>
+            <column name="response_time" type="numeric"/>
+            <column name="customer_satisfaction_rating" type="numeric"/>
+            <column name="chat_transcript" type="string"/>
+            <column name="tags" type="string"/>
+            <column name="transfer_count" type="numeric"/>
+            <column name="transfer_reason" type="string"/>
+            <column name="is_proactive" type="boolean"/>
+            <column name="source" type="string"/>
+            <column name="ip_address" type="string"/>
+            <column name="user_agent" type="string"/>
+            <column name="referrer_url" type="string"/>
+            <column name="geo_location_id" type="numeric"/>
+            <column name="language" type="string"/>
+            <column name="is_active" type="boolean"/>
+            <column name="created_date" type="date"/>
+            <column name="updated_date" type="date"/>
+            <column name="created_by_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

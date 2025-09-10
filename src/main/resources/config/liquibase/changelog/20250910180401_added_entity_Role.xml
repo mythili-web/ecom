@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity Role.
+    -->
+    <changeSet id="20250910180401-1" author="jhipster">
+        <createTable tableName="role">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="code" type="varchar(50)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_role__code" />
+            </column>
+            <column name="name" type="varchar(100)">
+                <constraints nullable="false" />
+            </column>
+            <column name="display_name" type="varchar(100)">
+                <constraints nullable="false" />
+            </column>
+            <column name="description" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="category" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="level" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_active" type="boolean">
+                <constraints nullable="false" />
+            </column>
+            <column name="is_default" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="requires_approval" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="permissions" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="restrictions" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="validity_period" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="max_users" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="current_users" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="can_be_revoked" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="revoke_reason" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="created_date" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="modified_date" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="created_by_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <column name="modified_by_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="role" columnName="created_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="role" columnName="modified_date" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20250910180401-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="config/liquibase/fake-data/role.csv"
+                  separator=";"
+                  tableName="role"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="code" type="string"/>
+            <column name="name" type="string"/>
+            <column name="display_name" type="string"/>
+            <column name="description" type="string"/>
+            <column name="category" type="string"/>
+            <column name="level" type="numeric"/>
+            <column name="is_active" type="boolean"/>
+            <column name="is_default" type="boolean"/>
+            <column name="requires_approval" type="boolean"/>
+            <column name="permissions" type="string"/>
+            <column name="restrictions" type="string"/>
+            <column name="validity_period" type="numeric"/>
+            <column name="max_users" type="numeric"/>
+            <column name="current_users" type="numeric"/>
+            <column name="can_be_revoked" type="boolean"/>
+            <column name="revoke_reason" type="string"/>
+            <column name="created_date" type="date"/>
+            <column name="modified_date" type="date"/>
+            <column name="created_by_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

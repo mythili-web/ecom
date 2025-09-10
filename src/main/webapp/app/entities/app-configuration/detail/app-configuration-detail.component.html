@@ -1,0 +1,76 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="appConfiguration">
+      <h2 data-cy="appConfigurationDetailsHeading"><span sysTranslate="ecomApp.appConfiguration.detail.title">App Configuration</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ appConfiguration.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.appConfiguration.key">Key</span></dt>
+        <dd>
+          <span>{{ appConfiguration.key }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.appConfiguration.value">Value</span></dt>
+        <dd>
+          <span>{{ appConfiguration.value }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.appConfiguration.description">Description</span></dt>
+        <dd>
+          <span>{{ appConfiguration.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.appConfiguration.category">Category</span></dt>
+        <dd>
+          <span>{{ appConfiguration.category }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.appConfiguration.isPublic">Is Public</span></dt>
+        <dd>
+          <span>{{ appConfiguration.isPublic }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.appConfiguration.dataType">Data Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.ConfigDataType.' + appConfiguration.dataType }}">{{ appConfiguration.dataType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.appConfiguration.validation">Validation</span></dt>
+        <dd>
+          <span>{{ appConfiguration.validation }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.appConfiguration.defaultValue">Default Value</span></dt>
+        <dd>
+          <span>{{ appConfiguration.defaultValue }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.appConfiguration.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ appConfiguration.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.appConfiguration.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ appConfiguration.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.appConfiguration.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ appConfiguration.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.appConfiguration.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ appConfiguration.modifiedBy?.id }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/app-configuration', appConfiguration.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

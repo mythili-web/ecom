@@ -1,0 +1,806 @@
+<div>
+  <h2 id="page-heading" data-cy="DeliveryAttemptHeading">
+    <span sysTranslate="ecomApp.deliveryAttempt.home.title">Delivery Attempts</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.deliveryAttempt.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-delivery-attempt"
+        [routerLink]="['/delivery-attempt/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.deliveryAttempt.home.createLabel"> Create a new Delivery Attempt </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.deliveryAttempt.home.search"
+          >Search for Delivery Attempt</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.deliveryAttempt.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="deliveryAttempts?.length === 0">
+    <span sysTranslate="ecomApp.deliveryAttempt.home.notFound">No Delivery Attempts found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="deliveryAttempts && deliveryAttempts.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="attemptNumber">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.attemptNumber">Attempt Number</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="attemptDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.attemptDate">Attempt Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="attemptTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.attemptTime">Attempt Time</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="status">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.status">Status</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deliveryAgent">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.deliveryAgent">Delivery Agent</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="agentPhone">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.agentPhone">Agent Phone</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="vehicleNumber">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.vehicleNumber">Vehicle Number</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="attemptLocation">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.attemptLocation">Attempt Location</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="gpsCoordinates">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.gpsCoordinates">Gps Coordinates</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="failureReason">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.failureReason">Failure Reason</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="failureDescription">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.failureDescription">Failure Description</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="customerAvailable">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.customerAvailable">Customer Available</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="customerContactAttempts">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.customerContactAttempts">Customer Contact Attempts</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="alternatePersonReceived">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.alternatePersonReceived">Alternate Person Received</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="alternatePersonName">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.alternatePersonName">Alternate Person Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="alternatePersonRelation">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.alternatePersonRelation">Alternate Person Relation</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="alternatePersonId">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.alternatePersonId">Alternate Person Id</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deliveryProofType">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.deliveryProofType">Delivery Proof Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="signatureImage">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.signatureImage">Signature Image</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deliveryPhoto">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.deliveryPhoto">Delivery Photo</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="otpVerified">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.otpVerified">Otp Verified</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="idVerificationDone">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.idVerificationDone">Id Verification Done</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="verificationDetails">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.verificationDetails">Verification Details</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isRescheduled">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.isRescheduled">Is Rescheduled</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="nextAttemptDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.nextAttemptDate">Next Attempt Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="nextAttemptTimeSlot">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.nextAttemptTimeSlot">Next Attempt Time Slot</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="rescheduleReason">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.rescheduleReason">Reschedule Reason</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="customerRequestedReschedule">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.customerRequestedReschedule">Customer Requested Reschedule</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="maxAttemptsReached">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.maxAttemptsReached">Max Attempts Reached</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="addressAccessible">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.addressAccessible">Address Accessible</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="buildingType">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.buildingType">Building Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="floorNumber">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.floorNumber">Floor Number</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="hasElevator">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.hasElevator">Has Elevator</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="securityAvailable">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.securityAvailable">Security Available</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="accessInstructions">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.accessInstructions">Access Instructions</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="landmarkNearby">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.landmarkNearby">Landmark Nearby</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="customerNotified">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.customerNotified">Customer Notified</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="notificationMethod">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.notificationMethod">Notification Method</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="customerResponse">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.customerResponse">Customer Response</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="languageUsed">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.languageUsed">Language Used</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="communicationBarrier">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.communicationBarrier">Communication Barrier</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="packageCondition">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.packageCondition">Package Condition</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="packageTampered">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.packageTampered">Package Tampered</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="tamperingDetails">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.tamperingDetails">Tampering Details</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="weightVerified">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.weightVerified">Weight Verified</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="actualWeight">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.actualWeight">Actual Weight</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="expectedWeight">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.expectedWeight">Expected Weight</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="weatherCondition">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.weatherCondition">Weather Condition</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="trafficCondition">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.trafficCondition">Traffic Condition</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="holidayOrEvent">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.holidayOrEvent">Holiday Or Event</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="areaRestrictions">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.areaRestrictions">Area Restrictions</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="externalFactors">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.externalFactors">External Factors</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="attemptDuration">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.attemptDuration">Attempt Duration</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="travelTimeToLocation">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.travelTimeToLocation">Travel Time To Location</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="waitingTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.waitingTime">Waiting Time</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="returnJourneyTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.returnJourneyTime">Return Journey Time</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="fuelCost">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.fuelCost">Fuel Cost</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="attemptCost">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.attemptCost">Attempt Cost</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="supervisorVerified">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.supervisorVerified">Supervisor Verified</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="supervisorComments">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.supervisorComments">Supervisor Comments</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="customerSatisfactionRating">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.customerSatisfactionRating">Customer Satisfaction Rating</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="agentPerformanceRating">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.agentPerformanceRating">Agent Performance Rating</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="qualityScore">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.qualityScore">Quality Score</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="followUpRequired">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.followUpRequired">Follow Up Required</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="followUpDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.followUpDate">Follow Up Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="followUpAssignedTo">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.followUpAssignedTo">Follow Up Assigned To</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="escalationLevel">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.escalationLevel">Escalation Level</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="managerNotified">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.managerNotified">Manager Notified</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="appVersion">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.appVersion">App Version</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deviceInfo">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.deviceInfo">Device Info</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="internetConnectivity">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.internetConnectivity">Internet Connectivity</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="gpsAccuracy">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.gpsAccuracy">Gps Accuracy</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="batteryLevel">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.batteryLevel">Battery Level</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="dataSync">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.dataSync">Data Sync</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="attemptStartTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.attemptStartTime">Attempt Start Time</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="attemptEndTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.attemptEndTime">Attempt End Time</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.createdAt">Created At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="updatedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.updatedAt">Updated At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="ipAddress">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.ipAddress">Ip Address</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="locationTracked">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.locationTracked">Location Tracked</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="complianceChecked">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.complianceChecked">Compliance Checked</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="agentNotes">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.agentNotes">Agent Notes</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="customerComments">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.customerComments">Customer Comments</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="internalNotes">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.internalNotes">Internal Notes</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="attachments">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.attachments">Attachments</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="audioRecording">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.audioRecording">Audio Recording</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="videoRecording">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.videoRecording">Video Recording</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deliveryAgent.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.deliveryAgent">Delivery Agent</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="pincode.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.pincode">Pincode</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="order.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.order">Order</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="shipment.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.deliveryAttempt.shipment">Shipment</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let deliveryAttempt of deliveryAttempts; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/delivery-attempt', deliveryAttempt.id, 'view']">{{ deliveryAttempt.id }}</a>
+          </td>
+          <td>{{ deliveryAttempt.attemptNumber }}</td>
+          <td>{{ deliveryAttempt.attemptDate | formatMediumDate }}</td>
+          <td>{{ deliveryAttempt.attemptTime }}</td>
+          <td sysTranslate="{{ 'ecomApp.DeliveryAttemptStatus.' + deliveryAttempt.status }}">{{ deliveryAttempt.status }}</td>
+          <td>{{ deliveryAttempt.deliveryAgent }}</td>
+          <td>{{ deliveryAttempt.agentPhone }}</td>
+          <td>{{ deliveryAttempt.vehicleNumber }}</td>
+          <td>{{ deliveryAttempt.attemptLocation }}</td>
+          <td>{{ deliveryAttempt.gpsCoordinates }}</td>
+          <td sysTranslate="{{ 'ecomApp.DeliveryFailureReason.' + deliveryAttempt.failureReason }}">{{ deliveryAttempt.failureReason }}</td>
+          <td>{{ deliveryAttempt.failureDescription }}</td>
+          <td>{{ deliveryAttempt.customerAvailable }}</td>
+          <td>{{ deliveryAttempt.customerContactAttempts }}</td>
+          <td>{{ deliveryAttempt.alternatePersonReceived }}</td>
+          <td>{{ deliveryAttempt.alternatePersonName }}</td>
+          <td>{{ deliveryAttempt.alternatePersonRelation }}</td>
+          <td>{{ deliveryAttempt.alternatePersonId }}</td>
+          <td sysTranslate="{{ 'ecomApp.DeliveryProofType.' + deliveryAttempt.deliveryProofType }}">
+            {{ deliveryAttempt.deliveryProofType }}
+          </td>
+          <td>{{ deliveryAttempt.signatureImage }}</td>
+          <td>{{ deliveryAttempt.deliveryPhoto }}</td>
+          <td>{{ deliveryAttempt.otpVerified }}</td>
+          <td>{{ deliveryAttempt.idVerificationDone }}</td>
+          <td>{{ deliveryAttempt.verificationDetails }}</td>
+          <td>{{ deliveryAttempt.isRescheduled }}</td>
+          <td>{{ deliveryAttempt.nextAttemptDate | formatMediumDate }}</td>
+          <td>{{ deliveryAttempt.nextAttemptTimeSlot }}</td>
+          <td>{{ deliveryAttempt.rescheduleReason }}</td>
+          <td>{{ deliveryAttempt.customerRequestedReschedule }}</td>
+          <td>{{ deliveryAttempt.maxAttemptsReached }}</td>
+          <td>{{ deliveryAttempt.addressAccessible }}</td>
+          <td sysTranslate="{{ 'ecomApp.BuildingType.' + deliveryAttempt.buildingType }}">{{ deliveryAttempt.buildingType }}</td>
+          <td>{{ deliveryAttempt.floorNumber }}</td>
+          <td>{{ deliveryAttempt.hasElevator }}</td>
+          <td>{{ deliveryAttempt.securityAvailable }}</td>
+          <td>{{ deliveryAttempt.accessInstructions }}</td>
+          <td>{{ deliveryAttempt.landmarkNearby }}</td>
+          <td>{{ deliveryAttempt.customerNotified }}</td>
+          <td sysTranslate="{{ 'ecomApp.NotificationChannel.' + deliveryAttempt.notificationMethod }}">
+            {{ deliveryAttempt.notificationMethod }}
+          </td>
+          <td>{{ deliveryAttempt.customerResponse }}</td>
+          <td>{{ deliveryAttempt.languageUsed }}</td>
+          <td>{{ deliveryAttempt.communicationBarrier }}</td>
+          <td sysTranslate="{{ 'ecomApp.PackageCondition.' + deliveryAttempt.packageCondition }}">
+            {{ deliveryAttempt.packageCondition }}
+          </td>
+          <td>{{ deliveryAttempt.packageTampered }}</td>
+          <td>{{ deliveryAttempt.tamperingDetails }}</td>
+          <td>{{ deliveryAttempt.weightVerified }}</td>
+          <td>{{ deliveryAttempt.actualWeight }}</td>
+          <td>{{ deliveryAttempt.expectedWeight }}</td>
+          <td sysTranslate="{{ 'ecomApp.WeatherCondition.' + deliveryAttempt.weatherCondition }}">
+            {{ deliveryAttempt.weatherCondition }}
+          </td>
+          <td sysTranslate="{{ 'ecomApp.TrafficCondition.' + deliveryAttempt.trafficCondition }}">
+            {{ deliveryAttempt.trafficCondition }}
+          </td>
+          <td>{{ deliveryAttempt.holidayOrEvent }}</td>
+          <td>{{ deliveryAttempt.areaRestrictions }}</td>
+          <td>{{ deliveryAttempt.externalFactors }}</td>
+          <td>{{ deliveryAttempt.attemptDuration }}</td>
+          <td>{{ deliveryAttempt.travelTimeToLocation }}</td>
+          <td>{{ deliveryAttempt.waitingTime }}</td>
+          <td>{{ deliveryAttempt.returnJourneyTime }}</td>
+          <td>{{ deliveryAttempt.fuelCost }}</td>
+          <td>{{ deliveryAttempt.attemptCost }}</td>
+          <td>{{ deliveryAttempt.supervisorVerified }}</td>
+          <td>{{ deliveryAttempt.supervisorComments }}</td>
+          <td>{{ deliveryAttempt.customerSatisfactionRating }}</td>
+          <td>{{ deliveryAttempt.agentPerformanceRating }}</td>
+          <td>{{ deliveryAttempt.qualityScore }}</td>
+          <td>{{ deliveryAttempt.followUpRequired }}</td>
+          <td>{{ deliveryAttempt.followUpDate | formatMediumDate }}</td>
+          <td>{{ deliveryAttempt.followUpAssignedTo }}</td>
+          <td sysTranslate="{{ 'ecomApp.EscalationLevel.' + deliveryAttempt.escalationLevel }}">{{ deliveryAttempt.escalationLevel }}</td>
+          <td>{{ deliveryAttempt.managerNotified }}</td>
+          <td>{{ deliveryAttempt.appVersion }}</td>
+          <td>{{ deliveryAttempt.deviceInfo }}</td>
+          <td>{{ deliveryAttempt.internetConnectivity }}</td>
+          <td>{{ deliveryAttempt.gpsAccuracy }}</td>
+          <td>{{ deliveryAttempt.batteryLevel }}</td>
+          <td>{{ deliveryAttempt.dataSync }}</td>
+          <td>{{ deliveryAttempt.attemptStartTime | formatMediumDatetime }}</td>
+          <td>{{ deliveryAttempt.attemptEndTime | formatMediumDatetime }}</td>
+          <td>{{ deliveryAttempt.createdAt | formatMediumDatetime }}</td>
+          <td>{{ deliveryAttempt.updatedAt | formatMediumDatetime }}</td>
+          <td>{{ deliveryAttempt.ipAddress }}</td>
+          <td>{{ deliveryAttempt.locationTracked }}</td>
+          <td>{{ deliveryAttempt.complianceChecked }}</td>
+          <td>{{ deliveryAttempt.agentNotes }}</td>
+          <td>{{ deliveryAttempt.customerComments }}</td>
+          <td>{{ deliveryAttempt.internalNotes }}</td>
+          <td>{{ deliveryAttempt.attachments }}</td>
+          <td>{{ deliveryAttempt.audioRecording }}</td>
+          <td>{{ deliveryAttempt.videoRecording }}</td>
+          <td>
+            <div *ngIf="deliveryAttempt.deliveryAgent">
+              <a [routerLink]="['/user-profile', deliveryAttempt.deliveryAgent.id, 'view']">{{ deliveryAttempt.deliveryAgent.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="deliveryAttempt.pincode">
+              <a [routerLink]="['/pincode', deliveryAttempt.pincode.id, 'view']">{{ deliveryAttempt.pincode.id }}</a>
+            </div>
+          </td>
+          <td>
+            {{ deliveryAttempt.createdBy?.id }}
+          </td>
+          <td>
+            {{ deliveryAttempt.modifiedBy?.id }}
+          </td>
+          <td>
+            <div *ngIf="deliveryAttempt.order">
+              <a [routerLink]="['/order', deliveryAttempt.order.id, 'view']">{{ deliveryAttempt.order.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="deliveryAttempt.shipment">
+              <a [routerLink]="['/shipment', deliveryAttempt.shipment.id, 'view']">{{ deliveryAttempt.shipment.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/delivery-attempt', deliveryAttempt.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/delivery-attempt', deliveryAttempt.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(deliveryAttempt)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="deliveryAttempts && deliveryAttempts.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

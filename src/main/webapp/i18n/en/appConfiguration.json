@@ -1,0 +1,36 @@
+{
+  "ecomApp": {
+    "appConfiguration": {
+      "home": {
+        "title": "App Configurations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new App Configuration",
+        "createOrEditLabel": "Create or edit a App Configuration",
+        "search": "Search for App Configuration",
+        "notFound": "No App Configurations found"
+      },
+      "created": "A new App Configuration is created with identifier {{ param }}",
+      "updated": "A App Configuration is updated with identifier {{ param }}",
+      "deleted": "A App Configuration is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete App Configuration {{ id }}?"
+      },
+      "detail": {
+        "title": "App Configuration"
+      },
+      "id": "ID",
+      "key": "Key",
+      "value": "Value",
+      "description": "Description",
+      "category": "Category",
+      "isPublic": "Is Public",
+      "dataType": "Data Type",
+      "validation": "Validation",
+      "defaultValue": "Default Value",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By"
+    }
+  }
+}

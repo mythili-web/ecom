@@ -1,0 +1,11 @@
+{
+  "ecomApp": {
+    "DeviceType": {
+      "null": "",
+      "DESKTOP": "DESKTOP",
+      "MOBILE": "MOBILE",
+      "TABLET": "TABLET",
+      "OTHER": "OTHER"
+    }
+  }
+}

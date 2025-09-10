@@ -1,0 +1,440 @@
+<div>
+  <h2 id="page-heading" data-cy="UserProfileHeading">
+    <span sysTranslate="ecomApp.userProfile.home.title">User Profiles</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.userProfile.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-user-profile"
+        [routerLink]="['/user-profile/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.userProfile.home.createLabel"> Create a new User Profile </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.userProfile.home.search">Search for User Profile</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.userProfile.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="userProfiles?.length === 0">
+    <span sysTranslate="ecomApp.userProfile.home.notFound">No User Profiles found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="userProfiles && userProfiles.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="phoneNumber">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.phoneNumber">Phone Number</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="alternateEmail">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.alternateEmail">Alternate Email</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="dateOfBirth">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.dateOfBirth">Date Of Birth</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="gender">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.gender">Gender</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="profilePicture">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.profilePicture">Profile Picture</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isEmailVerified">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.isEmailVerified">Is Email Verified</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isPhoneVerified">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.isPhoneVerified">Is Phone Verified</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="preferredLanguage">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.preferredLanguage">Preferred Language</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="timezone">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.timezone">Timezone</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="lastLoginAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.lastLoginAt">Last Login At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="primaryRole">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.primaryRole">Primary Role</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="registrationSource">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.registrationSource">Registration Source</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="preferredAuthMethod">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.preferredAuthMethod">Preferred Auth Method</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="countryCode">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.countryCode">Country Code</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="phoneCountryCode">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.phoneCountryCode">Phone Country Code</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="formattedPhoneNumber">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.formattedPhoneNumber">Formatted Phone Number</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="phoneVerifiedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.phoneVerifiedAt">Phone Verified At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="emailVerifiedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.emailVerifiedAt">Email Verified At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="lastLoginMethod">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.lastLoginMethod">Last Login Method</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="failedLoginAttempts">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.failedLoginAttempts">Failed Login Attempts</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="accountLockedUntil">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.accountLockedUntil">Account Locked Until</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="twoFactorEnabled">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.twoFactorEnabled">Two Factor Enabled</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="twoFactorSecret">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.twoFactorSecret">Two Factor Secret</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="backupCodes">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.backupCodes">Backup Codes</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.modifiedDate">Modified Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="user.login">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.user">User</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="country.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.country">Country</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userProfile.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let userProfile of userProfiles; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/user-profile', userProfile.id, 'view']">{{ userProfile.id }}</a>
+          </td>
+          <td>{{ userProfile.phoneNumber }}</td>
+          <td>{{ userProfile.alternateEmail }}</td>
+          <td>{{ userProfile.dateOfBirth | formatMediumDate }}</td>
+          <td sysTranslate="{{ 'ecomApp.Gender.' + userProfile.gender }}">{{ userProfile.gender }}</td>
+          <td>{{ userProfile.profilePicture }}</td>
+          <td>{{ userProfile.isEmailVerified }}</td>
+          <td>{{ userProfile.isPhoneVerified }}</td>
+          <td>{{ userProfile.preferredLanguage }}</td>
+          <td>{{ userProfile.timezone }}</td>
+          <td>{{ userProfile.lastLoginAt | formatMediumDatetime }}</td>
+          <td>{{ userProfile.isActive }}</td>
+          <td>{{ userProfile.primaryRole }}</td>
+          <td sysTranslate="{{ 'ecomApp.RegistrationSource.' + userProfile.registrationSource }}">{{ userProfile.registrationSource }}</td>
+          <td sysTranslate="{{ 'ecomApp.AuthMethod.' + userProfile.preferredAuthMethod }}">{{ userProfile.preferredAuthMethod }}</td>
+          <td>{{ userProfile.countryCode }}</td>
+          <td>{{ userProfile.phoneCountryCode }}</td>
+          <td>{{ userProfile.formattedPhoneNumber }}</td>
+          <td>{{ userProfile.phoneVerifiedAt | formatMediumDatetime }}</td>
+          <td>{{ userProfile.emailVerifiedAt | formatMediumDatetime }}</td>
+          <td sysTranslate="{{ 'ecomApp.AuthMethod.' + userProfile.lastLoginMethod }}">{{ userProfile.lastLoginMethod }}</td>
+          <td>{{ userProfile.failedLoginAttempts }}</td>
+          <td>{{ userProfile.accountLockedUntil | formatMediumDatetime }}</td>
+          <td>{{ userProfile.twoFactorEnabled }}</td>
+          <td>{{ userProfile.twoFactorSecret }}</td>
+          <td>{{ userProfile.backupCodes }}</td>
+          <td>{{ userProfile.createdDate | formatMediumDatetime }}</td>
+          <td>{{ userProfile.modifiedDate | formatMediumDatetime }}</td>
+          <td>
+            {{ userProfile.user?.login }}
+          </td>
+          <td>
+            <div *ngIf="userProfile.country">
+              <a [routerLink]="['/country', userProfile.country.id, 'view']">{{ userProfile.country.id }}</a>
+            </div>
+          </td>
+          <td>
+            {{ userProfile.createdBy?.id }}
+          </td>
+          <td>
+            {{ userProfile.modifiedBy?.id }}
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/order']"
+                [queryParams]="{ 'filter[customerId.in]': userProfile.id }"
+                class="btn btn-info btn-sm"
+                data-cy="filterOtherEntityButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span
+                  class="d-none d-md-inline"
+                  sysTranslate="entity.action.show"
+                  [translateValues]="{ otherEntity: ('ecomApp.userProfile.orders' | translate) }"
+                  >Show Order</span
+                >
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/gift-card']"
+                [queryParams]="{ 'filter[purchaserId.in]': userProfile.id }"
+                class="btn btn-info btn-sm"
+                data-cy="filterOtherEntityButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span
+                  class="d-none d-md-inline"
+                  sysTranslate="entity.action.show"
+                  [translateValues]="{ otherEntity: ('ecomApp.userProfile.purchasedGiftCards' | translate) }"
+                  >Show Gift Card</span
+                >
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/support-ticket']"
+                [queryParams]="{ 'filter[customerId.in]': userProfile.id }"
+                class="btn btn-info btn-sm"
+                data-cy="filterOtherEntityButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span
+                  class="d-none d-md-inline"
+                  sysTranslate="entity.action.show"
+                  [translateValues]="{ otherEntity: ('ecomApp.userProfile.supportTickets' | translate) }"
+                  >Show Support Ticket</span
+                >
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/chat-session']"
+                [queryParams]="{ 'filter[customerId.in]': userProfile.id }"
+                class="btn btn-info btn-sm"
+                data-cy="filterOtherEntityButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span
+                  class="d-none d-md-inline"
+                  sysTranslate="entity.action.show"
+                  [translateValues]="{ otherEntity: ('ecomApp.userProfile.chatSessions' | translate) }"
+                  >Show Chat Session</span
+                >
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/knowledge-base']"
+                [queryParams]="{ 'filter[authorId.in]': userProfile.id }"
+                class="btn btn-info btn-sm"
+                data-cy="filterOtherEntityButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span
+                  class="d-none d-md-inline"
+                  sysTranslate="entity.action.show"
+                  [translateValues]="{ otherEntity: ('ecomApp.userProfile.authoredKnowledgeBase' | translate) }"
+                  >Show Knowledge Base</span
+                >
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/knowledge-base']"
+                [queryParams]="{ 'filter[reviewerId.in]': userProfile.id }"
+                class="btn btn-info btn-sm"
+                data-cy="filterOtherEntityButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span
+                  class="d-none d-md-inline"
+                  sysTranslate="entity.action.show"
+                  [translateValues]="{ otherEntity: ('ecomApp.userProfile.reviewedKnowledgeBase' | translate) }"
+                  >Show Knowledge Base</span
+                >
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/user-profile', userProfile.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/user-profile', userProfile.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(userProfile)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="userProfiles && userProfiles.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,104 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="productPrice">
+      <h2 data-cy="productPriceDetailsHeading"><span sysTranslate="ecomApp.productPrice.detail.title">Product Price</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ productPrice.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.basePrice">Base Price</span></dt>
+        <dd>
+          <span>{{ productPrice.basePrice }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.salePrice">Sale Price</span></dt>
+        <dd>
+          <span>{{ productPrice.salePrice }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.currency">Currency</span></dt>
+        <dd>
+          <span>{{ productPrice.currency }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ productPrice.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.startDate">Start Date</span></dt>
+        <dd>
+          <span>{{ productPrice.startDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.endDate">End Date</span></dt>
+        <dd>
+          <span>{{ productPrice.endDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.priceType">Price Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.PriceType.' + productPrice.priceType }}">{{ productPrice.priceType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.minimumQuantity">Minimum Quantity</span></dt>
+        <dd>
+          <span>{{ productPrice.minimumQuantity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.maximumQuantity">Maximum Quantity</span></dt>
+        <dd>
+          <span>{{ productPrice.maximumQuantity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ productPrice.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ productPrice.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.variant">Variant</span></dt>
+        <dd>
+          <div *ngIf="productPrice.variant">
+            <a [routerLink]="['/product-variant', productPrice.variant.id, 'view']">{{ productPrice.variant.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ productPrice.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ productPrice.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.product">Product</span></dt>
+        <dd>
+          <div *ngIf="productPrice.product">
+            <a [routerLink]="['/product', productPrice.product.id, 'view']">{{ productPrice.product.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.country">Country</span></dt>
+        <dd>
+          <div *ngIf="productPrice.country">
+            <a [routerLink]="['/country', productPrice.country.id, 'view']">{{ productPrice.country.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.productPrice.state">State</span></dt>
+        <dd>
+          <div *ngIf="productPrice.state">
+            <a [routerLink]="['/state', productPrice.state.id, 'view']">{{ productPrice.state.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/product-price', productPrice.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

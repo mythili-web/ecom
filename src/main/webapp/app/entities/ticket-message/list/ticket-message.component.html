@@ -1,0 +1,263 @@
+<div>
+  <h2 id="page-heading" data-cy="TicketMessageHeading">
+    <span sysTranslate="ecomApp.ticketMessage.home.title">Ticket Messages</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.ticketMessage.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-ticket-message"
+        [routerLink]="['/ticket-message/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.ticketMessage.home.createLabel"> Create a new Ticket Message </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.ticketMessage.home.search"
+          >Search for Ticket Message</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.ticketMessage.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="ticketMessages?.length === 0">
+    <span sysTranslate="ecomApp.ticketMessage.home.notFound">No Ticket Messages found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="ticketMessages && ticketMessages.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="messageText">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.messageText">Message Text</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="messageType">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.messageType">Message Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="senderType">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.senderType">Sender Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="senderName">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.senderName">Sender Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isInternal">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.isInternal">Is Internal</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="attachments">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.attachments">Attachments</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="readByCustomer">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.readByCustomer">Read By Customer</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="readByAgent">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.readByAgent">Read By Agent</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="readDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.readDate">Read Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isEdited">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.isEdited">Is Edited</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="editedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.editedDate">Edited Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="sender.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.sender">Sender</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="editedByUser.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.editedByUser">Edited By User</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="ticket.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.ticketMessage.ticket">Ticket</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ticketMessage of ticketMessages; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/ticket-message', ticketMessage.id, 'view']">{{ ticketMessage.id }}</a>
+          </td>
+          <td>{{ ticketMessage.messageText }}</td>
+          <td sysTranslate="{{ 'ecomApp.MessageType.' + ticketMessage.messageType }}">{{ ticketMessage.messageType }}</td>
+          <td sysTranslate="{{ 'ecomApp.SenderType.' + ticketMessage.senderType }}">{{ ticketMessage.senderType }}</td>
+          <td>{{ ticketMessage.senderName }}</td>
+          <td>{{ ticketMessage.isInternal }}</td>
+          <td>{{ ticketMessage.attachments }}</td>
+          <td>{{ ticketMessage.readByCustomer }}</td>
+          <td>{{ ticketMessage.readByAgent }}</td>
+          <td>{{ ticketMessage.readDate | formatMediumDatetime }}</td>
+          <td>{{ ticketMessage.isEdited }}</td>
+          <td>{{ ticketMessage.editedDate | formatMediumDatetime }}</td>
+          <td>{{ ticketMessage.createdDate | formatMediumDatetime }}</td>
+          <td>{{ ticketMessage.isActive }}</td>
+          <td>
+            {{ ticketMessage.createdBy?.id }}
+          </td>
+          <td>
+            {{ ticketMessage.modifiedBy?.id }}
+          </td>
+          <td>
+            {{ ticketMessage.sender?.id }}
+          </td>
+          <td>
+            {{ ticketMessage.editedByUser?.id }}
+          </td>
+          <td>
+            <div *ngIf="ticketMessage.ticket">
+              <a [routerLink]="['/support-ticket', ticketMessage.ticket.id, 'view']">{{ ticketMessage.ticket.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/ticket-message', ticketMessage.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/ticket-message', ticketMessage.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(ticketMessage)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="ticketMessages && ticketMessages.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+export enum AuthStatus {
+  SUCCESS = 'SUCCESS',
+
+  FAILED = 'FAILED',
+
+  BLOCKED = 'BLOCKED',
+
+  PENDING = 'PENDING',
+
+  EXPIRED = 'EXPIRED',
+
+  RATE_LIMITED = 'RATE_LIMITED',
+}

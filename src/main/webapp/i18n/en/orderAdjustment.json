@@ -1,0 +1,49 @@
+{
+  "ecomApp": {
+    "orderAdjustment": {
+      "home": {
+        "title": "Order Adjustments",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Order Adjustment",
+        "createOrEditLabel": "Create or edit a Order Adjustment",
+        "search": "Search for Order Adjustment",
+        "notFound": "No Order Adjustments found"
+      },
+      "created": "A new Order Adjustment is created with identifier {{ param }}",
+      "updated": "A Order Adjustment is updated with identifier {{ param }}",
+      "deleted": "A Order Adjustment is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Order Adjustment {{ id }}?"
+      },
+      "detail": {
+        "title": "Order Adjustment"
+      },
+      "id": "ID",
+      "adjustmentType": "Adjustment Type",
+      "name": "Name",
+      "description": "Description",
+      "amount": "Amount",
+      "percentage": "Percentage",
+      "isPercentage": "Is Percentage",
+      "adjustmentScope": "Adjustment Scope",
+      "priority": "Priority",
+      "isActive": "Is Active",
+      "isAutoApplied": "Is Auto Applied",
+      "conditions": "Conditions",
+      "maxUsageCount": "Max Usage Count",
+      "currentUsageCount": "Current Usage Count",
+      "applicableUserTypes": "Applicable User Types",
+      "minimumOrderValue": "Minimum Order Value",
+      "maximumDiscountAmount": "Maximum Discount Amount",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "approvedAt": "Approved At",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "adjustmentHistory": "Adjustment History",
+      "createdBy": "Created By",
+      "approvedBy": "Approved By",
+      "order": "Order"
+    }
+  }
+}

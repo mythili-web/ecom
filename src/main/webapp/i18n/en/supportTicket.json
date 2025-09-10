@@ -1,0 +1,56 @@
+{
+  "ecomApp": {
+    "supportTicket": {
+      "home": {
+        "title": "Support Tickets",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Support Ticket",
+        "createOrEditLabel": "Create or edit a Support Ticket",
+        "search": "Search for Support Ticket",
+        "notFound": "No Support Tickets found"
+      },
+      "created": "A new Support Ticket is created with identifier {{ param }}",
+      "updated": "A Support Ticket is updated with identifier {{ param }}",
+      "deleted": "A Support Ticket is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Support Ticket {{ id }}?"
+      },
+      "detail": {
+        "title": "Support Ticket"
+      },
+      "id": "ID",
+      "ticketNumber": "Ticket Number",
+      "subject": "Subject",
+      "description": "Description",
+      "priority": "Priority",
+      "status": "Status",
+      "category": "Category",
+      "subCategory": "Sub Category",
+      "source": "Source",
+      "estimatedResolutionTime": "Estimated Resolution Time",
+      "actualResolutionTime": "Actual Resolution Time",
+      "customerSatisfactionRating": "Customer Satisfaction Rating",
+      "customerFeedback": "Customer Feedback",
+      "internalNotes": "Internal Notes",
+      "tags": "Tags",
+      "attachments": "Attachments",
+      "escalationLevel": "Escalation Level",
+      "isEscalated": "Is Escalated",
+      "lastActivity": "Last Activity",
+      "createdDate": "Created Date",
+      "updatedDate": "Updated Date",
+      "resolvedDate": "Resolved Date",
+      "closedDate": "Closed Date",
+      "isActive": "Is Active",
+      "geoLocationId": "Geo Location Id",
+      "messages": "Messages",
+      "escalations": "Escalations",
+      "createdBy": "Created By",
+      "assignedAgent": "Assigned Agent",
+      "assignedTeam": "Assigned Team",
+      "customer": "Customer",
+      "product": "Product",
+      "order": "Order"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+export enum RefundMethod {
+  ORIGINAL_PAYMENT = 'ORIGINAL_PAYMENT',
+
+  STORE_CREDIT = 'STORE_CREDIT',
+
+  BANK_TRANSFER = 'BANK_TRANSFER',
+
+  CASH = 'CASH',
+}

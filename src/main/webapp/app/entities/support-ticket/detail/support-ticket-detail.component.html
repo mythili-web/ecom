@@ -1,0 +1,158 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="supportTicket">
+      <h2 data-cy="supportTicketDetailsHeading"><span sysTranslate="ecomApp.supportTicket.detail.title">Support Ticket</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ supportTicket.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.ticketNumber">Ticket Number</span></dt>
+        <dd>
+          <span>{{ supportTicket.ticketNumber }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.subject">Subject</span></dt>
+        <dd>
+          <span>{{ supportTicket.subject }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.description">Description</span></dt>
+        <dd>
+          <span>{{ supportTicket.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.priority">Priority</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.TicketPriority.' + supportTicket.priority }}">{{ supportTicket.priority }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.status">Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.TicketStatus.' + supportTicket.status }}">{{ supportTicket.status }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.category">Category</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.SupportCategory.' + supportTicket.category }}">{{ supportTicket.category }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.subCategory">Sub Category</span></dt>
+        <dd>
+          <span>{{ supportTicket.subCategory }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.source">Source</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.TicketSource.' + supportTicket.source }}">{{ supportTicket.source }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.estimatedResolutionTime">Estimated Resolution Time</span></dt>
+        <dd>
+          <span>{{ supportTicket.estimatedResolutionTime | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.actualResolutionTime">Actual Resolution Time</span></dt>
+        <dd>
+          <span>{{ supportTicket.actualResolutionTime | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.customerSatisfactionRating">Customer Satisfaction Rating</span></dt>
+        <dd>
+          <span>{{ supportTicket.customerSatisfactionRating }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.customerFeedback">Customer Feedback</span></dt>
+        <dd>
+          <span>{{ supportTicket.customerFeedback }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.internalNotes">Internal Notes</span></dt>
+        <dd>
+          <span>{{ supportTicket.internalNotes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.tags">Tags</span></dt>
+        <dd>
+          <span>{{ supportTicket.tags }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.attachments">Attachments</span></dt>
+        <dd>
+          <span>{{ supportTicket.attachments }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.escalationLevel">Escalation Level</span></dt>
+        <dd>
+          <span>{{ supportTicket.escalationLevel }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.isEscalated">Is Escalated</span></dt>
+        <dd>
+          <span>{{ supportTicket.isEscalated }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.lastActivity">Last Activity</span></dt>
+        <dd>
+          <span>{{ supportTicket.lastActivity | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ supportTicket.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.updatedDate">Updated Date</span></dt>
+        <dd>
+          <span>{{ supportTicket.updatedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.resolvedDate">Resolved Date</span></dt>
+        <dd>
+          <span>{{ supportTicket.resolvedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.closedDate">Closed Date</span></dt>
+        <dd>
+          <span>{{ supportTicket.closedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ supportTicket.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.geoLocationId">Geo Location Id</span></dt>
+        <dd>
+          <span>{{ supportTicket.geoLocationId }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ supportTicket.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.assignedAgent">Assigned Agent</span></dt>
+        <dd>
+          <div *ngIf="supportTicket.assignedAgent">
+            <a [routerLink]="['/support-agent', supportTicket.assignedAgent.id, 'view']">{{ supportTicket.assignedAgent.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.assignedTeam">Assigned Team</span></dt>
+        <dd>
+          <div *ngIf="supportTicket.assignedTeam">
+            <a [routerLink]="['/support-team', supportTicket.assignedTeam.id, 'view']">{{ supportTicket.assignedTeam.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.customer">Customer</span></dt>
+        <dd>
+          <div *ngIf="supportTicket.customer">
+            <a [routerLink]="['/user-profile', supportTicket.customer.id, 'view']">{{ supportTicket.customer.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.product">Product</span></dt>
+        <dd>
+          <div *ngIf="supportTicket.product">
+            <a [routerLink]="['/product', supportTicket.product.id, 'view']">{{ supportTicket.product.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportTicket.order">Order</span></dt>
+        <dd>
+          <div *ngIf="supportTicket.order">
+            <a [routerLink]="['/order', supportTicket.order.id, 'view']">{{ supportTicket.order.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/support-ticket', supportTicket.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

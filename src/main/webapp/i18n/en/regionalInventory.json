@@ -1,0 +1,46 @@
+{
+  "ecomApp": {
+    "regionalInventory": {
+      "home": {
+        "title": "Regional Inventories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Regional Inventory",
+        "createOrEditLabel": "Create or edit a Regional Inventory",
+        "search": "Search for Regional Inventory",
+        "notFound": "No Regional Inventories found"
+      },
+      "created": "A new Regional Inventory is created with identifier {{ param }}",
+      "updated": "A Regional Inventory is updated with identifier {{ param }}",
+      "deleted": "A Regional Inventory is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Regional Inventory {{ id }}?"
+      },
+      "detail": {
+        "title": "Regional Inventory"
+      },
+      "id": "ID",
+      "sku": "Sku",
+      "quantity": "Quantity",
+      "reservedQuantity": "Reserved Quantity",
+      "availableQuantity": "Available Quantity",
+      "inTransitQuantity": "In Transit Quantity",
+      "reorderLevel": "Reorder Level",
+      "maxStockLevel": "Max Stock Level",
+      "safetyStock": "Safety Stock",
+      "leadTime": "Lead Time",
+      "lastRestockedAt": "Last Restocked At",
+      "lastSoldAt": "Last Sold At",
+      "warehouseCode": "Warehouse Code",
+      "binLocation": "Bin Location",
+      "batchNumber": "Batch Number",
+      "expiryDate": "Expiry Date",
+      "costPrice": "Cost Price",
+      "supplierLeadTime": "Supplier Lead Time",
+      "isActive": "Is Active",
+      "variant": "Variant",
+      "product": "Product",
+      "state": "State",
+      "city": "City"
+    }
+  }
+}

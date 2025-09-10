@@ -1,0 +1,82 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="giftCardDesign">
+      <h2 data-cy="giftCardDesignDetailsHeading"><span sysTranslate="ecomApp.giftCardDesign.detail.title">Gift Card Design</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ giftCardDesign.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardDesign.name">Name</span></dt>
+        <dd>
+          <span>{{ giftCardDesign.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardDesign.description">Description</span></dt>
+        <dd>
+          <span>{{ giftCardDesign.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardDesign.imageUrl">Image Url</span></dt>
+        <dd>
+          <span>{{ giftCardDesign.imageUrl }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardDesign.thumbnailUrl">Thumbnail Url</span></dt>
+        <dd>
+          <span>{{ giftCardDesign.thumbnailUrl }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardDesign.category">Category</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.GiftCardCategory.' + giftCardDesign.category }}">{{ giftCardDesign.category }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardDesign.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ giftCardDesign.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardDesign.isDefault">Is Default</span></dt>
+        <dd>
+          <span>{{ giftCardDesign.isDefault }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardDesign.sortOrder">Sort Order</span></dt>
+        <dd>
+          <span>{{ giftCardDesign.sortOrder }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardDesign.occasionTags">Occasion Tags</span></dt>
+        <dd>
+          <span>{{ giftCardDesign.occasionTags }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardDesign.colorScheme">Color Scheme</span></dt>
+        <dd>
+          <span>{{ giftCardDesign.colorScheme }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardDesign.designTemplate">Design Template</span></dt>
+        <dd>
+          <span>{{ giftCardDesign.designTemplate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardDesign.createdAt">Created At</span></dt>
+        <dd>
+          <span>{{ giftCardDesign.createdAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.giftCardDesign.giftCard">Gift Card</span></dt>
+        <dd>
+          <div *ngIf="giftCardDesign.giftCard">
+            <a [routerLink]="['/gift-card', giftCardDesign.giftCard.id, 'view']">{{ giftCardDesign.giftCard.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/gift-card-design', giftCardDesign.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

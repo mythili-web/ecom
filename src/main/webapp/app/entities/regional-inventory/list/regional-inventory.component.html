@@ -1,0 +1,297 @@
+<div>
+  <h2 id="page-heading" data-cy="RegionalInventoryHeading">
+    <span sysTranslate="ecomApp.regionalInventory.home.title">Regional Inventories</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.regionalInventory.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-regional-inventory"
+        [routerLink]="['/regional-inventory/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.regionalInventory.home.createLabel"> Create a new Regional Inventory </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.regionalInventory.home.search"
+          >Search for Regional Inventory</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.regionalInventory.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <sys-filter [filters]="filters"></sys-filter>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="regionalInventories?.length === 0">
+    <span sysTranslate="ecomApp.regionalInventory.home.notFound">No Regional Inventories found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="regionalInventories && regionalInventories.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="sku">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.sku">Sku</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="quantity">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.quantity">Quantity</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="reservedQuantity">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.reservedQuantity">Reserved Quantity</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="availableQuantity">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.availableQuantity">Available Quantity</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="inTransitQuantity">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.inTransitQuantity">In Transit Quantity</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="reorderLevel">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.reorderLevel">Reorder Level</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="maxStockLevel">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.maxStockLevel">Max Stock Level</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="safetyStock">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.safetyStock">Safety Stock</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="leadTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.leadTime">Lead Time</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="lastRestockedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.lastRestockedAt">Last Restocked At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="lastSoldAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.lastSoldAt">Last Sold At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="warehouseCode">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.warehouseCode">Warehouse Code</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="binLocation">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.binLocation">Bin Location</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="batchNumber">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.batchNumber">Batch Number</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="expiryDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.expiryDate">Expiry Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="costPrice">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.costPrice">Cost Price</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="supplierLeadTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.supplierLeadTime">Supplier Lead Time</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="variant.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.variant">Variant</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="product.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.product">Product</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="state.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.state">State</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="city.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.regionalInventory.city">City</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let regionalInventory of regionalInventories; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/regional-inventory', regionalInventory.id, 'view']">{{ regionalInventory.id }}</a>
+          </td>
+          <td>{{ regionalInventory.sku }}</td>
+          <td>{{ regionalInventory.quantity }}</td>
+          <td>{{ regionalInventory.reservedQuantity }}</td>
+          <td>{{ regionalInventory.availableQuantity }}</td>
+          <td>{{ regionalInventory.inTransitQuantity }}</td>
+          <td>{{ regionalInventory.reorderLevel }}</td>
+          <td>{{ regionalInventory.maxStockLevel }}</td>
+          <td>{{ regionalInventory.safetyStock }}</td>
+          <td>{{ regionalInventory.leadTime }}</td>
+          <td>{{ regionalInventory.lastRestockedAt | formatMediumDatetime }}</td>
+          <td>{{ regionalInventory.lastSoldAt | formatMediumDatetime }}</td>
+          <td>{{ regionalInventory.warehouseCode }}</td>
+          <td>{{ regionalInventory.binLocation }}</td>
+          <td>{{ regionalInventory.batchNumber }}</td>
+          <td>{{ regionalInventory.expiryDate | formatMediumDate }}</td>
+          <td>{{ regionalInventory.costPrice }}</td>
+          <td>{{ regionalInventory.supplierLeadTime }}</td>
+          <td>{{ regionalInventory.isActive }}</td>
+          <td>
+            <div *ngIf="regionalInventory.variant">
+              <a [routerLink]="['/product-variant', regionalInventory.variant.id, 'view']">{{ regionalInventory.variant.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="regionalInventory.product">
+              <a [routerLink]="['/product', regionalInventory.product.id, 'view']">{{ regionalInventory.product.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="regionalInventory.state">
+              <a [routerLink]="['/state', regionalInventory.state.id, 'view']">{{ regionalInventory.state.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="regionalInventory.city">
+              <a [routerLink]="['/city', regionalInventory.city.id, 'view']">{{ regionalInventory.city.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/regional-inventory', regionalInventory.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/regional-inventory', regionalInventory.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(regionalInventory)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="regionalInventories && regionalInventories.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

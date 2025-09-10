@@ -1,0 +1,14 @@
+{
+  "ecomApp": {
+    "AuthMethod": {
+      "null": "",
+      "EMAIL": "EMAIL",
+      "PHONE": "PHONE",
+      "SOCIAL_GOOGLE": "SOCIAL_GOOGLE",
+      "SOCIAL_FACEBOOK": "SOCIAL_FACEBOOK",
+      "SOCIAL_APPLE": "SOCIAL_APPLE",
+      "USERNAME": "USERNAME",
+      "TWO_FACTOR": "TWO_FACTOR"
+    }
+  }
+}

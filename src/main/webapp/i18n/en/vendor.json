@@ -1,0 +1,45 @@
+{
+  "ecomApp": {
+    "vendor": {
+      "home": {
+        "title": "Vendors",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Vendor",
+        "createOrEditLabel": "Create or edit a Vendor",
+        "search": "Search for Vendor",
+        "notFound": "No Vendors found"
+      },
+      "created": "A new Vendor is created with identifier {{ param }}",
+      "updated": "A Vendor is updated with identifier {{ param }}",
+      "deleted": "A Vendor is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Vendor {{ id }}?"
+      },
+      "detail": {
+        "title": "Vendor"
+      },
+      "id": "ID",
+      "name": "Name",
+      "companyName": "Company Name",
+      "email": "Email",
+      "phone": "Phone",
+      "website": "Website",
+      "description": "Description",
+      "logo": "Logo",
+      "rating": "Rating",
+      "isActive": "Is Active",
+      "isVerified": "Is Verified",
+      "verificationDate": "Verification Date",
+      "commissionRate": "Commission Rate",
+      "businessType": "Business Type",
+      "taxNumber": "Tax Number",
+      "businessLicense": "Business License",
+      "bankAccountDetails": "Bank Account Details",
+      "joinedDate": "Joined Date",
+      "lastActiveDate": "Last Active Date",
+      "products": "Products",
+      "addresses": "Addresses",
+      "notifications": "Notifications"
+    }
+  }
+}

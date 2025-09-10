@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the constraints for entity SupportTicket.
+    -->
+    <changeSet id="20250910190401-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="created_by_id"
+                                 baseTableName="support_ticket"
+                                 constraintName="fk_support_ticket__created_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="assigned_agent_id"
+                                 baseTableName="support_ticket"
+                                 constraintName="fk_support_ticket__assigned_agent_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="support_agent"/>
+
+        <addForeignKeyConstraint baseColumnNames="assigned_team_id"
+                                 baseTableName="support_ticket"
+                                 constraintName="fk_support_ticket__assigned_team_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="support_team"/>
+
+        <addForeignKeyConstraint baseColumnNames="customer_id"
+                                 baseTableName="support_ticket"
+                                 constraintName="fk_support_ticket__customer_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="user_profile"/>
+
+        <addForeignKeyConstraint baseColumnNames="product_id"
+                                 baseTableName="support_ticket"
+                                 constraintName="fk_support_ticket__product_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="product"/>
+
+        <addForeignKeyConstraint baseColumnNames="order_id"
+                                 baseTableName="support_ticket"
+                                 constraintName="fk_support_ticket__order_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_order"/>
+    </changeSet>
+</databaseChangeLog>

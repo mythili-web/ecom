@@ -1,0 +1,44 @@
+{
+  "ecomApp": {
+    "supportMetrics": {
+      "home": {
+        "title": "Support Metrics",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Support Metrics",
+        "createOrEditLabel": "Create or edit a Support Metrics",
+        "search": "Search for Support Metrics",
+        "notFound": "No Support Metrics found"
+      },
+      "created": "A new Support Metrics is created with identifier {{ param }}",
+      "updated": "A Support Metrics is updated with identifier {{ param }}",
+      "deleted": "A Support Metrics is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Support Metrics {{ id }}?"
+      },
+      "detail": {
+        "title": "Support Metrics"
+      },
+      "id": "ID",
+      "metricDate": "Metric Date",
+      "totalTickets": "Total Tickets",
+      "resolvedTickets": "Resolved Tickets",
+      "pendingTickets": "Pending Tickets",
+      "escalatedTickets": "Escalated Tickets",
+      "averageResolutionTime": "Average Resolution Time",
+      "averageResponseTime": "Average Response Time",
+      "firstContactResolutionRate": "First Contact Resolution Rate",
+      "customerSatisfactionScore": "Customer Satisfaction Score",
+      "chatSessions": "Chat Sessions",
+      "averageChatDuration": "Average Chat Duration",
+      "chatAbandonmentRate": "Chat Abandonment Rate",
+      "kbArticleViews": "Kb Article Views",
+      "kbArticleRating": "Kb Article Rating",
+      "createdDate": "Created Date",
+      "isActive": "Is Active",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "agent": "Agent",
+      "team": "Team"
+    }
+  }
+}

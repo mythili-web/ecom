@@ -1,0 +1,64 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="returnOrderItem">
+      <h2 data-cy="returnOrderItemDetailsHeading"><span sysTranslate="ecomApp.returnOrderItem.detail.title">Return Order Item</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ returnOrderItem.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrderItem.quantity">Quantity</span></dt>
+        <dd>
+          <span>{{ returnOrderItem.quantity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrderItem.unitPrice">Unit Price</span></dt>
+        <dd>
+          <span>{{ returnOrderItem.unitPrice }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrderItem.totalPrice">Total Price</span></dt>
+        <dd>
+          <span>{{ returnOrderItem.totalPrice }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrderItem.condition">Condition</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.ItemCondition.' + returnOrderItem.condition }}">{{ returnOrderItem.condition }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrderItem.reason">Reason</span></dt>
+        <dd>
+          <span>{{ returnOrderItem.reason }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrderItem.images">Images</span></dt>
+        <dd>
+          <span>{{ returnOrderItem.images }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrderItem.orderItem">Order Item</span></dt>
+        <dd>
+          <div *ngIf="returnOrderItem.orderItem">
+            <a [routerLink]="['/order-item', returnOrderItem.orderItem.id, 'view']">{{ returnOrderItem.orderItem.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrderItem.returnOrder">Return Order</span></dt>
+        <dd>
+          <div *ngIf="returnOrderItem.returnOrder">
+            <a [routerLink]="['/return-order', returnOrderItem.returnOrder.id, 'view']">{{ returnOrderItem.returnOrder.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/return-order-item', returnOrderItem.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

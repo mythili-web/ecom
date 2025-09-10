@@ -1,0 +1,41 @@
+{
+  "ecomApp": {
+    "userAddress": {
+      "home": {
+        "title": "User Addresses",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new User Address",
+        "createOrEditLabel": "Create or edit a User Address",
+        "search": "Search for User Address",
+        "notFound": "No User Addresses found"
+      },
+      "created": "A new User Address is created with identifier {{ param }}",
+      "updated": "A User Address is updated with identifier {{ param }}",
+      "deleted": "A User Address is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete User Address {{ id }}?"
+      },
+      "detail": {
+        "title": "User Address"
+      },
+      "id": "ID",
+      "addressType": "Address Type",
+      "addressLine1": "Address Line 1",
+      "addressLine2": "Address Line 2",
+      "landmark": "Landmark",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "isDefault": "Is Default",
+      "isActive": "Is Active",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "city": "City",
+      "state": "State",
+      "country": "Country",
+      "pincode": "Pincode",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "user": "User"
+    }
+  }
+}

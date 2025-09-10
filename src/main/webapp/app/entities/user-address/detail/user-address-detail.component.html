@@ -1,0 +1,106 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="userAddress">
+      <h2 data-cy="userAddressDetailsHeading"><span sysTranslate="ecomApp.userAddress.detail.title">User Address</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ userAddress.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.addressType">Address Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.AddressType.' + userAddress.addressType }}">{{ userAddress.addressType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.addressLine1">Address Line 1</span></dt>
+        <dd>
+          <span>{{ userAddress.addressLine1 }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.addressLine2">Address Line 2</span></dt>
+        <dd>
+          <span>{{ userAddress.addressLine2 }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.landmark">Landmark</span></dt>
+        <dd>
+          <span>{{ userAddress.landmark }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.latitude">Latitude</span></dt>
+        <dd>
+          <span>{{ userAddress.latitude }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.longitude">Longitude</span></dt>
+        <dd>
+          <span>{{ userAddress.longitude }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.isDefault">Is Default</span></dt>
+        <dd>
+          <span>{{ userAddress.isDefault }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ userAddress.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ userAddress.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ userAddress.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.city">City</span></dt>
+        <dd>
+          <div *ngIf="userAddress.city">
+            <a [routerLink]="['/city', userAddress.city.id, 'view']">{{ userAddress.city.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.state">State</span></dt>
+        <dd>
+          <div *ngIf="userAddress.state">
+            <a [routerLink]="['/state', userAddress.state.id, 'view']">{{ userAddress.state.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.country">Country</span></dt>
+        <dd>
+          <div *ngIf="userAddress.country">
+            <a [routerLink]="['/country', userAddress.country.id, 'view']">{{ userAddress.country.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.pincode">Pincode</span></dt>
+        <dd>
+          <div *ngIf="userAddress.pincode">
+            <a [routerLink]="['/pincode', userAddress.pincode.id, 'view']">{{ userAddress.pincode.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ userAddress.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ userAddress.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userAddress.user">User</span></dt>
+        <dd>
+          <div *ngIf="userAddress.user">
+            <a [routerLink]="['/user-profile', userAddress.user.id, 'view']">{{ userAddress.user.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/user-address', userAddress.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

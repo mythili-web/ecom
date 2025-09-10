@@ -1,0 +1,35 @@
+{
+  "ecomApp": {
+    "searchQuery": {
+      "home": {
+        "title": "Search Queries",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Search Query",
+        "createOrEditLabel": "Create or edit a Search Query",
+        "search": "Search for Search Query",
+        "notFound": "No Search Queries found"
+      },
+      "created": "A new Search Query is created with identifier {{ param }}",
+      "updated": "A Search Query is updated with identifier {{ param }}",
+      "deleted": "A Search Query is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Search Query {{ id }}?"
+      },
+      "detail": {
+        "title": "Search Query"
+      },
+      "id": "ID",
+      "query": "Query",
+      "results": "Results",
+      "clickthrough": "Clickthrough",
+      "searchDate": "Search Date",
+      "sessionId": "Session Id",
+      "filters": "Filters",
+      "sortBy": "Sort By",
+      "pageNumber": "Page Number",
+      "ipAddress": "Ip Address",
+      "userAgent": "User Agent",
+      "user": "User"
+    }
+  }
+}

@@ -1,0 +1,359 @@
+<div>
+  <h2 id="page-heading" data-cy="SupportTicketHeading">
+    <span sysTranslate="ecomApp.supportTicket.home.title">Support Tickets</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.supportTicket.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-support-ticket"
+        [routerLink]="['/support-ticket/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.supportTicket.home.createLabel"> Create a new Support Ticket </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.supportTicket.home.search"
+          >Search for Support Ticket</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.supportTicket.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <sys-filter [filters]="filters"></sys-filter>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="supportTickets?.length === 0">
+    <span sysTranslate="ecomApp.supportTicket.home.notFound">No Support Tickets found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="supportTickets && supportTickets.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="ticketNumber">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.ticketNumber">Ticket Number</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="subject">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.subject">Subject</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="description">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.description">Description</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="priority">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.priority">Priority</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="status">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.status">Status</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="category">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.category">Category</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="subCategory">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.subCategory">Sub Category</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="source">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.source">Source</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="estimatedResolutionTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.estimatedResolutionTime">Estimated Resolution Time</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="actualResolutionTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.actualResolutionTime">Actual Resolution Time</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="customerSatisfactionRating">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.customerSatisfactionRating">Customer Satisfaction Rating</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="customerFeedback">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.customerFeedback">Customer Feedback</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="internalNotes">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.internalNotes">Internal Notes</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="tags">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.tags">Tags</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="attachments">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.attachments">Attachments</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="escalationLevel">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.escalationLevel">Escalation Level</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isEscalated">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.isEscalated">Is Escalated</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="lastActivity">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.lastActivity">Last Activity</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="updatedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.updatedDate">Updated Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="resolvedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.resolvedDate">Resolved Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="closedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.closedDate">Closed Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="geoLocationId">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.geoLocationId">Geo Location Id</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="assignedAgent.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.assignedAgent">Assigned Agent</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="assignedTeam.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.assignedTeam">Assigned Team</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="customer.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.customer">Customer</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="product.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.product">Product</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="order.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTicket.order">Order</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let supportTicket of supportTickets; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/support-ticket', supportTicket.id, 'view']">{{ supportTicket.id }}</a>
+          </td>
+          <td>{{ supportTicket.ticketNumber }}</td>
+          <td>{{ supportTicket.subject }}</td>
+          <td>{{ supportTicket.description }}</td>
+          <td sysTranslate="{{ 'ecomApp.TicketPriority.' + supportTicket.priority }}">{{ supportTicket.priority }}</td>
+          <td sysTranslate="{{ 'ecomApp.TicketStatus.' + supportTicket.status }}">{{ supportTicket.status }}</td>
+          <td sysTranslate="{{ 'ecomApp.SupportCategory.' + supportTicket.category }}">{{ supportTicket.category }}</td>
+          <td>{{ supportTicket.subCategory }}</td>
+          <td sysTranslate="{{ 'ecomApp.TicketSource.' + supportTicket.source }}">{{ supportTicket.source }}</td>
+          <td>{{ supportTicket.estimatedResolutionTime | formatMediumDatetime }}</td>
+          <td>{{ supportTicket.actualResolutionTime | formatMediumDatetime }}</td>
+          <td>{{ supportTicket.customerSatisfactionRating }}</td>
+          <td>{{ supportTicket.customerFeedback }}</td>
+          <td>{{ supportTicket.internalNotes }}</td>
+          <td>{{ supportTicket.tags }}</td>
+          <td>{{ supportTicket.attachments }}</td>
+          <td>{{ supportTicket.escalationLevel }}</td>
+          <td>{{ supportTicket.isEscalated }}</td>
+          <td>{{ supportTicket.lastActivity | formatMediumDatetime }}</td>
+          <td>{{ supportTicket.createdDate | formatMediumDatetime }}</td>
+          <td>{{ supportTicket.updatedDate | formatMediumDatetime }}</td>
+          <td>{{ supportTicket.resolvedDate | formatMediumDatetime }}</td>
+          <td>{{ supportTicket.closedDate | formatMediumDatetime }}</td>
+          <td>{{ supportTicket.isActive }}</td>
+          <td>{{ supportTicket.geoLocationId }}</td>
+          <td>
+            {{ supportTicket.createdBy?.id }}
+          </td>
+          <td>
+            <div *ngIf="supportTicket.assignedAgent">
+              <a [routerLink]="['/support-agent', supportTicket.assignedAgent.id, 'view']">{{ supportTicket.assignedAgent.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="supportTicket.assignedTeam">
+              <a [routerLink]="['/support-team', supportTicket.assignedTeam.id, 'view']">{{ supportTicket.assignedTeam.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="supportTicket.customer">
+              <a [routerLink]="['/user-profile', supportTicket.customer.id, 'view']">{{ supportTicket.customer.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="supportTicket.product">
+              <a [routerLink]="['/product', supportTicket.product.id, 'view']">{{ supportTicket.product.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="supportTicket.order">
+              <a [routerLink]="['/order', supportTicket.order.id, 'view']">{{ supportTicket.order.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/support-ticket', supportTicket.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/support-ticket', supportTicket.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(supportTicket)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="supportTickets && supportTickets.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

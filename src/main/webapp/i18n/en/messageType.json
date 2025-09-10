@@ -1,0 +1,13 @@
+{
+  "ecomApp": {
+    "MessageType": {
+      "null": "",
+      "TEXT": "TEXT",
+      "ATTACHMENT": "ATTACHMENT",
+      "AUTO_RESPONSE": "AUTO_RESPONSE",
+      "SYSTEM_UPDATE": "SYSTEM_UPDATE",
+      "ESCALATION_NOTE": "ESCALATION_NOTE",
+      "RESOLUTION_NOTE": "RESOLUTION_NOTE"
+    }
+  }
+}

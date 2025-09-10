@@ -1,0 +1,156 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="userProfile">
+      <h2 data-cy="userProfileDetailsHeading"><span sysTranslate="ecomApp.userProfile.detail.title">User Profile</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ userProfile.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.phoneNumber">Phone Number</span></dt>
+        <dd>
+          <span>{{ userProfile.phoneNumber }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.alternateEmail">Alternate Email</span></dt>
+        <dd>
+          <span>{{ userProfile.alternateEmail }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.dateOfBirth">Date Of Birth</span></dt>
+        <dd>
+          <span>{{ userProfile.dateOfBirth | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.gender">Gender</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.Gender.' + userProfile.gender }}">{{ userProfile.gender }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.profilePicture">Profile Picture</span></dt>
+        <dd>
+          <span>{{ userProfile.profilePicture }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.isEmailVerified">Is Email Verified</span></dt>
+        <dd>
+          <span>{{ userProfile.isEmailVerified }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.isPhoneVerified">Is Phone Verified</span></dt>
+        <dd>
+          <span>{{ userProfile.isPhoneVerified }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.preferredLanguage">Preferred Language</span></dt>
+        <dd>
+          <span>{{ userProfile.preferredLanguage }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.timezone">Timezone</span></dt>
+        <dd>
+          <span>{{ userProfile.timezone }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.lastLoginAt">Last Login At</span></dt>
+        <dd>
+          <span>{{ userProfile.lastLoginAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ userProfile.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.primaryRole">Primary Role</span></dt>
+        <dd>
+          <span>{{ userProfile.primaryRole }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.registrationSource">Registration Source</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.RegistrationSource.' + userProfile.registrationSource }}">{{
+            userProfile.registrationSource
+          }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.preferredAuthMethod">Preferred Auth Method</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.AuthMethod.' + userProfile.preferredAuthMethod }}">{{ userProfile.preferredAuthMethod }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.countryCode">Country Code</span></dt>
+        <dd>
+          <span>{{ userProfile.countryCode }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.phoneCountryCode">Phone Country Code</span></dt>
+        <dd>
+          <span>{{ userProfile.phoneCountryCode }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.formattedPhoneNumber">Formatted Phone Number</span></dt>
+        <dd>
+          <span>{{ userProfile.formattedPhoneNumber }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.phoneVerifiedAt">Phone Verified At</span></dt>
+        <dd>
+          <span>{{ userProfile.phoneVerifiedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.emailVerifiedAt">Email Verified At</span></dt>
+        <dd>
+          <span>{{ userProfile.emailVerifiedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.lastLoginMethod">Last Login Method</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.AuthMethod.' + userProfile.lastLoginMethod }}">{{ userProfile.lastLoginMethod }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.failedLoginAttempts">Failed Login Attempts</span></dt>
+        <dd>
+          <span>{{ userProfile.failedLoginAttempts }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.accountLockedUntil">Account Locked Until</span></dt>
+        <dd>
+          <span>{{ userProfile.accountLockedUntil | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.twoFactorEnabled">Two Factor Enabled</span></dt>
+        <dd>
+          <span>{{ userProfile.twoFactorEnabled }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.twoFactorSecret">Two Factor Secret</span></dt>
+        <dd>
+          <span>{{ userProfile.twoFactorSecret }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.backupCodes">Backup Codes</span></dt>
+        <dd>
+          <span>{{ userProfile.backupCodes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ userProfile.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ userProfile.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.user">User</span></dt>
+        <dd>
+          <span>{{ userProfile.user?.login }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.country">Country</span></dt>
+        <dd>
+          <div *ngIf="userProfile.country">
+            <a [routerLink]="['/country', userProfile.country.id, 'view']">{{ userProfile.country.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ userProfile.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.userProfile.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ userProfile.modifiedBy?.id }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/user-profile', userProfile.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

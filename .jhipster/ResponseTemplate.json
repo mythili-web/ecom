@@ -1,0 +1,102 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910191301",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "response_template",
+  "fields": [
+    {
+      "fieldName": "templateName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "subject",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "content",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "2000"
+    },
+    {
+      "fieldName": "templateType",
+      "fieldType": "TemplateType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "EMAIL_RESPONSE,CHAT_RESPONSE,SMS_RESPONSE,AUTO_REPLY,ESCALATION_TEMPLATE,CLOSING_TEMPLATE,FOLLOW_UP_TEMPLATE"
+    },
+    {
+      "fieldName": "category",
+      "fieldType": "SupportCategory",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PRODUCT_INQUIRY,ORDER_ISSUE,PAYMENT_PROBLEM,SHIPPING_DELIVERY,RETURN_REFUND,TECHNICAL_SUPPORT,ACCOUNT_ACCESS,BILLING_INQUIRY,COMPLAINT,COMPLIMENT,FEATURE_REQUEST,BUG_REPORT,GENERAL_INQUIRY"
+    },
+    {
+      "fieldName": "language",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "10"
+    },
+    {
+      "fieldName": "isPublic",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usageCount",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "lastUsedDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "tags",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "variables",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "isActive",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "updatedDate",
+      "fieldType": "Instant"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "microserviceName": "supportService",
+  "name": "ResponseTemplate",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "user",
+      "relationshipName": "createdBy",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "modifiedBy",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

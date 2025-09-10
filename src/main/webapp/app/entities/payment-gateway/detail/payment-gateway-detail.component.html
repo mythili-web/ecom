@@ -1,0 +1,122 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="paymentGateway">
+      <h2 data-cy="paymentGatewayDetailsHeading"><span sysTranslate="ecomApp.paymentGateway.detail.title">Payment Gateway</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ paymentGateway.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.name">Name</span></dt>
+        <dd>
+          <span>{{ paymentGateway.name }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.code">Code</span></dt>
+        <dd>
+          <span>{{ paymentGateway.code }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.description">Description</span></dt>
+        <dd>
+          <span>{{ paymentGateway.description }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ paymentGateway.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.supportedCurrencies">Supported Currencies</span></dt>
+        <dd>
+          <span>{{ paymentGateway.supportedCurrencies }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.supportedCountries">Supported Countries</span></dt>
+        <dd>
+          <span>{{ paymentGateway.supportedCountries }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.logoUrl">Logo Url</span></dt>
+        <dd>
+          <span>{{ paymentGateway.logoUrl }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.websiteUrl">Website Url</span></dt>
+        <dd>
+          <span>{{ paymentGateway.websiteUrl }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.apiVersion">Api Version</span></dt>
+        <dd>
+          <span>{{ paymentGateway.apiVersion }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.testMode">Test Mode</span></dt>
+        <dd>
+          <span>{{ paymentGateway.testMode }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.configuration">Configuration</span></dt>
+        <dd>
+          <span>{{ paymentGateway.configuration }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.processingTime">Processing Time</span></dt>
+        <dd>
+          <span>{{ paymentGateway.processingTime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.sortOrder">Sort Order</span></dt>
+        <dd>
+          <span>{{ paymentGateway.sortOrder }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.globalFees">Global Fees</span></dt>
+        <dd>
+          <span>{{ paymentGateway.globalFees }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.requiresSsl">Requires Ssl</span></dt>
+        <dd>
+          <span>{{ paymentGateway.requiresSsl }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.webhookUrl">Webhook Url</span></dt>
+        <dd>
+          <span>{{ paymentGateway.webhookUrl }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.supportEmail">Support Email</span></dt>
+        <dd>
+          <span>{{ paymentGateway.supportEmail }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.supportPhone">Support Phone</span></dt>
+        <dd>
+          <span>{{ paymentGateway.supportPhone }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ paymentGateway.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ paymentGateway.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ paymentGateway.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ paymentGateway.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.paymentGateway.country">Country</span></dt>
+        <dd>
+          <div *ngIf="paymentGateway.country">
+            <a [routerLink]="['/country', paymentGateway.country.id, 'view']">{{ paymentGateway.country.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/payment-gateway', paymentGateway.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

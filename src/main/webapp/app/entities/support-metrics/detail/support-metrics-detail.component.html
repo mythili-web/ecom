@@ -1,0 +1,112 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="supportMetrics">
+      <h2 data-cy="supportMetricsDetailsHeading"><span sysTranslate="ecomApp.supportMetrics.detail.title">Support Metrics</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ supportMetrics.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.metricDate">Metric Date</span></dt>
+        <dd>
+          <span>{{ supportMetrics.metricDate | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.totalTickets">Total Tickets</span></dt>
+        <dd>
+          <span>{{ supportMetrics.totalTickets }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.resolvedTickets">Resolved Tickets</span></dt>
+        <dd>
+          <span>{{ supportMetrics.resolvedTickets }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.pendingTickets">Pending Tickets</span></dt>
+        <dd>
+          <span>{{ supportMetrics.pendingTickets }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.escalatedTickets">Escalated Tickets</span></dt>
+        <dd>
+          <span>{{ supportMetrics.escalatedTickets }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.averageResolutionTime">Average Resolution Time</span></dt>
+        <dd>
+          <span>{{ supportMetrics.averageResolutionTime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.averageResponseTime">Average Response Time</span></dt>
+        <dd>
+          <span>{{ supportMetrics.averageResponseTime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.firstContactResolutionRate">First Contact Resolution Rate</span></dt>
+        <dd>
+          <span>{{ supportMetrics.firstContactResolutionRate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.customerSatisfactionScore">Customer Satisfaction Score</span></dt>
+        <dd>
+          <span>{{ supportMetrics.customerSatisfactionScore }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.chatSessions">Chat Sessions</span></dt>
+        <dd>
+          <span>{{ supportMetrics.chatSessions }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.averageChatDuration">Average Chat Duration</span></dt>
+        <dd>
+          <span>{{ supportMetrics.averageChatDuration }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.chatAbandonmentRate">Chat Abandonment Rate</span></dt>
+        <dd>
+          <span>{{ supportMetrics.chatAbandonmentRate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.kbArticleViews">Kb Article Views</span></dt>
+        <dd>
+          <span>{{ supportMetrics.kbArticleViews }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.kbArticleRating">Kb Article Rating</span></dt>
+        <dd>
+          <span>{{ supportMetrics.kbArticleRating }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ supportMetrics.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ supportMetrics.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ supportMetrics.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ supportMetrics.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.agent">Agent</span></dt>
+        <dd>
+          <div *ngIf="supportMetrics.agent">
+            <a [routerLink]="['/support-agent', supportMetrics.agent.id, 'view']">{{ supportMetrics.agent.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.supportMetrics.team">Team</span></dt>
+        <dd>
+          <div *ngIf="supportMetrics.team">
+            <a [routerLink]="['/support-team', supportMetrics.team.id, 'view']">{{ supportMetrics.team.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/support-metrics', supportMetrics.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

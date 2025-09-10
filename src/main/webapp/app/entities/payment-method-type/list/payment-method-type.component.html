@@ -1,0 +1,305 @@
+<div>
+  <h2 id="page-heading" data-cy="PaymentMethodTypeHeading">
+    <span sysTranslate="ecomApp.paymentMethodType.home.title">Payment Method Types</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.paymentMethodType.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-payment-method-type"
+        [routerLink]="['/payment-method-type/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.paymentMethodType.home.createLabel"> Create a new Payment Method Type </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.paymentMethodType.home.search"
+          >Search for Payment Method Type</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.paymentMethodType.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="paymentMethodTypes?.length === 0">
+    <span sysTranslate="ecomApp.paymentMethodType.home.notFound">No Payment Method Types found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="paymentMethodTypes && paymentMethodTypes.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="code">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.code">Code</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="name">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.name">Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="displayName">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.displayName">Display Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="description">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.description">Description</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isDigital">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.isDigital">Is Digital</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="requiresKyc">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.requiresKyc">Requires Kyc</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isInstant">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.isInstant">Is Instant</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="logoUrl">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.logoUrl">Logo Url</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="iconUrl">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.iconUrl">Icon Url</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="supportedCurrencies">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.supportedCurrencies">Supported Currencies</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="minimumAmount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.minimumAmount">Minimum Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="maximumAmount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.maximumAmount">Maximum Amount</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="processingTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.processingTime">Processing Time</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="fees">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.fees">Fees</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="popularity">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.popularity">Popularity</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="ageRestriction">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.ageRestriction">Age Restriction</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="sortOrder">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.sortOrder">Sort Order</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.createdAt">Created At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="updatedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.updatedAt">Updated At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="category.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.category">Category</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="securityLevel.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.paymentMethodType.securityLevel">Security Level</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let paymentMethodType of paymentMethodTypes; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/payment-method-type', paymentMethodType.id, 'view']">{{ paymentMethodType.id }}</a>
+          </td>
+          <td>{{ paymentMethodType.code }}</td>
+          <td>{{ paymentMethodType.name }}</td>
+          <td>{{ paymentMethodType.displayName }}</td>
+          <td>{{ paymentMethodType.description }}</td>
+          <td>{{ paymentMethodType.isDigital }}</td>
+          <td>{{ paymentMethodType.requiresKyc }}</td>
+          <td>{{ paymentMethodType.isInstant }}</td>
+          <td>{{ paymentMethodType.logoUrl }}</td>
+          <td>{{ paymentMethodType.iconUrl }}</td>
+          <td>{{ paymentMethodType.isActive }}</td>
+          <td>{{ paymentMethodType.supportedCurrencies }}</td>
+          <td>{{ paymentMethodType.minimumAmount }}</td>
+          <td>{{ paymentMethodType.maximumAmount }}</td>
+          <td>{{ paymentMethodType.processingTime }}</td>
+          <td>{{ paymentMethodType.fees }}</td>
+          <td>{{ paymentMethodType.popularity }}</td>
+          <td>{{ paymentMethodType.ageRestriction }}</td>
+          <td>{{ paymentMethodType.sortOrder }}</td>
+          <td>{{ paymentMethodType.createdAt | formatMediumDatetime }}</td>
+          <td>{{ paymentMethodType.updatedAt | formatMediumDatetime }}</td>
+          <td>
+            {{ paymentMethodType.createdBy?.id }}
+          </td>
+          <td>
+            {{ paymentMethodType.modifiedBy?.id }}
+          </td>
+          <td>
+            <div *ngIf="paymentMethodType.category">
+              <a [routerLink]="['/payment-category', paymentMethodType.category.id, 'view']">{{ paymentMethodType.category.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="paymentMethodType.securityLevel">
+              <a [routerLink]="['/security-level', paymentMethodType.securityLevel.id, 'view']">{{ paymentMethodType.securityLevel.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/payment-method-type', paymentMethodType.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/payment-method-type', paymentMethodType.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(paymentMethodType)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="paymentMethodTypes && paymentMethodTypes.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

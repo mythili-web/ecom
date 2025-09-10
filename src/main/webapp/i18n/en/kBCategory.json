@@ -1,0 +1,15 @@
+{
+  "ecomApp": {
+    "KBCategory": {
+      "null": "",
+      "PRODUCT_GUIDE": "PRODUCT_GUIDE",
+      "TROUBLESHOOTING": "TROUBLESHOOTING",
+      "FAQ": "FAQ",
+      "POLICY": "POLICY",
+      "PROCEDURE": "PROCEDURE",
+      "TECHNICAL_DOCUMENTATION": "TECHNICAL_DOCUMENTATION",
+      "USER_MANUAL": "USER_MANUAL",
+      "TRAINING_MATERIAL": "TRAINING_MATERIAL"
+    }
+  }
+}

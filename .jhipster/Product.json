@@ -1,0 +1,256 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910181401",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "product",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "200"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "text"
+    },
+    {
+      "fieldName": "shortDescription",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "sku",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "barcode",
+      "fieldType": "String",
+      "fieldValidateRules": ["unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "price",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "discountPrice",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "weight",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "dimensions",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "isActive",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "isFeatured",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "isDigital",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "isVirtual",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "allowBackorder",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "trackQuantity",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "minimumQuantity",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "maximumQuantity",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "stockStatus",
+      "fieldType": "StockStatus",
+      "fieldValues": "IN_STOCK,OUT_OF_STOCK,LOW_STOCK,PRE_ORDER,DISCONTINUED"
+    },
+    {
+      "fieldName": "visibility",
+      "fieldType": "ProductVisibility",
+      "fieldValues": "PUBLIC,PRIVATE,CATALOG_ONLY,SEARCH_ONLY"
+    },
+    {
+      "fieldName": "metaTitle",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "160"
+    },
+    {
+      "fieldName": "metaDescription",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "320"
+    },
+    {
+      "fieldName": "metaKeywords",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "tags",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "averageRating",
+      "fieldType": "Double",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "5",
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "totalReviews",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "totalSales",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "modifiedDate",
+      "fieldType": "Instant"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": true,
+  "microserviceName": "productService",
+  "name": "Product",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "productMedia",
+      "otherEntityRelationshipName": "product",
+      "relationshipName": "media",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "productVariant",
+      "otherEntityRelationshipName": "product",
+      "relationshipName": "variants",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "productAttribute",
+      "otherEntityRelationshipName": "product",
+      "relationshipName": "attributes",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "inventory",
+      "otherEntityRelationshipName": "product",
+      "relationshipName": "inventories",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "productPrice",
+      "otherEntityRelationshipName": "product",
+      "relationshipName": "prices",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "productAvailability",
+      "otherEntityRelationshipName": "product",
+      "relationshipName": "availabilities",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "regionalInventory",
+      "otherEntityRelationshipName": "product",
+      "relationshipName": "regionalInventories",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "review",
+      "otherEntityRelationshipName": "product",
+      "relationshipName": "reviews",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "cartItem",
+      "otherEntityRelationshipName": "product",
+      "relationshipName": "cartItems",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "wishlistItem",
+      "otherEntityRelationshipName": "product",
+      "relationshipName": "wishlistItems",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "supportTicket",
+      "otherEntityRelationshipName": "product",
+      "relationshipName": "supportTickets",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "createdBy",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "modifiedBy",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "category",
+      "otherEntityRelationshipName": "products",
+      "relationshipName": "category",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "vendor",
+      "otherEntityRelationshipName": "products",
+      "relationshipName": "vendor",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "elasticsearch",
+  "service": "serviceClass"
+}

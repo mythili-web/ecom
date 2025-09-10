@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the constraints for entity StatusHistory.
+    -->
+    <changeSet id="20250910185201-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="created_by_id"
+                                 baseTableName="status_history"
+                                 constraintName="fk_status_history__created_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="modified_by_id"
+                                 baseTableName="status_history"
+                                 constraintName="fk_status_history__modified_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="order_id"
+                                 baseTableName="status_history"
+                                 constraintName="fk_status_history__order_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_order"/>
+
+        <addForeignKeyConstraint baseColumnNames="product_id"
+                                 baseTableName="status_history"
+                                 constraintName="fk_status_history__product_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="product"/>
+
+        <addForeignKeyConstraint baseColumnNames="user_id"
+                                 baseTableName="status_history"
+                                 constraintName="fk_status_history__user_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="user_profile"/>
+
+        <addForeignKeyConstraint baseColumnNames="vendor_id"
+                                 baseTableName="status_history"
+                                 constraintName="fk_status_history__vendor_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="vendor"/>
+
+        <addForeignKeyConstraint baseColumnNames="payment_id"
+                                 baseTableName="status_history"
+                                 constraintName="fk_status_history__payment_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="payment"/>
+
+        <addForeignKeyConstraint baseColumnNames="return_order_id"
+                                 baseTableName="status_history"
+                                 constraintName="fk_status_history__return_order_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="return_order"/>
+
+        <addForeignKeyConstraint baseColumnNames="category_id"
+                                 baseTableName="status_history"
+                                 constraintName="fk_status_history__category_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="category"/>
+
+        <addForeignKeyConstraint baseColumnNames="inventory_id"
+                                 baseTableName="status_history"
+                                 constraintName="fk_status_history__inventory_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="inventory"/>
+
+        <addForeignKeyConstraint baseColumnNames="cart_id"
+                                 baseTableName="status_history"
+                                 constraintName="fk_status_history__cart_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="cart"/>
+
+        <addForeignKeyConstraint baseColumnNames="wishlist_id"
+                                 baseTableName="status_history"
+                                 constraintName="fk_status_history__wishlist_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="wishlist"/>
+
+        <addForeignKeyConstraint baseColumnNames="changed_by_id"
+                                 baseTableName="status_history"
+                                 constraintName="fk_status_history__changed_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sys_user"/>
+    </changeSet>
+</databaseChangeLog>

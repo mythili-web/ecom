@@ -1,0 +1,11 @@
+{
+  "ecomApp": {
+    "OtpType": {
+      "null": "",
+      "SMS": "SMS",
+      "EMAIL": "EMAIL",
+      "WHATSAPP": "WHATSAPP",
+      "VOICE_CALL": "VOICE_CALL"
+    }
+  }
+}

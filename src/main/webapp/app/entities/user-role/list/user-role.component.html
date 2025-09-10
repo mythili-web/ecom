@@ -1,0 +1,297 @@
+<div>
+  <h2 id="page-heading" data-cy="UserRoleHeading">
+    <span sysTranslate="ecomApp.userRole.home.title">User Roles</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.userRole.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-user-role"
+        [routerLink]="['/user-role/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.userRole.home.createLabel"> Create a new User Role </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.userRole.home.search">Search for User Role</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.userRole.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="userRoles?.length === 0">
+    <span sysTranslate="ecomApp.userRole.home.notFound">No User Roles found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="userRoles && userRoles.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="assignedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.assignedAt">Assigned At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="priority">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.priority">Priority</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="expiresAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.expiresAt">Expires At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="suspendedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.suspendedAt">Suspended At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="suspensionReason">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.suspensionReason">Suspension Reason</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="notes">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.notes">Notes</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="source">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.source">Source</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="approvedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.approvedAt">Approved At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="revokedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.revokedAt">Revoked At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="revocationReason">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.revocationReason">Revocation Reason</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="metadata">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.metadata">Metadata</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.modifiedDate">Modified Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="assignedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.assignedBy">Assigned By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="suspendedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.suspendedBy">Suspended By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="approvedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.approvedBy">Approved By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="revokedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.revokedBy">Revoked By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="user.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.user">User</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="role.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.userRole.role">Role</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let userRole of userRoles; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/user-role', userRole.id, 'view']">{{ userRole.id }}</a>
+          </td>
+          <td>{{ userRole.assignedAt | formatMediumDatetime }}</td>
+          <td>{{ userRole.isActive }}</td>
+          <td>{{ userRole.priority }}</td>
+          <td>{{ userRole.expiresAt | formatMediumDatetime }}</td>
+          <td>{{ userRole.suspendedAt | formatMediumDatetime }}</td>
+          <td>{{ userRole.suspensionReason }}</td>
+          <td>{{ userRole.notes }}</td>
+          <td sysTranslate="{{ 'ecomApp.AssignmentSource.' + userRole.source }}">{{ userRole.source }}</td>
+          <td>{{ userRole.approvedAt | formatMediumDatetime }}</td>
+          <td>{{ userRole.revokedAt | formatMediumDatetime }}</td>
+          <td>{{ userRole.revocationReason }}</td>
+          <td>{{ userRole.metadata }}</td>
+          <td>{{ userRole.createdDate | formatMediumDatetime }}</td>
+          <td>{{ userRole.modifiedDate | formatMediumDatetime }}</td>
+          <td>
+            {{ userRole.createdBy?.id }}
+          </td>
+          <td>
+            {{ userRole.modifiedBy?.id }}
+          </td>
+          <td>
+            {{ userRole.assignedBy?.id }}
+          </td>
+          <td>
+            {{ userRole.suspendedBy?.id }}
+          </td>
+          <td>
+            {{ userRole.approvedBy?.id }}
+          </td>
+          <td>
+            {{ userRole.revokedBy?.id }}
+          </td>
+          <td>
+            <div *ngIf="userRole.user">
+              <a [routerLink]="['/user-profile', userRole.user.id, 'view']">{{ userRole.user.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="userRole.role">
+              <a [routerLink]="['/role', userRole.role.id, 'view']">{{ userRole.role.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/user-role', userRole.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/user-role', userRole.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(userRole)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="userRoles && userRoles.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

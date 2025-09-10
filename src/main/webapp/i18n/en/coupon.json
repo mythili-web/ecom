@@ -1,0 +1,44 @@
+{
+  "ecomApp": {
+    "coupon": {
+      "home": {
+        "title": "Coupons",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Coupon",
+        "createOrEditLabel": "Create or edit a Coupon",
+        "search": "Search for Coupon",
+        "notFound": "No Coupons found"
+      },
+      "created": "A new Coupon is created with identifier {{ param }}",
+      "updated": "A Coupon is updated with identifier {{ param }}",
+      "deleted": "A Coupon is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Coupon {{ id }}?"
+      },
+      "detail": {
+        "title": "Coupon"
+      },
+      "id": "ID",
+      "code": "Code",
+      "name": "Name",
+      "description": "Description",
+      "discountType": "Discount Type",
+      "discountValue": "Discount Value",
+      "minimumAmount": "Minimum Amount",
+      "maximumDiscount": "Maximum Discount",
+      "usageLimit": "Usage Limit",
+      "usageCount": "Usage Count",
+      "userUsageLimit": "User Usage Limit",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "isActive": "Is Active",
+      "applicableProducts": "Applicable Products",
+      "applicableCategories": "Applicable Categories",
+      "excludedProducts": "Excluded Products",
+      "customerType": "Customer Type",
+      "firstTimeOnly": "First Time Only",
+      "stackable": "Stackable",
+      "usages": "Usages"
+    }
+  }
+}

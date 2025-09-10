@@ -1,0 +1,94 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910191101",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "ticket_escalation",
+  "fields": [
+    {
+      "fieldName": "escalationReason",
+      "fieldType": "EscalationReason",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "TECHNICAL_COMPLEXITY,CUSTOMER_VIP,URGENT_PRIORITY,AGENT_UNAVAILABLE,SPECIALIZED_KNOWLEDGE_REQUIRED,MANAGEMENT_DECISION_NEEDED,COMPLIANCE_ISSUE,CUSTOMER_REQUEST,TIME_EXCEEDED,CUSTOMER_DISSATISFACTION"
+    },
+    {
+      "fieldName": "escalationLevel",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "5",
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "1000"
+    },
+    {
+      "fieldName": "priority",
+      "fieldType": "TicketPriority",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "LOW,MEDIUM,HIGH,CRITICAL,URGENT"
+    },
+    {
+      "fieldName": "escalatedDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "acknowledgedDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "resolvedDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "2000"
+    },
+    {
+      "fieldName": "isActive",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "microserviceName": "supportService",
+  "name": "TicketEscalation",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "user",
+      "relationshipName": "createdBy",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "modifiedBy",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "escalatedByUser",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "acknowledgedByUser",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "supportTicket",
+      "otherEntityRelationshipName": "escalations",
+      "relationshipName": "ticket",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

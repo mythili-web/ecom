@@ -1,0 +1,51 @@
+{
+  "ecomApp": {
+    "shipment": {
+      "home": {
+        "title": "Shipments",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Shipment",
+        "createOrEditLabel": "Create or edit a Shipment",
+        "search": "Search for Shipment",
+        "notFound": "No Shipments found"
+      },
+      "created": "A new Shipment is created with identifier {{ param }}",
+      "updated": "A Shipment is updated with identifier {{ param }}",
+      "deleted": "A Shipment is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Shipment {{ id }}?"
+      },
+      "detail": {
+        "title": "Shipment"
+      },
+      "id": "ID",
+      "trackingNumber": "Tracking Number",
+      "carrier": "Carrier",
+      "carrierService": "Carrier Service",
+      "status": "Status",
+      "shippedDate": "Shipped Date",
+      "estimatedDeliveryDate": "Estimated Delivery Date",
+      "actualDeliveryDate": "Actual Delivery Date",
+      "weight": "Weight",
+      "dimensions": "Dimensions",
+      "packageCount": "Package Count",
+      "shippingCost": "Shipping Cost",
+      "insuranceValue": "Insurance Value",
+      "codAmount": "Cod Amount",
+      "deliveryInstructions": "Delivery Instructions",
+      "pickupLocation": "Pickup Location",
+      "deliveryLocation": "Delivery Location",
+      "deliveredTo": "Delivered To",
+      "deliverySignature": "Delivery Signature",
+      "failureReason": "Failure Reason",
+      "returnToSender": "Return To Sender",
+      "notes": "Notes",
+      "createdAt": "Created At",
+      "updatedAt": "Updated At",
+      "trackingUpdates": "Tracking Updates",
+      "deliveryAttempts": "Delivery Attempts",
+      "shippingMethod": "Shipping Method",
+      "order": "Order"
+    }
+  }
+}

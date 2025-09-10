@@ -1,0 +1,469 @@
+package com.ecom.service.criteria;
+
+import com.ecom.domain.enumeration.PriceType;
+import java.io.Serializable;
+import java.util.Objects;
+import org.springdoc.api.annotations.ParameterObject;
+import tech.jhipster.service.Criteria;
+import tech.jhipster.service.filter.*;
+
+/**
+ * Criteria class for the {@link com.ecom.domain.ProductPrice} entity. This class is used
+ * in {@link com.ecom.web.rest.ProductPriceResource} to receive all the possible filtering options from
+ * the Http GET request parameters.
+ * For example the following could be a valid request:
+ * {@code /product-prices?id.greaterThan=5&attr1.contains=something&attr2.specified=false}
+ * As Spring is unable to properly convert the types, unless specific {@link Filter} class are used, we need to use
+ * fix type specific filters.
+ */
+@ParameterObject
+@SuppressWarnings("common-java:DuplicatedBlocks")
+public class ProductPriceCriteria implements Serializable, Criteria {
+
+    /**
+     * Class for filtering PriceType
+     */
+    public static class PriceTypeFilter extends Filter<PriceType> {
+
+        public PriceTypeFilter() {}
+
+        public PriceTypeFilter(PriceTypeFilter filter) {
+            super(filter);
+        }
+
+        @Override
+        public PriceTypeFilter copy() {
+            return new PriceTypeFilter(this);
+        }
+    }
+
+    private static final long serialVersionUID = 1L;
+
+    private LongFilter id;
+
+    private BigDecimalFilter basePrice;
+
+    private BigDecimalFilter salePrice;
+
+    private StringFilter currency;
+
+    private BooleanFilter isActive;
+
+    private InstantFilter startDate;
+
+    private InstantFilter endDate;
+
+    private PriceTypeFilter priceType;
+
+    private IntegerFilter minimumQuantity;
+
+    private IntegerFilter maximumQuantity;
+
+    private InstantFilter createdDate;
+
+    private InstantFilter modifiedDate;
+
+    private LongFilter variantId;
+
+    private LongFilter createdById;
+
+    private LongFilter modifiedById;
+
+    private LongFilter productId;
+
+    private LongFilter countryId;
+
+    private LongFilter stateId;
+
+    private Boolean distinct;
+
+    public ProductPriceCriteria() {}
+
+    public ProductPriceCriteria(ProductPriceCriteria other) {
+        this.id = other.id == null ? null : other.id.copy();
+        this.basePrice = other.basePrice == null ? null : other.basePrice.copy();
+        this.salePrice = other.salePrice == null ? null : other.salePrice.copy();
+        this.currency = other.currency == null ? null : other.currency.copy();
+        this.isActive = other.isActive == null ? null : other.isActive.copy();
+        this.startDate = other.startDate == null ? null : other.startDate.copy();
+        this.endDate = other.endDate == null ? null : other.endDate.copy();
+        this.priceType = other.priceType == null ? null : other.priceType.copy();
+        this.minimumQuantity = other.minimumQuantity == null ? null : other.minimumQuantity.copy();
+        this.maximumQuantity = other.maximumQuantity == null ? null : other.maximumQuantity.copy();
+        this.createdDate = other.createdDate == null ? null : other.createdDate.copy();
+        this.modifiedDate = other.modifiedDate == null ? null : other.modifiedDate.copy();
+        this.variantId = other.variantId == null ? null : other.variantId.copy();
+        this.createdById = other.createdById == null ? null : other.createdById.copy();
+        this.modifiedById = other.modifiedById == null ? null : other.modifiedById.copy();
+        this.productId = other.productId == null ? null : other.productId.copy();
+        this.countryId = other.countryId == null ? null : other.countryId.copy();
+        this.stateId = other.stateId == null ? null : other.stateId.copy();
+        this.distinct = other.distinct;
+    }
+
+    @Override
+    public ProductPriceCriteria copy() {
+        return new ProductPriceCriteria(this);
+    }
+
+    public LongFilter getId() {
+        return id;
+    }
+
+    public LongFilter id() {
+        if (id == null) {
+            id = new LongFilter();
+        }
+        return id;
+    }
+
+    public void setId(LongFilter id) {
+        this.id = id;
+    }
+
+    public BigDecimalFilter getBasePrice() {
+        return basePrice;
+    }
+
+    public BigDecimalFilter basePrice() {
+        if (basePrice == null) {
+            basePrice = new BigDecimalFilter();
+        }
+        return basePrice;
+    }
+
+    public void setBasePrice(BigDecimalFilter basePrice) {
+        this.basePrice = basePrice;
+    }
+
+    public BigDecimalFilter getSalePrice() {
+        return salePrice;
+    }
+
+    public BigDecimalFilter salePrice() {
+        if (salePrice == null) {
+            salePrice = new BigDecimalFilter();
+        }
+        return salePrice;
+    }
+
+    public void setSalePrice(BigDecimalFilter salePrice) {
+        this.salePrice = salePrice;
+    }
+
+    public StringFilter getCurrency() {
+        return currency;
+    }
+
+    public StringFilter currency() {
+        if (currency == null) {
+            currency = new StringFilter();
+        }
+        return currency;
+    }
+
+    public void setCurrency(StringFilter currency) {
+        this.currency = currency;
+    }
+
+    public BooleanFilter getIsActive() {
+        return isActive;
+    }
+
+    public BooleanFilter isActive() {
+        if (isActive == null) {
+            isActive = new BooleanFilter();
+        }
+        return isActive;
+    }
+
+    public void setIsActive(BooleanFilter isActive) {
+        this.isActive = isActive;
+    }
+
+    public InstantFilter getStartDate() {
+        return startDate;
+    }
+
+    public InstantFilter startDate() {
+        if (startDate == null) {
+            startDate = new InstantFilter();
+        }
+        return startDate;
+    }
+
+    public void setStartDate(InstantFilter startDate) {
+        this.startDate = startDate;
+    }
+
+    public InstantFilter getEndDate() {
+        return endDate;
+    }
+
+    public InstantFilter endDate() {
+        if (endDate == null) {
+            endDate = new InstantFilter();
+        }
+        return endDate;
+    }
+
+    public void setEndDate(InstantFilter endDate) {
+        this.endDate = endDate;
+    }
+
+    public PriceTypeFilter getPriceType() {
+        return priceType;
+    }
+
+    public PriceTypeFilter priceType() {
+        if (priceType == null) {
+            priceType = new PriceTypeFilter();
+        }
+        return priceType;
+    }
+
+    public void setPriceType(PriceTypeFilter priceType) {
+        this.priceType = priceType;
+    }
+
+    public IntegerFilter getMinimumQuantity() {
+        return minimumQuantity;
+    }
+
+    public IntegerFilter minimumQuantity() {
+        if (minimumQuantity == null) {
+            minimumQuantity = new IntegerFilter();
+        }
+        return minimumQuantity;
+    }
+
+    public void setMinimumQuantity(IntegerFilter minimumQuantity) {
+        this.minimumQuantity = minimumQuantity;
+    }
+
+    public IntegerFilter getMaximumQuantity() {
+        return maximumQuantity;
+    }
+
+    public IntegerFilter maximumQuantity() {
+        if (maximumQuantity == null) {
+            maximumQuantity = new IntegerFilter();
+        }
+        return maximumQuantity;
+    }
+
+    public void setMaximumQuantity(IntegerFilter maximumQuantity) {
+        this.maximumQuantity = maximumQuantity;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            createdDate = new InstantFilter();
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public InstantFilter getModifiedDate() {
+        return modifiedDate;
+    }
+
+    public InstantFilter modifiedDate() {
+        if (modifiedDate == null) {
+            modifiedDate = new InstantFilter();
+        }
+        return modifiedDate;
+    }
+
+    public void setModifiedDate(InstantFilter modifiedDate) {
+        this.modifiedDate = modifiedDate;
+    }
+
+    public LongFilter getVariantId() {
+        return variantId;
+    }
+
+    public LongFilter variantId() {
+        if (variantId == null) {
+            variantId = new LongFilter();
+        }
+        return variantId;
+    }
+
+    public void setVariantId(LongFilter variantId) {
+        this.variantId = variantId;
+    }
+
+    public LongFilter getCreatedById() {
+        return createdById;
+    }
+
+    public LongFilter createdById() {
+        if (createdById == null) {
+            createdById = new LongFilter();
+        }
+        return createdById;
+    }
+
+    public void setCreatedById(LongFilter createdById) {
+        this.createdById = createdById;
+    }
+
+    public LongFilter getModifiedById() {
+        return modifiedById;
+    }
+
+    public LongFilter modifiedById() {
+        if (modifiedById == null) {
+            modifiedById = new LongFilter();
+        }
+        return modifiedById;
+    }
+
+    public void setModifiedById(LongFilter modifiedById) {
+        this.modifiedById = modifiedById;
+    }
+
+    public LongFilter getProductId() {
+        return productId;
+    }
+
+    public LongFilter productId() {
+        if (productId == null) {
+            productId = new LongFilter();
+        }
+        return productId;
+    }
+
+    public void setProductId(LongFilter productId) {
+        this.productId = productId;
+    }
+
+    public LongFilter getCountryId() {
+        return countryId;
+    }
+
+    public LongFilter countryId() {
+        if (countryId == null) {
+            countryId = new LongFilter();
+        }
+        return countryId;
+    }
+
+    public void setCountryId(LongFilter countryId) {
+        this.countryId = countryId;
+    }
+
+    public LongFilter getStateId() {
+        return stateId;
+    }
+
+    public LongFilter stateId() {
+        if (stateId == null) {
+            stateId = new LongFilter();
+        }
+        return stateId;
+    }
+
+    public void setStateId(LongFilter stateId) {
+        this.stateId = stateId;
+    }
+
+    public Boolean getDistinct() {
+        return distinct;
+    }
+
+    public void setDistinct(Boolean distinct) {
+        this.distinct = distinct;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        final ProductPriceCriteria that = (ProductPriceCriteria) o;
+        return (
+            Objects.equals(id, that.id) &&
+            Objects.equals(basePrice, that.basePrice) &&
+            Objects.equals(salePrice, that.salePrice) &&
+            Objects.equals(currency, that.currency) &&
+            Objects.equals(isActive, that.isActive) &&
+            Objects.equals(startDate, that.startDate) &&
+            Objects.equals(endDate, that.endDate) &&
+            Objects.equals(priceType, that.priceType) &&
+            Objects.equals(minimumQuantity, that.minimumQuantity) &&
+            Objects.equals(maximumQuantity, that.maximumQuantity) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(modifiedDate, that.modifiedDate) &&
+            Objects.equals(variantId, that.variantId) &&
+            Objects.equals(createdById, that.createdById) &&
+            Objects.equals(modifiedById, that.modifiedById) &&
+            Objects.equals(productId, that.productId) &&
+            Objects.equals(countryId, that.countryId) &&
+            Objects.equals(stateId, that.stateId) &&
+            Objects.equals(distinct, that.distinct)
+        );
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+            id,
+            basePrice,
+            salePrice,
+            currency,
+            isActive,
+            startDate,
+            endDate,
+            priceType,
+            minimumQuantity,
+            maximumQuantity,
+            createdDate,
+            modifiedDate,
+            variantId,
+            createdById,
+            modifiedById,
+            productId,
+            countryId,
+            stateId,
+            distinct
+        );
+    }
+
+    // prettier-ignore
+    @Override
+    public String toString() {
+        return "ProductPriceCriteria{" +
+            (id != null ? "id=" + id + ", " : "") +
+            (basePrice != null ? "basePrice=" + basePrice + ", " : "") +
+            (salePrice != null ? "salePrice=" + salePrice + ", " : "") +
+            (currency != null ? "currency=" + currency + ", " : "") +
+            (isActive != null ? "isActive=" + isActive + ", " : "") +
+            (startDate != null ? "startDate=" + startDate + ", " : "") +
+            (endDate != null ? "endDate=" + endDate + ", " : "") +
+            (priceType != null ? "priceType=" + priceType + ", " : "") +
+            (minimumQuantity != null ? "minimumQuantity=" + minimumQuantity + ", " : "") +
+            (maximumQuantity != null ? "maximumQuantity=" + maximumQuantity + ", " : "") +
+            (createdDate != null ? "createdDate=" + createdDate + ", " : "") +
+            (modifiedDate != null ? "modifiedDate=" + modifiedDate + ", " : "") +
+            (variantId != null ? "variantId=" + variantId + ", " : "") +
+            (createdById != null ? "createdById=" + createdById + ", " : "") +
+            (modifiedById != null ? "modifiedById=" + modifiedById + ", " : "") +
+            (productId != null ? "productId=" + productId + ", " : "") +
+            (countryId != null ? "countryId=" + countryId + ", " : "") +
+            (stateId != null ? "stateId=" + stateId + ", " : "") +
+            (distinct != null ? "distinct=" + distinct + ", " : "") +
+            "}";
+    }
+}

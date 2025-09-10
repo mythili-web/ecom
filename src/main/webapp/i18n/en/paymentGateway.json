@@ -1,0 +1,49 @@
+{
+  "ecomApp": {
+    "paymentGateway": {
+      "home": {
+        "title": "Payment Gateways",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Payment Gateway",
+        "createOrEditLabel": "Create or edit a Payment Gateway",
+        "search": "Search for Payment Gateway",
+        "notFound": "No Payment Gateways found"
+      },
+      "created": "A new Payment Gateway is created with identifier {{ param }}",
+      "updated": "A Payment Gateway is updated with identifier {{ param }}",
+      "deleted": "A Payment Gateway is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Payment Gateway {{ id }}?"
+      },
+      "detail": {
+        "title": "Payment Gateway"
+      },
+      "id": "ID",
+      "name": "Name",
+      "code": "Code",
+      "description": "Description",
+      "isActive": "Is Active",
+      "supportedCurrencies": "Supported Currencies",
+      "supportedCountries": "Supported Countries",
+      "logoUrl": "Logo Url",
+      "websiteUrl": "Website Url",
+      "apiVersion": "Api Version",
+      "testMode": "Test Mode",
+      "configuration": "Configuration",
+      "processingTime": "Processing Time",
+      "sortOrder": "Sort Order",
+      "globalFees": "Global Fees",
+      "requiresSsl": "Requires Ssl",
+      "webhookUrl": "Webhook Url",
+      "supportEmail": "Support Email",
+      "supportPhone": "Support Phone",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "supportedMethods": "Supported Methods",
+      "payments": "Payments",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "country": "Country"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the constraints for entity WishlistItem.
+    -->
+    <changeSet id="20250910183601-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="variant_id"
+                                 baseTableName="wishlist_item"
+                                 constraintName="fk_wishlist_item__variant_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="product_variant"/>
+
+        <addForeignKeyConstraint baseColumnNames="product_id"
+                                 baseTableName="wishlist_item"
+                                 constraintName="fk_wishlist_item__product_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="product"/>
+
+        <addForeignKeyConstraint baseColumnNames="wishlist_id"
+                                 baseTableName="wishlist_item"
+                                 constraintName="fk_wishlist_item__wishlist_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="wishlist"/>
+    </changeSet>
+</databaseChangeLog>

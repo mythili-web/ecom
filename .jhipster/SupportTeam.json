@@ -1,0 +1,124 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910190601",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "support_team",
+  "fields": [
+    {
+      "fieldName": "teamName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "teamType",
+      "fieldType": "TeamType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "GENERAL_SUPPORT,TECHNICAL_SUPPORT,BILLING_SUPPORT,VIP_SUPPORT,ESCALATION_TEAM,SOCIAL_MEDIA_TEAM,PHONE_SUPPORT,CHAT_SUPPORT"
+    },
+    {
+      "fieldName": "maxMembers",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "100",
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "currentMemberCount",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "managerIds",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "skills",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "categories",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "operatingHours",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "averageResolutionTime",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "customerSatisfactionRating",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "5",
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "isActive",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "updatedDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "geoLocationIds",
+      "fieldType": "String"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "microserviceName": "supportService",
+  "name": "SupportTeam",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "supportTicket",
+      "otherEntityRelationshipName": "assignedTeam",
+      "relationshipName": "tickets",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "supportAgent",
+      "otherEntityRelationshipName": "team",
+      "relationshipName": "agents",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "supportMetrics",
+      "otherEntityRelationshipName": "team",
+      "relationshipName": "teamMetrics",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "createdBy",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "modifiedBy",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "elasticsearch",
+  "service": "serviceClass"
+}

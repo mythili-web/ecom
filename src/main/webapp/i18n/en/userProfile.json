@@ -1,0 +1,72 @@
+{
+  "ecomApp": {
+    "userProfile": {
+      "home": {
+        "title": "User Profiles",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new User Profile",
+        "createOrEditLabel": "Create or edit a User Profile",
+        "search": "Search for User Profile",
+        "notFound": "No User Profiles found"
+      },
+      "created": "A new User Profile is created with identifier {{ param }}",
+      "updated": "A User Profile is updated with identifier {{ param }}",
+      "deleted": "A User Profile is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete User Profile {{ id }}?"
+      },
+      "detail": {
+        "title": "User Profile"
+      },
+      "id": "ID",
+      "phoneNumber": "Phone Number",
+      "alternateEmail": "Alternate Email",
+      "dateOfBirth": "Date Of Birth",
+      "gender": "Gender",
+      "profilePicture": "Profile Picture",
+      "isEmailVerified": "Is Email Verified",
+      "isPhoneVerified": "Is Phone Verified",
+      "preferredLanguage": "Preferred Language",
+      "timezone": "Timezone",
+      "lastLoginAt": "Last Login At",
+      "isActive": "Is Active",
+      "primaryRole": "Primary Role",
+      "registrationSource": "Registration Source",
+      "preferredAuthMethod": "Preferred Auth Method",
+      "countryCode": "Country Code",
+      "phoneCountryCode": "Phone Country Code",
+      "formattedPhoneNumber": "Formatted Phone Number",
+      "phoneVerifiedAt": "Phone Verified At",
+      "emailVerifiedAt": "Email Verified At",
+      "lastLoginMethod": "Last Login Method",
+      "failedLoginAttempts": "Failed Login Attempts",
+      "accountLockedUntil": "Account Locked Until",
+      "twoFactorEnabled": "Two Factor Enabled",
+      "twoFactorSecret": "Two Factor Secret",
+      "backupCodes": "Backup Codes",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "user": "User",
+      "addresses": "Addresses",
+      "userRoles": "User Roles",
+      "orders": "Orders",
+      "carts": "Carts",
+      "wishlists": "Wishlists",
+      "notifications": "Notifications",
+      "contactForms": "Contact Forms",
+      "assignedContactForms": "Assigned Contact Forms",
+      "processedReturnOrders": "Processed Return Orders",
+      "searchQueries": "Search Queries",
+      "otpVerifications": "Otp Verifications",
+      "authenticationLogs": "Authentication Logs",
+      "purchasedGiftCards": "Purchased Gift Cards",
+      "supportTickets": "Support Tickets",
+      "chatSessions": "Chat Sessions",
+      "authoredKnowledgeBase": "Authored Knowledge Base",
+      "reviewedKnowledgeBase": "Reviewed Knowledge Base",
+      "country": "Country",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By"
+    }
+  }
+}

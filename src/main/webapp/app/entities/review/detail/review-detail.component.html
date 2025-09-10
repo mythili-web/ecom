@@ -1,0 +1,90 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="review">
+      <h2 data-cy="reviewDetailsHeading"><span sysTranslate="ecomApp.review.detail.title">Review</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ review.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.review.rating">Rating</span></dt>
+        <dd>
+          <span>{{ review.rating }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.review.title">Title</span></dt>
+        <dd>
+          <span>{{ review.title }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.review.comment">Comment</span></dt>
+        <dd>
+          <span>{{ review.comment }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.review.reviewDate">Review Date</span></dt>
+        <dd>
+          <span>{{ review.reviewDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.review.isVerified">Is Verified</span></dt>
+        <dd>
+          <span>{{ review.isVerified }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.review.isApproved">Is Approved</span></dt>
+        <dd>
+          <span>{{ review.isApproved }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.review.helpfulCount">Helpful Count</span></dt>
+        <dd>
+          <span>{{ review.helpfulCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.review.images">Images</span></dt>
+        <dd>
+          <span>{{ review.images }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.review.pros">Pros</span></dt>
+        <dd>
+          <span>{{ review.pros }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.review.cons">Cons</span></dt>
+        <dd>
+          <span>{{ review.cons }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.review.recommendation">Recommendation</span></dt>
+        <dd>
+          <span>{{ review.recommendation }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.review.user">User</span></dt>
+        <dd>
+          <div *ngIf="review.user">
+            <a [routerLink]="['/user-profile', review.user.id, 'view']">{{ review.user.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.review.order">Order</span></dt>
+        <dd>
+          <div *ngIf="review.order">
+            <a [routerLink]="['/order', review.order.id, 'view']">{{ review.order.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.review.product">Product</span></dt>
+        <dd>
+          <div *ngIf="review.product">
+            <a [routerLink]="['/product', review.product.id, 'view']">{{ review.product.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/review', review.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,90 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="orderAddress">
+      <h2 data-cy="orderAddressDetailsHeading"><span sysTranslate="ecomApp.orderAddress.detail.title">Order Address</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ orderAddress.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAddress.type">Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.AddressType.' + orderAddress.type }}">{{ orderAddress.type }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAddress.firstName">First Name</span></dt>
+        <dd>
+          <span>{{ orderAddress.firstName }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAddress.lastName">Last Name</span></dt>
+        <dd>
+          <span>{{ orderAddress.lastName }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAddress.email">Email</span></dt>
+        <dd>
+          <span>{{ orderAddress.email }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAddress.phone">Phone</span></dt>
+        <dd>
+          <span>{{ orderAddress.phone }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAddress.addressLine1">Address Line 1</span></dt>
+        <dd>
+          <span>{{ orderAddress.addressLine1 }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAddress.addressLine2">Address Line 2</span></dt>
+        <dd>
+          <span>{{ orderAddress.addressLine2 }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAddress.landmark">Landmark</span></dt>
+        <dd>
+          <span>{{ orderAddress.landmark }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAddress.city">City</span></dt>
+        <dd>
+          <div *ngIf="orderAddress.city">
+            <a [routerLink]="['/city', orderAddress.city.id, 'view']">{{ orderAddress.city.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAddress.state">State</span></dt>
+        <dd>
+          <div *ngIf="orderAddress.state">
+            <a [routerLink]="['/state', orderAddress.state.id, 'view']">{{ orderAddress.state.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAddress.country">Country</span></dt>
+        <dd>
+          <div *ngIf="orderAddress.country">
+            <a [routerLink]="['/country', orderAddress.country.id, 'view']">{{ orderAddress.country.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAddress.pincode">Pincode</span></dt>
+        <dd>
+          <div *ngIf="orderAddress.pincode">
+            <a [routerLink]="['/pincode', orderAddress.pincode.id, 'view']">{{ orderAddress.pincode.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.orderAddress.order">Order</span></dt>
+        <dd>
+          <div *ngIf="orderAddress.order">
+            <a [routerLink]="['/order', orderAddress.order.id, 'view']">{{ orderAddress.order.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/order-address', orderAddress.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+export enum RoleCategory {
+  BUSINESS = 'BUSINESS',
+
+  SYSTEM = 'SYSTEM',
+
+  SUPPORT = 'SUPPORT',
+
+  OPERATIONS = 'OPERATIONS',
+
+  FINANCE = 'FINANCE',
+
+  MARKETING = 'MARKETING',
+}

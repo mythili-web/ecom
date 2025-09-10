@@ -1,0 +1,106 @@
+{
+  "applications": ["ecom"],
+  "changelogDate": "20250910190101",
+  "dto": "mapstruct",
+  "embedded": false,
+  "entityTableName": "gift_card_transaction",
+  "fields": [
+    {
+      "fieldName": "transactionType",
+      "fieldType": "GiftCardTransactionType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PURCHASE,REDEMPTION,REFUND,EXPIRY_ADJUSTMENT,BALANCE_INQUIRY,ACTIVATION,TRANSFER,CANCELLATION,RELOAD"
+    },
+    {
+      "fieldName": "amount",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "balanceAfter",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "transactionDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "referenceNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "1000"
+    },
+    {
+      "fieldName": "reversalReason",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "isReversed",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "reversedAt",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "authorizationCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "merchantReference",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "microserviceName": "paymentService",
+  "name": "GiftCardTransaction",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "order",
+      "relationshipName": "order",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "userProfile",
+      "relationshipName": "user",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "reversedBy",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "giftCard",
+      "otherEntityRelationshipName": "transactions",
+      "relationshipName": "giftCard",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

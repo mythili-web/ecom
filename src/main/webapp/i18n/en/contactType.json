@@ -1,0 +1,14 @@
+{
+  "ecomApp": {
+    "ContactType": {
+      "null": "",
+      "GENERAL_INQUIRY": "GENERAL_INQUIRY",
+      "PRODUCT_INQUIRY": "PRODUCT_INQUIRY",
+      "ORDER_SUPPORT": "ORDER_SUPPORT",
+      "TECHNICAL_SUPPORT": "TECHNICAL_SUPPORT",
+      "COMPLAINT": "COMPLAINT",
+      "FEEDBACK": "FEEDBACK",
+      "PARTNERSHIP": "PARTNERSHIP"
+    }
+  }
+}

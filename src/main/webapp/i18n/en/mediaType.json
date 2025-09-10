@@ -1,0 +1,16 @@
+{
+  "ecomApp": {
+    "MediaType": {
+      "null": "",
+      "IMAGE": "IMAGE",
+      "VIDEO": "VIDEO",
+      "THUMBNAIL": "THUMBNAIL",
+      "GALLERY_IMAGE": "GALLERY_IMAGE",
+      "HERO_IMAGE": "HERO_IMAGE",
+      "PRODUCT_DEMO_VIDEO": "PRODUCT_DEMO_VIDEO",
+      "UNBOXING_VIDEO": "UNBOXING_VIDEO",
+      "INSTRUCTION_VIDEO": "INSTRUCTION_VIDEO",
+      "THREE_SIXTY_VIEW": "THREE_SIXTY_VIEW"
+    }
+  }
+}

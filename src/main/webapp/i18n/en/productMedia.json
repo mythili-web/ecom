@@ -1,0 +1,45 @@
+{
+  "ecomApp": {
+    "productMedia": {
+      "home": {
+        "title": "Product Medias",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Product Media",
+        "createOrEditLabel": "Create or edit a Product Media",
+        "search": "Search for Product Media",
+        "notFound": "No Product Medias found"
+      },
+      "created": "A new Product Media is created with identifier {{ param }}",
+      "updated": "A Product Media is updated with identifier {{ param }}",
+      "deleted": "A Product Media is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Product Media {{ id }}?"
+      },
+      "detail": {
+        "title": "Product Media"
+      },
+      "id": "ID",
+      "mediaUrl": "Media Url",
+      "mediaType": "Media Type",
+      "altText": "Alt Text",
+      "title": "Title",
+      "description": "Description",
+      "isMain": "Is Main",
+      "sortOrder": "Sort Order",
+      "fileSize": "File Size",
+      "mimeType": "Mime Type",
+      "width": "Width",
+      "height": "Height",
+      "duration": "Duration",
+      "thumbnailUrl": "Thumbnail Url",
+      "isActive": "Is Active",
+      "isVariantSpecific": "Is Variant Specific",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "variantAssociations": "Variant Associations",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "product": "Product"
+    }
+  }
+}

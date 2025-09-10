@@ -1,0 +1,614 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="sys-gift-card-heading" data-cy="GiftCardCreateUpdateHeading" sysTranslate="ecomApp.giftCard.home.createOrEditLabel">
+        Create or edit a Gift Card
+      </h2>
+
+      <div>
+        <sys-alert-error></sys-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" sysTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.code" for="field_code">Code</label>
+          <input type="text" class="form-control" name="code" id="field_code" data-cy="code" formControlName="code" />
+          <div *ngIf="editForm.get('code')!.invalid && (editForm.get('code')!.dirty || editForm.get('code')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('code')?.errors?.required" sysTranslate="entity.validation.required">
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('code')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 50 }"
+            >
+              This field cannot be longer than 50 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.balance" for="field_balance">Balance</label>
+          <input type="number" class="form-control" name="balance" id="field_balance" data-cy="balance" formControlName="balance" />
+          <div *ngIf="editForm.get('balance')!.invalid && (editForm.get('balance')!.dirty || editForm.get('balance')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('balance')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('balance')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('balance')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.originalAmount" for="field_originalAmount">Original Amount</label>
+          <input
+            type="number"
+            class="form-control"
+            name="originalAmount"
+            id="field_originalAmount"
+            data-cy="originalAmount"
+            formControlName="originalAmount"
+          />
+          <div
+            *ngIf="
+              editForm.get('originalAmount')!.invalid && (editForm.get('originalAmount')!.dirty || editForm.get('originalAmount')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('originalAmount')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('originalAmount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('originalAmount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.issuedDate" for="field_issuedDate">Issued Date</label>
+          <div class="d-flex">
+            <input
+              id="field_issuedDate"
+              data-cy="issuedDate"
+              type="datetime-local"
+              class="form-control"
+              name="issuedDate"
+              formControlName="issuedDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          <div *ngIf="editForm.get('issuedDate')!.invalid && (editForm.get('issuedDate')!.dirty || editForm.get('issuedDate')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('issuedDate')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('issuedDate')?.errors?.datetimelocal"
+              sysTranslate="entity.validation.datetimelocal"
+            >
+              This field should be a date and time.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.activationDate" for="field_activationDate">Activation Date</label>
+          <div class="d-flex">
+            <input
+              id="field_activationDate"
+              data-cy="activationDate"
+              type="datetime-local"
+              class="form-control"
+              name="activationDate"
+              formControlName="activationDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.expiryDate" for="field_expiryDate">Expiry Date</label>
+          <div class="input-group">
+            <input
+              id="field_expiryDate"
+              data-cy="expiryDate"
+              type="text"
+              class="form-control"
+              name="expiryDate"
+              ngbDatepicker
+              #expiryDateDp="ngbDatepicker"
+              formControlName="expiryDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="expiryDateDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.isActive" for="field_isActive">Is Active</label>
+          <input type="checkbox" class="form-check" name="isActive" id="field_isActive" data-cy="isActive" formControlName="isActive" />
+          <div *ngIf="editForm.get('isActive')!.invalid && (editForm.get('isActive')!.dirty || editForm.get('isActive')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('isActive')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.recipientEmail" for="field_recipientEmail">Recipient Email</label>
+          <input
+            type="text"
+            class="form-control"
+            name="recipientEmail"
+            id="field_recipientEmail"
+            data-cy="recipientEmail"
+            formControlName="recipientEmail"
+          />
+          <div
+            *ngIf="
+              editForm.get('recipientEmail')!.invalid && (editForm.get('recipientEmail')!.dirty || editForm.get('recipientEmail')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('recipientEmail')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 255 }"
+            >
+              This field cannot be longer than 255 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.recipientName" for="field_recipientName">Recipient Name</label>
+          <input
+            type="text"
+            class="form-control"
+            name="recipientName"
+            id="field_recipientName"
+            data-cy="recipientName"
+            formControlName="recipientName"
+          />
+          <div
+            *ngIf="
+              editForm.get('recipientName')!.invalid && (editForm.get('recipientName')!.dirty || editForm.get('recipientName')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('recipientName')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 200 }"
+            >
+              This field cannot be longer than 200 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.recipientPhone" for="field_recipientPhone">Recipient Phone</label>
+          <input
+            type="text"
+            class="form-control"
+            name="recipientPhone"
+            id="field_recipientPhone"
+            data-cy="recipientPhone"
+            formControlName="recipientPhone"
+          />
+          <div
+            *ngIf="
+              editForm.get('recipientPhone')!.invalid && (editForm.get('recipientPhone')!.dirty || editForm.get('recipientPhone')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('recipientPhone')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 20 }"
+            >
+              This field cannot be longer than 20 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.message" for="field_message">Message</label>
+          <input type="text" class="form-control" name="message" id="field_message" data-cy="message" formControlName="message" />
+          <div *ngIf="editForm.get('message')!.invalid && (editForm.get('message')!.dirty || editForm.get('message')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('message')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 1000 }"
+            >
+              This field cannot be longer than 1000 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.purchaserEmail" for="field_purchaserEmail">Purchaser Email</label>
+          <input
+            type="text"
+            class="form-control"
+            name="purchaserEmail"
+            id="field_purchaserEmail"
+            data-cy="purchaserEmail"
+            formControlName="purchaserEmail"
+          />
+          <div
+            *ngIf="
+              editForm.get('purchaserEmail')!.invalid && (editForm.get('purchaserEmail')!.dirty || editForm.get('purchaserEmail')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('purchaserEmail')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 255 }"
+            >
+              This field cannot be longer than 255 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.purchaserName" for="field_purchaserName">Purchaser Name</label>
+          <input
+            type="text"
+            class="form-control"
+            name="purchaserName"
+            id="field_purchaserName"
+            data-cy="purchaserName"
+            formControlName="purchaserName"
+          />
+          <div
+            *ngIf="
+              editForm.get('purchaserName')!.invalid && (editForm.get('purchaserName')!.dirty || editForm.get('purchaserName')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('purchaserName')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 200 }"
+            >
+              This field cannot be longer than 200 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.purchaserPhone" for="field_purchaserPhone">Purchaser Phone</label>
+          <input
+            type="text"
+            class="form-control"
+            name="purchaserPhone"
+            id="field_purchaserPhone"
+            data-cy="purchaserPhone"
+            formControlName="purchaserPhone"
+          />
+          <div
+            *ngIf="
+              editForm.get('purchaserPhone')!.invalid && (editForm.get('purchaserPhone')!.dirty || editForm.get('purchaserPhone')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('purchaserPhone')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 20 }"
+            >
+              This field cannot be longer than 20 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.deliveryMethod" for="field_deliveryMethod">Delivery Method</label>
+          <select
+            class="form-control"
+            name="deliveryMethod"
+            formControlName="deliveryMethod"
+            id="field_deliveryMethod"
+            data-cy="deliveryMethod"
+          >
+            <option [ngValue]="null">{{ 'ecomApp.GiftCardDeliveryMethod.null' | translate }}</option>
+            <option *ngFor="let giftCardDeliveryMethod of giftCardDeliveryMethodValues" [value]="giftCardDeliveryMethod">
+              {{ 'ecomApp.GiftCardDeliveryMethod.' + giftCardDeliveryMethod | translate }}
+            </option>
+          </select>
+          <div
+            *ngIf="
+              editForm.get('deliveryMethod')!.invalid && (editForm.get('deliveryMethod')!.dirty || editForm.get('deliveryMethod')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('deliveryMethod')?.errors?.required"
+              sysTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.scheduledDeliveryDate" for="field_scheduledDeliveryDate"
+            >Scheduled Delivery Date</label
+          >
+          <div class="input-group">
+            <input
+              id="field_scheduledDeliveryDate"
+              data-cy="scheduledDeliveryDate"
+              type="text"
+              class="form-control"
+              name="scheduledDeliveryDate"
+              ngbDatepicker
+              #scheduledDeliveryDateDp="ngbDatepicker"
+              formControlName="scheduledDeliveryDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="scheduledDeliveryDateDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.isDelivered" for="field_isDelivered">Is Delivered</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="isDelivered"
+            id="field_isDelivered"
+            data-cy="isDelivered"
+            formControlName="isDelivered"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.deliveredAt" for="field_deliveredAt">Delivered At</label>
+          <div class="d-flex">
+            <input
+              id="field_deliveredAt"
+              data-cy="deliveredAt"
+              type="datetime-local"
+              class="form-control"
+              name="deliveredAt"
+              formControlName="deliveredAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.lastUsedAt" for="field_lastUsedAt">Last Used At</label>
+          <div class="d-flex">
+            <input
+              id="field_lastUsedAt"
+              data-cy="lastUsedAt"
+              type="datetime-local"
+              class="form-control"
+              name="lastUsedAt"
+              formControlName="lastUsedAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.usageCount" for="field_usageCount">Usage Count</label>
+          <input
+            type="number"
+            class="form-control"
+            name="usageCount"
+            id="field_usageCount"
+            data-cy="usageCount"
+            formControlName="usageCount"
+          />
+          <div *ngIf="editForm.get('usageCount')!.invalid && (editForm.get('usageCount')!.dirty || editForm.get('usageCount')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('usageCount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('usageCount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.pin" for="field_pin">Pin</label>
+          <input type="text" class="form-control" name="pin" id="field_pin" data-cy="pin" formControlName="pin" />
+          <div *ngIf="editForm.get('pin')!.invalid && (editForm.get('pin')!.dirty || editForm.get('pin')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('pin')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 10 }"
+            >
+              This field cannot be longer than 10 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.isRedeemable" for="field_isRedeemable">Is Redeemable</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="isRedeemable"
+            id="field_isRedeemable"
+            data-cy="isRedeemable"
+            formControlName="isRedeemable"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.restrictedCategories" for="field_restrictedCategories"
+            >Restricted Categories</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="restrictedCategories"
+            id="field_restrictedCategories"
+            data-cy="restrictedCategories"
+            formControlName="restrictedCategories"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.minimumOrderValue" for="field_minimumOrderValue"
+            >Minimum Order Value</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="minimumOrderValue"
+            id="field_minimumOrderValue"
+            data-cy="minimumOrderValue"
+            formControlName="minimumOrderValue"
+          />
+          <div
+            *ngIf="
+              editForm.get('minimumOrderValue')!.invalid &&
+              (editForm.get('minimumOrderValue')!.dirty || editForm.get('minimumOrderValue')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('minimumOrderValue')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('minimumOrderValue')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.createdAt" for="field_createdAt">Created At</label>
+          <div class="d-flex">
+            <input
+              id="field_createdAt"
+              data-cy="createdAt"
+              type="datetime-local"
+              class="form-control"
+              name="createdAt"
+              formControlName="createdAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.updatedAt" for="field_updatedAt">Updated At</label>
+          <div class="d-flex">
+            <input
+              id="field_updatedAt"
+              data-cy="updatedAt"
+              type="datetime-local"
+              class="form-control"
+              name="updatedAt"
+              formControlName="updatedAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.giftCard.purchaser" for="field_purchaser">Purchaser</label>
+          <select
+            class="form-control"
+            id="field_purchaser"
+            data-cy="purchaser"
+            name="purchaser"
+            formControlName="purchaser"
+            [compareWith]="compareUserProfile"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userProfileOption" *ngFor="let userProfileOption of userProfilesSharedCollection">
+              {{ userProfileOption.id }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span sysTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span sysTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

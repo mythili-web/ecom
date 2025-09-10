@@ -1,0 +1,15 @@
+export enum RegistrationSource {
+  WEB = 'WEB',
+
+  MOBILE_APP = 'MOBILE_APP',
+
+  SOCIAL_GOOGLE = 'SOCIAL_GOOGLE',
+
+  SOCIAL_FACEBOOK = 'SOCIAL_FACEBOOK',
+
+  SOCIAL_APPLE = 'SOCIAL_APPLE',
+
+  PHONE = 'PHONE',
+
+  EMAIL = 'EMAIL',
+}

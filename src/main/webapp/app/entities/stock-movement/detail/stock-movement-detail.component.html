@@ -1,0 +1,82 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="stockMovement">
+      <h2 data-cy="stockMovementDetailsHeading"><span sysTranslate="ecomApp.stockMovement.detail.title">Stock Movement</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ stockMovement.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.stockMovement.movementType">Movement Type</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.MovementType.' + stockMovement.movementType }}">{{ stockMovement.movementType }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.stockMovement.quantity">Quantity</span></dt>
+        <dd>
+          <span>{{ stockMovement.quantity }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.stockMovement.previousStock">Previous Stock</span></dt>
+        <dd>
+          <span>{{ stockMovement.previousStock }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.stockMovement.currentStock">Current Stock</span></dt>
+        <dd>
+          <span>{{ stockMovement.currentStock }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.stockMovement.reason">Reason</span></dt>
+        <dd>
+          <span>{{ stockMovement.reason }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.stockMovement.referenceNumber">Reference Number</span></dt>
+        <dd>
+          <span>{{ stockMovement.referenceNumber }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.stockMovement.movementDate">Movement Date</span></dt>
+        <dd>
+          <span>{{ stockMovement.movementDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.stockMovement.notes">Notes</span></dt>
+        <dd>
+          <span>{{ stockMovement.notes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.stockMovement.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ stockMovement.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.stockMovement.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ stockMovement.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.stockMovement.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ stockMovement.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.stockMovement.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ stockMovement.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.stockMovement.inventory">Inventory</span></dt>
+        <dd>
+          <div *ngIf="stockMovement.inventory">
+            <a [routerLink]="['/inventory', stockMovement.inventory.id, 'view']">{{ stockMovement.inventory.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/stock-movement', stockMovement.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,112 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="returnOrder">
+      <h2 data-cy="returnOrderDetailsHeading"><span sysTranslate="ecomApp.returnOrder.detail.title">Return Order</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ returnOrder.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.returnNumber">Return Number</span></dt>
+        <dd>
+          <span>{{ returnOrder.returnNumber }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.returnDate">Return Date</span></dt>
+        <dd>
+          <span>{{ returnOrder.returnDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.reason">Reason</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.ReturnReason.' + returnOrder.reason }}">{{ returnOrder.reason }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.status">Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.ReturnStatus.' + returnOrder.status }}">{{ returnOrder.status }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.returnAmount">Return Amount</span></dt>
+        <dd>
+          <span>{{ returnOrder.returnAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.refundAmount">Refund Amount</span></dt>
+        <dd>
+          <span>{{ returnOrder.refundAmount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.refundMethod">Refund Method</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.RefundMethod.' + returnOrder.refundMethod }}">{{ returnOrder.refundMethod }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.refundDate">Refund Date</span></dt>
+        <dd>
+          <span>{{ returnOrder.refundDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.isPickupRequired">Is Pickup Required</span></dt>
+        <dd>
+          <span>{{ returnOrder.isPickupRequired }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.pickupDate">Pickup Date</span></dt>
+        <dd>
+          <span>{{ returnOrder.pickupDate | formatMediumDate }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.notes">Notes</span></dt>
+        <dd>
+          <span>{{ returnOrder.notes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.images">Images</span></dt>
+        <dd>
+          <span>{{ returnOrder.images }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.adminNotes">Admin Notes</span></dt>
+        <dd>
+          <span>{{ returnOrder.adminNotes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.processedDate">Processed Date</span></dt>
+        <dd>
+          <span>{{ returnOrder.processedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ returnOrder.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.modifiedDate">Modified Date</span></dt>
+        <dd>
+          <span>{{ returnOrder.modifiedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ returnOrder.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.modifiedBy">Modified By</span></dt>
+        <dd>
+          <span>{{ returnOrder.modifiedBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.order">Order</span></dt>
+        <dd>
+          <div *ngIf="returnOrder.order">
+            <a [routerLink]="['/order', returnOrder.order.id, 'view']">{{ returnOrder.order.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.returnOrder.processedByUser">Processed By User</span></dt>
+        <dd>
+          <div *ngIf="returnOrder.processedByUser">
+            <a [routerLink]="['/user-profile', returnOrder.processedByUser.id, 'view']">{{ returnOrder.processedByUser.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/return-order', returnOrder.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,276 @@
+<div>
+  <h2 id="page-heading" data-cy="SupportTeamHeading">
+    <span sysTranslate="ecomApp.supportTeam.home.title">Support Teams</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.supportTeam.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-support-team"
+        [routerLink]="['/support-team/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.supportTeam.home.createLabel"> Create a new Support Team </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.supportTeam.home.search">Search for Support Team</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.supportTeam.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="supportTeams?.length === 0">
+    <span sysTranslate="ecomApp.supportTeam.home.notFound">No Support Teams found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="supportTeams && supportTeams.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="teamName">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.teamName">Team Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="description">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.description">Description</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="teamType">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.teamType">Team Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="maxMembers">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.maxMembers">Max Members</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="currentMemberCount">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.currentMemberCount">Current Member Count</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="managerIds">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.managerIds">Manager Ids</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="skills">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.skills">Skills</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="categories">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.categories">Categories</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="operatingHours">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.operatingHours">Operating Hours</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="averageResolutionTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.averageResolutionTime">Average Resolution Time</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="customerSatisfactionRating">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.customerSatisfactionRating">Customer Satisfaction Rating</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="updatedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.updatedDate">Updated Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="geoLocationIds">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.geoLocationIds">Geo Location Ids</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.supportTeam.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let supportTeam of supportTeams; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/support-team', supportTeam.id, 'view']">{{ supportTeam.id }}</a>
+          </td>
+          <td>{{ supportTeam.teamName }}</td>
+          <td>{{ supportTeam.description }}</td>
+          <td sysTranslate="{{ 'ecomApp.TeamType.' + supportTeam.teamType }}">{{ supportTeam.teamType }}</td>
+          <td>{{ supportTeam.maxMembers }}</td>
+          <td>{{ supportTeam.currentMemberCount }}</td>
+          <td>{{ supportTeam.managerIds }}</td>
+          <td>{{ supportTeam.skills }}</td>
+          <td>{{ supportTeam.categories }}</td>
+          <td>{{ supportTeam.operatingHours }}</td>
+          <td>{{ supportTeam.averageResolutionTime }}</td>
+          <td>{{ supportTeam.customerSatisfactionRating }}</td>
+          <td>{{ supportTeam.isActive }}</td>
+          <td>{{ supportTeam.createdDate | formatMediumDatetime }}</td>
+          <td>{{ supportTeam.updatedDate | formatMediumDatetime }}</td>
+          <td>{{ supportTeam.geoLocationIds }}</td>
+          <td>
+            {{ supportTeam.createdBy?.id }}
+          </td>
+          <td>
+            {{ supportTeam.modifiedBy?.id }}
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/support-ticket']"
+                [queryParams]="{ 'filter[assignedTeamId.in]': supportTeam.id }"
+                class="btn btn-info btn-sm"
+                data-cy="filterOtherEntityButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span
+                  class="d-none d-md-inline"
+                  sysTranslate="entity.action.show"
+                  [translateValues]="{ otherEntity: ('ecomApp.supportTeam.tickets' | translate) }"
+                  >Show Support Ticket</span
+                >
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/support-agent']"
+                [queryParams]="{ 'filter[teamId.in]': supportTeam.id }"
+                class="btn btn-info btn-sm"
+                data-cy="filterOtherEntityButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span
+                  class="d-none d-md-inline"
+                  sysTranslate="entity.action.show"
+                  [translateValues]="{ otherEntity: ('ecomApp.supportTeam.agents' | translate) }"
+                  >Show Support Agent</span
+                >
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/support-team', supportTeam.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/support-team', supportTeam.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(supportTeam)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="supportTeams && supportTeams.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

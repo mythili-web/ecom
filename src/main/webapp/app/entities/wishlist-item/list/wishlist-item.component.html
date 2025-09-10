@@ -1,0 +1,177 @@
+<div>
+  <h2 id="page-heading" data-cy="WishlistItemHeading">
+    <span sysTranslate="ecomApp.wishlistItem.home.title">Wishlist Items</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.wishlistItem.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-wishlist-item"
+        [routerLink]="['/wishlist-item/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.wishlistItem.home.createLabel"> Create a new Wishlist Item </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.wishlistItem.home.search">Search for Wishlist Item</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.wishlistItem.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="wishlistItems?.length === 0">
+    <span sysTranslate="ecomApp.wishlistItem.home.notFound">No Wishlist Items found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="wishlistItems && wishlistItems.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="addedAt">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.wishlistItem.addedAt">Added At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="priority">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.wishlistItem.priority">Priority</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="notes">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.wishlistItem.notes">Notes</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="variant.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.wishlistItem.variant">Variant</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="product.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.wishlistItem.product">Product</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="wishlist.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.wishlistItem.wishlist">Wishlist</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let wishlistItem of wishlistItems; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/wishlist-item', wishlistItem.id, 'view']">{{ wishlistItem.id }}</a>
+          </td>
+          <td>{{ wishlistItem.addedAt | formatMediumDatetime }}</td>
+          <td>{{ wishlistItem.priority }}</td>
+          <td>{{ wishlistItem.notes }}</td>
+          <td>
+            <div *ngIf="wishlistItem.variant">
+              <a [routerLink]="['/product-variant', wishlistItem.variant.id, 'view']">{{ wishlistItem.variant.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="wishlistItem.product">
+              <a [routerLink]="['/product', wishlistItem.product.id, 'view']">{{ wishlistItem.product.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="wishlistItem.wishlist">
+              <a [routerLink]="['/wishlist', wishlistItem.wishlist.id, 'view']">{{ wishlistItem.wishlist.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/wishlist-item', wishlistItem.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/wishlist-item', wishlistItem.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(wishlistItem)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="wishlistItems && wishlistItems.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

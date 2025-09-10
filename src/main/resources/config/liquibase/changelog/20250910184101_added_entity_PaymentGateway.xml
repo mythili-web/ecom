@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity PaymentGateway.
+    -->
+    <changeSet id="20250910184101-1" author="jhipster">
+        <createTable tableName="payment_gateway">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(100)">
+                <constraints nullable="false" />
+            </column>
+            <column name="code" type="varchar(50)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_payment_gateway__code" />
+            </column>
+            <column name="description" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_active" type="boolean">
+                <constraints nullable="false" />
+            </column>
+            <column name="supported_currencies" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="supported_countries" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="logo_url" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="website_url" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="api_version" type="varchar(20)">
+                <constraints nullable="true" />
+            </column>
+            <column name="test_mode" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="configuration" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="processing_time" type="varchar(100)">
+                <constraints nullable="true" />
+            </column>
+            <column name="sort_order" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="global_fees" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="requires_ssl" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="webhook_url" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="support_email" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="support_phone" type="varchar(50)">
+                <constraints nullable="true" />
+            </column>
+            <column name="created_date" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="modified_date" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="created_by_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <column name="modified_by_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="country_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="payment_gateway" columnName="created_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="payment_gateway" columnName="modified_date" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20250910184101-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="config/liquibase/fake-data/payment_gateway.csv"
+                  separator=";"
+                  tableName="payment_gateway"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="name" type="string"/>
+            <column name="code" type="string"/>
+            <column name="description" type="string"/>
+            <column name="is_active" type="boolean"/>
+            <column name="supported_currencies" type="string"/>
+            <column name="supported_countries" type="string"/>
+            <column name="logo_url" type="string"/>
+            <column name="website_url" type="string"/>
+            <column name="api_version" type="string"/>
+            <column name="test_mode" type="boolean"/>
+            <column name="configuration" type="string"/>
+            <column name="processing_time" type="string"/>
+            <column name="sort_order" type="numeric"/>
+            <column name="global_fees" type="string"/>
+            <column name="requires_ssl" type="boolean"/>
+            <column name="webhook_url" type="string"/>
+            <column name="support_email" type="string"/>
+            <column name="support_phone" type="string"/>
+            <column name="created_date" type="date"/>
+            <column name="modified_date" type="date"/>
+            <column name="created_by_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

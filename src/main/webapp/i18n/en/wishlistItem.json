@@ -1,0 +1,30 @@
+{
+  "ecomApp": {
+    "wishlistItem": {
+      "home": {
+        "title": "Wishlist Items",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Wishlist Item",
+        "createOrEditLabel": "Create or edit a Wishlist Item",
+        "search": "Search for Wishlist Item",
+        "notFound": "No Wishlist Items found"
+      },
+      "created": "A new Wishlist Item is created with identifier {{ param }}",
+      "updated": "A Wishlist Item is updated with identifier {{ param }}",
+      "deleted": "A Wishlist Item is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Wishlist Item {{ id }}?"
+      },
+      "detail": {
+        "title": "Wishlist Item"
+      },
+      "id": "ID",
+      "addedAt": "Added At",
+      "priority": "Priority",
+      "notes": "Notes",
+      "variant": "Variant",
+      "product": "Product",
+      "wishlist": "Wishlist"
+    }
+  }
+}

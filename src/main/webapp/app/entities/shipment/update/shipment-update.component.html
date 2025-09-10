@@ -1,0 +1,546 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="sys-shipment-heading" data-cy="ShipmentCreateUpdateHeading" sysTranslate="ecomApp.shipment.home.createOrEditLabel">
+        Create or edit a Shipment
+      </h2>
+
+      <div>
+        <sys-alert-error></sys-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" sysTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.trackingNumber" for="field_trackingNumber">Tracking Number</label>
+          <input
+            type="text"
+            class="form-control"
+            name="trackingNumber"
+            id="field_trackingNumber"
+            data-cy="trackingNumber"
+            formControlName="trackingNumber"
+          />
+          <div
+            *ngIf="
+              editForm.get('trackingNumber')!.invalid && (editForm.get('trackingNumber')!.dirty || editForm.get('trackingNumber')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('trackingNumber')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 100 }"
+            >
+              This field cannot be longer than 100 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.carrier" for="field_carrier">Carrier</label>
+          <input type="text" class="form-control" name="carrier" id="field_carrier" data-cy="carrier" formControlName="carrier" />
+          <div *ngIf="editForm.get('carrier')!.invalid && (editForm.get('carrier')!.dirty || editForm.get('carrier')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('carrier')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 100 }"
+            >
+              This field cannot be longer than 100 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.carrierService" for="field_carrierService">Carrier Service</label>
+          <input
+            type="text"
+            class="form-control"
+            name="carrierService"
+            id="field_carrierService"
+            data-cy="carrierService"
+            formControlName="carrierService"
+          />
+          <div
+            *ngIf="
+              editForm.get('carrierService')!.invalid && (editForm.get('carrierService')!.dirty || editForm.get('carrierService')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('carrierService')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 100 }"
+            >
+              This field cannot be longer than 100 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.status" for="field_status">Status</label>
+          <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+            <option [ngValue]="null">{{ 'ecomApp.ShipmentStatus.null' | translate }}</option>
+            <option *ngFor="let shipmentStatus of shipmentStatusValues" [value]="shipmentStatus">
+              {{ 'ecomApp.ShipmentStatus.' + shipmentStatus | translate }}
+            </option>
+          </select>
+          <div *ngIf="editForm.get('status')!.invalid && (editForm.get('status')!.dirty || editForm.get('status')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('status')?.errors?.required" sysTranslate="entity.validation.required">
+              This field is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.shippedDate" for="field_shippedDate">Shipped Date</label>
+          <div class="d-flex">
+            <input
+              id="field_shippedDate"
+              data-cy="shippedDate"
+              type="datetime-local"
+              class="form-control"
+              name="shippedDate"
+              formControlName="shippedDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.estimatedDeliveryDate" for="field_estimatedDeliveryDate"
+            >Estimated Delivery Date</label
+          >
+          <div class="input-group">
+            <input
+              id="field_estimatedDeliveryDate"
+              data-cy="estimatedDeliveryDate"
+              type="text"
+              class="form-control"
+              name="estimatedDeliveryDate"
+              ngbDatepicker
+              #estimatedDeliveryDateDp="ngbDatepicker"
+              formControlName="estimatedDeliveryDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="estimatedDeliveryDateDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.actualDeliveryDate" for="field_actualDeliveryDate"
+            >Actual Delivery Date</label
+          >
+          <div class="input-group">
+            <input
+              id="field_actualDeliveryDate"
+              data-cy="actualDeliveryDate"
+              type="text"
+              class="form-control"
+              name="actualDeliveryDate"
+              ngbDatepicker
+              #actualDeliveryDateDp="ngbDatepicker"
+              formControlName="actualDeliveryDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="actualDeliveryDateDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.weight" for="field_weight">Weight</label>
+          <input type="number" class="form-control" name="weight" id="field_weight" data-cy="weight" formControlName="weight" />
+          <div *ngIf="editForm.get('weight')!.invalid && (editForm.get('weight')!.dirty || editForm.get('weight')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('weight')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small class="form-text text-danger" [hidden]="!editForm.get('weight')?.errors?.number" sysTranslate="entity.validation.number">
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.dimensions" for="field_dimensions">Dimensions</label>
+          <input
+            type="text"
+            class="form-control"
+            name="dimensions"
+            id="field_dimensions"
+            data-cy="dimensions"
+            formControlName="dimensions"
+          />
+          <div *ngIf="editForm.get('dimensions')!.invalid && (editForm.get('dimensions')!.dirty || editForm.get('dimensions')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('dimensions')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 100 }"
+            >
+              This field cannot be longer than 100 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.packageCount" for="field_packageCount">Package Count</label>
+          <input
+            type="number"
+            class="form-control"
+            name="packageCount"
+            id="field_packageCount"
+            data-cy="packageCount"
+            formControlName="packageCount"
+          />
+          <div
+            *ngIf="editForm.get('packageCount')!.invalid && (editForm.get('packageCount')!.dirty || editForm.get('packageCount')!.touched)"
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('packageCount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 1 }"
+            >
+              This field should be at least 1.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('packageCount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.shippingCost" for="field_shippingCost">Shipping Cost</label>
+          <input
+            type="number"
+            class="form-control"
+            name="shippingCost"
+            id="field_shippingCost"
+            data-cy="shippingCost"
+            formControlName="shippingCost"
+          />
+          <div
+            *ngIf="editForm.get('shippingCost')!.invalid && (editForm.get('shippingCost')!.dirty || editForm.get('shippingCost')!.touched)"
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('shippingCost')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('shippingCost')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.insuranceValue" for="field_insuranceValue">Insurance Value</label>
+          <input
+            type="number"
+            class="form-control"
+            name="insuranceValue"
+            id="field_insuranceValue"
+            data-cy="insuranceValue"
+            formControlName="insuranceValue"
+          />
+          <div
+            *ngIf="
+              editForm.get('insuranceValue')!.invalid && (editForm.get('insuranceValue')!.dirty || editForm.get('insuranceValue')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('insuranceValue')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('insuranceValue')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.codAmount" for="field_codAmount">Cod Amount</label>
+          <input type="number" class="form-control" name="codAmount" id="field_codAmount" data-cy="codAmount" formControlName="codAmount" />
+          <div *ngIf="editForm.get('codAmount')!.invalid && (editForm.get('codAmount')!.dirty || editForm.get('codAmount')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('codAmount')?.errors?.min"
+              sysTranslate="entity.validation.min"
+              [translateValues]="{ min: 0 }"
+            >
+              This field should be at least 0.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('codAmount')?.errors?.number"
+              sysTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.deliveryInstructions" for="field_deliveryInstructions"
+            >Delivery Instructions</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="deliveryInstructions"
+            id="field_deliveryInstructions"
+            data-cy="deliveryInstructions"
+            formControlName="deliveryInstructions"
+          />
+          <div
+            *ngIf="
+              editForm.get('deliveryInstructions')!.invalid &&
+              (editForm.get('deliveryInstructions')!.dirty || editForm.get('deliveryInstructions')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('deliveryInstructions')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.pickupLocation" for="field_pickupLocation">Pickup Location</label>
+          <input
+            type="text"
+            class="form-control"
+            name="pickupLocation"
+            id="field_pickupLocation"
+            data-cy="pickupLocation"
+            formControlName="pickupLocation"
+          />
+          <div
+            *ngIf="
+              editForm.get('pickupLocation')!.invalid && (editForm.get('pickupLocation')!.dirty || editForm.get('pickupLocation')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('pickupLocation')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.deliveryLocation" for="field_deliveryLocation">Delivery Location</label>
+          <input
+            type="text"
+            class="form-control"
+            name="deliveryLocation"
+            id="field_deliveryLocation"
+            data-cy="deliveryLocation"
+            formControlName="deliveryLocation"
+          />
+          <div
+            *ngIf="
+              editForm.get('deliveryLocation')!.invalid &&
+              (editForm.get('deliveryLocation')!.dirty || editForm.get('deliveryLocation')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('deliveryLocation')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.deliveredTo" for="field_deliveredTo">Delivered To</label>
+          <input
+            type="text"
+            class="form-control"
+            name="deliveredTo"
+            id="field_deliveredTo"
+            data-cy="deliveredTo"
+            formControlName="deliveredTo"
+          />
+          <div *ngIf="editForm.get('deliveredTo')!.invalid && (editForm.get('deliveredTo')!.dirty || editForm.get('deliveredTo')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('deliveredTo')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 200 }"
+            >
+              This field cannot be longer than 200 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.deliverySignature" for="field_deliverySignature"
+            >Delivery Signature</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="deliverySignature"
+            id="field_deliverySignature"
+            data-cy="deliverySignature"
+            formControlName="deliverySignature"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.failureReason" for="field_failureReason">Failure Reason</label>
+          <input
+            type="text"
+            class="form-control"
+            name="failureReason"
+            id="field_failureReason"
+            data-cy="failureReason"
+            formControlName="failureReason"
+          />
+          <div
+            *ngIf="
+              editForm.get('failureReason')!.invalid && (editForm.get('failureReason')!.dirty || editForm.get('failureReason')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('failureReason')?.errors?.maxlength"
+              sysTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 500 }"
+            >
+              This field cannot be longer than 500 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.returnToSender" for="field_returnToSender">Return To Sender</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="returnToSender"
+            id="field_returnToSender"
+            data-cy="returnToSender"
+            formControlName="returnToSender"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.notes" for="field_notes">Notes</label>
+          <textarea class="form-control" name="notes" id="field_notes" data-cy="notes" formControlName="notes"></textarea>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.createdAt" for="field_createdAt">Created At</label>
+          <div class="d-flex">
+            <input
+              id="field_createdAt"
+              data-cy="createdAt"
+              type="datetime-local"
+              class="form-control"
+              name="createdAt"
+              formControlName="createdAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.updatedAt" for="field_updatedAt">Updated At</label>
+          <div class="d-flex">
+            <input
+              id="field_updatedAt"
+              data-cy="updatedAt"
+              type="datetime-local"
+              class="form-control"
+              name="updatedAt"
+              formControlName="updatedAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.shippingMethod" for="field_shippingMethod">Shipping Method</label>
+          <select
+            class="form-control"
+            id="field_shippingMethod"
+            data-cy="shippingMethod"
+            name="shippingMethod"
+            formControlName="shippingMethod"
+            [compareWith]="compareShippingMethod"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="shippingMethodOption" *ngFor="let shippingMethodOption of shippingMethodsSharedCollection">
+              {{ shippingMethodOption.id }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.shipment.order" for="field_order">Order</label>
+          <select class="form-control" id="field_order" data-cy="order" name="order" formControlName="order" [compareWith]="compareOrder">
+            <option [ngValue]="null"></option>
+            <option [ngValue]="orderOption" *ngFor="let orderOption of ordersSharedCollection">{{ orderOption.id }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span sysTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span sysTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,418 @@
+<div>
+  <h2 id="page-heading" data-cy="PincodeHeading">
+    <span sysTranslate="ecomApp.pincode.home.title">Pincodes</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.pincode.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-pincode"
+        [routerLink]="['/pincode/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.pincode.home.createLabel"> Create a new Pincode </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.pincode.home.search">Search for Pincode</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.pincode.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="pincodes?.length === 0">
+    <span sysTranslate="ecomApp.pincode.home.notFound">No Pincodes found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="pincodes && pincodes.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="code">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.code">Code</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="area">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.area">Area</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="district">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.district">District</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deliveryAvailable">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.deliveryAvailable">Delivery Available</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="expressDeliveryAvailable">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.expressDeliveryAvailable">Express Delivery Available</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="sameDayDeliveryAvailable">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.sameDayDeliveryAvailable">Same Day Delivery Available</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="codAvailable">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.codAvailable">Cod Available</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="standardDeliveryDays">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.standardDeliveryDays">Standard Delivery Days</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="expressDeliveryDays">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.expressDeliveryDays">Express Delivery Days</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="sameDayDeliveryCutoff">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.sameDayDeliveryCutoff">Same Day Delivery Cutoff</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isUrban">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.isUrban">Is Urban</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="serviceLevel">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.serviceLevel">Service Level</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="lastMilePartner">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.lastMilePartner">Last Mile Partner</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="hubDistance">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.hubDistance">Hub Distance</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="standardDeliveryCharge">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.standardDeliveryCharge">Standard Delivery Charge</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="expressDeliveryCharge">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.expressDeliveryCharge">Express Delivery Charge</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="sameDayDeliveryCharge">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.sameDayDeliveryCharge">Same Day Delivery Charge</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="freeDeliveryThreshold">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.freeDeliveryThreshold">Free Delivery Threshold</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="codCharge">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.codCharge">Cod Charge</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="latitude">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.latitude">Latitude</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="longitude">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.longitude">Longitude</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deliveryRestrictions">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.deliveryRestrictions">Delivery Restrictions</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="specialInstructions">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.specialInstructions">Special Instructions</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="blacklistedCategories">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.blacklistedCategories">Blacklisted Categories</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="holidayDelivery">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.holidayDelivery">Holiday Delivery</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="weekendDelivery">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.weekendDelivery">Weekend Delivery</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deliveryTimeSlots">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.deliveryTimeSlots">Delivery Time Slots</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="highRiskArea">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.highRiskArea">High Risk Area</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="securityDeposit">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.securityDeposit">Security Deposit</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="verificationRequired">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.verificationRequired">Verification Required</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="averageDeliveryRating">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.averageDeliveryRating">Average Delivery Rating</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="deliveryAttempts">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.deliveryAttempts">Delivery Attempts</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="successfulDeliveries">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.successfulDeliveries">Successful Deliveries</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="rtoRate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.rtoRate">Rto Rate</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="customerComplaintRate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.customerComplaintRate">Customer Complaint Rate</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.createdDate">Created Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedDate">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.modifiedDate">Modified Date</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="city.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.pincode.city">City</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let pincode of pincodes; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/pincode', pincode.id, 'view']">{{ pincode.id }}</a>
+          </td>
+          <td>{{ pincode.code }}</td>
+          <td>{{ pincode.area }}</td>
+          <td>{{ pincode.district }}</td>
+          <td>{{ pincode.isActive }}</td>
+          <td>{{ pincode.deliveryAvailable }}</td>
+          <td>{{ pincode.expressDeliveryAvailable }}</td>
+          <td>{{ pincode.sameDayDeliveryAvailable }}</td>
+          <td>{{ pincode.codAvailable }}</td>
+          <td>{{ pincode.standardDeliveryDays }}</td>
+          <td>{{ pincode.expressDeliveryDays }}</td>
+          <td>{{ pincode.sameDayDeliveryCutoff }}</td>
+          <td>{{ pincode.isUrban }}</td>
+          <td sysTranslate="{{ 'ecomApp.ServiceQuality.' + pincode.serviceLevel }}">{{ pincode.serviceLevel }}</td>
+          <td>{{ pincode.lastMilePartner }}</td>
+          <td>{{ pincode.hubDistance }}</td>
+          <td>{{ pincode.standardDeliveryCharge }}</td>
+          <td>{{ pincode.expressDeliveryCharge }}</td>
+          <td>{{ pincode.sameDayDeliveryCharge }}</td>
+          <td>{{ pincode.freeDeliveryThreshold }}</td>
+          <td>{{ pincode.codCharge }}</td>
+          <td>{{ pincode.latitude }}</td>
+          <td>{{ pincode.longitude }}</td>
+          <td>{{ pincode.deliveryRestrictions }}</td>
+          <td>{{ pincode.specialInstructions }}</td>
+          <td>{{ pincode.blacklistedCategories }}</td>
+          <td>{{ pincode.holidayDelivery }}</td>
+          <td>{{ pincode.weekendDelivery }}</td>
+          <td>{{ pincode.deliveryTimeSlots }}</td>
+          <td>{{ pincode.highRiskArea }}</td>
+          <td>{{ pincode.securityDeposit }}</td>
+          <td>{{ pincode.verificationRequired }}</td>
+          <td>{{ pincode.averageDeliveryRating }}</td>
+          <td>{{ pincode.deliveryAttempts }}</td>
+          <td>{{ pincode.successfulDeliveries }}</td>
+          <td>{{ pincode.rtoRate }}</td>
+          <td>{{ pincode.customerComplaintRate }}</td>
+          <td>{{ pincode.createdDate | formatMediumDatetime }}</td>
+          <td>{{ pincode.modifiedDate | formatMediumDatetime }}</td>
+          <td>
+            {{ pincode.createdBy?.id }}
+          </td>
+          <td>
+            {{ pincode.modifiedBy?.id }}
+          </td>
+          <td>
+            <div *ngIf="pincode.city">
+              <a [routerLink]="['/city', pincode.city.id, 'view']">{{ pincode.city.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/pincode', pincode.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/pincode', pincode.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(pincode)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="pincodes && pincodes.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

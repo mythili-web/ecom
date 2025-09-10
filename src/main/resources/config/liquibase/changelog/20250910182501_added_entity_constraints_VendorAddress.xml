@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the constraints for entity VendorAddress.
+    -->
+    <changeSet id="20250910182501-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="city_id"
+                                 baseTableName="vendor_address"
+                                 constraintName="fk_vendor_address__city_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="city"/>
+
+        <addForeignKeyConstraint baseColumnNames="state_id"
+                                 baseTableName="vendor_address"
+                                 constraintName="fk_vendor_address__state_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="state"/>
+
+        <addForeignKeyConstraint baseColumnNames="country_id"
+                                 baseTableName="vendor_address"
+                                 constraintName="fk_vendor_address__country_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="country"/>
+
+        <addForeignKeyConstraint baseColumnNames="pincode_id"
+                                 baseTableName="vendor_address"
+                                 constraintName="fk_vendor_address__pincode_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="pincode"/>
+
+        <addForeignKeyConstraint baseColumnNames="vendor_id"
+                                 baseTableName="vendor_address"
+                                 constraintName="fk_vendor_address__vendor_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="vendor"/>
+    </changeSet>
+</databaseChangeLog>

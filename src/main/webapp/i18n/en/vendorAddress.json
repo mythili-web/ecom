@@ -1,0 +1,33 @@
+{
+  "ecomApp": {
+    "vendorAddress": {
+      "home": {
+        "title": "Vendor Addresses",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Vendor Address",
+        "createOrEditLabel": "Create or edit a Vendor Address",
+        "search": "Search for Vendor Address",
+        "notFound": "No Vendor Addresses found"
+      },
+      "created": "A new Vendor Address is created with identifier {{ param }}",
+      "updated": "A Vendor Address is updated with identifier {{ param }}",
+      "deleted": "A Vendor Address is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Vendor Address {{ id }}?"
+      },
+      "detail": {
+        "title": "Vendor Address"
+      },
+      "id": "ID",
+      "addressType": "Address Type",
+      "addressLine1": "Address Line 1",
+      "addressLine2": "Address Line 2",
+      "isDefault": "Is Default",
+      "city": "City",
+      "state": "State",
+      "country": "Country",
+      "pincode": "Pincode",
+      "vendor": "Vendor"
+    }
+  }
+}

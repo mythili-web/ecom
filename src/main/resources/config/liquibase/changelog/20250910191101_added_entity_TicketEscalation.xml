@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity TicketEscalation.
+    -->
+    <changeSet id="20250910191101-1" author="jhipster">
+        <createTable tableName="ticket_escalation">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="escalation_reason" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="escalation_level" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="description" type="varchar(1000)">
+                <constraints nullable="true" />
+            </column>
+            <column name="priority" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="escalated_date" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="acknowledged_date" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="resolved_date" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="notes" type="varchar(2000)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_active" type="boolean">
+                <constraints nullable="false" />
+            </column>
+            <column name="created_by_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <column name="modified_by_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="escalated_by_user_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="acknowledged_by_user_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="ticket_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="ticket_escalation" columnName="escalated_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="ticket_escalation" columnName="acknowledged_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="ticket_escalation" columnName="resolved_date" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20250910191101-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="config/liquibase/fake-data/ticket_escalation.csv"
+                  separator=";"
+                  tableName="ticket_escalation"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="escalation_reason" type="string"/>
+            <column name="escalation_level" type="numeric"/>
+            <column name="description" type="string"/>
+            <column name="priority" type="string"/>
+            <column name="escalated_date" type="date"/>
+            <column name="acknowledged_date" type="date"/>
+            <column name="resolved_date" type="date"/>
+            <column name="notes" type="string"/>
+            <column name="is_active" type="boolean"/>
+            <column name="created_by_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

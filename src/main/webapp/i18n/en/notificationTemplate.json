@@ -1,0 +1,32 @@
+{
+  "ecomApp": {
+    "notificationTemplate": {
+      "home": {
+        "title": "Notification Templates",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Notification Template",
+        "createOrEditLabel": "Create or edit a Notification Template",
+        "search": "Search for Notification Template",
+        "notFound": "No Notification Templates found"
+      },
+      "created": "A new Notification Template is created with identifier {{ param }}",
+      "updated": "A Notification Template is updated with identifier {{ param }}",
+      "deleted": "A Notification Template is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Notification Template {{ id }}?"
+      },
+      "detail": {
+        "title": "Notification Template"
+      },
+      "id": "ID",
+      "name": "Name",
+      "type": "Type",
+      "channel": "Channel",
+      "subject": "Subject",
+      "content": "Content",
+      "variables": "Variables",
+      "isActive": "Is Active",
+      "language": "Language"
+    }
+  }
+}

@@ -1,0 +1,152 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="knowledgeBase">
+      <h2 data-cy="knowledgeBaseDetailsHeading"><span sysTranslate="ecomApp.knowledgeBase.detail.title">Knowledge Base</span></h2>
+
+      <hr />
+
+      <sys-alert-error></sys-alert-error>
+
+      <sys-alert></sys-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span sysTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.title">Title</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.title }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.content">Content</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.content }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.summary">Summary</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.summary }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.category">Category</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.KBCategory.' + knowledgeBase.category }}">{{ knowledgeBase.category }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.subCategory">Sub Category</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.subCategory }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.tags">Tags</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.tags }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.keywords">Keywords</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.keywords }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.difficulty">Difficulty</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.KBDifficulty.' + knowledgeBase.difficulty }}">{{ knowledgeBase.difficulty }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.viewCount">View Count</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.viewCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.likeCount">Like Count</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.likeCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.dislikeCount">Dislike Count</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.dislikeCount }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.isPublic">Is Public</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.isPublic }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.isPinned">Is Pinned</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.isPinned }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.isFeatured">Is Featured</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.isFeatured }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.attachments">Attachments</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.attachments }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.relatedArticles">Related Articles</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.relatedArticles }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.reviewStatus">Review Status</span></dt>
+        <dd>
+          <span sysTranslate="{{ 'ecomApp.ReviewStatus.' + knowledgeBase.reviewStatus }}">{{ knowledgeBase.reviewStatus }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.reviewNotes">Review Notes</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.reviewNotes }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.lastReviewDate">Last Review Date</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.lastReviewDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.publishDate">Publish Date</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.publishDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.expiryDate">Expiry Date</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.expiryDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.version">Version</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.version }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.language">Language</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.language }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.geoRestrictions">Geo Restrictions</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.geoRestrictions }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.createdDate">Created Date</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.createdDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.updatedDate">Updated Date</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.updatedDate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.isActive">Is Active</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.isActive }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.createdBy">Created By</span></dt>
+        <dd>
+          <span>{{ knowledgeBase.createdBy?.id }}</span>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.author">Author</span></dt>
+        <dd>
+          <div *ngIf="knowledgeBase.author">
+            <a [routerLink]="['/user-profile', knowledgeBase.author.id, 'view']">{{ knowledgeBase.author.id }}</a>
+          </div>
+        </dd>
+        <dt><span sysTranslate="ecomApp.knowledgeBase.reviewer">Reviewer</span></dt>
+        <dd>
+          <div *ngIf="knowledgeBase.reviewer">
+            <a [routerLink]="['/user-profile', knowledgeBase.reviewer.id, 'view']">{{ knowledgeBase.reviewer.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span sysTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/knowledge-base', knowledgeBase.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span sysTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

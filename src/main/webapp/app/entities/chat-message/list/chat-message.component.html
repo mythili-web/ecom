@@ -1,0 +1,231 @@
+<div>
+  <h2 id="page-heading" data-cy="ChatMessageHeading">
+    <span sysTranslate="ecomApp.chatMessage.home.title">Chat Messages</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span sysTranslate="ecomApp.chatMessage.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-chat-message"
+        [routerLink]="['/chat-message/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" sysTranslate="ecomApp.chatMessage.home.createLabel"> Create a new Chat Message </span>
+      </button>
+    </div>
+  </h2>
+
+  <sys-alert-error></sys-alert-error>
+
+  <sys-alert></sys-alert>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" sysTranslate="ecomApp.chatMessage.home.search">Search for Chat Message</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'ecomApp.chatMessage.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+          <fa-icon icon="trash-alt"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="chatMessages?.length === 0">
+    <span sysTranslate="ecomApp.chatMessage.home.notFound">No Chat Messages found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="chatMessages && chatMessages.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" sysSortBy="id">
+            <div class="d-flex">
+              <span sysTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="messageText">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.chatMessage.messageText">Message Text</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="senderType">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.chatMessage.senderType">Sender Type</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="senderName">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.chatMessage.senderName">Sender Name</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="messageTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.chatMessage.messageTime">Message Time</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isRead">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.chatMessage.isRead">Is Read</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="readTime">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.chatMessage.readTime">Read Time</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="attachments">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.chatMessage.attachments">Attachments</span>
+              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isSystemMessage">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.chatMessage.isSystemMessage">Is System Message</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="messageSequence">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.chatMessage.messageSequence">Message Sequence</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="isActive">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.chatMessage.isActive">Is Active</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="createdBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.chatMessage.createdBy">Created By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="modifiedBy.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.chatMessage.modifiedBy">Modified By</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="sender.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.chatMessage.sender">Sender</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" sysSortBy="session.id">
+            <div class="d-flex">
+              <span sysTranslate="ecomApp.chatMessage.session">Session</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let chatMessage of chatMessages; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/chat-message', chatMessage.id, 'view']">{{ chatMessage.id }}</a>
+          </td>
+          <td>{{ chatMessage.messageText }}</td>
+          <td sysTranslate="{{ 'ecomApp.SenderType.' + chatMessage.senderType }}">{{ chatMessage.senderType }}</td>
+          <td>{{ chatMessage.senderName }}</td>
+          <td>{{ chatMessage.messageTime | formatMediumDatetime }}</td>
+          <td>{{ chatMessage.isRead }}</td>
+          <td>{{ chatMessage.readTime | formatMediumDatetime }}</td>
+          <td>{{ chatMessage.attachments }}</td>
+          <td>{{ chatMessage.isSystemMessage }}</td>
+          <td>{{ chatMessage.messageSequence }}</td>
+          <td>{{ chatMessage.isActive }}</td>
+          <td>
+            {{ chatMessage.createdBy?.id }}
+          </td>
+          <td>
+            {{ chatMessage.modifiedBy?.id }}
+          </td>
+          <td>
+            {{ chatMessage.sender?.id }}
+          </td>
+          <td>
+            <div *ngIf="chatMessage.session">
+              <a [routerLink]="['/chat-session', chatMessage.session.id, 'view']">{{ chatMessage.session.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/chat-message', chatMessage.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/chat-message', chatMessage.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(chatMessage)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" sysTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="chatMessages && chatMessages.length > 0">
+    <div class="d-flex justify-content-center">
+      <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

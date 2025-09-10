@@ -1,0 +1,12 @@
+{
+  "ecomApp": {
+    "LinkType": {
+      "null": "",
+      "PRODUCT": "PRODUCT",
+      "CATEGORY": "CATEGORY",
+      "PAGE": "PAGE",
+      "EXTERNAL": "EXTERNAL",
+      "SEARCH": "SEARCH"
+    }
+  }
+}
