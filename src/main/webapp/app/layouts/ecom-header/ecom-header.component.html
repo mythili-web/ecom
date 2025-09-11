@@ -95,7 +95,11 @@
           </div>
 
           <ng-template #loginButton>
-            <!-- Removed login button as sign-in is no longer available -->
+            <!-- Login and Sign Up buttons for unauthenticated users -->
+            <a class="btn btn-link text-dark p-2" [routerLink]="['/auth/login']">
+              <fa-icon icon="sign-in-alt" size="lg"></fa-icon>
+              <span class="d-none d-lg-inline ms-1">Login</span>
+            </a>
             <a class="btn btn-link text-dark p-2" [routerLink]="['/auth/sign-up']">
               <fa-icon icon="user-plus" size="lg"></fa-icon>
               <span class="d-none d-lg-inline ms-1">Sign Up</span>

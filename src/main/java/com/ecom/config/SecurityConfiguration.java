@@ -85,6 +85,8 @@ public class SecurityConfiguration {
             .antMatchers("/api/country-id-by-name").permitAll()
             .antMatchers("/api/send-otp").permitAll()
             .antMatchers("/api/verify-otp").permitAll()
+            .antMatchers("/api/send-otp-to-email").permitAll()
+            .antMatchers("/api/verify-email-otp").permitAll()
             .antMatchers("/api/admin/**").hasAuthority(AuthoritiesConstants.ADMIN)
             .antMatchers("/api/**").authenticated()
             .antMatchers("/websocket/**").authenticated()

@@ -3,8 +3,6 @@ package com.ecom.web.rest;
 import com.ecom.repository.OtpVerificationRepository;
 import com.ecom.service.OtpVerificationService;
 import com.ecom.service.dto.OtpVerificationDTO;
-import com.ecom.web.rest.dto.SendOtpResponseDTO;
-import com.ecom.web.rest.dto.VerifyOtpResponseDTO;
 import com.ecom.web.rest.errors.BadRequestAlertException;
 import com.sm.util.AppHelperUtil;
 import java.net.URI;
@@ -204,5 +202,39 @@ public class OtpVerificationResource {
         Page<OtpVerificationDTO> page = otpVerificationService.search(query, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    /**
+     * {@code POST  /send-otp} : Send OTP to email for registration.
+     *
+     * @param requestDTO the request containing the email.
+     * @return ApiResponseDTO with success or error message.
+     */
+    @PostMapping("/send-otp-to-email")
+    public ResponseEntity<Object> sendOtpToEmail(@Valid @RequestBody com.ecom.service.dto.SendOtpRequestDTO requestDTO) {
+        log.debug("REST request to send OTP to email: {}", requestDTO.getEmail());
+        boolean sent = otpVerificationService.generateOtpAndSendToEmail(requestDTO.getEmail());
+        if (sent) {
+            return AppHelperUtil.prepareSuccessResponse(HttpStatus.OK.value(), "OTP sent successfully");
+        } else {
+            return AppHelperUtil.prepareErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Failed to send OTP");
+        }
+    }
+
+    /**
+     * {@code POST  /verify-email-otp} : Verify OTP for registration.
+     *
+     * @param requestDTO the request containing id, email, and otp.
+     * @return ApiResponseDTO with success or error message.
+     */
+    @PostMapping("/verify-email-otp")
+    public ResponseEntity<Object> verifyEmailOtp(@Valid @RequestBody com.ecom.service.dto.VerifyOtpRequestDTO requestDTO) {
+        log.debug("REST request to verify OTP: id={}, email={}", requestDTO.getId(), requestDTO.getEmail());
+        String result = otpVerificationService.verifyEmailOtp(requestDTO.getId(), requestDTO.getEmail(), requestDTO.getOtp());
+        if ("SUCCESS".equals(result)) {
+            return AppHelperUtil.prepareSuccessResponse(HttpStatus.OK.value(), "OTP verified successfully");
+        } else {
+            return AppHelperUtil.prepareErrorResponse(HttpStatus.BAD_REQUEST.value(), result);
+        }
     }
 }

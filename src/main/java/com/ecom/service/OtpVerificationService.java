@@ -9,7 +9,6 @@ import com.ecom.repository.UserRepository;
 import com.ecom.repository.search.OtpVerificationSearchRepository;
 import com.ecom.service.dto.OtpVerificationDTO;
 import com.ecom.service.mapper.OtpVerificationMapper;
-import com.ecom.web.rest.dto.VerifyOtpResponseDTO;
 import com.sm.util.AppHelperUtil;
 import java.time.Instant;
 import java.util.Optional;
@@ -158,5 +157,68 @@ public class OtpVerificationService {
     public Page<OtpVerificationDTO> search(String query, Pageable pageable) {
         log.debug("Request to search for a page of OtpVerifications for query {}", query);
         return otpVerificationSearchRepository.search(query, pageable).map(otpVerificationMapper::toDto);
+    }
+
+    /**
+     * Generate OTP, save it, send to email for registration, and return the OtpVerification ID.
+     * @param email the email to send OTP to
+     * @return the ID of the created OtpVerification, or null if failed
+     */
+    public Long generateOtpAndSendToEmail(String email) {
+        String otp = String.format("%06d", new Random().nextInt(999999));
+        OtpVerification otpVerification = new OtpVerification();
+        otpVerification.setIdentifier(email);
+        otpVerification.setOtp(otp);
+        otpVerification.setGeneratedAt(Instant.now());
+        otpVerification.setExpiresAt(Instant.now().plusSeconds(OTP_EXPIRY_MINUTES * 60));
+        otpVerification.setAttemptsCount(0);
+        otpVerification.setPurpose(OtpPurpose.REGISTRATION);
+        otpVerification.setOtpType(OtpType.EMAIL);
+        otpVerification.setIsUsed(false);
+        otpVerification.setMaxAttempts(MAX_ATTEMPTS);
+        otpVerification.setCreatedDate(Instant.now());
+        otpVerificationRepository.save(otpVerification);
+
+        try {
+            User tempUser = new User();
+            tempUser.setEmail(email);
+            tempUser.setLogin(email);
+            mailService.sendRegistrationEmail(tempUser, otp, OtpPurpose.REGISTRATION.name());
+            return otpVerification.getId();
+        } catch (Exception e) {
+            log.error("Failed to send OTP email", e);
+            return null;
+        }
+    }
+
+    /**
+     * Verify OTP for registration (email).
+     * @param id the OTP record id
+     * @param email the email
+     * @param otp the OTP value
+     * @return "SUCCESS" if verified, otherwise error message
+     */
+    public String verifyEmailOtp(Long id, String email, String otp) {
+        Optional<OtpVerification> otpOpt = otpVerificationRepository.findById(id);
+        if (!otpOpt.isPresent()) {
+            return "Invalid OTP request: record not found";
+        }
+        OtpVerification otpVerification = otpOpt.get();
+        if (!email.equalsIgnoreCase(otpVerification.getIdentifier())) {
+            return "Email does not match";
+        }
+        if (!otp.equals(otpVerification.getOtp())) {
+            return "OTP is incorrect";
+        }
+        if (Boolean.TRUE.equals(otpVerification.getIsUsed())) {
+            return "OTP has already been used";
+        }
+        if (Instant.now().isAfter(otpVerification.getExpiresAt())) {
+            return "OTP has expired";
+        }
+        // Mark OTP as used
+        otpVerification.setIsUsed(true);
+        otpVerificationRepository.save(otpVerification);
+        return "SUCCESS";
     }
 }
