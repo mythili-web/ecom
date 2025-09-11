@@ -213,8 +213,8 @@ public class OtpVerificationResource {
     @PostMapping("/send-otp-to-email")
     public ResponseEntity<Object> sendOtpToEmail(@Valid @RequestBody com.ecom.service.dto.SendOtpRequestDTO requestDTO) {
         log.debug("REST request to send OTP to email: {}", requestDTO.getEmail());
-        boolean sent = otpVerificationService.generateOtpAndSendToEmail(requestDTO.getEmail());
-        if (sent) {
+        Long otpId = otpVerificationService.generateOtpAndSendToEmail(requestDTO.getEmail());
+        if (otpId != null) {
             return AppHelperUtil.prepareSuccessResponse(HttpStatus.OK.value(), "OTP sent successfully");
         } else {
             return AppHelperUtil.prepareErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Failed to send OTP");

@@ -1,8 +1,8 @@
 package com.ecom.web.rest;
 
-import com.ecom.config.Constants;
 import com.ecom.service.AuthService;
 import com.ecom.service.dto.*;
+import com.sm.util.AppHelperUtil;
 import javax.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -46,5 +46,24 @@ public class AuthResource {
         log.debug("REST request to reset password for: {}", request.getEmail());
         authService.resetPassword(request);
         return ResponseEntity.ok().build();
+    }
+
+    /**
+     * Register user with firstName, lastName, email, password (no authentication required).
+     */
+    @PostMapping("/register-user")
+    public ResponseEntity<Object> registerUser(@Valid @RequestBody RegisterUserRequestDTO request) {
+        log.debug("REST request to register user: {}", request.getEmail());
+        Object result = authService.registerEcomUser(request); // Use new method
+        return com.sm.util.AppHelperUtil.prepareSuccessResponse(com.ecom.config.Constants.HTTP_OK, result);
+    }
+
+    /**
+     * Check if email exists (no authentication required).
+     */
+    @GetMapping("/check-email")
+    public ResponseEntity<Object> checkEmail(@RequestParam("email") String email) {
+        boolean exists = authService.isEmailExists(email);
+        return AppHelperUtil.prepareSuccessResponse(com.ecom.config.Constants.HTTP_OK, exists);
     }
 }

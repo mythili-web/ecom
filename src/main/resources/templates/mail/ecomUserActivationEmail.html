@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" lang="en">
+  <head>
+    <title>Welcome to ShettyMart - Activate Your Account</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <style>
+      body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: #f8f9fa;
+        color: #333;
+      }
+      .container {
+        max-width: 600px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px #e0e0e0;
+        padding: 32px;
+      }
+      .header {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+      .btn {
+        display: inline-block;
+        background: #007bff;
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: 16px;
+      }
+      .footer {
+        margin-top: 32px;
+        text-align: center;
+        color: #888;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <img src="https://shettymart.com/assets/logo.png" alt="ShettyMart" style="height: 48px" />
+        <h2>Activate Your ShettyMart Account</h2>
+      </div>
+      <p>Hello <span th:text="${user.firstName}">User</span>,</p>
+      <p>
+        Thank you for registering with ShettyMart! To complete your registration and start shopping, please activate your account by
+        clicking the button below:
+      </p>
+      <p style="text-align: center">
+        <a th:href="@{|${baseUrl}/account/activate?key=${user.activationKey}|}" class="btn">Activate Account</a>
+      </p>
+      <p>If you did not sign up for ShettyMart, please ignore this email.</p>
+      <div class="footer">
+        &copy; <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}">2025</span> ShettyMart. All rights reserved.<br />
+        Need help? Contact <a href="mailto:support@shettymart.com">support@shettymart.com</a>
+      </div>
+    </div>
+  </body>
+</html>

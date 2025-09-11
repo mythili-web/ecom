@@ -222,4 +222,10 @@ public class MailService {
         Map<String, Object> context = Map.of("otp", otp, "purpose", purpose);
         sendEmailFromTemplateWithContext(user, Constants.EMAIL_REGISTRATION_TEMPLATE, Constants.EMAIL_REGISTRATION_SUBJECT, context);
     }
+
+    @Async
+    public void sendEcomActivationEmail(User user) {
+        log.debug("Sending ecom activation email to '{}'", user.getEmail());
+        sendEmailFromTemplate(user, "mail/ecomUserActivationEmail", "email.activation.title");
+    }
 }
