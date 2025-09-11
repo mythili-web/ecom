@@ -55,7 +55,7 @@ export class SignUpComponent {
     this.loading = true;
     this.error = '';
     const email = this.signUpForm.value[SIGN_UP_FORM_CONTROLS.EMAIL] || '';
-    this.authService.sendOtp(email, 'REGISTER').subscribe({
+    this.authService.sendOtp(email, 'REGISTRATION').subscribe({
       next: () => {
         this.loading = false;
         this.step = 'otp';
@@ -73,7 +73,7 @@ export class SignUpComponent {
     this.error = '';
     const email = this.signUpForm.value[SIGN_UP_FORM_CONTROLS.EMAIL] || '';
     const otp = this.otpForm.value[OTP_FORM_CONTROLS.OTP] || '';
-    this.authService.verifyOtp(email, otp, 'REGISTER').subscribe({
+    this.authService.verifyOtp(email, otp, 'REGISTRATION').subscribe({
       next: () => {
         this.loading = false;
         this.step = 'password';

@@ -8,7 +8,7 @@ export class AuthService {
   constructor(private http: HttpClient) {}
 
   sendOtp(email: string, purpose: string): Observable<void> {
-    return this.http.post<void>(`${API_ENDPOINTS.USERS}/auth/send-otp`, { email, purpose });
+    return this.http.post<void>(`/api/send-otp`, { email, purpose });
   }
 
   verifyOtp(email: string, otp: string, purpose: string): Observable<void> {

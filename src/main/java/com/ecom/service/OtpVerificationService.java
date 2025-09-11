@@ -2,10 +2,13 @@ package com.ecom.service;
 
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
+import com.ecom.config.Constants;
 import com.ecom.domain.OtpVerification;
+import com.ecom.domain.User;
 import com.ecom.domain.enumeration.OtpPurpose;
 import com.ecom.domain.enumeration.OtpType;
 import com.ecom.repository.OtpVerificationRepository;
+import com.ecom.repository.UserRepository;
 import com.ecom.repository.search.OtpVerificationSearchRepository;
 import com.ecom.service.dto.OtpVerificationDTO;
 import com.ecom.service.mapper.OtpVerificationMapper;
@@ -15,6 +18,7 @@ import java.util.Optional;
 import java.util.Random;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -34,6 +38,9 @@ public class OtpVerificationService {
     private final OtpVerificationMapper otpVerificationMapper;
 
     private final OtpVerificationSearchRepository otpVerificationSearchRepository;
+
+    @Autowired
+    private UserRepository userRepository;
 
     private static final int OTP_EXPIRY_MINUTES = 10;
     private static final int MAX_ATTEMPTS = 5;
@@ -159,13 +166,20 @@ public class OtpVerificationService {
         verification.setOtp(otp);
         verification.setOtpType(OtpType.EMAIL);
         verification.setPurpose(OtpPurpose.valueOf(purpose));
+        // Set createdBy to system user
+        Optional<User> systemUserOpt = userRepository.findOneByLogin(Constants.SYSTEM_USER);
+        if (systemUserOpt.isPresent()) {
+            verification.setCreatedBy(systemUserOpt.get());
+        } else {
+            throw new IllegalStateException("System user not found. Please create a user with login '" + Constants.SYSTEM_USER + "'.");
+        }
         verification.setIsUsed(false);
         verification.setAttemptsCount(0);
         verification.setMaxAttempts(MAX_ATTEMPTS);
         verification.setGeneratedAt(Instant.now());
         verification.setExpiresAt(Instant.now().plusSeconds(OTP_EXPIRY_MINUTES * 60));
         verification.setCreatedDate(Instant.now());
-        // TODO: set createdBy, user, etc.
+        // TODO: persist verification as before
         otpVerificationRepository.save(verification);
         // TODO: Send OTP to email
     }
