@@ -1,0 +1,175 @@
+<div
+  class="d-flex justify-content-center align-items-center"
+  style="min-height: 70vh; background: #f5f6fa; padding-top: 16px; padding-bottom: 16px"
+>
+  <div class="card shadow-lg p-4" style="width: 400px; border-radius: 16px; margin-top: 12px; margin-bottom: 12px">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold" style="color: #2d3436">Create Your Account</h2>
+      <p class="text-muted">Sign up to get started</p>
+    </div>
+    <form [formGroup]="signUpForm" *ngIf="step === 'signUp'" (ngSubmit)="onSignUp()">
+      <div class="mb-3">
+        <label for="firstName" class="form-label">First Name</label>
+        <input
+          [formControlName]="SIGN_UP_FORM_CONTROLS.FIRST_NAME"
+          class="form-control"
+          id="firstName"
+          placeholder="Enter your first name"
+          required
+          [ngClass]="{
+            'is-invalid animate__animated animate__shakeX':
+              signUpForm.get(SIGN_UP_FORM_CONTROLS.FIRST_NAME)?.invalid && signUpForm.get(SIGN_UP_FORM_CONTROLS.FIRST_NAME)?.touched
+          }"
+        />
+        <div
+          *ngIf="signUpForm.get(SIGN_UP_FORM_CONTROLS.FIRST_NAME)?.invalid && signUpForm.get(SIGN_UP_FORM_CONTROLS.FIRST_NAME)?.touched"
+          class="invalid-feedback d-block animate__animated animate__fadeIn"
+        >
+          First name required
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="lastName" class="form-label">Last Name</label>
+        <input
+          [formControlName]="SIGN_UP_FORM_CONTROLS.LAST_NAME"
+          class="form-control"
+          id="lastName"
+          placeholder="Enter your last name"
+          required
+          [ngClass]="{
+            'is-invalid animate__animated animate__shakeX':
+              signUpForm.get(SIGN_UP_FORM_CONTROLS.LAST_NAME)?.invalid && signUpForm.get(SIGN_UP_FORM_CONTROLS.LAST_NAME)?.touched
+          }"
+        />
+        <div
+          *ngIf="signUpForm.get(SIGN_UP_FORM_CONTROLS.LAST_NAME)?.invalid && signUpForm.get(SIGN_UP_FORM_CONTROLS.LAST_NAME)?.touched"
+          class="invalid-feedback d-block animate__animated animate__fadeIn"
+        >
+          Last name required
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input
+          [formControlName]="SIGN_UP_FORM_CONTROLS.EMAIL"
+          class="form-control"
+          id="email"
+          placeholder="Enter your email"
+          required
+          [ngClass]="{
+            'is-invalid animate__animated animate__shakeX':
+              signUpForm.get(SIGN_UP_FORM_CONTROLS.EMAIL)?.invalid && signUpForm.get(SIGN_UP_FORM_CONTROLS.EMAIL)?.touched
+          }"
+        />
+        <div
+          *ngIf="signUpForm.get(SIGN_UP_FORM_CONTROLS.EMAIL)?.invalid && signUpForm.get(SIGN_UP_FORM_CONTROLS.EMAIL)?.touched"
+          class="invalid-feedback d-block animate__animated animate__fadeIn"
+        >
+          Please enter a valid email address.
+        </div>
+      </div>
+      <button
+        type="submit"
+        class="btn btn-primary w-100 mb-3"
+        style="border-radius: 8px; font-size: 1.1rem"
+        [disabled]="signUpForm.invalid || loading"
+      >
+        Send OTP
+      </button>
+      <div *ngIf="error" class="text-danger text-center">{{ error }}</div>
+    </form>
+
+    <form [formGroup]="otpForm" *ngIf="step === 'otp'" (ngSubmit)="onVerifyOtp()">
+      <div class="mb-3">
+        <label for="otp" class="form-label">OTP</label>
+        <input
+          [formControlName]="OTP_FORM_CONTROLS.OTP"
+          class="form-control"
+          id="otp"
+          placeholder="Enter OTP"
+          required
+          [ngClass]="{
+            'is-invalid animate__animated animate__shakeX':
+              otpForm.get(OTP_FORM_CONTROLS.OTP)?.invalid && otpForm.get(OTP_FORM_CONTROLS.OTP)?.touched
+          }"
+        />
+        <div
+          *ngIf="otpForm.get(OTP_FORM_CONTROLS.OTP)?.invalid && otpForm.get(OTP_FORM_CONTROLS.OTP)?.touched"
+          class="invalid-feedback d-block animate__animated animate__fadeIn"
+        >
+          Enter valid OTP
+        </div>
+      </div>
+      <button
+        type="submit"
+        class="btn btn-primary w-100 mb-3"
+        style="border-radius: 8px; font-size: 1.1rem"
+        [disabled]="otpForm.invalid || loading"
+      >
+        Verify OTP
+      </button>
+      <div *ngIf="error" class="text-danger text-center">{{ error }}</div>
+    </form>
+
+    <form [formGroup]="passwordForm" *ngIf="step === 'password'" (ngSubmit)="onRegister()">
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input
+          [formControlName]="PASSWORD_FORM_CONTROLS.PASSWORD"
+          class="form-control"
+          id="password"
+          placeholder="Enter password"
+          required
+          [ngClass]="{
+            'is-invalid animate__animated animate__shakeX':
+              passwordForm.get(PASSWORD_FORM_CONTROLS.PASSWORD)?.invalid && passwordForm.get(PASSWORD_FORM_CONTROLS.PASSWORD)?.touched
+          }"
+        />
+        <div
+          *ngIf="passwordForm.get(PASSWORD_FORM_CONTROLS.PASSWORD)?.invalid && passwordForm.get(PASSWORD_FORM_CONTROLS.PASSWORD)?.touched"
+          class="invalid-feedback d-block animate__animated animate__fadeIn"
+        >
+          Password required (min 6 chars)
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="confirmPassword" class="form-label">Confirm Password</label>
+        <input
+          [formControlName]="PASSWORD_FORM_CONTROLS.CONFIRM_PASSWORD"
+          class="form-control"
+          id="confirmPassword"
+          placeholder="Confirm password"
+          required
+          [ngClass]="{
+            'is-invalid animate__animated animate__shakeX':
+              passwordForm.get(PASSWORD_FORM_CONTROLS.CONFIRM_PASSWORD)?.invalid &&
+              passwordForm.get(PASSWORD_FORM_CONTROLS.CONFIRM_PASSWORD)?.touched
+          }"
+        />
+        <div
+          *ngIf="
+            passwordForm.get(PASSWORD_FORM_CONTROLS.CONFIRM_PASSWORD)?.invalid &&
+            passwordForm.get(PASSWORD_FORM_CONTROLS.CONFIRM_PASSWORD)?.touched
+          "
+          class="invalid-feedback d-block animate__animated animate__fadeIn"
+        >
+          Password required (min 6 chars)
+        </div>
+      </div>
+      <button
+        type="submit"
+        class="btn btn-success w-100 mb-3"
+        style="border-radius: 8px; font-size: 1.1rem"
+        [disabled]="passwordForm.invalid || loading"
+      >
+        Register
+      </button>
+      <div *ngIf="error" class="text-danger text-center">{{ error }}</div>
+    </form>
+
+    <div *ngIf="step === 'done'" class="text-center">
+      <p class="text-success">Account created successfully. You can now sign in.</p>
+      <a [routerLink]="[AUTH_ROUTES.SIGN_IN]" class="btn btn-primary">Go to Sign In</a>
+    </div>
+  </div>
+</div>

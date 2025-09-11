@@ -1,8 +1,15 @@
 package com.ecom.service;
 
+import com.ecom.config.Constants;
+import com.ecom.domain.GiftCard;
+import com.ecom.domain.Order;
+import com.ecom.domain.ReturnOrder;
+import com.ecom.domain.Shipment;
+import com.ecom.domain.SupportTicket;
 import com.ecom.domain.User;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
+import java.util.Map;
 import javax.mail.MessagingException;
 import javax.mail.internet.MimeMessage;
 import org.slf4j.Logger;
@@ -28,15 +35,11 @@ public class MailService {
     private final Logger log = LoggerFactory.getLogger(MailService.class);
 
     private static final String USER = "user";
-
     private static final String BASE_URL = "baseUrl";
 
     private final JHipsterProperties jHipsterProperties;
-
     private final JavaMailSender javaMailSender;
-
     private final MessageSource messageSource;
-
     private final SpringTemplateEngine templateEngine;
 
     public MailService(
@@ -93,20 +96,123 @@ public class MailService {
     }
 
     @Async
+    public void sendEmailFromTemplateWithContext(User user, String templateName, String titleKey, Map<String, Object> contextVariables) {
+        if (user.getEmail() == null) {
+            log.debug("Email doesn't exist for user '{}'", user.getLogin());
+            return;
+        }
+        Locale locale = Locale.forLanguageTag(user.getLangKey());
+        Context context = new Context(locale);
+        context.setVariable(USER, user);
+        context.setVariable(BASE_URL, jHipsterProperties.getMail().getBaseUrl());
+
+        // Add custom context variables
+        if (contextVariables != null) {
+            contextVariables.forEach(context::setVariable);
+        }
+
+        String content = templateEngine.process(templateName, context);
+        String subject = messageSource.getMessage(titleKey, null, locale);
+        sendEmail(user.getEmail(), subject, content, false, true);
+    }
+
+    @Async
     public void sendActivationEmail(User user) {
         log.debug("Sending activation email to '{}'", user.getEmail());
-        sendEmailFromTemplate(user, "mail/activationEmail", "email.activation.title");
+        sendEmailFromTemplate(user, Constants.EMAIL_ACTIVATION_TEMPLATE, Constants.EMAIL_ACTIVATION_SUBJECT);
     }
 
     @Async
     public void sendCreationEmail(User user) {
         log.debug("Sending creation email to '{}'", user.getEmail());
-        sendEmailFromTemplate(user, "mail/creationEmail", "email.activation.title");
+        sendEmailFromTemplate(user, Constants.EMAIL_CREATION_TEMPLATE, Constants.EMAIL_CREATION_SUBJECT);
     }
 
     @Async
     public void sendPasswordResetMail(User user) {
         log.debug("Sending password reset email to '{}'", user.getEmail());
-        sendEmailFromTemplate(user, "mail/passwordResetEmail", "email.reset.title");
+        sendEmailFromTemplate(user, Constants.EMAIL_PASSWORD_RESET_TEMPLATE, Constants.EMAIL_PASSWORD_RESET_SUBJECT);
+    }
+
+    @Async
+    public void sendWelcomeEmail(User user) {
+        log.debug("Sending welcome email to '{}'", user.getEmail());
+        sendEmailFromTemplate(user, Constants.EMAIL_WELCOME_TEMPLATE, Constants.EMAIL_WELCOME_SUBJECT);
+    }
+
+    @Async
+    public void sendOrderConfirmationEmail(User user, Order order) {
+        log.debug("Sending order confirmation email to '{}' for order '{}'", user.getEmail(), order.getOrderNumber());
+        Map<String, Object> context = Map.of("order", order);
+        sendEmailFromTemplateWithContext(
+            user,
+            Constants.EMAIL_ORDER_CONFIRMATION_TEMPLATE,
+            Constants.EMAIL_ORDER_CONFIRMATION_SUBJECT,
+            context
+        );
+    }
+
+    @Async
+    public void sendOrderShippedEmail(User user, Order order, Shipment shipment) {
+        log.debug("Sending order shipped email to '{}' for order '{}'", user.getEmail(), order.getOrderNumber());
+        Map<String, Object> context = Map.of("order", order, "shipment", shipment);
+        sendEmailFromTemplateWithContext(user, Constants.EMAIL_ORDER_SHIPPED_TEMPLATE, Constants.EMAIL_ORDER_SHIPPED_SUBJECT, context);
+    }
+
+    @Async
+    public void sendOrderDeliveredEmail(User user, Order order) {
+        log.debug("Sending order delivered email to '{}' for order '{}'", user.getEmail(), order.getOrderNumber());
+        Map<String, Object> context = Map.of("order", order);
+        sendEmailFromTemplateWithContext(user, Constants.EMAIL_ORDER_DELIVERED_TEMPLATE, Constants.EMAIL_ORDER_DELIVERED_SUBJECT, context);
+    }
+
+    @Async
+    public void sendOrderCancelledEmail(User user, Order order) {
+        log.debug("Sending order cancelled email to '{}' for order '{}'", user.getEmail(), order.getOrderNumber());
+        Map<String, Object> context = Map.of("order", order);
+        sendEmailFromTemplateWithContext(user, Constants.EMAIL_ORDER_CANCELLED_TEMPLATE, Constants.EMAIL_ORDER_CANCELLED_SUBJECT, context);
+    }
+
+    @Async
+    public void sendReturnConfirmationEmail(User user, ReturnOrder returnOrder) {
+        log.debug("Sending return confirmation email to '{}' for return '{}'", user.getEmail(), returnOrder.getReturnNumber());
+        Map<String, Object> context = Map.of("returnOrder", returnOrder);
+        sendEmailFromTemplateWithContext(
+            user,
+            Constants.EMAIL_RETURN_CONFIRMATION_TEMPLATE,
+            Constants.EMAIL_RETURN_CONFIRMATION_SUBJECT,
+            context
+        );
+    }
+
+    @Async
+    public void sendGiftCardEmail(User user, GiftCard giftCard) {
+        log.debug("Sending gift card email to '{}' for gift card '{}'", user.getEmail(), giftCard.getCode());
+        Map<String, Object> context = Map.of("giftCard", giftCard);
+        sendEmailFromTemplateWithContext(user, Constants.EMAIL_GIFT_CARD_TEMPLATE, Constants.EMAIL_GIFT_CARD_SUBJECT, context);
+    }
+
+    @Async
+    public void sendNewsletterEmail(User user, Map<String, Object> newsletterData) {
+        log.debug("Sending newsletter email to '{}'", user.getEmail());
+        sendEmailFromTemplateWithContext(user, Constants.EMAIL_NEWSLETTER_TEMPLATE, Constants.EMAIL_NEWSLETTER_SUBJECT, newsletterData);
+    }
+
+    @Async
+    public void sendPromotionEmail(User user, Map<String, Object> promotionData) {
+        log.debug("Sending promotion email to '{}'", user.getEmail());
+        sendEmailFromTemplateWithContext(user, Constants.EMAIL_PROMOTION_TEMPLATE, Constants.EMAIL_PROMOTION_SUBJECT, promotionData);
+    }
+
+    @Async
+    public void sendSupportResponseEmail(User user, SupportTicket ticket) {
+        log.debug("Sending support response email to '{}' for ticket '{}'", user.getEmail(), ticket.getTicketNumber());
+        Map<String, Object> context = Map.of("ticket", ticket);
+        sendEmailFromTemplateWithContext(
+            user,
+            Constants.EMAIL_SUPPORT_RESPONSE_TEMPLATE,
+            Constants.EMAIL_SUPPORT_RESPONSE_SUBJECT,
+            context
+        );
     }
 }

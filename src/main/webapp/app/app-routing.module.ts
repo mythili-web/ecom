@@ -32,6 +32,10 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
           path: '',
           loadChildren: () => import(`./entities/entity-routing.module`).then(m => m.EntityRoutingModule),
         },
+        {
+          path: 'auth',
+          loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule),
+        },
         // navbarRoute, // Navbar is now part of ecom-header
         ...errorRoute,
       ],

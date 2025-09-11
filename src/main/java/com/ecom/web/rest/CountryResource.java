@@ -2,10 +2,12 @@ package com.ecom.web.rest;
 
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
+import com.ecom.domain.Country;
 import com.ecom.repository.CountryRepository;
 import com.ecom.service.CountryService;
 import com.ecom.service.dto.CountryDTO;
 import com.ecom.web.rest.errors.BadRequestAlertException;
+import com.sm.util.AppHelperUtil;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
@@ -16,6 +18,7 @@ import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -201,5 +204,20 @@ public class CountryResource {
         Page<CountryDTO> page = countryService.search(query, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    /**
+     * {@code GET  /country-id-by-name} : get the country id by country name (no authentication required).
+     *
+     * @param name the name of the country.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the country id in ApiResponseDTO format, or with status {@code 404 (Not Found)}.
+     */
+    @GetMapping("/country-id-by-name")
+    public ResponseEntity<Object> getCountryIdByName(@RequestParam String name) {
+        Country country = countryRepository.findByNameIgnoreCase(name);
+        if (country == null) {
+            return AppHelperUtil.prepareErrorResponse(HttpStatus.NOT_FOUND.value(), null);
+        }
+        return AppHelperUtil.prepareSuccessResponse(HttpStatus.OK.value(), country.getId());
     }
 }

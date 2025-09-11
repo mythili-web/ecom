@@ -5,6 +5,8 @@ import static org.elasticsearch.index.query.QueryBuilders.*;
 import com.ecom.repository.OtpVerificationRepository;
 import com.ecom.service.OtpVerificationService;
 import com.ecom.service.dto.OtpVerificationDTO;
+import com.ecom.service.dto.SendOtpRequestDTO;
+import com.ecom.service.dto.VerifyOtpRequestDTO;
 import com.ecom.web.rest.errors.BadRequestAlertException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -204,5 +206,25 @@ public class OtpVerificationResource {
         Page<OtpVerificationDTO> page = otpVerificationService.search(query, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    /**
+     * Send OTP to email for sign up, sign in, or password reset.
+     */
+    @PostMapping("/send-otp")
+    public ResponseEntity<Void> sendOtp(@Valid @RequestBody SendOtpRequestDTO request) {
+        log.debug("REST request to send OTP for {}: {}", request.getPurpose(), request.getEmail());
+        otpVerificationService.sendOtp(request.getEmail(), request.getPurpose());
+        return ResponseEntity.ok().build();
+    }
+
+    /**
+     * Verify OTP for email and purpose.
+     */
+    @PostMapping("/verify-otp")
+    public ResponseEntity<Void> verifyOtp(@Valid @RequestBody VerifyOtpRequestDTO request) {
+        log.debug("REST request to verify OTP for {}: {}", request.getPurpose(), request.getEmail());
+        otpVerificationService.verifyOtp(request.getEmail(), request.getOtp(), request.getPurpose());
+        return ResponseEntity.ok().build();
     }
 }

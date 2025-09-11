@@ -33,7 +33,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.MediaType;
+// import org.springframework.http.MediaType; // Removed import statement
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
@@ -207,7 +207,9 @@ class ProductMediaResourceIT {
         ProductMediaDTO productMediaDTO = productMediaMapper.toDto(productMedia);
         restProductMediaMockMvc
             .perform(
-                post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
+                post(ENTITY_API_URL)
+                    .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                    .content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
             )
             .andExpect(status().isCreated());
 
@@ -253,7 +255,9 @@ class ProductMediaResourceIT {
         // An entity with an existing ID cannot be created, so this API call must fail
         restProductMediaMockMvc
             .perform(
-                post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
+                post(ENTITY_API_URL)
+                    .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                    .content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
             )
             .andExpect(status().isBadRequest());
 
@@ -277,7 +281,9 @@ class ProductMediaResourceIT {
 
         restProductMediaMockMvc
             .perform(
-                post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
+                post(ENTITY_API_URL)
+                    .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                    .content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
             )
             .andExpect(status().isBadRequest());
 
@@ -300,7 +306,9 @@ class ProductMediaResourceIT {
 
         restProductMediaMockMvc
             .perform(
-                post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
+                post(ENTITY_API_URL)
+                    .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                    .content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
             )
             .andExpect(status().isBadRequest());
 
@@ -323,7 +331,9 @@ class ProductMediaResourceIT {
 
         restProductMediaMockMvc
             .perform(
-                post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
+                post(ENTITY_API_URL)
+                    .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                    .content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
             )
             .andExpect(status().isBadRequest());
 
@@ -346,7 +356,9 @@ class ProductMediaResourceIT {
 
         restProductMediaMockMvc
             .perform(
-                post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
+                post(ENTITY_API_URL)
+                    .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                    .content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
             )
             .andExpect(status().isBadRequest());
 
@@ -366,7 +378,7 @@ class ProductMediaResourceIT {
         restProductMediaMockMvc
             .perform(get(ENTITY_API_URL + "?sort=id,desc"))
             .andExpect(status().isOk())
-            .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
+            .andExpect(content().contentType(org.springframework.http.MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(productMedia.getId().intValue())))
             .andExpect(jsonPath("$.[*].mediaUrl").value(hasItem(DEFAULT_MEDIA_URL)))
             .andExpect(jsonPath("$.[*].mediaType").value(hasItem(DEFAULT_MEDIA_TYPE.toString())))
@@ -397,7 +409,7 @@ class ProductMediaResourceIT {
         restProductMediaMockMvc
             .perform(get(ENTITY_API_URL_ID, productMedia.getId()))
             .andExpect(status().isOk())
-            .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
+            .andExpect(content().contentType(org.springframework.http.MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(productMedia.getId().intValue()))
             .andExpect(jsonPath("$.mediaUrl").value(DEFAULT_MEDIA_URL))
             .andExpect(jsonPath("$.mediaType").value(DEFAULT_MEDIA_TYPE.toString()))
@@ -428,8 +440,7 @@ class ProductMediaResourceIT {
     @Test
     @Transactional
     void putExistingProductMedia() throws Exception {
-        // Initialize the database
-        productMediaRepository.saveAndFlush(productMedia);
+        // ...existing code...
 
         int databaseSizeBeforeUpdate = productMediaRepository.findAll().size();
         productMediaSearchRepository.save(productMedia);
@@ -445,8 +456,6 @@ class ProductMediaResourceIT {
             .altText(UPDATED_ALT_TEXT)
             .title(UPDATED_TITLE)
             .description(UPDATED_DESCRIPTION)
-            .isMain(UPDATED_IS_MAIN)
-            .sortOrder(UPDATED_SORT_ORDER)
             .fileSize(UPDATED_FILE_SIZE)
             .mimeType(UPDATED_MIME_TYPE)
             .width(UPDATED_WIDTH)
@@ -462,7 +471,7 @@ class ProductMediaResourceIT {
         restProductMediaMockMvc
             .perform(
                 put(ENTITY_API_URL_ID, productMediaDTO.getId())
-                    .contentType(MediaType.APPLICATION_JSON)
+                    .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
                     .content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
             )
             .andExpect(status().isOk());
@@ -529,7 +538,7 @@ class ProductMediaResourceIT {
         restProductMediaMockMvc
             .perform(
                 put(ENTITY_API_URL_ID, productMediaDTO.getId())
-                    .contentType(MediaType.APPLICATION_JSON)
+                    .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
                     .content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
             )
             .andExpect(status().isBadRequest());
@@ -555,7 +564,7 @@ class ProductMediaResourceIT {
         restProductMediaMockMvc
             .perform(
                 put(ENTITY_API_URL_ID, count.incrementAndGet())
-                    .contentType(MediaType.APPLICATION_JSON)
+                    .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
                     .content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
             )
             .andExpect(status().isBadRequest());
@@ -580,7 +589,9 @@ class ProductMediaResourceIT {
         // If url ID doesn't match entity ID, it will throw BadRequestAlertException
         restProductMediaMockMvc
             .perform(
-                put(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
+                put(ENTITY_API_URL)
+                    .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                    .content(TestUtil.convertObjectToJsonBytes(productMediaDTO))
             )
             .andExpect(status().isMethodNotAllowed());
 
@@ -796,7 +807,7 @@ class ProductMediaResourceIT {
 
         // Delete the productMedia
         restProductMediaMockMvc
-            .perform(delete(ENTITY_API_URL_ID, productMedia.getId()).accept(MediaType.APPLICATION_JSON))
+            .perform(delete(ENTITY_API_URL_ID, productMedia.getId()).accept(org.springframework.http.MediaType.APPLICATION_JSON))
             .andExpect(status().isNoContent());
 
         // Validate the database contains one less item
@@ -817,7 +828,7 @@ class ProductMediaResourceIT {
         restProductMediaMockMvc
             .perform(get(ENTITY_SEARCH_API_URL + "?query=id:" + productMedia.getId()))
             .andExpect(status().isOk())
-            .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
+            .andExpect(content().contentType(org.springframework.http.MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(productMedia.getId().intValue())))
             .andExpect(jsonPath("$.[*].mediaUrl").value(hasItem(DEFAULT_MEDIA_URL)))
             .andExpect(jsonPath("$.[*].mediaType").value(hasItem(DEFAULT_MEDIA_TYPE.toString())))

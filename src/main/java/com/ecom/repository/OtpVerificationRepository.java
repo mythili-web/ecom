@@ -16,4 +16,14 @@ public interface OtpVerificationRepository extends JpaRepository<OtpVerification
 
     @Query("select otpVerification from OtpVerification otpVerification where otpVerification.modifiedBy.login = ?#{principal.username}")
     List<OtpVerification> findByModifiedByIsCurrentUser();
+
+    List<OtpVerification> findByIdentifierAndPurposeAndIsUsed(
+        String identifier,
+        com.ecom.domain.enumeration.OtpPurpose purpose,
+        Boolean isUsed
+    );
+    List<OtpVerification> findByIdentifierAndPurposeOrderByGeneratedAtDesc(
+        String identifier,
+        com.ecom.domain.enumeration.OtpPurpose purpose
+    );
 }

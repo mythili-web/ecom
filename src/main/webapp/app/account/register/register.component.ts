@@ -1,3 +1,4 @@
+import { AUTH_ROUTES } from 'app/config/ecom.constants';
 import { Component, AfterViewInit, ElementRef, ViewChild } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
@@ -11,6 +12,7 @@ import { RegisterService } from './register.service';
   templateUrl: './register.component.html',
 })
 export class RegisterComponent implements AfterViewInit {
+  public AUTH_ROUTES = AUTH_ROUTES;
   @ViewChild('login', { static: false })
   login?: ElementRef;
 

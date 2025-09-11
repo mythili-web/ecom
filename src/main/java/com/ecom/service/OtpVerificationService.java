@@ -3,11 +3,16 @@ package com.ecom.service;
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
 import com.ecom.domain.OtpVerification;
+import com.ecom.domain.enumeration.OtpPurpose;
+import com.ecom.domain.enumeration.OtpType;
 import com.ecom.repository.OtpVerificationRepository;
 import com.ecom.repository.search.OtpVerificationSearchRepository;
 import com.ecom.service.dto.OtpVerificationDTO;
 import com.ecom.service.mapper.OtpVerificationMapper;
+import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
+import java.util.Random;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -29,6 +34,9 @@ public class OtpVerificationService {
     private final OtpVerificationMapper otpVerificationMapper;
 
     private final OtpVerificationSearchRepository otpVerificationSearchRepository;
+
+    private static final int OTP_EXPIRY_MINUTES = 10;
+    private static final int MAX_ATTEMPTS = 5;
 
     public OtpVerificationService(
         OtpVerificationRepository otpVerificationRepository,
@@ -141,5 +149,41 @@ public class OtpVerificationService {
     public Page<OtpVerificationDTO> search(String query, Pageable pageable) {
         log.debug("Request to search for a page of OtpVerifications for query {}", query);
         return otpVerificationSearchRepository.search(query, pageable).map(otpVerificationMapper::toDto);
+    }
+
+    public void sendOtp(String email, String purpose) {
+        // Generate OTP
+        String otp = String.format("%06d", new Random().nextInt(999999));
+        OtpVerification verification = new OtpVerification();
+        verification.setIdentifier(email);
+        verification.setOtp(otp);
+        verification.setOtpType(OtpType.EMAIL);
+        verification.setPurpose(OtpPurpose.valueOf(purpose));
+        verification.setIsUsed(false);
+        verification.setAttemptsCount(0);
+        verification.setMaxAttempts(MAX_ATTEMPTS);
+        verification.setGeneratedAt(Instant.now());
+        verification.setExpiresAt(Instant.now().plusSeconds(OTP_EXPIRY_MINUTES * 60));
+        verification.setCreatedDate(Instant.now());
+        // TODO: set createdBy, user, etc.
+        otpVerificationRepository.save(verification);
+        // TODO: Send OTP to email
+    }
+
+    public void verifyOtp(String email, String otp, String purpose) {
+        List<OtpVerification> otps = otpVerificationRepository.findByIdentifierAndPurposeOrderByGeneratedAtDesc(
+            email,
+            OtpPurpose.valueOf(purpose)
+        );
+        if (otps.isEmpty()) throw new RuntimeException("OTP not found");
+        OtpVerification verification = otps.get(0);
+        if (verification.getIsUsed() || verification.getExpiresAt().isBefore(Instant.now())) throw new RuntimeException(
+            "OTP expired or used"
+        );
+        if (!verification.getOtp().equals(otp)) throw new RuntimeException("Invalid OTP");
+        verification.setIsUsed(true);
+        verification.setVerifiedAt(Instant.now());
+        verification.setAttemptsCount(verification.getAttemptsCount() + 1);
+        otpVerificationRepository.save(verification);
     }
 }

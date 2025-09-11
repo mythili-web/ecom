@@ -1,3 +1,4 @@
+import { AUTH_ROUTES } from 'app/config/ecom.constants';
 import { Component, OnInit, AfterViewInit, ElementRef, ViewChild } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -9,6 +10,7 @@ import { PasswordResetFinishService } from './password-reset-finish.service';
   templateUrl: './password-reset-finish.component.html',
 })
 export class PasswordResetFinishComponent implements OnInit, AfterViewInit {
+  public AUTH_ROUTES = AUTH_ROUTES;
   @ViewChild('newPassword', { static: false })
   newPassword?: ElementRef;
 
