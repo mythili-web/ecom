@@ -3,8 +3,6 @@ package com.ecom.web.rest;
 import com.ecom.repository.OtpVerificationRepository;
 import com.ecom.service.OtpVerificationService;
 import com.ecom.service.dto.OtpVerificationDTO;
-import com.ecom.service.dto.SendOtpRequestDTO;
-import com.ecom.service.dto.VerifyOtpRequestDTO;
 import com.ecom.web.rest.dto.SendOtpResponseDTO;
 import com.ecom.web.rest.dto.VerifyOtpResponseDTO;
 import com.ecom.web.rest.errors.BadRequestAlertException;
@@ -206,25 +204,5 @@ public class OtpVerificationResource {
         Page<OtpVerificationDTO> page = otpVerificationService.search(query, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
-    }
-
-    /**
-     * Send OTP to email for sign up, sign in, or password reset.
-     */
-    @PostMapping("/send-otp")
-    public ResponseEntity<Object> sendOtp(@Valid @RequestBody SendOtpRequestDTO request) {
-        log.debug("REST request to send OTP for {}: {}", request.getPurpose(), request.getEmail());
-        long id = otpVerificationService.sendOtp(request);
-        SendOtpResponseDTO response = new SendOtpResponseDTO(id, "OTP sent successfully");
-        return AppHelperUtil.prepareSuccessResponse(HttpStatus.OK.value(), response);
-    }
-
-    /**
-     * Verify OTP for email and purpose.
-     */
-    @PostMapping("/verify-otp")
-    public ResponseEntity<Object> verifyOtp(@Valid @RequestBody VerifyOtpRequestDTO request) {
-        log.debug("REST request to verify OTP for {}:", request.getEmail());
-        return otpVerificationService.verifyOtp(request);
     }
 }

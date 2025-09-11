@@ -8,8 +8,6 @@ import com.ecom.repository.OtpVerificationRepository;
 import com.ecom.repository.UserRepository;
 import com.ecom.repository.search.OtpVerificationSearchRepository;
 import com.ecom.service.dto.OtpVerificationDTO;
-import com.ecom.service.dto.SendOtpRequestDTO;
-import com.ecom.service.dto.VerifyOtpRequestDTO;
 import com.ecom.service.mapper.OtpVerificationMapper;
 import com.ecom.web.rest.dto.VerifyOtpResponseDTO;
 import com.sm.util.AppHelperUtil;
@@ -160,60 +158,5 @@ public class OtpVerificationService {
     public Page<OtpVerificationDTO> search(String query, Pageable pageable) {
         log.debug("Request to search for a page of OtpVerifications for query {}", query);
         return otpVerificationSearchRepository.search(query, pageable).map(otpVerificationMapper::toDto);
-    }
-
-    public long sendOtp(SendOtpRequestDTO request) {
-        // Generate OTP
-        String otp = String.format("%06d", new Random().nextInt(999999));
-        OtpVerification verification = new OtpVerification();
-        verification.setIdentifier(request.getEmail());
-        verification.setOtp(otp);
-        verification.setOtpType(OtpType.EMAIL);
-        verification.setPurpose(OtpPurpose.valueOf(request.getPurpose()));
-        verification.setIsUsed(false);
-        verification.setAttemptsCount(0);
-        verification.setMaxAttempts(MAX_ATTEMPTS);
-        verification.setGeneratedAt(Instant.now());
-        verification.setExpiresAt(Instant.now().plusSeconds(OTP_EXPIRY_MINUTES * 60));
-        verification.setCreatedDate(Instant.now());
-        verification = otpVerificationRepository.save(verification);
-        // Send registration verification email using new template
-        try {
-            Optional<User> userOpt = userRepository.findOneByEmailIgnoreCase(request.getEmail());
-            if (userOpt.isPresent()) {
-                mailService.sendRegistrationEmail(userOpt.get(), otp, request.getPurpose());
-            } else {
-                log.warn("No user found for email {}. Registration email not sent.", request.getEmail());
-            }
-        } catch (Exception e) {
-            log.error("Failed to send registration email to {}: {}", request.getEmail(), e.getMessage());
-        }
-        return verification.getId();
-    }
-
-    public ResponseEntity<Object> verifyOtp(VerifyOtpRequestDTO verifyOtpRequestDTO) {
-        Optional<OtpVerification> verificationOpt = otpVerificationRepository.findById(verifyOtpRequestDTO.getId());
-        if (verificationOpt.isEmpty() || !verificationOpt.get().getIdentifier().equals(verifyOtpRequestDTO.getEmail())) {
-            return AppHelperUtil.prepareErrorResponse(404, "OTP record not found for given id and email");
-        }
-        OtpVerification verification = verificationOpt.get();
-
-        if (verification.getIsUsed()) {
-            return AppHelperUtil.prepareErrorResponse(400, "OTP already used");
-        }
-        if (verification.getExpiresAt().isBefore(Instant.now())) {
-            return AppHelperUtil.prepareErrorResponse(400, "OTP expired");
-        }
-        if (!verification.getOtp().equals(verifyOtpRequestDTO.getOtp())) {
-            verification.setAttemptsCount(verification.getAttemptsCount() + 1);
-            otpVerificationRepository.save(verification);
-            return AppHelperUtil.prepareErrorResponse(400, "Invalid OTP");
-        }
-        verification.setIsUsed(true);
-        verification.setVerifiedAt(Instant.now());
-        verification.setAttemptsCount(verification.getAttemptsCount() + 1);
-        otpVerificationRepository.save(verification);
-        VerifyOtpResponseDTO responseDTO = new VerifyOtpResponseDTO(true, "success");
-        return AppHelperUtil.prepareSuccessResponse(200, responseDTO);
     }
 }
