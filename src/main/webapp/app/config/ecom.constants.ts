@@ -47,10 +47,7 @@ export const ECOMMERCE_ROUTES = {
 };
 
 // Authentication Routes
-export const AUTH_ROUTES = {
-  SIGN_IN: '/auth/sign-in',
-  SIGN_UP: '/auth/sign-up',
-};
+export const AUTH_ROUTES = {};
 
 // Social Media Links
 export const SOCIAL_LINKS = {

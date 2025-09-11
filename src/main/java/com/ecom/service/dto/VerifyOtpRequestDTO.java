@@ -2,18 +2,27 @@ package com.ecom.service.dto;
 
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 
 public class VerifyOtpRequestDTO {
 
-    @NotBlank
-    @Email
+    @NotNull(message = "{NotNull.VerifyOtpRequestDTO.id}")
+    private Long id;
+
+    @NotBlank(message = "{NotBlank.VerifyOtpRequestDTO.email}")
+    @Email(message = "{Email.VerifyOtpRequestDTO.email}")
     private String email;
 
-    @NotBlank
+    @NotBlank(message = "{NotBlank.VerifyOtpRequestDTO.otp}")
     private String otp;
 
-    @NotBlank
-    private String purpose;
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public String getEmail() {
         return email;
@@ -29,13 +38,5 @@ public class VerifyOtpRequestDTO {
 
     public void setOtp(String otp) {
         this.otp = otp;
-    }
-
-    public String getPurpose() {
-        return purpose;
-    }
-
-    public void setPurpose(String purpose) {
-        this.purpose = purpose;
     }
 }

@@ -112,10 +112,6 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
     this.closeMobileMenu();
   }
 
-  login(): void {
-    this.router.navigate([AUTH_ROUTES.SIGN_IN]);
-  }
-
   logout(): void {
     this.loginService.logout();
     this.router.navigate(['']);

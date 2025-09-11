@@ -18,4 +18,18 @@ export class LoginService {
   logout(): void {
     this.authServerProvider.logout().subscribe({ complete: () => this.accountService.authenticate(null) });
   }
+
+  // Send OTP API
+  sendOtp(emailId: string): Observable<any> {
+    // Replace with actual HttpClient call if needed
+    // return this.http.post('/api/send-otp', { emailId });
+    return this.authServerProvider.sendOtp(emailId); // Example, adjust as per your API
+  }
+
+  // Verify OTP API
+  verifyOtp(id: string, emailId: string, otp: string): Observable<any> {
+    // Replace with actual HttpClient call if needed
+    // return this.http.post('/api/verify-otp', { id, emailId, otp });
+    return this.authServerProvider.verifyOtp(id, emailId, otp); // Example, adjust as per your API
+  }
 }

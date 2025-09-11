@@ -20,6 +20,13 @@ export class LoginComponent implements OnInit, AfterViewInit {
     password: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     rememberMe: new FormControl(false, { nonNullable: true, validators: [Validators.required] }),
   });
+  otpForm = new FormGroup({
+    emailId: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
+    otp: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+  });
+
+  otpSent = false;
+  otpMessage = '';
 
   constructor(private accountService: AccountService, private loginService: LoginService, private router: Router) {}
 
@@ -46,6 +53,38 @@ export class LoginComponent implements OnInit, AfterViewInit {
         }
       },
       error: () => (this.authenticationError = true),
+    });
+  }
+
+  sendOtp(): void {
+    const emailId = this.otpForm.get('emailId')?.value;
+    if (!emailId) return;
+    this.loginService.sendOtp(emailId).subscribe((response: any) => {
+      if (response.statusCode === 200 && response.output?.id) {
+        localStorage.setItem('otpId', response.output.id.toString());
+        this.otpSent = true;
+        this.otpMessage = response.output.message;
+      } else {
+        this.otpMessage = 'Failed to send OTP.';
+      }
+    });
+  }
+
+  verifyOtp(): void {
+    const emailId = this.otpForm.get('emailId')?.value;
+    const otp = this.otpForm.get('otp')?.value;
+    const id = localStorage.getItem('otpId');
+    if (!id || !emailId || !otp) {
+      this.otpMessage = 'Missing OTP, email, or id.';
+      return;
+    }
+    this.loginService.verifyOtp(id, emailId, otp).subscribe((response: any) => {
+      if (response.statusCode === 200) {
+        this.otpMessage = 'OTP verified successfully!';
+        // Proceed with next steps
+      } else {
+        this.otpMessage = 'OTP verification failed.';
+      }
     });
   }
 }

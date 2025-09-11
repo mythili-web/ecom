@@ -33,7 +33,6 @@ public class AuthService {
     private static final int MAX_ATTEMPTS = 5;
 
     public void registerUser(RegisterUserRequestDTO request) {
-        otpVerificationService.verifyOtp(request.getEmail(), request.getOtp(), "REGISTRATION");
         // TODO: Check if user exists, then create user
         User user = new User();
         user.setFirstName(request.getFirstName());
@@ -45,7 +44,6 @@ public class AuthService {
     }
 
     public void resetPassword(ResetPasswordRequestDTO request) {
-        otpVerificationService.verifyOtp(request.getEmail(), request.getOtp(), "PASSWORD_RESET");
         // TODO: Find user and reset password
         userService.completePasswordReset(request.getPassword(), request.getEmail());
     }

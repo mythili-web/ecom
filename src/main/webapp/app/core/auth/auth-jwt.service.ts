@@ -50,4 +50,14 @@ export class AuthServerProvider {
       this.localStorageService.clear('authenticationToken');
     }
   }
+
+  // Send OTP API
+  sendOtp(emailId: string): Observable<any> {
+    return this.http.post<any>(this.applicationConfigService.getEndpointFor('api/send-otp'), { emailId });
+  }
+
+  // Verify OTP API
+  verifyOtp(id: string, emailId: string, otp: string): Observable<any> {
+    return this.http.post<any>(this.applicationConfigService.getEndpointFor('api/verify-otp'), { id, emailId, otp });
+  }
 }

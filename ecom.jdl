@@ -1978,7 +1978,7 @@ relationship ManyToOne {
   UserRole{modifiedBy} to User
   UserAddress{createdBy required} to User
   UserAddress{modifiedBy} to User
-  OtpVerification{createdBy required} to User
+  OtpVerification{createdBy} to User
   OtpVerification{modifiedBy} to User
   Country{createdBy required} to User
   Country{modifiedBy} to User

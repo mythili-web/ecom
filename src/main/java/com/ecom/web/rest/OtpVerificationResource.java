@@ -1,19 +1,19 @@
 package com.ecom.web.rest;
 
-import static org.elasticsearch.index.query.QueryBuilders.*;
-
 import com.ecom.repository.OtpVerificationRepository;
 import com.ecom.service.OtpVerificationService;
 import com.ecom.service.dto.OtpVerificationDTO;
 import com.ecom.service.dto.SendOtpRequestDTO;
 import com.ecom.service.dto.VerifyOtpRequestDTO;
+import com.ecom.web.rest.dto.SendOtpResponseDTO;
+import com.ecom.web.rest.dto.VerifyOtpResponseDTO;
 import com.ecom.web.rest.errors.BadRequestAlertException;
+import com.sm.util.AppHelperUtil;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.stream.StreamSupport;
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import org.slf4j.Logger;
@@ -212,19 +212,19 @@ public class OtpVerificationResource {
      * Send OTP to email for sign up, sign in, or password reset.
      */
     @PostMapping("/send-otp")
-    public ResponseEntity<Void> sendOtp(@Valid @RequestBody SendOtpRequestDTO request) {
+    public ResponseEntity<Object> sendOtp(@Valid @RequestBody SendOtpRequestDTO request) {
         log.debug("REST request to send OTP for {}: {}", request.getPurpose(), request.getEmail());
-        otpVerificationService.sendOtp(request.getEmail(), request.getPurpose());
-        return ResponseEntity.ok().build();
+        long id = otpVerificationService.sendOtp(request);
+        SendOtpResponseDTO response = new SendOtpResponseDTO(id, "OTP sent successfully");
+        return AppHelperUtil.prepareSuccessResponse(HttpStatus.OK.value(), response);
     }
 
     /**
      * Verify OTP for email and purpose.
      */
     @PostMapping("/verify-otp")
-    public ResponseEntity<Void> verifyOtp(@Valid @RequestBody VerifyOtpRequestDTO request) {
-        log.debug("REST request to verify OTP for {}: {}", request.getPurpose(), request.getEmail());
-        otpVerificationService.verifyOtp(request.getEmail(), request.getOtp(), request.getPurpose());
-        return ResponseEntity.ok().build();
+    public ResponseEntity<Object> verifyOtp(@Valid @RequestBody VerifyOtpRequestDTO request) {
+        log.debug("REST request to verify OTP for {}:", request.getEmail());
+        return otpVerificationService.verifyOtp(request);
     }
 }

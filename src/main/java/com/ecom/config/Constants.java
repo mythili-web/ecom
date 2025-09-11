@@ -28,6 +28,7 @@ public final class Constants {
     public static final String EMAIL_NEWSLETTER_TEMPLATE = "mail/newsletterEmail";
     public static final String EMAIL_PROMOTION_TEMPLATE = "mail/promotionEmail";
     public static final String EMAIL_SUPPORT_RESPONSE_TEMPLATE = "mail/supportResponseEmail";
+    public static final String EMAIL_REGISTRATION_TEMPLATE = "mail/registrationEmail";
 
     // Email subjects
     public static final String EMAIL_ACTIVATION_SUBJECT = "email.activation.title";
@@ -43,6 +44,7 @@ public final class Constants {
     public static final String EMAIL_NEWSLETTER_SUBJECT = "email.newsletter.title";
     public static final String EMAIL_PROMOTION_SUBJECT = "email.promotion.title";
     public static final String EMAIL_SUPPORT_RESPONSE_SUBJECT = "email.support.response.title";
+    public static final String EMAIL_REGISTRATION_SUBJECT = "email.registration.title";
 
     // Default values
     public static final int DEFAULT_PAGE_SIZE = 20;

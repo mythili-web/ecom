@@ -215,4 +215,11 @@ public class MailService {
             context
         );
     }
+
+    @Async
+    public void sendRegistrationEmail(User user, String otp, String purpose) {
+        log.debug("Sending registration verification email to '{}'", user.getEmail());
+        Map<String, Object> context = Map.of("otp", otp, "purpose", purpose);
+        sendEmailFromTemplateWithContext(user, Constants.EMAIL_REGISTRATION_TEMPLATE, Constants.EMAIL_REGISTRATION_SUBJECT, context);
+    }
 }

@@ -60,10 +60,6 @@ export class NavbarComponent implements OnInit {
     this.isNavbarCollapsed = true;
   }
 
-  login(): void {
-    this.router.navigate([AUTH_ROUTES.SIGN_IN]);
-  }
-
   logout(): void {
     this.collapseNavbar();
     this.loginService.logout();

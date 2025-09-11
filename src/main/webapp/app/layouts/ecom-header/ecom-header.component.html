@@ -95,10 +95,7 @@
           </div>
 
           <ng-template #loginButton>
-            <button class="btn btn-link text-dark p-2 me-2" (click)="login()">
-              <fa-icon icon="sign-in-alt" size="lg"></fa-icon>
-              <span class="d-none d-lg-inline ms-1">Login</span>
-            </button>
+            <!-- Removed login button as sign-in is no longer available -->
             <a class="btn btn-link text-dark p-2" [routerLink]="['/auth/sign-up']">
               <fa-icon icon="user-plus" size="lg"></fa-icon>
               <span class="d-none d-lg-inline ms-1">Sign Up</span>

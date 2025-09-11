@@ -428,6 +428,17 @@
       </div>
 
       <div>
+        <button
+          type="button"
+          id="verify-otp"
+          data-cy="verifyOtpButton"
+          [disabled]="editForm.get('otp')?.invalid || isSaving"
+          class="btn btn-primary"
+          (click)="verifyOtp()"
+        >
+          <fa-icon icon="check"></fa-icon>&nbsp;<span>Verify OTP</span>
+        </button>
+
         <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
           <fa-icon icon="ban"></fa-icon>&nbsp;<span sysTranslate="entity.action.cancel">Cancel</span>
         </button>
