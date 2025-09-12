@@ -57,7 +57,7 @@
                 <constraints nullable="true" />
             </column>
             <column name="created_by_id" type="bigint">
-                <constraints nullable="false" />
+                <constraints nullable="true" />
             </column>
             <column name="modified_by_id" type="bigint">
                 <constraints nullable="true" />

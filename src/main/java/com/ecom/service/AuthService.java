@@ -6,9 +6,11 @@ import com.ecom.domain.Role;
 import com.ecom.domain.User;
 import com.ecom.domain.UserProfile;
 import com.ecom.domain.UserRole;
+import com.ecom.domain.enumeration.RoleCategory;
 import com.ecom.repository.AuthorityRepository;
 import com.ecom.repository.OtpVerificationRepository;
 import com.ecom.repository.RoleRepository;
+import com.ecom.repository.UserProfileRepository;
 import com.ecom.repository.UserRepository;
 import com.ecom.repository.UserRoleRepository;
 import com.ecom.repository.search.UserSearchRepository;
@@ -20,6 +22,7 @@ import java.time.Instant;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+import javax.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +32,7 @@ import org.springframework.stereotype.Service;
 import tech.jhipster.security.RandomUtil;
 
 @Service
+@Transactional
 public class AuthService {
 
     private final Logger log = LoggerFactory.getLogger(AuthService.class);
@@ -69,6 +73,9 @@ public class AuthService {
     @Autowired
     private UserRoleRepository userRoleRepository;
 
+    @Autowired
+    private UserProfileRepository userProfileRepository;
+
     private static final int OTP_LENGTH = 6;
     private static final int OTP_EXPIRY_MINUTES = 10;
     private static final int MAX_ATTEMPTS = 5;
@@ -102,12 +109,14 @@ public class AuthService {
         newUser.setLastName(request.getLastName());
         newUser.setEmail(request.getEmail().toLowerCase());
         newUser.setLangKey(Constants.DEFAULT_LANGUAGE);
-        // new user is not active
         newUser.setActivated(true);
-        // new user gets registration key
         newUser.setActivationKey(RandomUtil.generateActivationKey());
+        // Ensure authorities are loaded from DB and set before saving
         Set<Authority> authorities = new HashSet<>();
-        authorityRepository.findById(AuthoritiesConstants.USER).ifPresent(authorities::add);
+        Authority userAuthority = authorityRepository.findById(AuthoritiesConstants.USER).orElse(null);
+        if (userAuthority != null) {
+            authorities.add(userAuthority);
+        }
         newUser.setAuthorities(authorities);
         newUser = userRepository.save(newUser);
         userSearchRepository.save(newUser);
@@ -116,20 +125,18 @@ public class AuthService {
 
         // Create and persist UserProfile
         UserProfile userProfile = new UserProfile();
-        userProfile.setUser(newUser);
-        userProfile.setCreatedDate(Instant.now());
-        userProfile.setIsActive(true);
         userProfile.setIsEmailVerified(true);
-        UserProfileDTO userProfileDTO = new UserProfileDTO();
-        userProfileDTO.setIsActive(userProfile.getIsActive());
-        userProfileDTO.setIsEmailVerified(userProfile.getIsEmailVerified());
-        userProfileDTO.setLastLoginAt(userProfile.getCreatedDate());
-        // Set other fields as needed
-        userProfileService.save(userProfileDTO);
+        userProfile.setPreferredLanguage(Constants.DEFAULT_LANGUAGE);
+        userProfile.setIsActive(true);
+        userProfile.setEmailVerifiedAt(Instant.now());
+        userProfile.setCreatedDate(Instant.now());
+        userProfile.setUser(newUser);
+
+        userProfileRepository.save(userProfile);
 
         // Fetch role with code='Customer' and category='BUSINESS'
         Role role = roleRepository
-            .findByCodeAndCategory("Customer", "BUSINESS")
+            .findByCodeAndCategory("CUSTOMER", RoleCategory.BUSINESS)
             .orElseThrow(() -> new RuntimeException("Role with code 'Customer' and category 'BUSINESS' not found"));
 
         // Create UserRole record

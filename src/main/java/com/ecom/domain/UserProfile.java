@@ -268,8 +268,7 @@ public class UserProfile implements Serializable {
     )
     private Country country;
 
-    @ManyToOne(optional = false)
-    @NotNull
+    @ManyToOne(optional = true)
     private User createdBy;
 
     @ManyToOne

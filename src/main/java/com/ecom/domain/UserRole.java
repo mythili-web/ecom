@@ -78,8 +78,7 @@ public class UserRole implements Serializable {
     @Column(name = "modified_date")
     private Instant modifiedDate;
 
-    @ManyToOne(optional = false)
-    @NotNull
+    @ManyToOne
     private User createdBy;
 
     @ManyToOne

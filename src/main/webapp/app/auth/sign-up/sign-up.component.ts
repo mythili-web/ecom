@@ -243,7 +243,7 @@ export class SignUpComponent {
         clearInterval(this.popupInterval);
         this.showSuccessPopup = false;
         // Redirect to Sign In page
-        window.location.href = '/auth/sign-in';
+        window.location.href = '/signin';
       }
     }, 1000);
   }

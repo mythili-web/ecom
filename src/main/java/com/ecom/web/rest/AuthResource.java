@@ -31,12 +31,12 @@ public class AuthResource {
     /**
      * Register user with OTP verification.
      */
-    @PostMapping("/register")
-    public ResponseEntity<Void> register(@Valid @RequestBody RegisterUserRequestDTO request) {
-        log.debug("REST request to register user: {}", request.getEmail());
-        authService.registerUser(request);
-        return ResponseEntity.ok().build();
-    }
+    /*
+     * @PostMapping("/register") public ResponseEntity<Void>
+     * register(@Valid @RequestBody RegisterUserRequestDTO request) {
+     * log.debug("REST request to register user: {}", request.getEmail());
+     * authService.registerUser(request); return ResponseEntity.ok().build(); }
+     */
 
     /**
      * Reset password with OTP verification.
