@@ -17,10 +17,29 @@ Navbar
 
 .navbar {
   padding: 0.2rem 1rem;
+  z-index: 1051;
+  position: relative;
+  background: #222 !important;
+  color: #fff !important;
 
   a.nav-link {
     font-weight: 400;
   }
+}
+
+.navbar .dropdown-menu {
+  z-index: 1060;
+  position: absolute;
+  background: #222 !important;
+  color: #fff !important;
+}
+
+.navbar .dropdown-item {
+  color: #fff !important;
+}
+
+.navbar .dropdown-item:hover {
+  background: #444 !important;
 }
 
 /* ==========================================================================

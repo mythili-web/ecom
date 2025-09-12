@@ -19,6 +19,7 @@ import { EntityNavbarItems } from 'app/entities/entity-navbar-items';
 })
 export class NavbarComponent implements OnInit {
   inProduction?: boolean;
+  isDevProfile = false;
   isNavbarCollapsed = true;
   languages = LANGUAGES;
   openAPIEnabled?: boolean;
@@ -44,6 +45,7 @@ export class NavbarComponent implements OnInit {
     this.profileService.getProfileInfo().subscribe(profileInfo => {
       this.inProduction = profileInfo.inProduction;
       this.openAPIEnabled = profileInfo.openAPIEnabled;
+      this.isDevProfile = profileInfo.activeProfiles?.includes('dev') ?? false;
     });
 
     this.accountService.getAuthenticationState().subscribe(account => {
