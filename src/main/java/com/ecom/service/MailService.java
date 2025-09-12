@@ -86,7 +86,11 @@ public class MailService {
             log.debug("Email doesn't exist for user '{}'", user.getLogin());
             return;
         }
-        Locale locale = Locale.forLanguageTag(user.getLangKey());
+        String langKey = user.getLangKey();
+        if (langKey == null || langKey.isEmpty()) {
+            langKey = "en";
+        }
+        Locale locale = Locale.forLanguageTag(langKey);
         Context context = new Context(locale);
         context.setVariable(USER, user);
         context.setVariable(BASE_URL, jHipsterProperties.getMail().getBaseUrl());
@@ -97,20 +101,20 @@ public class MailService {
 
     @Async
     public void sendEmailFromTemplateWithContext(User user, String templateName, String titleKey, Map<String, Object> contextVariables) {
-        if (user.getEmail() == null) {
-            log.debug("Email doesn't exist for user '{}'", user.getLogin());
+        if (user == null || user.getEmail() == null) {
+            log.debug("Email or user doesn't exist");
             return;
         }
-        Locale locale = Locale.forLanguageTag(user.getLangKey());
+        String langKey = "en";
+        Locale locale = Locale.forLanguageTag(langKey);
         Context context = new Context(locale);
         context.setVariable(USER, user);
         context.setVariable(BASE_URL, jHipsterProperties.getMail().getBaseUrl());
-
-        // Add custom context variables
         if (contextVariables != null) {
-            contextVariables.forEach(context::setVariable);
+            for (Map.Entry<String, Object> entry : contextVariables.entrySet()) {
+                context.setVariable(entry.getKey(), entry.getValue());
+            }
         }
-
         String content = templateEngine.process(templateName, context);
         String subject = messageSource.getMessage(titleKey, null, locale);
         sendEmail(user.getEmail(), subject, content, false, true);

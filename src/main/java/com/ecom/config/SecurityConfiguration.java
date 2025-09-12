@@ -88,6 +88,7 @@ public class SecurityConfiguration {
             .antMatchers("/api/send-otp-to-email").permitAll()
             .antMatchers("/api/verify-email-otp").permitAll()
             .antMatchers("/api/auth/check-email").permitAll()
+            .antMatchers("/api/check-email").permitAll()
             .antMatchers("/api/auth/register-user").permitAll()
             .antMatchers("/api/admin/**").hasAuthority(AuthoritiesConstants.ADMIN)
             .antMatchers("/api/**").authenticated()

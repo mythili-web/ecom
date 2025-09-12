@@ -7,6 +7,7 @@ import com.ecom.domain.enumeration.OtpType;
 import com.ecom.repository.OtpVerificationRepository;
 import com.ecom.repository.UserRepository;
 import com.ecom.repository.search.OtpVerificationSearchRepository;
+import com.ecom.service.dto.OtpSendResponseDTO;
 import com.ecom.service.dto.OtpVerificationDTO;
 import com.ecom.service.mapper.OtpVerificationMapper;
 import com.sm.util.AppHelperUtil;
@@ -160,11 +161,11 @@ public class OtpVerificationService {
     }
 
     /**
-     * Generate OTP, save it, send to email for registration, and return the OtpVerification ID.
+     * Generate OTP, save it, send to email for registration, and return response DTO with id and message.
      * @param email the email to send OTP to
-     * @return the ID of the created OtpVerification, or null if failed
+     * @return OtpSendResponseDTO with id and message
      */
-    public Long generateOtpAndSendToEmail(String email) {
+    public OtpSendResponseDTO generateOtpAndSendToEmail(String email) {
         String otp = String.format("%06d", new Random().nextInt(999999));
         OtpVerification otpVerification = new OtpVerification();
         otpVerification.setIdentifier(email);
@@ -184,10 +185,11 @@ public class OtpVerificationService {
             tempUser.setEmail(email);
             tempUser.setLogin(email);
             mailService.sendRegistrationEmail(tempUser, otp, OtpPurpose.REGISTRATION.name());
-            return otpVerification.getId();
+            Long id = otpVerification.getId();
+            return new OtpSendResponseDTO(id, "OTP sent successfully");
         } catch (Exception e) {
             log.error("Failed to send OTP email", e);
-            return null;
+            return new OtpSendResponseDTO(null, "Failed to send OTP email");
         }
     }
 

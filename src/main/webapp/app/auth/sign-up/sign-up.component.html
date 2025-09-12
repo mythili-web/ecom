@@ -40,23 +40,31 @@
       </div>
     </div>
   </div>
-  <div class="form-group email-otp-group">
+  <div class="form-group email-otp-group input-btn-container">
     <label for="email">Email Id</label>
-    <input
-      id="email"
-      formControlName="email"
-      type="email"
-      class="form-control"
-      [ngClass]="{ invalid: signUpForm.get('email')?.invalid && (signUpForm.get('email')?.dirty || signUpForm.get('email')?.touched) }"
-    />
-    <button
-      type="button"
-      class="btn btn-outline-primary send-otp-btn"
-      (click)="sendOtp()"
-      [disabled]="!signUpForm.get('email')!.valid || otpSent"
-    >
-      Send OTP
-    </button>
+    <div class="input-btn-row">
+      <input
+        id="email"
+        formControlName="email"
+        type="email"
+        class="form-control"
+        [ngClass]="{ invalid: signUpForm.get('email')?.invalid && (signUpForm.get('email')?.dirty || signUpForm.get('email')?.touched) }"
+        [disabled]="otpFieldsFrozen"
+      />
+      <ng-container *ngIf="!showChangeEmailBtn">
+        <button
+          type="button"
+          class="btn btn-outline-primary send-otp-btn"
+          (click)="sendOtp()"
+          [disabled]="!signUpForm.get('email')!.valid || otpSent || emailAvailable !== true || otpVerified"
+        >
+          Send OTP
+        </button>
+      </ng-container>
+      <ng-container *ngIf="showChangeEmailBtn">
+        <button type="button" class="btn btn-outline-warning change-email-btn" (click)="changeEmail()">Change Email</button>
+      </ng-container>
+    </div>
     <div
       *ngIf="signUpForm.get('email')?.invalid && (signUpForm.get('email')?.dirty || signUpForm.get('email')?.touched)"
       class="error-message animated shake"
@@ -64,80 +72,105 @@
       <span *ngIf="signUpForm.get('email')?.errors?.required">Email is required.</span>
       <span *ngIf="signUpForm.get('email')?.errors?.email">Please enter a valid email address.</span>
     </div>
-  </div>
-  <div class="form-group otp-group">
-    <label for="otp">Enter OTP</label>
-    <input
-      id="otp"
-      formControlName="otp"
-      type="text"
-      maxlength="6"
-      class="form-control"
-      [ngClass]="{ invalid: signUpForm.get('otp')?.invalid && (signUpForm.get('otp')?.dirty || signUpForm.get('otp')?.touched) }"
-    />
-    <button
-      type="button"
-      class="btn btn-outline-success verify-otp-btn"
-      (click)="verifyOtp()"
-      [disabled]="!signUpForm.get('otp')!.valid || otpVerified"
-    >
-      Verify OTP
-    </button>
-    <div
-      *ngIf="signUpForm.get('otp')?.invalid && (signUpForm.get('otp')?.dirty || signUpForm.get('otp')?.touched)"
-      class="error-message animated shake"
-    >
-      <span *ngIf="signUpForm.get('otp')?.errors?.required">OTP is required.</span>
-      <span *ngIf="signUpForm.get('otp')?.errors?.pattern">Please enter a valid 6-digit OTP.</span>
+    <div *ngIf="successMessages['email']" class="success-message animated fadeIn">
+      <div class="alert alert-success" role="alert">{{ successMessages['email'] }}</div>
+    </div>
+    <div *ngIf="errorMessages['email']" class="error-message animated shake">
+      <div class="alert alert-danger" role="alert">{{ errorMessages['email'] }}</div>
     </div>
   </div>
-  <div class="form-group">
-    <label for="password">Password</label>
-    <input
-      id="password"
-      formControlName="password"
-      type="password"
-      class="form-control"
-      [ngClass]="{
-        invalid: signUpForm.get('password')?.invalid && (signUpForm.get('password')?.dirty || signUpForm.get('password')?.touched)
-      }"
-    />
-    <div
-      *ngIf="signUpForm.get('password')?.invalid && (signUpForm.get('password')?.dirty || signUpForm.get('password')?.touched)"
-      class="error-message animated shake"
-    >
-      <span *ngIf="signUpForm.get('password')?.errors?.required">Password is required.</span>
-      <span *ngIf="signUpForm.get('password')?.errors?.minlength">Password must be at least 8 characters.</span>
+
+  <!-- OTP field: only show after Send OTP is successful -->
+  <ng-container *ngIf="otpSent && otpId">
+    <div class="form-group otp-group input-btn-container">
+      <label for="otp">Enter OTP</label>
+      <div class="input-btn-row">
+        <input
+          id="otp"
+          formControlName="otp"
+          type="text"
+          maxlength="6"
+          class="form-control"
+          [ngClass]="{ invalid: signUpForm.get('otp')?.invalid && (signUpForm.get('otp')?.dirty || signUpForm.get('otp')?.touched) }"
+          [disabled]="otpFieldsFrozen || otpVerified"
+        />
+        <button
+          type="button"
+          class="btn btn-outline-success verify-otp-btn"
+          (click)="verifyOtp()"
+          [disabled]="!signUpForm.get('otp')!.valid || otpVerified"
+        >
+          Verify OTP
+        </button>
+      </div>
+      <div
+        *ngIf="signUpForm.get('otp')?.invalid && (signUpForm.get('otp')?.dirty || signUpForm.get('otp')?.touched)"
+        class="error-message animated shake"
+      >
+        <span *ngIf="signUpForm.get('otp')?.errors?.required">OTP is required.</span>
+        <span *ngIf="signUpForm.get('otp')?.errors?.pattern">Please enter a valid 6-digit OTP.</span>
+      </div>
+      <div *ngIf="successMessages['otp']" class="success-message animated fadeIn">
+        <div class="alert alert-success" role="alert">{{ successMessages['otp'] }}</div>
+      </div>
+      <div *ngIf="errorMessages['otp']" class="error-message animated shake">
+        <div class="alert alert-danger" role="alert">{{ errorMessages['otp'] }}</div>
+      </div>
     </div>
-  </div>
-  <div class="form-group">
-    <label for="confirmPassword">Confirm Password</label>
-    <input
-      id="confirmPassword"
-      formControlName="confirmPassword"
-      type="password"
-      class="form-control"
-      [ngClass]="{
-        invalid:
+  </ng-container>
+
+  <!-- Password fields: only show after OTP is verified -->
+  <ng-container *ngIf="otpVerified">
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        id="password"
+        formControlName="password"
+        type="password"
+        class="form-control"
+        [ngClass]="{
+          invalid: signUpForm.get('password')?.invalid && (signUpForm.get('password')?.dirty || signUpForm.get('password')?.touched)
+        }"
+      />
+      <div
+        *ngIf="signUpForm.get('password')?.invalid && (signUpForm.get('password')?.dirty || signUpForm.get('password')?.touched)"
+        class="error-message animated shake"
+      >
+        <span *ngIf="signUpForm.get('password')?.errors?.required">Password is required.</span>
+        <span *ngIf="signUpForm.get('password')?.errors?.minlength">Password must be at least 8 characters.</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="confirmPassword">Confirm Password</label>
+      <input
+        id="confirmPassword"
+        formControlName="confirmPassword"
+        type="password"
+        class="form-control"
+        [ngClass]="{
+          invalid:
+            signUpForm.get('confirmPassword')?.invalid &&
+            (signUpForm.get('confirmPassword')?.dirty || signUpForm.get('confirmPassword')?.touched)
+        }"
+      />
+      <div
+        *ngIf="
           signUpForm.get('confirmPassword')?.invalid &&
           (signUpForm.get('confirmPassword')?.dirty || signUpForm.get('confirmPassword')?.touched)
-      }"
-    />
-    <div
-      *ngIf="
-        signUpForm.get('confirmPassword')?.invalid &&
-        (signUpForm.get('confirmPassword')?.dirty || signUpForm.get('confirmPassword')?.touched)
-      "
-      class="error-message animated shake"
-    >
-      <span *ngIf="signUpForm.get('confirmPassword')?.errors?.required">Confirm Password is required.</span>
+        "
+        class="error-message animated shake"
+      >
+        <span *ngIf="signUpForm.get('confirmPassword')?.errors?.required">Confirm Password is required.</span>
+      </div>
+      <div
+        *ngIf="signUpForm.errors?.mismatch && (signUpForm.get('confirmPassword')?.dirty || signUpForm.get('confirmPassword')?.touched)"
+        class="error-message animated shake"
+      >
+        Passwords do not match.
+      </div>
     </div>
-    <div
-      *ngIf="signUpForm.errors?.mismatch && (signUpForm.get('confirmPassword')?.dirty || signUpForm.get('confirmPassword')?.touched)"
-      class="error-message animated shake"
-    >
-      Passwords do not match.
-    </div>
-  </div>
+  </ng-container>
+
+  <!-- Create Account button always visible, only enabled when all mandatory fields are valid and OTP is verified -->
   <button type="submit" class="btn btn-primary create-account-btn" [disabled]="!signUpForm.valid || !otpVerified">Create Account</button>
 </form>
