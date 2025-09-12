@@ -1,12 +1,13 @@
 package com.ecom.service;
 
-import static org.elasticsearch.index.query.QueryBuilders.*;
-
 import com.ecom.domain.Category;
 import com.ecom.repository.CategoryRepository;
 import com.ecom.repository.search.CategorySearchRepository;
 import com.ecom.service.dto.CategoryDTO;
+import com.ecom.service.dto.HomeCategoryDTO;
+import com.ecom.service.dto.SubCategoryDTO;
 import com.ecom.service.mapper.CategoryMapper;
+import java.util.List;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -141,5 +142,40 @@ public class CategoryService {
     public Page<CategoryDTO> search(String query, Pageable pageable) {
         log.debug("Request to search for a page of Categories for query {}", query);
         return categorySearchRepository.search(query, pageable).map(categoryMapper::toDto);
+    }
+
+    /**
+     * Fetch parent categories and their subcategories for home page.
+     * Parent: isActive=true, categoryType=PRODUCT_CATEGORY, parent=null
+     * Sub: isActive=true, categoryType=PRODUCT_CATEGORY, parent=parentId
+     * @return List of parent categories with subcategories
+     */
+    @Transactional(readOnly = true)
+    public List<HomeCategoryDTO> getHomeCategories() {
+        List<Category> parentCategories = categoryRepository
+            .findAll()
+            .stream()
+            .filter(c -> Boolean.TRUE.equals(c.getIsActive()))
+            .filter(c -> c.getCategoryType() == com.ecom.domain.enumeration.CategoryType.PRODUCT_CATEGORY)
+            .filter(c -> c.getParent() == null)
+            .collect(java.util.stream.Collectors.toList());
+
+        List<HomeCategoryDTO> result = new java.util.ArrayList<>();
+        for (Category parent : parentCategories) {
+            HomeCategoryDTO dto = new HomeCategoryDTO();
+            dto.setId(parent.getId());
+            dto.setName(parent.getName());
+
+            List<SubCategoryDTO> subcategories = parent
+                .getChildren()
+                .stream()
+                .filter(sub -> Boolean.TRUE.equals(sub.getIsActive()))
+                .filter(sub -> sub.getCategoryType() == com.ecom.domain.enumeration.CategoryType.PRODUCT_CATEGORY)
+                .map(sub -> new SubCategoryDTO(sub.getId(), sub.getName()))
+                .collect(java.util.stream.Collectors.toList());
+            dto.setSubcategories(subcategories);
+            result.add(dto);
+        }
+        return result;
     }
 }
