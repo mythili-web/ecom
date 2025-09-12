@@ -1,0 +1,31 @@
+// Global validation animation styles for forms
+
+.error-message {
+  color: #e74c3c;
+  font-size: 14px;
+  margin-top: 6px;
+  min-height: 18px;
+  animation: shake 0.3s;
+}
+
+input.invalid {
+  border-color: #e74c3c;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}

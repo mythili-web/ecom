@@ -10,6 +10,7 @@ import { Account } from 'app/core/auth/account.model';
 import { AccountService } from 'app/core/auth/account.service';
 import { LoginService } from 'app/login/login.service';
 import { ECOMMERCE_ROUTES, COMPANY_INFO } from 'app/config/ecom.constants';
+import { SIGN_UP_ROUTES } from 'app/auth/sign-up/sign-up.constants';
 import { EcomLayoutService } from '../ecom-layout.service';
 
 @Component({
@@ -26,7 +27,7 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   // Constants
-  readonly ROUTES = ECOMMERCE_ROUTES;
+  readonly ROUTES = { ...ECOMMERCE_ROUTES, ...SIGN_UP_ROUTES };
   readonly COMPANY_INFO = COMPANY_INFO;
 
   // Navigation items
