@@ -184,7 +184,7 @@ public class OtpVerificationService {
             User tempUser = new User();
             tempUser.setEmail(email);
             tempUser.setLogin(email);
-            mailService.sendRegistrationEmail(tempUser, otp, OtpPurpose.REGISTRATION.name());
+            //mailService.sendRegistrationEmail(tempUser, otp, OtpPurpose.REGISTRATION.name());
             Long id = otpVerification.getId();
             return new OtpSendResponseDTO(id, "OTP sent successfully");
         } catch (Exception e) {

@@ -14,38 +14,6 @@ public final class Constants {
     // Regex patterns
     public static final String LOGIN_REGEX = "^(?>[a-zA-Z0-9!$&*+=?^_`{|}~.-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)|(?>[_.@A-Za-z0-9-]+)$";
 
-    // Email templates
-    public static final String EMAIL_ACTIVATION_TEMPLATE = "mail/activationEmail";
-    public static final String EMAIL_CREATION_TEMPLATE = "mail/creationEmail";
-    public static final String EMAIL_PASSWORD_RESET_TEMPLATE = "mail/passwordResetEmail";
-    public static final String EMAIL_ORDER_CONFIRMATION_TEMPLATE = "mail/orderConfirmationEmail";
-    public static final String EMAIL_ORDER_SHIPPED_TEMPLATE = "mail/orderShippedEmail";
-    public static final String EMAIL_ORDER_DELIVERED_TEMPLATE = "mail/orderDeliveredEmail";
-    public static final String EMAIL_ORDER_CANCELLED_TEMPLATE = "mail/orderCancelledEmail";
-    public static final String EMAIL_WELCOME_TEMPLATE = "mail/welcomeEmail";
-    public static final String EMAIL_RETURN_CONFIRMATION_TEMPLATE = "mail/returnConfirmationEmail";
-    public static final String EMAIL_GIFT_CARD_TEMPLATE = "mail/giftCardEmail";
-    public static final String EMAIL_NEWSLETTER_TEMPLATE = "mail/newsletterEmail";
-    public static final String EMAIL_PROMOTION_TEMPLATE = "mail/promotionEmail";
-    public static final String EMAIL_SUPPORT_RESPONSE_TEMPLATE = "mail/supportResponseEmail";
-    public static final String EMAIL_REGISTRATION_TEMPLATE = "mail/registrationEmail";
-
-    // Email subjects
-    public static final String EMAIL_ACTIVATION_SUBJECT = "email.activation.title";
-    public static final String EMAIL_CREATION_SUBJECT = "email.activation.title";
-    public static final String EMAIL_PASSWORD_RESET_SUBJECT = "email.reset.title";
-    public static final String EMAIL_ORDER_CONFIRMATION_SUBJECT = "email.order.confirmation.title";
-    public static final String EMAIL_ORDER_SHIPPED_SUBJECT = "email.order.shipped.title";
-    public static final String EMAIL_ORDER_DELIVERED_SUBJECT = "email.order.delivered.title";
-    public static final String EMAIL_ORDER_CANCELLED_SUBJECT = "email.order.cancelled.title";
-    public static final String EMAIL_WELCOME_SUBJECT = "email.welcome.title";
-    public static final String EMAIL_RETURN_CONFIRMATION_SUBJECT = "email.return.confirmation.title";
-    public static final String EMAIL_GIFT_CARD_SUBJECT = "email.giftcard.title";
-    public static final String EMAIL_NEWSLETTER_SUBJECT = "email.newsletter.title";
-    public static final String EMAIL_PROMOTION_SUBJECT = "email.promotion.title";
-    public static final String EMAIL_SUPPORT_RESPONSE_SUBJECT = "email.support.response.title";
-    public static final String EMAIL_REGISTRATION_SUBJECT = "email.registration.title";
-
     // Default values
     public static final int DEFAULT_PAGE_SIZE = 20;
     public static final int MAX_PAGE_SIZE = 100;
