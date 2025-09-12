@@ -140,7 +140,6 @@
           <li class="nav-item" *ngFor="let item of mainNavigationItems">
             <div class="dropdown" *ngIf="item.children && item.children.length">
               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <fa-icon [icon]="item.icon" class="me-1"></fa-icon>
                 {{ item.label }}
               </a>
               <ul class="dropdown-menu">
@@ -150,7 +149,6 @@
               </ul>
             </div>
             <a class="nav-link" *ngIf="!item.children || !item.children.length" [routerLink]="item.route">
-              <fa-icon [icon]="item.icon" class="me-1"></fa-icon>
               {{ item.label }}
             </a>
           </li>
