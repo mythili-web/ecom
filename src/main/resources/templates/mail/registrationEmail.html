@@ -62,7 +62,7 @@
   </head>
   <body>
     <div class="container">
-      <div class="app-name" th:text="${@environment.getProperty('APP_NAME', 'ShettyMart')}">ShettyMart</div>
+      <div class="app-name" th:text="${appName}">ShettyMart</div>
       <div class="email-title">Complete Your Registration</div>
       <div class="info">Hello,</div>
       <div class="info">Your verification code for <strong th:text="${purpose}"></strong> is:</div>
@@ -70,8 +70,8 @@
       <div class="info">This code will expire in 10 minutes.</div>
       <div class="cta">If you did not request this, please ignore this email.</div>
       <div class="footer">
-        &copy; <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}"></span>
-        <span th:text="${@environment.getProperty('APP_NAME', 'ShettyMart')}">ShettyMart</span>. All rights reserved.
+        &copy; <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}"></span> <span th:text="${appName}">ShettyMart</span>. All rights
+        reserved.
       </div>
     </div>
   </body>

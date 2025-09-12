@@ -41,17 +41,20 @@ public class MailService {
     private final JavaMailSender javaMailSender;
     private final MessageSource messageSource;
     private final SpringTemplateEngine templateEngine;
+    private final org.springframework.core.env.Environment environment;
 
     public MailService(
         JHipsterProperties jHipsterProperties,
         JavaMailSender javaMailSender,
         MessageSource messageSource,
-        SpringTemplateEngine templateEngine
+        SpringTemplateEngine templateEngine,
+        org.springframework.core.env.Environment environment
     ) {
         this.jHipsterProperties = jHipsterProperties;
         this.javaMailSender = javaMailSender;
         this.messageSource = messageSource;
         this.templateEngine = templateEngine;
+        this.environment = environment;
     }
 
     @Async
@@ -110,6 +113,8 @@ public class MailService {
         Context context = new Context(locale);
         context.setVariable(USER, user);
         context.setVariable(BASE_URL, jHipsterProperties.getMail().getBaseUrl());
+        String appName = environment.getProperty("APP_NAME", "ShettyMart");
+        context.setVariable("appName", appName);
         if (contextVariables != null) {
             for (Map.Entry<String, Object> entry : contextVariables.entrySet()) {
                 context.setVariable(entry.getKey(), entry.getValue());
@@ -220,7 +225,7 @@ public class MailService {
         );
     }
 
-    @Async
+    //@Async
     public void sendRegistrationEmail(User user, String otp, String purpose) {
         log.debug("Sending registration verification email to '{}'", user.getEmail());
         Map<String, Object> context = Map.of("otp", otp, "purpose", purpose);
