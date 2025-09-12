@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ERROR_MESSAGES } from '../error-messages.constants';
+import { SIGN_UP_FORM, SIGN_UP_MESSAGES, SIGN_UP_ROUTES } from './sign-up.constants';
 
 @Component({
   selector: 'sys-sign-up',
@@ -29,22 +30,22 @@ export class SignUpComponent {
   constructor(private fb: FormBuilder, private authService: AuthService) {
     this.signUpForm = this.fb.group(
       {
-        firstName: ['', [Validators.required, Validators.maxLength(30)]],
-        lastName: ['', [Validators.required, Validators.maxLength(30)]],
-        email: ['', [Validators.required, Validators.email]],
-        otp: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
-        password: ['', [Validators.required, Validators.minLength(8)]],
-        confirmPassword: ['', [Validators.required]],
+        [SIGN_UP_FORM.FIRST_NAME]: ['', [Validators.required, Validators.maxLength(30)]],
+        [SIGN_UP_FORM.LAST_NAME]: ['', [Validators.required, Validators.maxLength(30)]],
+        [SIGN_UP_FORM.EMAIL]: ['', [Validators.required, Validators.email]],
+        [SIGN_UP_FORM.OTP]: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
+        [SIGN_UP_FORM.PASSWORD]: ['', [Validators.required, Validators.minLength(8)]],
+        [SIGN_UP_FORM.CONFIRM_PASSWORD]: ['', [Validators.required]],
       },
       { validators: this.passwordMatchValidator }
     );
     // Listen for email field changes and check email existence
-    this.signUpForm.get('email')?.valueChanges.subscribe(value => {
-      if (this.signUpForm.get('email')?.valid) {
+    this.signUpForm.get(SIGN_UP_FORM.EMAIL)?.valueChanges.subscribe(value => {
+      if (this.signUpForm.get(SIGN_UP_FORM.EMAIL)?.valid) {
         this.checkEmailExists(value);
       } else {
         this.emailAvailable = null;
-        this.errorMessages['email'] = '';
+        this.errorMessages[SIGN_UP_FORM.EMAIL] = '';
       }
     });
   }
@@ -74,20 +75,20 @@ export class SignUpComponent {
   }
 
   sendOtp() {
-    if (this.signUpForm.get('email')!.valid && this.emailAvailable === true) {
+    if (this.signUpForm.get(SIGN_UP_FORM.EMAIL)!.valid && this.emailAvailable === true) {
       this.sendOtpBtnDisabled = true;
-      const email = this.signUpForm.get('email')!.value;
+      const email = this.signUpForm.get(SIGN_UP_FORM.EMAIL)!.value;
       this.authService.sendOtpToEmail(email).subscribe(
         (res: any) => {
           if (res && res.output && res.output.id != null) {
             this.otpId = res.output.id;
             localStorage.setItem('otpId', String(res.output.id));
             this.otpSent = true;
-            this.successMessages['email'] = 'OTP sent successfully.';
-            this.errorMessages['email'] = '';
+            this.successMessages[SIGN_UP_FORM.EMAIL] = SIGN_UP_MESSAGES.OTP_SENT_SUCCESS;
+            this.errorMessages[SIGN_UP_FORM.EMAIL] = '';
           } else {
-            this.errorMessages['email'] = 'Failed to send OTP.';
-            this.successMessages['email'] = '';
+            this.errorMessages[SIGN_UP_FORM.EMAIL] = SIGN_UP_MESSAGES.OTP_SEND_FAIL;
+            this.successMessages[SIGN_UP_FORM.EMAIL] = '';
             this.sendOtpBtnDisabled = false;
           }
           if (this.emailMsgTimeout) clearTimeout(this.emailMsgTimeout);
@@ -97,8 +98,8 @@ export class SignUpComponent {
           }, 7000);
         },
         (err: any) => {
-          this.errorMessages['email'] = 'Failed to send OTP.';
-          this.successMessages['email'] = '';
+          this.errorMessages[SIGN_UP_FORM.EMAIL] = SIGN_UP_MESSAGES.OTP_SEND_FAIL;
+          this.successMessages[SIGN_UP_FORM.EMAIL] = '';
           this.sendOtpBtnDisabled = false;
           if (this.emailMsgTimeout) clearTimeout(this.emailMsgTimeout);
           this.emailMsgTimeout = setTimeout(() => {
@@ -108,16 +109,16 @@ export class SignUpComponent {
         }
       );
     } else if (this.emailAvailable === false) {
-      this.errorMessages['email'] = 'Email Already In Use';
-      this.successMessages['email'] = '';
+      this.errorMessages[SIGN_UP_FORM.EMAIL] = SIGN_UP_MESSAGES.EMAIL_ALREADY_USED;
+      this.successMessages[SIGN_UP_FORM.EMAIL] = '';
       if (this.emailMsgTimeout) clearTimeout(this.emailMsgTimeout);
       this.emailMsgTimeout = setTimeout(() => {
         this.errorMessages['email'] = '';
         this.successMessages['email'] = '';
       }, 7000);
     } else {
-      this.errorMessages['email'] = 'Please enter a valid email to send OTP.';
-      this.successMessages['email'] = '';
+      this.errorMessages[SIGN_UP_FORM.EMAIL] = SIGN_UP_MESSAGES.INVALID_EMAIL;
+      this.successMessages[SIGN_UP_FORM.EMAIL] = '';
       if (this.emailMsgTimeout) clearTimeout(this.emailMsgTimeout);
       this.emailMsgTimeout = setTimeout(() => {
         this.errorMessages['email'] = '';

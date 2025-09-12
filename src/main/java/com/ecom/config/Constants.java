@@ -56,6 +56,7 @@ public final class Constants {
 
     public static final String SUCCESS_MSG = "Success";
     public static final String FAILURE_MSG = "Failure";
+    public static final String ACCOUNT_CREATED_SUCCESS_MSG = "Account created successfully";
 
     // HTTP Status Codes
     public static final int HTTP_OK = 200;
@@ -82,6 +83,13 @@ public final class Constants {
     public static final String EMAIL_TITLE_OTP = "email.otp.title";
     public static final String EMAIL_TITLE_CREATION = "email.creation.title";
     public static final String EMAIL_TITLE_RESET = "email.reset.title";
+
+    // AuthService related constants
+    public static final int OTP_LENGTH = 6;
+    public static final int OTP_EXPIRY_MINUTES = 10;
+    public static final int MAX_ATTEMPTS = 5;
+    public static final String ROLE_CODE_CUSTOMER = "CUSTOMER";
+    public static final String ROLE_CATEGORY_BUSINESS = "BUSINESS";
 
     private Constants() {}
 }

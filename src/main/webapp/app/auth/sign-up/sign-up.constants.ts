@@ -17,6 +17,9 @@ export const SIGN_UP_MESSAGES = {
   REQUIRED_PASSWORD: 'Password is required.',
   REQUIRED_CONFIRM_PASSWORD: 'Confirm password is required.',
   PASSWORD_MISMATCH: 'Passwords do not match.',
+  OTP_SENT_SUCCESS: 'OTP sent successfully.',
+  OTP_SEND_FAIL: 'Failed to send OTP.',
+  EMAIL_ALREADY_USED: 'Email Already In Use',
 };
 
 export const SIGN_UP_ROUTES = {

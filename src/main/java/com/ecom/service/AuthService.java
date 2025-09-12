@@ -76,9 +76,9 @@ public class AuthService {
     @Autowired
     private UserProfileRepository userProfileRepository;
 
-    private static final int OTP_LENGTH = 6;
-    private static final int OTP_EXPIRY_MINUTES = 10;
-    private static final int MAX_ATTEMPTS = 5;
+    private static final int OTP_LENGTH = Constants.OTP_LENGTH;
+    private static final int OTP_EXPIRY_MINUTES = Constants.OTP_EXPIRY_MINUTES;
+    private static final int MAX_ATTEMPTS = Constants.MAX_ATTEMPTS;
 
     public void resetPassword(ResetPasswordRequestDTO request) {
         // TODO: Find user and reset password
@@ -136,7 +136,7 @@ public class AuthService {
 
         // Fetch role with code='Customer' and category='BUSINESS'
         Role role = roleRepository
-            .findByCodeAndCategory("CUSTOMER", RoleCategory.BUSINESS)
+            .findByCodeAndCategory(Constants.ROLE_CODE_CUSTOMER, RoleCategory.valueOf(Constants.ROLE_CATEGORY_BUSINESS))
             .orElseThrow(() -> new RuntimeException("Role with code 'Customer' and category 'BUSINESS' not found"));
 
         // Create UserRole record
@@ -154,7 +154,7 @@ public class AuthService {
 
         // Send activation email using the new template
         mailService.sendEcomUserAccountActivationEmail(newUser);
-        return "Account created successfully";
+        return Constants.ACCOUNT_CREATED_SUCCESS_MSG;
     }
 
     /**
