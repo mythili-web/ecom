@@ -1,4 +1,5 @@
 import { Component, OnInit, HostListener, OnDestroy } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { AUTH_ROUTES } from 'app/config/ecom.constants';
 import { TranslateService } from '@ngx-translate/core';
@@ -31,21 +32,8 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   readonly COMPANY_INFO = COMPANY_INFO;
 
   // Navigation items
-  mainNavigationItems = [
-    {
-      label: 'Shop',
-      route: this.ROUTES.SHOP,
-      icon: 'shopping-bag' as IconProp,
-      children: [
-        { label: 'All Products', route: this.ROUTES.PRODUCTS },
-        { label: 'Men', route: this.ROUTES.CATEGORIES_MEN },
-        { label: 'Women', route: this.ROUTES.CATEGORIES_WOMEN },
-        { label: 'Electronics', route: this.ROUTES.CATEGORIES_ELECTRONICS },
-        { label: 'Home & Garden', route: this.ROUTES.CATEGORIES_HOME_GARDEN },
-        { label: 'Sports', route: this.ROUTES.CATEGORIES_SPORTS },
-      ],
-    },
-  ];
+  mainNavigationItems: any[] = [];
+  categories: any[] = [];
 
   userMenuItems = [
     { label: 'My Profile', route: this.ROUTES.USER_PROFILE, icon: 'user' as IconProp },
@@ -59,7 +47,8 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
     private loginService: LoginService,
     private router: Router,
     private translateService: TranslateService,
-    private ecomLayoutService: EcomLayoutService
+    private ecomLayoutService: EcomLayoutService,
+    private http: HttpClient
   ) {}
 
   ngOnInit(): void {
@@ -84,6 +73,22 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
       .subscribe(count => {
         this.wishlistItemsCount = count;
       });
+
+    // Fetch categories for Shop menu
+    this.http.get<any>('/api/categories/home').subscribe(res => {
+      if (res && res.output) {
+        this.categories = res.output;
+        this.mainNavigationItems = this.categories.map((cat: any) => ({
+          label: cat.name,
+          icon: 'shopping-bag' as IconProp,
+          children:
+            cat.subcategories?.map((sub: any) => ({
+              label: sub.name,
+              route: `/shop/category/${sub.id}`,
+            })) || [],
+        }));
+      }
+    });
   }
 
   ngOnDestroy(): void {
