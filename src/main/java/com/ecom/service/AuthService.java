@@ -1,26 +1,37 @@
 package com.ecom.service;
 
-import com.ecom.domain.OtpVerification;
+import com.ecom.config.Constants;
+import com.ecom.domain.Authority;
+import com.ecom.domain.Role;
 import com.ecom.domain.User;
 import com.ecom.domain.UserProfile;
-import com.ecom.domain.enumeration.OtpPurpose;
-import com.ecom.domain.enumeration.OtpType;
+import com.ecom.domain.UserRole;
+import com.ecom.repository.AuthorityRepository;
 import com.ecom.repository.OtpVerificationRepository;
-import com.ecom.service.UserService;
+import com.ecom.repository.RoleRepository;
+import com.ecom.repository.UserRepository;
+import com.ecom.repository.UserRoleRepository;
+import com.ecom.repository.search.UserSearchRepository;
+import com.ecom.security.AuthoritiesConstants;
 import com.ecom.service.dto.RegisterUserRequestDTO;
 import com.ecom.service.dto.ResetPasswordRequestDTO;
-import com.ecom.service.dto.SendOtpRequestDTO;
 import com.ecom.service.dto.UserProfileDTO;
-import com.ecom.service.dto.VerifyOtpRequestDTO;
 import java.time.Instant;
-import java.util.List;
-import java.util.Optional;
-import java.util.Random;
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.CacheManager;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import tech.jhipster.security.RandomUtil;
 
 @Service
 public class AuthService {
+
+    private final Logger log = LoggerFactory.getLogger(AuthService.class);
 
     @Autowired
     private OtpVerificationRepository otpVerificationRepository;
@@ -37,20 +48,30 @@ public class AuthService {
     @Autowired
     private MailService mailService;
 
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private UserSearchRepository userSearchRepository;
+
+    @Autowired
+    private AuthorityRepository authorityRepository;
+
+    @Autowired
+    private CacheManager cacheManager;
+
+    @Autowired
+    private RoleRepository roleRepository;
+
+    @Autowired
+    private UserRoleRepository userRoleRepository;
+
     private static final int OTP_LENGTH = 6;
     private static final int OTP_EXPIRY_MINUTES = 10;
     private static final int MAX_ATTEMPTS = 5;
-
-    public void registerUser(RegisterUserRequestDTO request) {
-        // TODO: Check if user exists, then create user
-        User user = new User();
-        user.setFirstName(request.getFirstName());
-        user.setLastName(request.getLastName());
-        user.setEmail(request.getEmail());
-        user.setPassword(request.getPassword()); // Should be encoded
-        user.setActivated(true);
-        userService.createUser(new com.ecom.service.dto.AdminUserDTO(user));
-    }
 
     public void resetPassword(ResetPasswordRequestDTO request) {
         // TODO: Find user and reset password
@@ -58,28 +79,45 @@ public class AuthService {
     }
 
     public Object registerEcomUser(RegisterUserRequestDTO request) {
-        // Null checks using Optional
-        Optional<String> emailOpt = Optional.ofNullable(request.getEmail());
-        if (emailOpt.isEmpty() || request.getFirstName() == null || request.getLastName() == null || request.getPassword() == null) {
-            return "Missing required fields";
-        }
-        // Check if user already exists
-        Optional<User> existingUser = userService.findOneByEmailIgnoreCase(request.getEmail());
-        if (existingUser.isPresent()) {
-            return "User already exists";
-        }
-        User user = new User();
-        user.setFirstName(request.getFirstName());
-        user.setLastName(request.getLastName());
-        user.setLogin(request.getEmail());
-        user.setEmail(request.getEmail());
-        user.setPassword(request.getPassword()); // Should be encoded
-        user.setActivated(true);
-        userService.createUser(new com.ecom.service.dto.AdminUserDTO(user));
+        userRepository
+            .findOneByLogin(request.getEmail().toLowerCase())
+            .ifPresent(existingUser -> {
+                boolean removed = removeNonActivatedUser(existingUser);
+                if (!removed) {
+                    throw new UsernameAlreadyUsedException();
+                }
+            });
+        userRepository
+            .findOneByEmailIgnoreCase(request.getEmail())
+            .ifPresent(existingUser -> {
+                boolean removed = removeNonActivatedUser(existingUser);
+                if (!removed) {
+                    throw new EmailAlreadyUsedException();
+                }
+            });
+        User newUser = new User();
+        newUser.setLogin(request.getEmail().toLowerCase());
+        newUser.setPassword(passwordEncoder.encode(request.getPassword()));
+        newUser.setFirstName(request.getFirstName());
+        newUser.setLastName(request.getLastName());
+        newUser.setEmail(request.getEmail().toLowerCase());
+        newUser.setLangKey(Constants.DEFAULT_LANGUAGE);
+        // new user is not active
+        newUser.setActivated(true);
+        // new user gets registration key
+        newUser.setActivationKey(RandomUtil.generateActivationKey());
+        Set<Authority> authorities = new HashSet<>();
+        authorityRepository.findById(AuthoritiesConstants.USER).ifPresent(authorities::add);
+        newUser.setAuthorities(authorities);
+        newUser = userRepository.save(newUser);
+        userSearchRepository.save(newUser);
+        this.clearUserCaches(newUser);
+        log.debug("Created Information for User: {}", newUser);
+
         // Create and persist UserProfile
         UserProfile userProfile = new UserProfile();
-        userProfile.setUser(user);
-        userProfile.setCreatedDate(java.time.Instant.now());
+        userProfile.setUser(newUser);
+        userProfile.setCreatedDate(Instant.now());
         userProfile.setIsActive(true);
         userProfile.setIsEmailVerified(true);
         UserProfileDTO userProfileDTO = new UserProfileDTO();
@@ -88,9 +126,28 @@ public class AuthService {
         userProfileDTO.setLastLoginAt(userProfile.getCreatedDate());
         // Set other fields as needed
         userProfileService.save(userProfileDTO);
+
+        // Fetch role with code='Customer' and category='BUSINESS'
+        Role role = roleRepository
+            .findByCodeAndCategory("Customer", "BUSINESS")
+            .orElseThrow(() -> new RuntimeException("Role with code 'Customer' and category 'BUSINESS' not found"));
+
+        // Create UserRole record
+        UserRole userRole = new UserRole();
+        userRole.setAssignedAt(Instant.now());
+        userRole.setIsActive(true);
+        userRole.setApprovedAt(Instant.now());
+        userRole.setUser(userProfile);
+        userRole.setRole(role);
+        userRole.setCreatedDate(Instant.now());
+
+        // Set other required fields as needed
+
+        userRoleRepository.save(userRole);
+
         // Send activation email using the new template
-        mailService.sendEcomUserAccountActivationEmail(user);
-        return "User and profile registered successfully";
+        mailService.sendEcomUserAccountActivationEmail(newUser);
+        return "Account created successfully";
     }
 
     /**
@@ -98,5 +155,22 @@ public class AuthService {
      */
     public boolean isEmailExists(String email) {
         return userService.findOneByEmailIgnoreCase(email).isPresent();
+    }
+
+    private void clearUserCaches(User user) {
+        Objects.requireNonNull(cacheManager.getCache(UserRepository.USERS_BY_LOGIN_CACHE)).evict(user.getLogin());
+        if (user.getEmail() != null) {
+            Objects.requireNonNull(cacheManager.getCache(UserRepository.USERS_BY_EMAIL_CACHE)).evict(user.getEmail());
+        }
+    }
+
+    private boolean removeNonActivatedUser(User existingUser) {
+        if (existingUser.isActivated()) {
+            return false;
+        }
+        userRepository.delete(existingUser);
+        userRepository.flush();
+        this.clearUserCaches(existingUser);
+        return true;
     }
 }
