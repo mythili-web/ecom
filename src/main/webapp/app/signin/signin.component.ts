@@ -1,6 +1,9 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { SIGNIN_FORM, SIGNIN_MESSAGES, SIGNIN_ROUTES } from './signin.constants';
+import { LoginService } from 'app/login/login.service';
+import { Login } from 'app/login/login.model';
 
 @Component({
   selector: 'app-signin',
@@ -14,7 +17,7 @@ export class SignInComponent {
   SIGNIN_ROUTES = SIGNIN_ROUTES;
   SIGNIN_MESSAGES = SIGNIN_MESSAGES;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder, private loginService: LoginService, private router: Router) {
     this.signinForm = this.fb.group({
       [SIGNIN_FORM.EMAIL]: ['', [Validators.required, Validators.email]],
       [SIGNIN_FORM.PASSWORD]: ['', [Validators.required]],
@@ -34,12 +37,22 @@ export class SignInComponent {
       return;
     }
     this.loading = true;
-    // TODO: Implement login logic (API call, etc.)
-    setTimeout(() => {
-      this.loading = false;
-      // Simulate login failure for demo
-      this.errorMessage = SIGNIN_MESSAGES.LOGIN_FAILED;
-    }, 1200);
+    const credentials = new Login(
+      this.email?.value,
+      this.password?.value,
+      false // rememberMe, you can add a checkbox if needed
+    );
+    this.loginService.login(credentials).subscribe({
+      next: () => {
+        this.loading = false;
+        this.errorMessage = '';
+        this.router.navigate(['']); // navigate to home on success
+      },
+      error: () => {
+        this.loading = false;
+        this.errorMessage = SIGNIN_MESSAGES.LOGIN_FAILED;
+      },
+    });
   }
 
   getErrorMessage(): string {
