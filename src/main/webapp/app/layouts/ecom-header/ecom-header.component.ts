@@ -32,7 +32,6 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
 
   // Navigation items
   mainNavigationItems = [
-    { label: 'Home', route: this.ROUTES.HOME, icon: 'home' as IconProp },
     {
       label: 'Shop',
       route: this.ROUTES.SHOP,
@@ -46,9 +45,6 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
         { label: 'Sports', route: this.ROUTES.CATEGORIES_SPORTS },
       ],
     },
-    { label: 'Categories', route: this.ROUTES.CATEGORIES, icon: 'grip-horizontal' as IconProp },
-    { label: 'About', route: this.ROUTES.ABOUT, icon: 'info-circle' as IconProp },
-    { label: 'Contact', route: this.ROUTES.CONTACT, icon: 'phone' as IconProp },
   ];
 
   userMenuItems = [

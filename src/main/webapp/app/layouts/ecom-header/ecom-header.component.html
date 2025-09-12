@@ -138,7 +138,7 @@
       <div class="navbar-collapse d-none d-lg-flex" id="mainNavigation">
         <ul class="navbar-nav me-auto">
           <li class="nav-item" *ngFor="let item of mainNavigationItems">
-            <div class="dropdown" *ngIf="item.children; else simpleNavItem">
+            <div class="dropdown" *ngIf="item.children">
               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <fa-icon [icon]="item.icon" class="me-1"></fa-icon>
                 {{ item.label }}
@@ -149,13 +149,6 @@
                 </li>
               </ul>
             </div>
-
-            <ng-template #simpleNavItem>
-              <a class="nav-link" [routerLink]="item.route" routerLinkActive="active">
-                <fa-icon [icon]="item.icon" class="me-1"></fa-icon>
-                {{ item.label }}
-              </a>
-            </ng-template>
           </li>
         </ul>
       </div>
@@ -184,7 +177,7 @@
           <!-- Mobile menu items -->
           <div class="mobile-nav-items">
             <div *ngFor="let item of mainNavigationItems" class="mobile-nav-item">
-              <div *ngIf="item.children; else simpleMobileItem">
+              <div *ngIf="item.children">
                 <button
                   class="mobile-nav-link w-100 text-start p-3 border-0 bg-transparent"
                   type="button"
@@ -208,18 +201,6 @@
                   </div>
                 </div>
               </div>
-
-              <ng-template #simpleMobileItem>
-                <a
-                  [routerLink]="item.route"
-                  class="mobile-nav-link d-block p-3 text-decoration-none text-dark border-bottom"
-                  routerLinkActive="active"
-                  (click)="closeMobileMenu()"
-                >
-                  <fa-icon [icon]="item.icon" class="me-2"></fa-icon>
-                  {{ item.label }}
-                </a>
-              </ng-template>
             </div>
           </div>
         </div>
