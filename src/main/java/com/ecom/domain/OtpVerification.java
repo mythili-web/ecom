@@ -107,8 +107,7 @@ public class OtpVerification implements Serializable {
     )
     private Country country;
 
-    @ManyToOne(optional = false)
-    @NotNull
+    @ManyToOne
     private User createdBy;
 
     @ManyToOne

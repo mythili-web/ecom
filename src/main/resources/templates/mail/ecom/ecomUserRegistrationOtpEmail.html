@@ -1,0 +1,86 @@
+<!-- Modern OTP Email Template for User Registration -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to ShettyMart - OTP Verification</title>
+    <style>
+      body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: #f6f8fa;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 480px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+        padding: 32px;
+      }
+      .header {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+      .header h1 {
+        color: #2d3748;
+        font-size: 2rem;
+        margin: 0;
+      }
+      .otp-box {
+        background: #e2e8f0;
+        color: #2b6cb0;
+        font-size: 2rem;
+        letter-spacing: 0.3em;
+        padding: 16px 0;
+        border-radius: 6px;
+        text-align: center;
+        margin: 24px 0;
+        font-weight: bold;
+      }
+      .content {
+        color: #4a5568;
+        font-size: 1rem;
+      }
+      .footer {
+        text-align: center;
+        color: #a0aec0;
+        font-size: 0.9rem;
+        margin-top: 32px;
+      }
+      .btn {
+        display: inline-block;
+        background: #3182ce;
+        color: #fff;
+        padding: 10px 24px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: 500;
+        margin-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Welcome to ShettyMart!</h1>
+      </div>
+      <div class="content">
+        <p>Thank you for registering with <strong>ShettyMart</strong>.</p>
+        <p>To complete your registration, please use the One-Time Password (OTP) below:</p>
+        <div class="otp-box"><span th:text="${otp}"></span></div>
+        <p>This OTP is valid for 10 minutes. Please do not share it with anyone.</p>
+        <!-- Show button only if verificationUrl is present -->
+        <th:block th:if="${verificationUrl}">
+          <a th:href="${verificationUrl}" class="btn">Verify Now</a>
+        </th:block>
+      </div>
+      <div class="footer">
+        <p>If you did not request this, please ignore this email.</p>
+        <p>&copy; 2025 ShettyMart. All rights reserved.</p>
+      </div>
+    </div>
+  </body>
+</html>

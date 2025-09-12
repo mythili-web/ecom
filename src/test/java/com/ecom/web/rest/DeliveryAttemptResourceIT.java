@@ -4,7 +4,6 @@ import static com.ecom.web.rest.TestUtil.sameNumber;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 import static org.hamcrest.Matchers.hasItem;
-import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -29,7 +28,6 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
-import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
@@ -42,14 +40,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.Base64Utils;
 
 /**
  * Integration tests for the {@link DeliveryAttemptResource} REST controller.
@@ -356,7 +350,7 @@ class DeliveryAttemptResourceIT {
             .attemptDate(DEFAULT_ATTEMPT_DATE)
             .attemptTime(DEFAULT_ATTEMPT_TIME)
             .status(DEFAULT_STATUS)
-            .deliveryAgentNameName(DEFAULT_DELIVERY_AGENT_NAME_NAME)
+            .deliveryAgentName(DEFAULT_DELIVERY_AGENT_NAME_NAME)
             .agentPhone(DEFAULT_AGENT_PHONE)
             .vehicleNumber(DEFAULT_VEHICLE_NUMBER)
             .attemptLocation(DEFAULT_ATTEMPT_LOCATION)
@@ -459,7 +453,7 @@ class DeliveryAttemptResourceIT {
             .attemptDate(UPDATED_ATTEMPT_DATE)
             .attemptTime(UPDATED_ATTEMPT_TIME)
             .status(UPDATED_STATUS)
-            .deliveryAgentNameName(UPDATED_DELIVERY_AGENT_NAME_NAME)
+            .deliveryAgentName(UPDATED_DELIVERY_AGENT_NAME_NAME)
             .agentPhone(UPDATED_AGENT_PHONE)
             .vehicleNumber(UPDATED_VEHICLE_NUMBER)
             .attemptLocation(UPDATED_ATTEMPT_LOCATION)
@@ -588,7 +582,7 @@ class DeliveryAttemptResourceIT {
         assertThat(testDeliveryAttempt.getAttemptDate()).isEqualTo(DEFAULT_ATTEMPT_DATE);
         assertThat(testDeliveryAttempt.getAttemptTime()).isEqualTo(DEFAULT_ATTEMPT_TIME);
         assertThat(testDeliveryAttempt.getStatus()).isEqualTo(DEFAULT_STATUS);
-        assertThat(testDeliveryAttempt.getdeliveryAgentNameName()).isEqualTo(DEFAULT_DELIVERY_AGENT_NAME);
+        assertThat(testDeliveryAttempt.getDeliveryAgentName()).isEqualTo(DEFAULT_DELIVERY_AGENT_NAME_NAME);
         assertThat(testDeliveryAttempt.getAgentPhone()).isEqualTo(DEFAULT_AGENT_PHONE);
         assertThat(testDeliveryAttempt.getVehicleNumber()).isEqualTo(DEFAULT_VEHICLE_NUMBER);
         assertThat(testDeliveryAttempt.getAttemptLocation()).isEqualTo(DEFAULT_ATTEMPT_LOCATION);
@@ -851,7 +845,7 @@ class DeliveryAttemptResourceIT {
             .andExpect(jsonPath("$.[*].attemptDate").value(hasItem(DEFAULT_ATTEMPT_DATE.toString())))
             .andExpect(jsonPath("$.[*].attemptTime").value(hasItem(DEFAULT_ATTEMPT_TIME)))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
-            .andExpect(jsonPath("$.[*].deliveryAgentName").value(hasItem(DEFAULT_DELIVERY_AGENT_NAME)))
+            .andExpect(jsonPath("$.[*].deliveryAgentName").value(hasItem(DEFAULT_DELIVERY_AGENT_NAME_NAME)))
             .andExpect(jsonPath("$.[*].agentPhone").value(hasItem(DEFAULT_AGENT_PHONE)))
             .andExpect(jsonPath("$.[*].vehicleNumber").value(hasItem(DEFAULT_VEHICLE_NUMBER)))
             .andExpect(jsonPath("$.[*].attemptLocation").value(hasItem(DEFAULT_ATTEMPT_LOCATION)))
@@ -952,7 +946,7 @@ class DeliveryAttemptResourceIT {
             .andExpect(jsonPath("$.attemptDate").value(DEFAULT_ATTEMPT_DATE.toString()))
             .andExpect(jsonPath("$.attemptTime").value(DEFAULT_ATTEMPT_TIME))
             .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()))
-            .andExpect(jsonPath("$.deliveryAgentName").value(DEFAULT_DELIVERY_AGENT_NAME))
+            .andExpect(jsonPath("$.deliveryAgentName").value(DEFAULT_DELIVERY_AGENT_NAME_NAME))
             .andExpect(jsonPath("$.agentPhone").value(DEFAULT_AGENT_PHONE))
             .andExpect(jsonPath("$.vehicleNumber").value(DEFAULT_VEHICLE_NUMBER))
             .andExpect(jsonPath("$.attemptLocation").value(DEFAULT_ATTEMPT_LOCATION))
@@ -1063,7 +1057,7 @@ class DeliveryAttemptResourceIT {
             .attemptDate(UPDATED_ATTEMPT_DATE)
             .attemptTime(UPDATED_ATTEMPT_TIME)
             .status(UPDATED_STATUS)
-            .deliveryAgentNameName(UPDATED_DELIVERY_AGENT_NAME_NAME)
+            .deliveryAgentName(UPDATED_DELIVERY_AGENT_NAME_NAME)
             .agentPhone(UPDATED_AGENT_PHONE)
             .vehicleNumber(UPDATED_VEHICLE_NUMBER)
             .attemptLocation(UPDATED_ATTEMPT_LOCATION)
@@ -1164,7 +1158,7 @@ class DeliveryAttemptResourceIT {
         assertThat(testDeliveryAttempt.getAttemptDate()).isEqualTo(UPDATED_ATTEMPT_DATE);
         assertThat(testDeliveryAttempt.getAttemptTime()).isEqualTo(UPDATED_ATTEMPT_TIME);
         assertThat(testDeliveryAttempt.getStatus()).isEqualTo(UPDATED_STATUS);
-        assertThat(testDeliveryAttempt.getdeliveryAgentNameName()).isEqualTo(UPDATED_DELIVERY_AGENT_NAME);
+        assertThat(testDeliveryAttempt.getDeliveryAgentName()).isEqualTo(UPDATED_DELIVERY_AGENT_NAME_NAME);
         assertThat(testDeliveryAttempt.getAgentPhone()).isEqualTo(UPDATED_AGENT_PHONE);
         assertThat(testDeliveryAttempt.getVehicleNumber()).isEqualTo(UPDATED_VEHICLE_NUMBER);
         assertThat(testDeliveryAttempt.getAttemptLocation()).isEqualTo(UPDATED_ATTEMPT_LOCATION);
@@ -1258,7 +1252,7 @@ class DeliveryAttemptResourceIT {
                 assertThat(testDeliveryAttemptSearch.getAttemptDate()).isEqualTo(UPDATED_ATTEMPT_DATE);
                 assertThat(testDeliveryAttemptSearch.getAttemptTime()).isEqualTo(UPDATED_ATTEMPT_TIME);
                 assertThat(testDeliveryAttemptSearch.getStatus()).isEqualTo(UPDATED_STATUS);
-                assertThat(testDeliveryAttemptSearch.getdeliveryAgentNameName()).isEqualTo(UPDATED_DELIVERY_AGENT_NAME);
+                assertThat(testDeliveryAttemptSearch.getDeliveryAgentName()).isEqualTo(UPDATED_DELIVERY_AGENT_NAME_NAME);
                 assertThat(testDeliveryAttemptSearch.getAgentPhone()).isEqualTo(UPDATED_AGENT_PHONE);
                 assertThat(testDeliveryAttemptSearch.getVehicleNumber()).isEqualTo(UPDATED_VEHICLE_NUMBER);
                 assertThat(testDeliveryAttemptSearch.getAttemptLocation()).isEqualTo(UPDATED_ATTEMPT_LOCATION);
@@ -1436,7 +1430,7 @@ class DeliveryAttemptResourceIT {
             .attemptNumber(UPDATED_ATTEMPT_NUMBER)
             .attemptDate(UPDATED_ATTEMPT_DATE)
             .attemptTime(UPDATED_ATTEMPT_TIME)
-            .deliveryAgentNameName(UPDATED_DELIVERY_AGENT_NAME_NAME)
+            .deliveryAgentName(UPDATED_DELIVERY_AGENT_NAME_NAME)
             .agentPhone(UPDATED_AGENT_PHONE)
             .vehicleNumber(UPDATED_VEHICLE_NUMBER)
             .attemptLocation(UPDATED_ATTEMPT_LOCATION)
@@ -1498,7 +1492,7 @@ class DeliveryAttemptResourceIT {
         assertThat(testDeliveryAttempt.getAttemptDate()).isEqualTo(UPDATED_ATTEMPT_DATE);
         assertThat(testDeliveryAttempt.getAttemptTime()).isEqualTo(UPDATED_ATTEMPT_TIME);
         assertThat(testDeliveryAttempt.getStatus()).isEqualTo(DEFAULT_STATUS);
-        assertThat(testDeliveryAttempt.getdeliveryAgentNameName()).isEqualTo(UPDATED_DELIVERY_AGENT_NAME);
+        assertThat(testDeliveryAttempt.getDeliveryAgentName()).isEqualTo(UPDATED_DELIVERY_AGENT_NAME_NAME);
         assertThat(testDeliveryAttempt.getAgentPhone()).isEqualTo(UPDATED_AGENT_PHONE);
         assertThat(testDeliveryAttempt.getVehicleNumber()).isEqualTo(UPDATED_VEHICLE_NUMBER);
         assertThat(testDeliveryAttempt.getAttemptLocation()).isEqualTo(UPDATED_ATTEMPT_LOCATION);
@@ -1600,7 +1594,7 @@ class DeliveryAttemptResourceIT {
             .attemptDate(UPDATED_ATTEMPT_DATE)
             .attemptTime(UPDATED_ATTEMPT_TIME)
             .status(UPDATED_STATUS)
-            .deliveryAgentNameName(UPDATED_DELIVERY_AGENT_NAME_NAME)
+            .deliveryAgentName(UPDATED_DELIVERY_AGENT_NAME_NAME)
             .agentPhone(UPDATED_AGENT_PHONE)
             .vehicleNumber(UPDATED_VEHICLE_NUMBER)
             .attemptLocation(UPDATED_ATTEMPT_LOCATION)
@@ -1700,7 +1694,7 @@ class DeliveryAttemptResourceIT {
         assertThat(testDeliveryAttempt.getAttemptDate()).isEqualTo(UPDATED_ATTEMPT_DATE);
         assertThat(testDeliveryAttempt.getAttemptTime()).isEqualTo(UPDATED_ATTEMPT_TIME);
         assertThat(testDeliveryAttempt.getStatus()).isEqualTo(UPDATED_STATUS);
-        assertThat(testDeliveryAttempt.getdeliveryAgentNameName()).isEqualTo(UPDATED_DELIVERY_AGENT_NAME);
+        assertThat(testDeliveryAttempt.getDeliveryAgentName()).isEqualTo(UPDATED_DELIVERY_AGENT_NAME_NAME);
         assertThat(testDeliveryAttempt.getAgentPhone()).isEqualTo(UPDATED_AGENT_PHONE);
         assertThat(testDeliveryAttempt.getVehicleNumber()).isEqualTo(UPDATED_VEHICLE_NUMBER);
         assertThat(testDeliveryAttempt.getAttemptLocation()).isEqualTo(UPDATED_ATTEMPT_LOCATION);
@@ -1904,7 +1898,7 @@ class DeliveryAttemptResourceIT {
             .andExpect(jsonPath("$.[*].attemptDate").value(hasItem(DEFAULT_ATTEMPT_DATE.toString())))
             .andExpect(jsonPath("$.[*].attemptTime").value(hasItem(DEFAULT_ATTEMPT_TIME)))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
-            .andExpect(jsonPath("$.[*].deliveryAgentName").value(hasItem(DEFAULT_DELIVERY_AGENT_NAME)))
+            .andExpect(jsonPath("$.[*].deliveryAgentName").value(hasItem(DEFAULT_DELIVERY_AGENT_NAME_NAME))) // fixed variable name
             .andExpect(jsonPath("$.[*].agentPhone").value(hasItem(DEFAULT_AGENT_PHONE)))
             .andExpect(jsonPath("$.[*].vehicleNumber").value(hasItem(DEFAULT_VEHICLE_NUMBER)))
             .andExpect(jsonPath("$.[*].attemptLocation").value(hasItem(DEFAULT_ATTEMPT_LOCATION)))

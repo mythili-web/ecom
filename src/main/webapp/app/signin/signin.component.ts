@@ -1,0 +1,70 @@
+import { Component } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { SIGNIN_FORM, SIGNIN_MESSAGES, SIGNIN_ROUTES } from './signin.constants';
+import { LoginService } from 'app/login/login.service';
+import { Login } from 'app/login/login.model';
+
+@Component({
+  selector: 'app-signin',
+  templateUrl: './signin.component.html',
+  styleUrls: ['./signin.component.scss'],
+})
+export class SignInComponent {
+  signinForm: FormGroup;
+  errorMessage: string = '';
+  loading: boolean = false;
+  SIGNIN_ROUTES = SIGNIN_ROUTES;
+  SIGNIN_MESSAGES = SIGNIN_MESSAGES;
+
+  constructor(private fb: FormBuilder, private loginService: LoginService, private router: Router) {
+    this.signinForm = this.fb.group({
+      [SIGNIN_FORM.EMAIL]: ['', [Validators.required, Validators.email]],
+      [SIGNIN_FORM.PASSWORD]: ['', [Validators.required]],
+    });
+  }
+
+  get email() {
+    return this.signinForm.get(SIGNIN_FORM.EMAIL);
+  }
+  get password() {
+    return this.signinForm.get(SIGNIN_FORM.PASSWORD);
+  }
+
+  onSubmit() {
+    if (this.signinForm.invalid) {
+      this.errorMessage = this.getErrorMessage();
+      return;
+    }
+    this.loading = true;
+    const credentials = new Login(
+      this.email?.value,
+      this.password?.value,
+      false // rememberMe, you can add a checkbox if needed
+    );
+    this.loginService.login(credentials).subscribe({
+      next: () => {
+        this.loading = false;
+        this.errorMessage = '';
+        this.router.navigate(['']); // navigate to home on success
+      },
+      error: () => {
+        this.loading = false;
+        this.errorMessage = SIGNIN_MESSAGES.LOGIN_FAILED;
+      },
+    });
+  }
+
+  getErrorMessage(): string {
+    if (this.email?.hasError('required')) {
+      return SIGNIN_MESSAGES.REQUIRED_EMAIL;
+    }
+    if (this.email?.hasError('email')) {
+      return SIGNIN_MESSAGES.INVALID_EMAIL;
+    }
+    if (this.password?.hasError('required')) {
+      return SIGNIN_MESSAGES.REQUIRED_PASSWORD;
+    }
+    return '';
+  }
+}

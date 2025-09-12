@@ -1,3 +1,4 @@
+import { AUTH_ROUTES } from 'app/config/ecom.constants';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { mergeMap } from 'rxjs/operators';
@@ -9,6 +10,7 @@ import { ActivateService } from './activate.service';
   templateUrl: './activate.component.html',
 })
 export class ActivateComponent implements OnInit {
+  public AUTH_ROUTES = AUTH_ROUTES;
   error = false;
   success = false;
 

@@ -1,4 +1,6 @@
 // E-commerce application constants
+// Application Name
+export const APP_NAME = 'ShettyMart';
 
 // Company Information
 export const COMPANY_INFO = {
@@ -43,6 +45,9 @@ export const ECOMMERCE_ROUTES = {
   BEST_SELLERS: '/best-sellers',
   SALE: '/sale',
 };
+
+// Authentication Routes
+export const AUTH_ROUTES = {};
 
 // Social Media Links
 export const SOCIAL_LINKS = {

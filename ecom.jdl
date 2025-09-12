@@ -1970,15 +1970,15 @@ relationship ManyToOne {
   ShipmentTracking{country} to Country
   
   // Audit Field Relationships - User Foreign Keys
-  UserProfile{createdBy required} to User
+  UserProfile{createdBy} to User
   UserProfile{modifiedBy} to User
   Role{createdBy required} to User
   Role{modifiedBy} to User
-  UserRole{createdBy required} to User
+  UserRole{createdBy} to User
   UserRole{modifiedBy} to User
   UserAddress{createdBy required} to User
   UserAddress{modifiedBy} to User
-  OtpVerification{createdBy required} to User
+  OtpVerification{createdBy} to User
   OtpVerification{modifiedBy} to User
   Country{createdBy required} to User
   Country{modifiedBy} to User

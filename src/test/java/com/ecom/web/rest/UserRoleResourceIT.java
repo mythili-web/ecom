@@ -134,11 +134,7 @@ class UserRoleResourceIT {
             .metadata(DEFAULT_METADATA)
             .createdDate(DEFAULT_CREATED_DATE)
             .modifiedDate(DEFAULT_MODIFIED_DATE);
-        // Add required entity
-        User user = UserResourceIT.createEntity(em);
-        em.persist(user);
-        em.flush();
-        userRole.setCreatedBy(user);
+        // createdBy is now optional; set only if needed
         return userRole;
     }
 

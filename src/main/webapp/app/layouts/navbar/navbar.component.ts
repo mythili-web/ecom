@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { AUTH_ROUTES } from 'app/config/ecom.constants';
 import { TranslateService } from '@ngx-translate/core';
 import { SessionStorageService } from 'ngx-webstorage';
 
@@ -18,6 +19,7 @@ import { EntityNavbarItems } from 'app/entities/entity-navbar-items';
 })
 export class NavbarComponent implements OnInit {
   inProduction?: boolean;
+  isDevProfile = false;
   isNavbarCollapsed = true;
   languages = LANGUAGES;
   openAPIEnabled?: boolean;
@@ -43,6 +45,7 @@ export class NavbarComponent implements OnInit {
     this.profileService.getProfileInfo().subscribe(profileInfo => {
       this.inProduction = profileInfo.inProduction;
       this.openAPIEnabled = profileInfo.openAPIEnabled;
+      this.isDevProfile = profileInfo.activeProfiles?.includes('dev') ?? false;
     });
 
     this.accountService.getAuthenticationState().subscribe(account => {
@@ -57,10 +60,6 @@ export class NavbarComponent implements OnInit {
 
   collapseNavbar(): void {
     this.isNavbarCollapsed = true;
-  }
-
-  login(): void {
-    this.router.navigate(['/login']);
   }
 
   logout(): void {

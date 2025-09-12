@@ -83,7 +83,7 @@ export class OtpVerificationFormService {
         validators: [Validators.required, Validators.maxLength(100)],
       }),
       otp: new FormControl(otpVerificationRawValue.otp, {
-        validators: [Validators.required, Validators.maxLength(10)],
+        validators: [Validators.required, Validators.pattern(/^\d{6}$/)],
       }),
       otpType: new FormControl(otpVerificationRawValue.otpType, {
         validators: [Validators.required],

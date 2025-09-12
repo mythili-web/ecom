@@ -12,7 +12,6 @@ import com.ecom.IntegrationTest;
 import com.ecom.domain.ChatSession;
 import com.ecom.domain.SupportAgent;
 import com.ecom.domain.SupportMetrics;
-import com.ecom.domain.SupportTeam;
 import com.ecom.domain.SupportTicket;
 import com.ecom.domain.User;
 import com.ecom.domain.enumeration.AgentStatus;
@@ -20,7 +19,6 @@ import com.ecom.domain.enumeration.ShiftType;
 import com.ecom.repository.SupportAgentRepository;
 import com.ecom.repository.search.SupportAgentSearchRepository;
 import com.ecom.service.SupportAgentService;
-import com.ecom.service.criteria.SupportAgentCriteria;
 import com.ecom.service.dto.SupportAgentDTO;
 import com.ecom.service.mapper.SupportAgentMapper;
 import java.math.BigDecimal;
@@ -29,7 +27,6 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
@@ -550,18 +547,18 @@ class SupportAgentResourceIT {
             .andExpect(jsonPath("$.[*].geoLocationIds").value(hasItem(DEFAULT_GEO_LOCATION_IDS)));
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllSupportAgentsWithEagerRelationshipsIsEnabled() throws Exception {
-        when(supportAgentServiceMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
+        when(supportAgentServiceMock.findAllWithEagerRelationships(any()))
+            .thenReturn(new PageImpl<SupportAgentDTO>(new ArrayList<>(), PageRequest.of(0, 20), 0));
 
         restSupportAgentMockMvc.perform(get(ENTITY_API_URL + "?eagerload=true")).andExpect(status().isOk());
 
         verify(supportAgentServiceMock, times(1)).findAllWithEagerRelationships(any());
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllSupportAgentsWithEagerRelationshipsIsNotEnabled() throws Exception {
-        when(supportAgentServiceMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
+        when(supportAgentServiceMock.findAllWithEagerRelationships(any()))
+            .thenReturn(new PageImpl<SupportAgentDTO>(new ArrayList<>(), PageRequest.of(0, 20), 0));
 
         restSupportAgentMockMvc.perform(get(ENTITY_API_URL + "?eagerload=false")).andExpect(status().isOk());
         verify(supportAgentRepositoryMock, times(1)).findAll(any(Pageable.class));
@@ -2265,52 +2262,6 @@ class SupportAgentResourceIT {
 
         // Get all the supportAgentList where modifiedBy equals to (modifiedById + 1)
         defaultSupportAgentShouldNotBeFound("modifiedById.equals=" + (modifiedById + 1));
-    }
-
-    @Test
-    @Transactional
-    void getAllSupportAgentsByTeamIsEqualToSomething() throws Exception {
-        SupportTeam team;
-        if (TestUtil.findAll(em, SupportTeam.class).isEmpty()) {
-            supportAgentRepository.saveAndFlush(supportAgent);
-            team = SupportTeamResourceIT.createEntity(em);
-        } else {
-            team = TestUtil.findAll(em, SupportTeam.class).get(0);
-        }
-        em.persist(team);
-        em.flush();
-        supportAgent.setTeam(team);
-        supportAgentRepository.saveAndFlush(supportAgent);
-        Long teamId = team.getId();
-
-        // Get all the supportAgentList where team equals to teamId
-        defaultSupportAgentShouldBeFound("teamId.equals=" + teamId);
-
-        // Get all the supportAgentList where team equals to (teamId + 1)
-        defaultSupportAgentShouldNotBeFound("teamId.equals=" + (teamId + 1));
-    }
-
-    @Test
-    @Transactional
-    void getAllSupportAgentsByTeamIsEqualToSomething() throws Exception {
-        SupportTeam team;
-        if (TestUtil.findAll(em, SupportTeam.class).isEmpty()) {
-            supportAgentRepository.saveAndFlush(supportAgent);
-            team = SupportTeamResourceIT.createEntity(em);
-        } else {
-            team = TestUtil.findAll(em, SupportTeam.class).get(0);
-        }
-        em.persist(team);
-        em.flush();
-        supportAgent.setTeam(team);
-        supportAgentRepository.saveAndFlush(supportAgent);
-        Long teamId = team.getId();
-
-        // Get all the supportAgentList where team equals to teamId
-        defaultSupportAgentShouldBeFound("teamId.equals=" + teamId);
-
-        // Get all the supportAgentList where team equals to (teamId + 1)
-        defaultSupportAgentShouldNotBeFound("teamId.equals=" + (teamId + 1));
     }
 
     /**

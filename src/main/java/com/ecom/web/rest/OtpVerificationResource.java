@@ -1,17 +1,18 @@
 package com.ecom.web.rest;
 
-import static org.elasticsearch.index.query.QueryBuilders.*;
-
 import com.ecom.repository.OtpVerificationRepository;
 import com.ecom.service.OtpVerificationService;
+import com.ecom.service.dto.OtpSendResponseDTO;
 import com.ecom.service.dto.OtpVerificationDTO;
+import com.ecom.service.dto.SendOtpRequestDTO;
+import com.ecom.service.dto.VerifyOtpRequestDTO;
 import com.ecom.web.rest.errors.BadRequestAlertException;
+import com.sm.util.AppHelperUtil;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.stream.StreamSupport;
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import org.slf4j.Logger;
@@ -204,5 +205,40 @@ public class OtpVerificationResource {
         Page<OtpVerificationDTO> page = otpVerificationService.search(query, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    /**
+     * {@code POST  /send-otp-to-email} : Send OTP to email for registration.
+     *
+     * @param requestDTO the request containing the email.
+     * @return ApiResponseDTO with success or error message.
+     */
+    @PostMapping("/send-otp-to-email")
+    public ResponseEntity<Object> sendOtpToEmail(@Valid @RequestBody SendOtpRequestDTO requestDTO) {
+        log.debug("REST request to send OTP to email: {}", requestDTO.getEmail());
+        OtpSendResponseDTO responseDTO = otpVerificationService.generateOtpAndSendToEmail(requestDTO.getEmail());
+        if (responseDTO != null && responseDTO.getId() != null) {
+            return AppHelperUtil.prepareSuccessResponse(HttpStatus.OK.value(), responseDTO);
+        } else {
+            String errorMsg = responseDTO != null ? responseDTO.getMessage() : "Failed to send OTP";
+            return AppHelperUtil.prepareErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR.value(), responseDTO);
+        }
+    }
+
+    /**
+     * {@code POST  /verify-email-otp} : Verify OTP for registration.
+     *
+     * @param requestDTO the request containing id, email, and otp.
+     * @return ApiResponseDTO with success or error message.
+     */
+    @PostMapping("/verify-email-otp")
+    public ResponseEntity<Object> verifyEmailOtp(@Valid @RequestBody VerifyOtpRequestDTO requestDTO) {
+        log.debug("REST request to verify OTP: id={}, email={}", requestDTO.getId(), requestDTO.getEmail());
+        String result = otpVerificationService.verifyEmailOtp(requestDTO.getId(), requestDTO.getEmail(), requestDTO.getOtp());
+        if ("SUCCESS".equals(result)) {
+            return AppHelperUtil.prepareSuccessResponse(HttpStatus.OK.value(), "OTP verified successfully");
+        } else {
+            return AppHelperUtil.prepareErrorResponse(HttpStatus.BAD_REQUEST.value(), result);
+        }
     }
 }

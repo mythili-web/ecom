@@ -95,10 +95,15 @@
           </div>
 
           <ng-template #loginButton>
-            <button class="btn btn-link text-dark p-2 me-2" (click)="login()">
+            <!-- Login and Sign Up buttons for unauthenticated users -->
+            <a class="btn btn-link text-dark p-2" [routerLink]="['/signin']">
               <fa-icon icon="sign-in-alt" size="lg"></fa-icon>
               <span class="d-none d-lg-inline ms-1">Login</span>
-            </button>
+            </a>
+            <a class="btn btn-link text-dark p-2" [routerLink]="['/signup']">
+              <fa-icon icon="user-plus" size="lg"></fa-icon>
+              <span class="d-none d-lg-inline ms-1">Sign Up</span>
+            </a>
           </ng-template>
 
           <!-- Wishlist -->
@@ -127,15 +132,14 @@
   </div>
 
   <!-- Navigation bar -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-light border-top">
-    <div class="container">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light border-top" style="max-width: 100vw; width: 100vw; overflow-x: hidden">
+    <div style="width: 100vw; max-width: 100vw; padding: 0; margin: 0">
       <!-- Desktop navigation -->
       <div class="navbar-collapse d-none d-lg-flex" id="mainNavigation">
         <ul class="navbar-nav me-auto">
           <li class="nav-item" *ngFor="let item of mainNavigationItems">
-            <div class="dropdown" *ngIf="item.children; else simpleNavItem">
+            <div class="dropdown" *ngIf="item.children && item.children.length">
               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <fa-icon [icon]="item.icon" class="me-1"></fa-icon>
                 {{ item.label }}
               </a>
               <ul class="dropdown-menu">
@@ -144,13 +148,9 @@
                 </li>
               </ul>
             </div>
-
-            <ng-template #simpleNavItem>
-              <a class="nav-link" [routerLink]="item.route" routerLinkActive="active">
-                <fa-icon [icon]="item.icon" class="me-1"></fa-icon>
-                {{ item.label }}
-              </a>
-            </ng-template>
+            <a class="nav-link" *ngIf="!item.children || !item.children.length" [routerLink]="item.route">
+              {{ item.label }}
+            </a>
           </li>
         </ul>
       </div>
@@ -179,7 +179,7 @@
           <!-- Mobile menu items -->
           <div class="mobile-nav-items">
             <div *ngFor="let item of mainNavigationItems" class="mobile-nav-item">
-              <div *ngIf="item.children; else simpleMobileItem">
+              <div *ngIf="item.children && item.children.length">
                 <button
                   class="mobile-nav-link w-100 text-start p-3 border-0 bg-transparent"
                   type="button"
@@ -203,18 +203,14 @@
                   </div>
                 </div>
               </div>
-
-              <ng-template #simpleMobileItem>
-                <a
-                  [routerLink]="item.route"
-                  class="mobile-nav-link d-block p-3 text-decoration-none text-dark border-bottom"
-                  routerLinkActive="active"
-                  (click)="closeMobileMenu()"
-                >
-                  <fa-icon [icon]="item.icon" class="me-2"></fa-icon>
-                  {{ item.label }}
-                </a>
-              </ng-template>
+              <a
+                *ngIf="!item.children || !item.children.length"
+                [routerLink]="item.route"
+                class="mobile-nav-link w-100 text-start p-3 border-0 bg-transparent"
+              >
+                <fa-icon [icon]="item.icon" class="me-2"></fa-icon>
+                {{ item.label }}
+              </a>
             </div>
           </div>
         </div>
