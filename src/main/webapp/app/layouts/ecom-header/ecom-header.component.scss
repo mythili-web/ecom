@@ -87,12 +87,20 @@
 }
 
 // Navigation
+// Prevent horizontal scroll on body and html
+html,
+body {
+  overflow-x: hidden;
+  width: 100vw;
+}
+
 .navbar {
   .navbar-nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-start;
     width: 100%;
+    min-width: 0;
   }
   .nav-link {
     font-weight: 500;
