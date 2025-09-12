@@ -3,12 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 
 import { signUpRoute } from './sign-up/sign-up.route';
 
-const routes: Routes = [
-  {
-    path: 'sign-up',
-    children: signUpRoute,
-  },
-];
+const routes: Routes = [];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],

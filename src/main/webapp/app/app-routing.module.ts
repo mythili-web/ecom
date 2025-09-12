@@ -37,6 +37,10 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
           loadChildren: () => import(`./entities/entity-routing.module`).then(m => m.EntityRoutingModule),
         },
         {
+          path: 'signup',
+          loadChildren: () => import('./auth/sign-up/sign-up.module').then(m => m.SignUpModule),
+        },
+        {
           path: 'auth',
           loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule),
         },

@@ -20,6 +20,6 @@ export const SIGN_UP_MESSAGES = {
 };
 
 export const SIGN_UP_ROUTES = {
-  SIGN_UP: '/auth/sign-up',
+  SIGN_UP: '/signup',
   SIGN_IN: '/signin',
 };
