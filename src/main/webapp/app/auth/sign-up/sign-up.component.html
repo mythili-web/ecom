@@ -56,7 +56,7 @@
           type="button"
           class="btn btn-outline-primary send-otp-btn"
           (click)="sendOtp()"
-          [disabled]="!signUpForm.get('email')!.valid || otpSent || emailAvailable !== true || otpVerified"
+          [disabled]="!signUpForm.get('email')!.valid || otpSent || emailAvailable !== true || otpVerified || sendOtpBtnDisabled"
         >
           Send OTP
         </button>
@@ -172,5 +172,17 @@
   </ng-container>
 
   <!-- Create Account button always visible, only enabled when all mandatory fields are valid and OTP is verified -->
+
+  <div *ngIf="errorMessages['submit']" class="error-message animated shake mt-3">
+    <div class="alert alert-danger" role="alert">{{ errorMessages['submit'] }}</div>
+  </div>
+
+  <div *ngIf="showSuccessPopup" class="popup-overlay">
+    <div class="popup-content">
+      <h4>Account created successfully!</h4>
+      <p>Redirecting to Sign In page in {{ popupCountdown }} seconds...</p>
+    </div>
+  </div>
+
   <button type="submit" class="btn btn-primary create-account-btn" [disabled]="!signUpForm.valid || !otpVerified">Create Account</button>
 </form>

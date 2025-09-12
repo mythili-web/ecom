@@ -1,11 +1,6 @@
 package com.ecom.service;
 
 import com.ecom.config.Constants;
-import com.ecom.domain.GiftCard;
-import com.ecom.domain.Order;
-import com.ecom.domain.ReturnOrder;
-import com.ecom.domain.Shipment;
-import com.ecom.domain.SupportTicket;
 import com.ecom.domain.User;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
@@ -33,9 +28,6 @@ import tech.jhipster.config.JHipsterProperties;
 public class MailService {
 
     private final Logger log = LoggerFactory.getLogger(MailService.class);
-
-    private static final String USER = "user";
-    private static final String BASE_URL = "baseUrl";
 
     private final JHipsterProperties jHipsterProperties;
     private final JavaMailSender javaMailSender;
@@ -91,12 +83,12 @@ public class MailService {
         }
         String langKey = user.getLangKey();
         if (langKey == null || langKey.isEmpty()) {
-            langKey = "en";
+            langKey = Constants.DEFAULT_LANGUAGE;
         }
         Locale locale = Locale.forLanguageTag(langKey);
         Context context = new Context(locale);
-        context.setVariable(USER, user);
-        context.setVariable(BASE_URL, jHipsterProperties.getMail().getBaseUrl());
+        context.setVariable(Constants.USER, user);
+        context.setVariable(Constants.BASE_URL, jHipsterProperties.getMail().getBaseUrl());
         String content = templateEngine.process(templateName, context);
         String subject = messageSource.getMessage(titleKey, null, locale);
         sendEmail(user.getEmail(), subject, content, false, true);
@@ -108,13 +100,13 @@ public class MailService {
             log.debug("Email or user doesn't exist");
             return;
         }
-        String langKey = "en";
+        String langKey = Constants.DEFAULT_LANGUAGE;
         Locale locale = Locale.forLanguageTag(langKey);
         Context context = new Context(locale);
-        context.setVariable(USER, user);
-        context.setVariable(BASE_URL, jHipsterProperties.getMail().getBaseUrl());
-        String appName = environment.getProperty("APP_NAME", "ShettyMart");
-        context.setVariable("appName", appName);
+        context.setVariable(Constants.USER, user);
+        context.setVariable(Constants.BASE_URL, jHipsterProperties.getMail().getBaseUrl());
+        String appName = environment.getProperty("APP_NAME", Constants.APP_NAME);
+        context.setVariable(Constants.APP_NAME_VARIABLE, appName);
         if (contextVariables != null) {
             for (Map.Entry<String, Object> entry : contextVariables.entrySet()) {
                 context.setVariable(entry.getKey(), entry.getValue());
@@ -126,8 +118,64 @@ public class MailService {
     }
 
     @Async
-    public void sendEcomActivationEmail(User user) {
-        log.debug("Sending ecom activation email to '{}'", user.getEmail());
-        sendEmailFromTemplate(user, "mail/ecomUserActivationEmail", "email.activation.title");
+    public void sendEcomUserAccountActivationEmail(User user) {
+        log.debug("Sending ecom user account activation email to '{}'", user.getEmail());
+        sendEmailFromTemplate(user, Constants.MAIL_TEMPLATE_ECOM_ACTIVATION, Constants.EMAIL_TITLE_ACTIVATION);
+    }
+
+    /**
+     * Send OTP email for user registration using the dedicated template.
+     * @param email the recipient email address
+     * @param otp the OTP value
+     * @param verificationUrl the verification URL
+     */
+    //@Async
+    public void sendUserRegistrationOtpEmail(String email, String otp, String verificationUrl) {
+        if (email == null || email.isEmpty()) {
+            log.debug("Email is missing");
+            return;
+        }
+        Map<String, Object> contextVariables = new java.util.HashMap<>();
+        contextVariables.put("otp", otp);
+        contextVariables.put("verificationUrl", verificationUrl);
+        Locale locale = Locale.forLanguageTag(Constants.DEFAULT_LANGUAGE); // Use langKey from Constants
+        Context context = new Context(locale);
+        context.setVariable(Constants.APP_NAME_VARIABLE, environment.getProperty("APP_NAME", Constants.APP_NAME));
+        for (Map.Entry<String, Object> entry : contextVariables.entrySet()) {
+            context.setVariable(entry.getKey(), entry.getValue());
+        }
+        String content = templateEngine.process(Constants.MAIL_TEMPLATE_USER_REG_OTP, context);
+        String subject = messageSource.getMessage(Constants.EMAIL_TITLE_OTP, null, locale);
+        sendEmail(email, subject, content, false, true);
+    }
+
+    /**
+     * Sends the default activation email to the user using the standard template.
+     * @param user the user to send the activation email to
+     */
+    @Async
+    public void sendActivationEmail(User user) {
+        log.debug("Sending activation email to '{}'", user.getEmail());
+        sendEmailFromTemplate(user, Constants.MAIL_TEMPLATE_ACTIVATION, Constants.EMAIL_TITLE_ACTIVATION);
+    }
+
+    /**
+     * Sends the user creation email to the user using the standard template.
+     * @param user the user to send the creation email to
+     */
+    @Async
+    public void sendCreationEmail(User user) {
+        log.debug("Sending creation email to '{}'", user.getEmail());
+        sendEmailFromTemplate(user, Constants.MAIL_TEMPLATE_CREATION, Constants.EMAIL_TITLE_CREATION);
+    }
+
+    /**
+     * Sends the password reset email to the user using the standard template.
+     * @param user the user to send the password reset email to
+     */
+    @Async
+    public void sendPasswordResetMail(User user) {
+        log.debug("Sending password reset email to '{}'", user.getEmail());
+        sendEmailFromTemplate(user, Constants.MAIL_TEMPLATE_PASSWORD_RESET, Constants.EMAIL_TITLE_RESET);
     }
 }

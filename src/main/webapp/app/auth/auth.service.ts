@@ -20,7 +20,7 @@ export class AuthService {
   }
 
   registerUser(data: any): Observable<void> {
-    return this.http.post<void>(`${API_ENDPOINTS.USERS}/auth/register`, data);
+    return this.http.post<void>(`/api/auth/register-user`, data);
   }
 
   resetPassword(data: any): Observable<void> {

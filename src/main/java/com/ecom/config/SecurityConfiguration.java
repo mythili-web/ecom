@@ -82,6 +82,7 @@ public class SecurityConfiguration {
             .antMatchers("/api/activate").permitAll()
             .antMatchers("/api/account/reset-password/init").permitAll()
             .antMatchers("/api/account/reset-password/finish").permitAll()
+            .antMatchers("/api/users/auth/register").permitAll()
             .antMatchers("/api/country-id-by-name").permitAll()
             .antMatchers("/api/send-otp").permitAll()
             .antMatchers("/api/verify-otp").permitAll()

@@ -71,6 +71,7 @@ public class AuthService {
         User user = new User();
         user.setFirstName(request.getFirstName());
         user.setLastName(request.getLastName());
+        user.setLogin(request.getEmail());
         user.setEmail(request.getEmail());
         user.setPassword(request.getPassword()); // Should be encoded
         user.setActivated(true);
@@ -88,7 +89,7 @@ public class AuthService {
         // Set other fields as needed
         userProfileService.save(userProfileDTO);
         // Send activation email using the new template
-        mailService.sendEcomActivationEmail(user);
+        mailService.sendEcomUserAccountActivationEmail(user);
         return "User and profile registered successfully";
     }
 

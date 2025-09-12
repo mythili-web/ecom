@@ -12,6 +12,8 @@ import com.ecom.service.dto.OtpVerificationDTO;
 import com.ecom.service.mapper.OtpVerificationMapper;
 import com.sm.util.AppHelperUtil;
 import java.time.Instant;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 import org.slf4j.Logger;
@@ -22,6 +24,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tech.jhipster.config.JHipsterProperties;
 
 /**
  * Service Implementation for managing {@link OtpVerification}.
@@ -181,11 +184,12 @@ public class OtpVerificationService {
         otpVerificationRepository.save(otpVerification);
 
         try {
-            User tempUser = new User();
-            tempUser.setEmail(email);
-            tempUser.setLogin(email);
-            //mailService.sendRegistrationEmail(tempUser, otp, OtpPurpose.REGISTRATION.name());
             Long id = otpVerification.getId();
+            mailService.sendUserRegistrationOtpEmail(
+                email.trim(),
+                otpVerification.getOtp(),
+                null // Hide verificationUrl
+            );
             return new OtpSendResponseDTO(id, "OTP sent successfully");
         } catch (Exception e) {
             log.error("Failed to send OTP email", e);

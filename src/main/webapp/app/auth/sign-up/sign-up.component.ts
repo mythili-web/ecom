@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ERROR_MESSAGES } from '../error-messages.constants';
 
 @Component({
   selector: 'sys-sign-up',
@@ -8,12 +9,16 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
   styleUrls: ['./sign-up.component.scss'],
 })
 export class SignUpComponent {
+  sendOtpBtnDisabled = false;
   signUpForm: FormGroup;
   otpSent: boolean = false; // ensures hidden by default
   otpId: number | null = null; // ensures hidden by default
   otpVerified = false;
   errorMessages: { [key: string]: string } = {};
   successMessages: { [key: string]: string } = {};
+  showSuccessPopup = false;
+  popupCountdown = 5;
+  popupInterval: any = null;
   emailMsgTimeout: any = null;
   otpMsgTimeout: any = null;
   emailCheckInProgress = false;
@@ -70,6 +75,7 @@ export class SignUpComponent {
 
   sendOtp() {
     if (this.signUpForm.get('email')!.valid && this.emailAvailable === true) {
+      this.sendOtpBtnDisabled = true;
       const email = this.signUpForm.get('email')!.value;
       this.authService.sendOtpToEmail(email).subscribe(
         (res: any) => {
@@ -82,6 +88,7 @@ export class SignUpComponent {
           } else {
             this.errorMessages['email'] = 'Failed to send OTP.';
             this.successMessages['email'] = '';
+            this.sendOtpBtnDisabled = false;
           }
           if (this.emailMsgTimeout) clearTimeout(this.emailMsgTimeout);
           this.emailMsgTimeout = setTimeout(() => {
@@ -92,6 +99,7 @@ export class SignUpComponent {
         (err: any) => {
           this.errorMessages['email'] = 'Failed to send OTP.';
           this.successMessages['email'] = '';
+          this.sendOtpBtnDisabled = false;
           if (this.emailMsgTimeout) clearTimeout(this.emailMsgTimeout);
           this.emailMsgTimeout = setTimeout(() => {
             this.errorMessages['email'] = '';
@@ -195,7 +203,27 @@ export class SignUpComponent {
 
   onSubmit() {
     if (this.signUpForm.valid && this.otpVerified) {
-      // Submit logic (UI only)
+      const payload = {
+        firstName: this.signUpForm.get('firstName')!.value,
+        lastName: this.signUpForm.get('lastName')!.value,
+        email: this.signUpForm.get('email')!.value,
+        password: this.signUpForm.get('password')!.value,
+      };
+      this.authService.registerUser(payload).subscribe(
+        (res: any) => {
+          // Success response
+          this.showSuccessPopup = true;
+          this.popupCountdown = 5;
+          this.startPopupCountdown();
+        },
+        (err: any) => {
+          // User-friendly error message from constant
+          this.errorMessages['submit'] = ERROR_MESSAGES.GENERIC;
+          setTimeout(() => {
+            this.errorMessages['submit'] = '';
+          }, 7000);
+        }
+      );
     } else {
       // Show animated error messages
       Object.keys(this.signUpForm.controls).forEach(key => {
@@ -205,5 +233,18 @@ export class SignUpComponent {
         }
       });
     }
+  }
+
+  startPopupCountdown() {
+    if (this.popupInterval) clearInterval(this.popupInterval);
+    this.popupInterval = setInterval(() => {
+      this.popupCountdown--;
+      if (this.popupCountdown <= 0) {
+        clearInterval(this.popupInterval);
+        this.showSuccessPopup = false;
+        // Redirect to Sign In page
+        window.location.href = '/auth/sign-in';
+      }
+    }, 1000);
   }
 }

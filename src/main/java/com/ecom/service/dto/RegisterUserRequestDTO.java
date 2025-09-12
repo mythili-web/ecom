@@ -6,26 +6,19 @@ import javax.validation.constraints.Size;
 
 public class RegisterUserRequestDTO {
 
-    @NotBlank
+    @NotBlank(message = "First name is required.")
     private String firstName;
 
-    @NotBlank
+    @NotBlank(message = "Last name is required.")
     private String lastName;
 
-    @NotBlank
-    @Email
+    @NotBlank(message = "Email is required.")
+    @Email(message = "Please provide a valid email address.")
     private String email;
 
-    @NotBlank
-    private String otp;
-
-    @NotBlank
-    @Size(min = 6)
+    @NotBlank(message = "Password is required.")
+    @Size(min = 6, message = "Password must be at least 6 characters long.")
     private String password;
-
-    @NotBlank
-    @Size(min = 6)
-    private String confirmPassword;
 
     public String getFirstName() {
         return firstName;
@@ -51,27 +44,11 @@ public class RegisterUserRequestDTO {
         this.email = email;
     }
 
-    public String getOtp() {
-        return otp;
-    }
-
-    public void setOtp(String otp) {
-        this.otp = otp;
-    }
-
     public String getPassword() {
         return password;
     }
 
     public void setPassword(String password) {
         this.password = password;
-    }
-
-    public String getConfirmPassword() {
-        return confirmPassword;
-    }
-
-    public void setConfirmPassword(String confirmPassword) {
-        this.confirmPassword = confirmPassword;
     }
 }

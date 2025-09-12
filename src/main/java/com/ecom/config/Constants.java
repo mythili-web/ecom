@@ -65,5 +65,23 @@ public final class Constants {
     public static final int HTTP_NOT_FOUND = 404;
     public static final int HTTP_INTERNAL_ERROR = 500;
 
+    // Email context variables
+    public static final String USER = "user";
+    public static final String BASE_URL = "baseUrl";
+    public static final String APP_NAME_VARIABLE = "appName";
+
+    // Email template names
+    public static final String MAIL_TEMPLATE_ECOM_ACTIVATION = "mail/ecom/ecomUserAccountActivationEmail";
+    public static final String MAIL_TEMPLATE_USER_REG_OTP = "mail/ecom/ecomUserRegistrationOtpEmail";
+    public static final String MAIL_TEMPLATE_ACTIVATION = "mail/activationEmail";
+    public static final String MAIL_TEMPLATE_CREATION = "mail/creationEmail";
+    public static final String MAIL_TEMPLATE_PASSWORD_RESET = "mail/passwordResetEmail";
+
+    // Email title keys
+    public static final String EMAIL_TITLE_ACTIVATION = "email.activation.title";
+    public static final String EMAIL_TITLE_OTP = "email.otp.title";
+    public static final String EMAIL_TITLE_CREATION = "email.creation.title";
+    public static final String EMAIL_TITLE_RESET = "email.reset.title";
+
     private Constants() {}
 }
