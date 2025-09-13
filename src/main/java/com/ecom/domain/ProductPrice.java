@@ -38,6 +38,11 @@ public class ProductPrice implements Serializable {
     private BigDecimal salePrice;
 
     @NotNull
+    @DecimalMin(value = "0")
+    @Column(name = "discount_price", precision = 21, scale = 2, nullable = false)
+    private BigDecimal discountPrice;
+
+    @NotNull
     @Size(max = 3)
     @Column(name = "currency", length = 3, nullable = false)
     private String currency;
@@ -56,13 +61,6 @@ public class ProductPrice implements Serializable {
     @Enumerated(EnumType.STRING)
     @Column(name = "price_type", nullable = false)
     private PriceType priceType;
-
-    @Min(value = 1)
-    @Column(name = "minimum_quantity")
-    private Integer minimumQuantity;
-
-    @Column(name = "maximum_quantity")
-    private Integer maximumQuantity;
 
     @NotNull
     @Column(name = "created_date", nullable = false)
@@ -178,6 +176,19 @@ public class ProductPrice implements Serializable {
         this.salePrice = salePrice;
     }
 
+    public BigDecimal getDiscountPrice() {
+        return this.discountPrice;
+    }
+
+    public ProductPrice discountPrice(BigDecimal discountPrice) {
+        this.setDiscountPrice(discountPrice);
+        return this;
+    }
+
+    public void setDiscountPrice(BigDecimal discountPrice) {
+        this.discountPrice = discountPrice;
+    }
+
     public String getCurrency() {
         return this.currency;
     }
@@ -241,32 +252,6 @@ public class ProductPrice implements Serializable {
 
     public void setPriceType(PriceType priceType) {
         this.priceType = priceType;
-    }
-
-    public Integer getMinimumQuantity() {
-        return this.minimumQuantity;
-    }
-
-    public ProductPrice minimumQuantity(Integer minimumQuantity) {
-        this.setMinimumQuantity(minimumQuantity);
-        return this;
-    }
-
-    public void setMinimumQuantity(Integer minimumQuantity) {
-        this.minimumQuantity = minimumQuantity;
-    }
-
-    public Integer getMaximumQuantity() {
-        return this.maximumQuantity;
-    }
-
-    public ProductPrice maximumQuantity(Integer maximumQuantity) {
-        this.setMaximumQuantity(maximumQuantity);
-        return this;
-    }
-
-    public void setMaximumQuantity(Integer maximumQuantity) {
-        this.maximumQuantity = maximumQuantity;
     }
 
     public Instant getCreatedDate() {
@@ -399,13 +384,12 @@ public class ProductPrice implements Serializable {
             "id=" + getId() +
             ", basePrice=" + getBasePrice() +
             ", salePrice=" + getSalePrice() +
+            ", discountPrice=" + getDiscountPrice() +
             ", currency='" + getCurrency() + "'" +
             ", isActive='" + getIsActive() + "'" +
             ", startDate='" + getStartDate() + "'" +
             ", endDate='" + getEndDate() + "'" +
             ", priceType='" + getPriceType() + "'" +
-            ", minimumQuantity=" + getMinimumQuantity() +
-            ", maximumQuantity=" + getMaximumQuantity() +
             ", createdDate='" + getCreatedDate() + "'" +
             ", modifiedDate='" + getModifiedDate() + "'" +
             "}";

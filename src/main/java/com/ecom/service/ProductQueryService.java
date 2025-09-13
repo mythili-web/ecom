@@ -110,20 +110,11 @@ public class ProductQueryService extends QueryService<Product> {
             if (criteria.getBarcode() != null) {
                 specification = specification.and(buildStringSpecification(criteria.getBarcode(), Product_.barcode));
             }
-            if (criteria.getPrice() != null) {
-                specification = specification.and(buildRangeSpecification(criteria.getPrice(), Product_.price));
-            }
-            if (criteria.getDiscountPrice() != null) {
-                specification = specification.and(buildRangeSpecification(criteria.getDiscountPrice(), Product_.discountPrice));
-            }
             if (criteria.getWeight() != null) {
                 specification = specification.and(buildRangeSpecification(criteria.getWeight(), Product_.weight));
             }
             if (criteria.getDimensions() != null) {
                 specification = specification.and(buildStringSpecification(criteria.getDimensions(), Product_.dimensions));
-            }
-            if (criteria.getIsActive() != null) {
-                specification = specification.and(buildSpecification(criteria.getIsActive(), Product_.isActive));
             }
             if (criteria.getIsFeatured() != null) {
                 specification = specification.and(buildSpecification(criteria.getIsFeatured(), Product_.isFeatured));

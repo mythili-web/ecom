@@ -1,10 +1,10 @@
 /**
  * JHipster E-commerce Application with Advanced Features
  * =====================================================
- * 
+ *
  * Technologies: Angular, Spring Boot, PostgreSQL, Elasticsearch
  * Features: Multi-geo support, B2B/B2C, Advanced search, Phone/Email login
- * 
+ *
  * Author: Venkateswarlu Koppu
  * Date: September 2025
  */
@@ -21,43 +21,43 @@ application {
     baseName ecom
     packageName com.ecom
     serverPort 8080
-    
+
     // Build & Tools
     buildTool gradle
     clientFramework angular
     clientPackageManager npm
     clientTheme none
-    
+
     // Database Configuration
     databaseType sql
     devDatabaseType postgresql
     prodDatabaseType postgresql
     searchEngine elasticsearch
-    
+
     // Caching & Performance
     cacheProvider hazelcast
     enableHibernateCache true
-    
+
     // Internationalization
     enableTranslation true
     nativeLanguage en
     languages [en]
-    
+
     // Code Generation
     enableSwaggerCodegen false
     jhiPrefix sys
     entitySuffix false
     dtoSuffix DTO
-    
+
     // Features
     messageBroker false
     reactive false
     websocket spring-websocket
     serviceDiscoveryType false
-    
+
     // Testing
     testFrameworks [gatling, cucumber]
-    
+
     // Development Options
     skipClient false
     skipServer false
@@ -97,7 +97,7 @@ entity UserProfile {
   twoFactorEnabled Boolean // 2FA enabled?
   twoFactorSecret String maxlength(100) // 2FA secret key
   backupCodes String // JSON array of backup codes
-  
+
   // Audit Fields
   createdDate Instant required
   modifiedDate Instant
@@ -142,7 +142,7 @@ entity UserRole {
   revokedAt Instant                             // When role was revoked
   revocationReason String maxlength(500)        // Reason for revocation
   metadata String                               // JSON for additional role-specific data
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -159,7 +159,7 @@ entity UserAddress {
   longitude Double
   isDefault Boolean
   isActive Boolean
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -182,7 +182,7 @@ entity OtpVerification {
   ipAddress String maxlength(45) // IP address of requester
   userAgent String maxlength(500) // Browser/app info
   deviceFingerprint String maxlength(100) // Device identification
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -207,7 +207,7 @@ entity AuthenticationLog {
   isSuccessful Boolean required // Success flag
   twoFactorUsed Boolean // Was 2FA used?
   riskScore Double min(0) max(100) // Security risk assessment
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -262,7 +262,7 @@ entity City {
   isActive Boolean required
   deliveryAvailable Boolean
   codAvailable Boolean
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -276,57 +276,57 @@ entity Pincode {
   area String maxlength(200)                       // Area/locality name
   district String maxlength(100)                   // District name
   isActive Boolean required                        // Is this pincode active for services?
-  
+
   // Delivery Availability
   deliveryAvailable Boolean required               // Standard delivery available?
   expressDeliveryAvailable Boolean                 // Express delivery available?
   sameDayDeliveryAvailable Boolean                 // Same day delivery available?
   codAvailable Boolean required                    // Cash on Delivery available?
-  
+
   // Delivery Logistics
   standardDeliveryDays Integer min(1) max(30)      // Standard delivery time in days
   expressDeliveryDays Integer min(1) max(7)        // Express delivery time in days
   sameDayDeliveryCutoff String maxlength(10)       // Same day delivery cutoff time (e.g., "14:00")
-  
+
   // Service Coverage
   isUrban Boolean                                  // Urban vs Rural classification
   serviceLevel ServiceQuality required             // Service quality level
   lastMilePartner String maxlength(100)            // Last mile delivery partner
   hubDistance Double min(0)                        // Distance from nearest fulfillment hub (km)
-  
+
   // Delivery Costs
   standardDeliveryCharge BigDecimal min(0)         // Standard delivery charge
   expressDeliveryCharge BigDecimal min(0)          // Express delivery charge
   sameDayDeliveryCharge BigDecimal min(0)          // Same day delivery charge
   freeDeliveryThreshold BigDecimal min(0)          // Free delivery above this amount
   codCharge BigDecimal min(0)                      // COD handling charge
-  
+
   // Geographic Coordinates
   latitude Double                                  // Latitude for location services
   longitude Double                                 // Longitude for location services
-  
+
   // Restrictions and Special Instructions
   deliveryRestrictions String maxlength(1000)     // Any delivery restrictions
   specialInstructions String maxlength(1000)      // Special delivery instructions
   blacklistedCategories String                    // JSON array of restricted product categories
-  
+
   // Service Holidays and Restrictions
   holidayDelivery Boolean                          // Delivery available on holidays?
   weekendDelivery Boolean                          // Delivery available on weekends?
   deliveryTimeSlots String                         // JSON array of available time slots
-  
+
   // Risk and Security
   highRiskArea Boolean                             // High risk area flag
   securityDeposit BigDecimal min(0)                // Security deposit required for high-value items
   verificationRequired Boolean                     // Additional verification required?
-  
+
   // Performance Metrics
   averageDeliveryRating Double min(0) max(5)       // Average delivery rating for this pincode
   deliveryAttempts Integer min(0)                  // Total delivery attempts
   successfulDeliveries Integer min(0)              // Successful deliveries
   rtoRate Double min(0) max(100)                   // Return to Origin rate percentage
   customerComplaintRate Double min(0) max(100)     // Customer complaint rate percentage
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -366,11 +366,8 @@ entity Product {
   shortDescription String maxlength(500)
   sku String required unique maxlength(50)
   barcode String unique maxlength(50)
-  price BigDecimal required min(0)
-  discountPrice BigDecimal min(0)
   weight Double
   dimensions String maxlength(50)
-  isActive Boolean required
   isFeatured Boolean
   isDigital Boolean
   isVirtual Boolean
@@ -410,7 +407,7 @@ entity ProductMedia {
   thumbnailUrl String // Thumbnail for videos
   isActive Boolean required
   isVariantSpecific Boolean // Is this media specific to a variant?
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -422,7 +419,7 @@ entity ProductMediaVariant {
   variantAttributeValues String required // JSON object matching specific variant attributes
   isMain Boolean // Is this the main media for this variant combination?
   sortOrder Integer
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -437,7 +434,7 @@ entity ProductVariant {
   stockQuantity Integer min(0)
   isActive Boolean required
   variantValues String // JSON object for variant attributes
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -452,7 +449,7 @@ entity ProductAttribute {
   isSearchable Boolean
   isFilterable Boolean
   sortOrder Integer
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -485,13 +482,12 @@ entity Inventory {
 entity ProductPrice {
   basePrice BigDecimal required min(0)
   salePrice BigDecimal min(0)
+  discountPrice BigDecimal required min(0)
   currency String required maxlength(3)
   isActive Boolean required
   startDate Instant
   endDate Instant
   priceType PriceType required
-  minimumQuantity Integer min(1)
-  maximumQuantity Integer
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -550,7 +546,7 @@ entity StockMovement {
   referenceNumber String maxlength(100)
   movementDate Instant required
   notes String maxlength(500)
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -659,7 +655,7 @@ entity ReturnOrder {
   images String // JSON array of image URLs
   adminNotes TextBlob
   processedDate Instant
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -837,7 +833,7 @@ entity PaymentGateway {
   webhookUrl String
   supportEmail String maxlength(255)
   supportPhone String maxlength(50)
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -864,7 +860,7 @@ entity Payment {
   riskScore Double min(0) max(100)                 // Payment risk assessment
   fraudFlags String                               // JSON array of fraud indicators
   verificationLevel String maxlength(50)           // Verification level achieved
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -971,7 +967,7 @@ entity ContactForm {
   ipAddress String maxlength(45)
   userAgent String maxlength(500)
   source String maxlength(50)
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -1047,7 +1043,7 @@ entity StatusHistory {
   changedAt Instant required
   reason String maxlength(500)
   notes TextBlob
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -1078,7 +1074,7 @@ entity OrderAdjustment {
   startDate Instant
   endDate Instant
   approvedAt Instant
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -1095,7 +1091,7 @@ entity OrderAdjustmentHistory {
   isReversed Boolean
   reversedAt Instant
   reversalReason String maxlength(500)
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -1130,7 +1126,7 @@ entity ShippingMethod {
 
 entity ShippingRate {
   minWeight Double min(0) // Minimum weight for this rate
-  maxWeight Double min(0) // Maximum weight for this rate  
+  maxWeight Double min(0) // Maximum weight for this rate
   minOrderValue BigDecimal min(0) // Minimum order value
   maxOrderValue BigDecimal // Maximum order value
   rate BigDecimal required min(0) // Shipping cost
@@ -1191,14 +1187,14 @@ entity DeliveryAttempt {
   attemptDate LocalDate required                   // Date of delivery attempt
   attemptTime String maxlength(10)                 // Time of attempt (e.g., "14:30")
   status DeliveryAttemptStatus required            // SUCCESS, FAILED, RESCHEDULED, CANCELLED
-  
+
   // Attempt Details
   deliveryAgentName String maxlength(200)          // Name of delivery person
   agentPhone String maxlength(20)                  // Contact number of agent
   vehicleNumber String maxlength(20)               // Delivery vehicle number
   attemptLocation String maxlength(500)            // Exact attempt location
   gpsCoordinates String maxlength(100)             // GPS coordinates of attempt
-  
+
   // Failure/Success Details
   failureReason DeliveryFailureReason              // Why delivery failed
   failureDescription String maxlength(1000)        // Detailed failure description
@@ -1208,7 +1204,7 @@ entity DeliveryAttempt {
   alternatePersonName String maxlength(200)        // Name of alternate person
   alternatePersonRelation String maxlength(100)    // Relation to customer
   alternatePersonId String maxlength(50)           // ID proof of alternate person
-  
+
   // Delivery Proof (for successful deliveries)
   deliveryProofType DeliveryProofType              // SIGNATURE, PHOTO, OTP, ID_VERIFICATION
   signatureImage String                            // Digital signature image URL
@@ -1216,7 +1212,7 @@ entity DeliveryAttempt {
   otpVerified Boolean                              // Was OTP verification done?
   idVerificationDone Boolean                       // Was ID verification done?
   verificationDetails String maxlength(500)        // Additional verification details
-  
+
   // Rescheduling Information
   isRescheduled Boolean                            // Was attempt rescheduled?
   nextAttemptDate LocalDate                        // Next scheduled attempt date
@@ -1224,7 +1220,7 @@ entity DeliveryAttempt {
   rescheduleReason String maxlength(500)           // Why was it rescheduled?
   customerRequestedReschedule Boolean              // Did customer request reschedule?
   maxAttemptsReached Boolean                       // Have max attempts been reached?
-  
+
   // Location and Access Details
   addressAccessible Boolean                        // Was delivery address accessible?
   buildingType BuildingType                        // APARTMENT, HOUSE, OFFICE, SHOP
@@ -1233,14 +1229,14 @@ entity DeliveryAttempt {
   securityAvailable Boolean                        // Security guard available?
   accessInstructions String maxlength(1000)        // Special access instructions
   landmarkNearby String maxlength(200)             // Nearby landmark for easier location
-  
+
   // Communication Details
   customerNotified Boolean                         // Was customer notified before attempt?
   notificationMethod NotificationChannel           // How customer was notified
   customerResponse String maxlength(500)           // Customer's response/feedback
   languageUsed String maxlength(20)                // Language used for communication
   communicationBarrier Boolean                     // Any communication issues?
-  
+
   // Package Condition
   packageCondition PackageCondition required       // GOOD, DAMAGED, OPENED, MISSING_ITEMS
   packageTampered Boolean                          // Signs of tampering?
@@ -1248,14 +1244,14 @@ entity DeliveryAttempt {
   weightVerified Boolean                           // Package weight verified?
   actualWeight Double                              // Actual package weight (kg)
   expectedWeight Double                            // Expected package weight (kg)
-  
+
   // Weather and External Factors
   weatherCondition WeatherCondition                // Weather during delivery attempt
   trafficCondition TrafficCondition                // Traffic condition
   holidayOrEvent Boolean                           // Was it a holiday/special event?
   areaRestrictions String maxlength(500)           // Any area-specific restrictions
   externalFactors String maxlength(1000)           // Other external factors affecting delivery
-  
+
   // Performance Metrics
   attemptDuration Integer                          // Time spent on attempt (minutes)
   travelTimeToLocation Integer                     // Travel time to reach location (minutes)
@@ -1263,21 +1259,21 @@ entity DeliveryAttempt {
   returnJourneyTime Integer                        // Time to return from location (minutes)
   fuelCost BigDecimal min(0)                       // Fuel cost for this attempt
   attemptCost BigDecimal min(0)                    // Total cost of this attempt
-  
+
   // Quality Assurance
   supervisorVerified Boolean                       // Verified by supervisor?
   supervisorComments String maxlength(500)         // Supervisor's comments
   customerSatisfactionRating Integer min(1) max(5) // Customer rating for attempt
   agentPerformanceRating Integer min(1) max(5)     // Agent performance rating
   qualityScore Double min(0) max(100)              // Overall quality score
-  
+
   // Follow-up and Next Steps
   followUpRequired Boolean                         // Is follow-up required?
   followUpDate LocalDate                           // When to follow up
   followUpAssignedTo String maxlength(200)         // Who is assigned for follow-up
   escalationLevel EscalationLevel                  // Current escalation level
   managerNotified Boolean                          // Has manager been notified?
-  
+
   // System and Technical Details
   appVersion String maxlength(50)                  // Delivery app version used
   deviceInfo String maxlength(200)                // Device information
@@ -1285,7 +1281,7 @@ entity DeliveryAttempt {
   gpsAccuracy Double                               // GPS accuracy in meters
   batteryLevel Integer min(0) max(100)            // Device battery level
   dataSync Boolean                                 // Was data synced successfully?
-  
+
   // Audit and Compliance
   attemptStartTime Instant required                // When attempt started
   attemptEndTime Instant                           // When attempt ended
@@ -1294,7 +1290,7 @@ entity DeliveryAttempt {
   ipAddress String maxlength(45)                   // IP address of device
   locationTracked Boolean                          // Was location tracked?
   complianceChecked Boolean                        // Compliance verification done?
-  
+
   // Additional Notes and Comments
   agentNotes TextBlob                              // Agent's detailed notes
   customerComments TextBlob                        // Customer's comments/feedback
@@ -1382,7 +1378,7 @@ entity AppConfiguration {
   dataType ConfigDataType required
   validation String maxlength(500)
   defaultValue String maxlength(1000)
-  
+
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
@@ -1507,54 +1503,54 @@ enum DeviceType {
 
 enum ReturnReason {
   // Quality Issues
-  DEFECTIVE_PRODUCT, DAMAGED_PRODUCT, NOT_AS_DESCRIBED, POOR_QUALITY, 
+  DEFECTIVE_PRODUCT, DAMAGED_PRODUCT, NOT_AS_DESCRIBED, POOR_QUALITY,
   MANUFACTURING_DEFECT, BROKEN_ON_ARRIVAL, MISSING_PARTS, WRONG_SPECIFICATIONS,
-  
-  // Size and Fit Issues  
+
+  // Size and Fit Issues
   SIZE_TOO_SMALL, SIZE_TOO_LARGE, WRONG_SIZE_SENT, DOESNT_FIT_PROPERLY,
   SIZE_CHART_INACCURATE, UNCOMFORTABLE_FIT,
-  
+
   // Appearance Issues
   COLOR_DIFFERENT, DESIGN_DIFFERENT, STYLE_NOT_EXPECTED, PATTERN_DIFFERENT,
   MATERIAL_DIFFERENT, FINISH_NOT_AS_SHOWN,
-  
+
   // Shipping and Delivery Issues
   DAMAGED_IN_SHIPPING, PACKAGE_DAMAGED, LATE_DELIVERY, WRONG_ADDRESS_DELIVERY,
   DELIVERY_FAILED, INCOMPLETE_ORDER, MISSING_ITEMS,
-  
+
   // Order Fulfillment Errors
   WRONG_ITEM_SENT, WRONG_COLOR_SENT, WRONG_MODEL_SENT, DUPLICATE_ITEM_SENT,
   EXPIRED_PRODUCT, USED_PRODUCT_SENT,
-  
+
   // Customer Preference Changes
   CHANGED_MIND, NO_LONGER_NEEDED, FOUND_BETTER_PRICE, DONT_LIKE_PRODUCT,
   ORDERED_BY_MISTAKE, DUPLICATE_ORDER,
-  
+
   // Technical Issues (for electronics/software)
   DOESNT_WORK, COMPATIBILITY_ISSUE, SOFTWARE_PROBLEM, HARDWARE_FAILURE,
   BATTERY_ISSUE, PERFORMANCE_ISSUE,
-  
+
   // Gift and Personal Reasons
   GIFT_NOT_LIKED, ALREADY_HAVE_ITEM, WRONG_GIFT_SIZE, RECIPIENT_PREFERENCE,
-  
+
   // Business and Commercial Reasons
   BUSINESS_REQUIREMENTS_CHANGED, BUDGET_CONSTRAINTS, PROJECT_CANCELLED,
   VENDOR_CHANGE_REQUIRED,
-  
+
   // Health and Safety
   ALLERGIC_REACTION, SAFETY_CONCERNS, HEALTH_ISSUES, MEDICAL_REASONS,
-  
+
   // Legal and Compliance
   REGULATORY_ISSUE, RECALL_NOTICE, LEGAL_RESTRICTION, COMPLIANCE_ISSUE,
-  
+
   // Other Common Reasons
   BETTER_ALTERNATIVE_FOUND, SEASONAL_PREFERENCE, LIFESTYLE_CHANGE,
   FINANCIAL_CONSTRAINTS, DELIVERY_DELAY_TOO_LONG, CUSTOMER_SERVICE_ISSUE,
   WEBSITE_ERROR, APP_ERROR, DESCRIPTION_MISLEADING, REVIEWS_MISLEADING,
-  
+
   // Fraud Prevention
   UNAUTHORIZED_PURCHASE, CREDIT_CARD_FRAUD, IDENTITY_THEFT,
-  
+
   // General
   OTHER, NOT_SPECIFIED
 }
@@ -1643,7 +1639,7 @@ enum OrderEventType {
   SHIPMENT_CREATED, SHIPPED, OUT_FOR_DELIVERY, DELIVERED, DELIVERY_FAILED,
   RETURN_REQUESTED, RETURN_APPROVED, RETURN_REJECTED, RETURN_RECEIVED,
   REFUND_INITIATED, REFUND_PROCESSED, REFUND_FAILED,
-  DISCOUNT_APPLIED, DISCOUNT_REMOVED, TAX_CALCULATED, 
+  DISCOUNT_APPLIED, DISCOUNT_REMOVED, TAX_CALCULATED,
   NOTIFICATION_SENT, EMAIL_SENT, SMS_SENT,
   REVIEW_REQUESTED, REVIEW_SUBMITTED, REVIEW_APPROVED,
   ESCALATION_CREATED, ISSUE_RESOLVED, COMPLAINT_FILED,
@@ -1656,7 +1652,7 @@ enum OrderEventType {
 
 enum EventSource {
   CUSTOMER,           // Customer action
-  ADMIN,             // Admin action  
+  ADMIN,             // Admin action
   VENDOR,            // Vendor action
   SYSTEM,            // Automated system
   API,               // External API
@@ -1681,13 +1677,13 @@ enum StatusType {
 }
 
 enum CategoryType {
-  PRODUCT_CATEGORY, SERVICE_CATEGORY, DIGITAL_CATEGORY, BUNDLE_CATEGORY, ACCESSORY_CATEGORY, 
+  PRODUCT_CATEGORY, SERVICE_CATEGORY, DIGITAL_CATEGORY, BUNDLE_CATEGORY, ACCESSORY_CATEGORY,
   SEASONAL_CATEGORY, BRAND_CATEGORY, COLLECTION_CATEGORY, FEATURED_CATEGORY, CLEARANCE_CATEGORY
 }
 
 enum AdjustmentType {
-  DISCOUNT, SURCHARGE, TAX, SHIPPING_DISCOUNT, SHIPPING_FEE, HANDLING_FEE, 
-  LOYALTY_DISCOUNT, BULK_DISCOUNT, PROMOTIONAL_DISCOUNT, PROCESSING_FEE, 
+  DISCOUNT, SURCHARGE, TAX, SHIPPING_DISCOUNT, SHIPPING_FEE, HANDLING_FEE,
+  LOYALTY_DISCOUNT, BULK_DISCOUNT, PROMOTIONAL_DISCOUNT, PROCESSING_FEE,
   CONVENIENCE_FEE, INSURANCE_FEE, MEMBERSHIP_DISCOUNT, COUPON_DISCOUNT
 }
 
@@ -1700,7 +1696,7 @@ enum ConfigDataType {
 }
 
 // =====================================================
-// SHIPPING & LOGISTICS ENUMS  
+// SHIPPING & LOGISTICS ENUMS
 // =====================================================
 
 enum ServiceLevel {
@@ -1712,8 +1708,8 @@ enum ServiceQuality {
 }
 
 enum ShipmentStatus {
-  PENDING, LABEL_CREATED, PICKED_UP, IN_TRANSIT, OUT_FOR_DELIVERY, 
-  DELIVERED, DELIVERY_ATTEMPTED, FAILED_DELIVERY, RETURNED_TO_SENDER, 
+  PENDING, LABEL_CREATED, PICKED_UP, IN_TRANSIT, OUT_FOR_DELIVERY,
+  DELIVERED, DELIVERY_ATTEMPTED, FAILED_DELIVERY, RETURNED_TO_SENDER,
   CANCELLED, EXCEPTION, LOST, DAMAGED
 }
 
@@ -1726,8 +1722,8 @@ enum DeliveryAttemptStatus {
 }
 
 enum DeliveryFailureReason {
-  CUSTOMER_NOT_AVAILABLE, WRONG_ADDRESS, ADDRESS_NOT_ACCESSIBLE, 
-  CUSTOMER_REFUSED, PACKAGE_DAMAGED, PAYMENT_REQUIRED, 
+  CUSTOMER_NOT_AVAILABLE, WRONG_ADDRESS, ADDRESS_NOT_ACCESSIBLE,
+  CUSTOMER_REFUSED, PACKAGE_DAMAGED, PAYMENT_REQUIRED,
   SECURITY_CONCERNS, WEATHER_CONDITIONS, VEHICLE_BREAKDOWN,
   CUSTOMER_REQUESTED_RESCHEDULE, INCOMPLETE_ADDRESS, PHONE_NOT_REACHABLE,
   BUILDING_LOCKED, NO_PARKING_AVAILABLE, AREA_RESTRICTED,
@@ -1737,7 +1733,7 @@ enum DeliveryFailureReason {
 
 enum DeliveryProofType {
   DIGITAL_SIGNATURE, PHOTO_PROOF, OTP_VERIFICATION, ID_VERIFICATION,
-  BIOMETRIC_VERIFICATION, VIDEO_PROOF, VOICE_CONFIRMATION, 
+  BIOMETRIC_VERIFICATION, VIDEO_PROOF, VOICE_CONFIRMATION,
   ALTERNATE_PERSON_SIGNATURE, NO_PROOF_REQUIRED
 }
 
@@ -1758,7 +1754,7 @@ enum WeatherCondition {
 }
 
 enum TrafficCondition {
-  LIGHT, MODERATE, HEAVY, JAM, BLOCKED_ROAD, ACCIDENT, 
+  LIGHT, MODERATE, HEAVY, JAM, BLOCKED_ROAD, ACCIDENT,
   CONSTRUCTION_WORK, PROCESSION, FESTIVAL_CROWD, VIP_MOVEMENT, OTHER
 }
 
@@ -1771,7 +1767,7 @@ enum EscalationLevel {
 // =====================================================
 
 enum GiftCardTransactionType {
-  PURCHASE, REDEMPTION, REFUND, EXPIRY_ADJUSTMENT, BALANCE_INQUIRY, 
+  PURCHASE, REDEMPTION, REFUND, EXPIRY_ADJUSTMENT, BALANCE_INQUIRY,
   ACTIVATION, TRANSFER, CANCELLATION, RELOAD
 }
 
@@ -1780,7 +1776,7 @@ enum GiftCardDeliveryMethod {
 }
 
 enum GiftCardCategory {
-  BIRTHDAY, CHRISTMAS, WEDDING, ANNIVERSARY, GRADUATION, BABY_SHOWER, 
+  BIRTHDAY, CHRISTMAS, WEDDING, ANNIVERSARY, GRADUATION, BABY_SHOWER,
   VALENTINES, MOTHERS_DAY, FATHERS_DAY, GENERAL, CORPORATE, THANK_YOU
 }
 
@@ -1805,11 +1801,11 @@ relationship OneToMany {
   UserProfile{addresses} to UserAddress{user}
   UserProfile{userRoles} to UserRole{user}
   Role{userRoles} to UserRole{role}
-  
+
   // Geographic Hierarchy Relationships
   Country{states} to State{country}
   State{cities} to City{state}
-  
+
   // Product Catalog Relationships
   Category{children} to Category{parent}
   Category{products} to Product{category}
@@ -1825,12 +1821,12 @@ relationship OneToMany {
   Product{reviews} to Review{product}
   Product{cartItems} to CartItem{product}
   Product{wishlistItems} to WishlistItem{product}
-  
-  
+
+
   // Vendor Relationships
   Vendor{products} to Product{vendor}
   Vendor{addresses} to VendorAddress{vendor}
-  
+
   // Order Management Relationships
   UserProfile{orders} to Order{customer}
   Order{items} to OrderItem{order}
@@ -1840,31 +1836,31 @@ relationship OneToMany {
   Order{adjustments} to OrderAdjustment{order}
   Order{orderHistory} to OrderHistory{order}
   OrderAdjustment{adjustmentHistory} to OrderAdjustmentHistory{orderAdjustment}
-  
+
   ReturnOrder{items} to ReturnOrderItem{returnOrder}
-  
+
   // Review & Rating Relationships
   Review{responses} to ReviewResponse{review}
-  
+
   // Shopping Cart Relationships
   UserProfile{carts} to Cart{user}
   Cart{items} to CartItem{cart}
-  
+
   // Wishlist Relationships
   UserProfile{wishlists} to Wishlist{user}
   Wishlist{items} to WishlistItem{wishlist}
-  
+
   Country{paymentGateways} to PaymentGateway{country}
   Country{regionalPaymentMethods} to RegionalPaymentMethod{country}
   State{regionalPaymentMethods} to RegionalPaymentMethod{state}
   City{regionalPaymentMethods} to RegionalPaymentMethod{city}
-  
+
   PaymentMethodType{regionalMethods} to RegionalPaymentMethod{paymentMethodType}
   PaymentGateway{supportedMethods} to RegionalPaymentMethod{gateway}
   PaymentCategory{paymentMethods} to PaymentMethodType{category}
   PaymentCategory{children} to PaymentCategory{parent}
   SecurityLevel{paymentMethods} to PaymentMethodType{securityLevel}
-  
+
   Country{productPrices} to ProductPrice{country}
   Country{productAvailabilities} to ProductAvailability{country}
   State{productPrices} to ProductPrice{state}
@@ -1874,36 +1870,36 @@ relationship OneToMany {
   City{regionalInventories} to RegionalInventory{city}
   City{pincodes} to Pincode{city}
   PaymentGateway{payments} to Payment{gateway}
-  
+
   PaymentMethodType{payments} to Payment{paymentMethodType}
-  
+
   Coupon{usages} to CouponUsage{coupon}
-  
+
   Inventory{movements} to StockMovement{inventory}
-  
+
   UserProfile{notifications} to Notification{user}
   Vendor{notifications} to Notification{vendor}
-  
+
   UserProfile{contactForms} to ContactForm{user}
   UserProfile{assignedContactForms} to ContactForm{assignedToUser}
   UserProfile{processedReturnOrders} to ReturnOrder{processedByUser}
-  
+
   UserProfile{searchQueries} to SearchQuery{user}
   UserProfile{otpVerifications} to OtpVerification{user}
   UserProfile{authenticationLogs} to AuthenticationLog{user}
-  
+
   Country{shippingMethods} to ShippingMethod{country}
   ShippingMethod{rates} to ShippingRate{shippingMethod}
   Order{shipments} to Shipment{order}
   Shipment{trackingUpdates} to ShipmentTracking{shipment}
   Order{deliveryAttempts} to DeliveryAttempt{order}
   Shipment{deliveryAttempts} to DeliveryAttempt{shipment}
-  
+
   UserProfile{purchasedGiftCards} to GiftCard{purchaser}
   GiftCard{transactions} to GiftCardTransaction{giftCard}
   GiftCard{design} to GiftCardDesign
-  
-  // Support System Relationships  
+
+  // Support System Relationships
   SupportAgent{assignedTickets} to SupportTicket{assignedAgent}
   SupportTeam{tickets} to SupportTicket{assignedTeam}
   SupportTeam{agents} to SupportAgent{team}
@@ -1951,7 +1947,7 @@ relationship ManyToOne {
   DeliveryAttempt{pincode} to Pincode
   GiftCardTransaction{order} to Order
   GiftCardTransaction{user} to UserProfile
-  
+
   // Geographic Address Relationships
   UserAddress{city required} to City
   UserAddress{state required} to State
@@ -1968,7 +1964,7 @@ relationship ManyToOne {
   ShipmentTracking{city} to City
   ShipmentTracking{state} to State
   ShipmentTracking{country} to Country
-  
+
   // Audit Field Relationships - User Foreign Keys
   UserProfile{createdBy} to User
   UserProfile{modifiedBy} to User
@@ -2022,7 +2018,7 @@ relationship ManyToOne {
   ContactForm{modifiedBy} to User
   StatusHistory{createdBy required} to User
   StatusHistory{modifiedBy} to User
-  
+
   // StatusHistory Entity Relationships (optional - based on entityType)
   StatusHistory{order} to Order
   StatusHistory{product} to Product
@@ -2034,29 +2030,29 @@ relationship ManyToOne {
   StatusHistory{inventory} to Inventory
   StatusHistory{cart} to Cart
   StatusHistory{wishlist} to Wishlist
-  
+
   OrderAdjustment{createdBy required} to User
-  SupportTicket{createdBy required} to User
-  KnowledgeBase{createdBy required} to User
-  ResponseTemplate{createdBy required} to User
+  SupportTicket{createdBy} to User
+  KnowledgeBase{createdBy} to User
+  ResponseTemplate{createdBy} to User
   ResponseTemplate{modifiedBy} to User
-  SupportAgent{createdBy required} to User
+  SupportAgent{createdBy} to User
   SupportAgent{modifiedBy} to User
-  SupportTeam{createdBy required} to User
+  SupportTeam{createdBy} to User
   SupportTeam{modifiedBy} to User
-  TicketMessage{createdBy required} to User
+  TicketMessage{createdBy} to User
   TicketMessage{modifiedBy} to User
-  TicketEscalation{createdBy required} to User
+  TicketEscalation{createdBy} to User
   TicketEscalation{modifiedBy} to User
-  SupportMetrics{createdBy required} to User
+  SupportMetrics{createdBy} to User
   SupportMetrics{modifiedBy} to User
-  ChatSession{createdBy required} to User
+  ChatSession{createdBy} to User
   ChatSession{modifiedBy} to User
-  ChatMessage{createdBy required} to User
+  ChatMessage{createdBy} to User
   ChatMessage{modifiedBy} to User
-  AppConfiguration{createdBy required} to User
+  AppConfiguration{createdBy} to User
   AppConfiguration{modifiedBy} to User
-  
+
   // Additional User Relationships for String Fields Converted to FK
   UserRole{assignedBy} to User
   UserRole{suspendedBy} to User
@@ -2075,7 +2071,7 @@ relationship ManyToOne {
   StockMovement{modifiedBy} to User
   OrderAdjustmentHistory{createdBy required} to User
   OrderAdjustmentHistory{modifiedBy} to User
-  
+
   // Support System ManyToOne Relationships
   TicketMessage{sender} to User
   TicketMessage{editedByUser} to User
@@ -2235,7 +2231,7 @@ entity KnowledgeBase {
   dislikeCount Integer min(0)
   isPublic Boolean required                     // Public vs internal
   isPinned Boolean required
-  isFeatured Boolean required  
+  isFeatured Boolean required
   attachments String                            // JSON array of file URLs
   relatedArticles String                        // JSON array of article IDs
   reviewStatus ReviewStatus required
@@ -2382,13 +2378,13 @@ enum TemplateType {
 paginate all with pagination except AppConfiguration, NotificationTemplate
 
 // Search Configuration (Elasticsearch)
-search Product, Category, Vendor, Order, OrderHistory, Review, ProductPrice, ProductAvailability, 
-       Shipment, GiftCard, PaymentMethodType, PaymentCategory, SecurityLevel, RegionalPaymentMethod, 
-       PaymentGateway, Role, UserRole, SupportTicket, SupportAgent, SupportTeam, KnowledgeBase, 
+search Product, Category, Vendor, Order, OrderHistory, Review, ProductPrice, ProductAvailability,
+       Shipment, GiftCard, PaymentMethodType, PaymentCategory, SecurityLevel, RegionalPaymentMethod,
+       PaymentGateway, Role, UserRole, SupportTicket, SupportAgent, SupportTeam, KnowledgeBase,
        ChatSession with elasticsearch
 
 // Filter Configuration
-filter Product, Order, Review, Vendor, ProductPrice, ProductAvailability, RegionalInventory, 
+filter Product, Order, Review, Vendor, ProductPrice, ProductAvailability, RegionalInventory,
        ShippingMethod, Shipment, GiftCard, SupportTicket, SupportAgent, KnowledgeBase, ChatSession
 
 // Service Layer Configuration
@@ -2402,18 +2398,18 @@ dto all with mapstruct except AppConfiguration, NotificationTemplate
 // =====================================================
 
 // Product Catalog Service
-microservice Product, Category, ProductMedia, ProductMediaVariant, ProductVariant, 
+microservice Product, Category, ProductMedia, ProductMediaVariant, ProductVariant,
            ProductAttribute, Inventory, StockMovement with productService
 
 // Order Management Service
-microservice Order, OrderItem, OrderAddress, OrderHistory, Cart, CartItem, 
+microservice Order, OrderItem, OrderAddress, OrderHistory, Cart, CartItem,
            Shipment, ShipmentTracking with orderService
 
 // User Management Service
 microservice UserProfile, UserAddress, Role, UserRole, Wishlist, WishlistItem with userService
 
 // Payment Service
-microservice Payment, PaymentGateway, PaymentMethodType, PaymentCategory, SecurityLevel, 
+microservice Payment, PaymentGateway, PaymentMethodType, PaymentCategory, SecurityLevel,
            RegionalPaymentMethod, Coupon, CouponUsage, GiftCard, GiftCardTransaction with paymentService
 
 // Review Service
@@ -2432,7 +2428,7 @@ microservice ShippingMethod, ShippingRate with shippingService
 microservice GiftCardDesign with catalogService
 
 // Support Service
-microservice SupportTicket, TicketMessage, TicketEscalation, SupportAgent, 
+microservice SupportTicket, TicketMessage, TicketEscalation, SupportAgent,
            SupportTeam, SupportMetrics, ResponseTemplate with supportService
 
 // Knowledge Base Service
