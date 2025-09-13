@@ -61,6 +61,10 @@ class ProductPriceResourceIT {
     private static final BigDecimal UPDATED_SALE_PRICE = new BigDecimal(1);
     private static final BigDecimal SMALLER_SALE_PRICE = new BigDecimal(0 - 1);
 
+    private static final BigDecimal DEFAULT_DISCOUNT_PRICE = new BigDecimal(0);
+    private static final BigDecimal UPDATED_DISCOUNT_PRICE = new BigDecimal(1);
+    private static final BigDecimal SMALLER_DISCOUNT_PRICE = new BigDecimal(0 - 1);
+
     private static final String DEFAULT_CURRENCY = "AAA";
     private static final String UPDATED_CURRENCY = "BBB";
 
@@ -75,14 +79,6 @@ class ProductPriceResourceIT {
 
     private static final PriceType DEFAULT_PRICE_TYPE = PriceType.REGULAR;
     private static final PriceType UPDATED_PRICE_TYPE = PriceType.WHOLESALE;
-
-    private static final Integer DEFAULT_MINIMUM_QUANTITY = 1;
-    private static final Integer UPDATED_MINIMUM_QUANTITY = 2;
-    private static final Integer SMALLER_MINIMUM_QUANTITY = 1 - 1;
-
-    private static final Integer DEFAULT_MAXIMUM_QUANTITY = 1;
-    private static final Integer UPDATED_MAXIMUM_QUANTITY = 2;
-    private static final Integer SMALLER_MAXIMUM_QUANTITY = 1 - 1;
 
     private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
     private static final Instant UPDATED_CREATED_DATE = Instant.now().truncatedTo(ChronoUnit.MILLIS);
@@ -124,13 +120,12 @@ class ProductPriceResourceIT {
         ProductPrice productPrice = new ProductPrice()
             .basePrice(DEFAULT_BASE_PRICE)
             .salePrice(DEFAULT_SALE_PRICE)
+            .discountPrice(DEFAULT_DISCOUNT_PRICE)
             .currency(DEFAULT_CURRENCY)
             .isActive(DEFAULT_IS_ACTIVE)
             .startDate(DEFAULT_START_DATE)
             .endDate(DEFAULT_END_DATE)
             .priceType(DEFAULT_PRICE_TYPE)
-            .minimumQuantity(DEFAULT_MINIMUM_QUANTITY)
-            .maximumQuantity(DEFAULT_MAXIMUM_QUANTITY)
             .createdDate(DEFAULT_CREATED_DATE)
             .modifiedDate(DEFAULT_MODIFIED_DATE);
         // Add required entity
@@ -151,13 +146,12 @@ class ProductPriceResourceIT {
         ProductPrice productPrice = new ProductPrice()
             .basePrice(UPDATED_BASE_PRICE)
             .salePrice(UPDATED_SALE_PRICE)
+            .discountPrice(UPDATED_DISCOUNT_PRICE)
             .currency(UPDATED_CURRENCY)
             .isActive(UPDATED_IS_ACTIVE)
             .startDate(UPDATED_START_DATE)
             .endDate(UPDATED_END_DATE)
             .priceType(UPDATED_PRICE_TYPE)
-            .minimumQuantity(UPDATED_MINIMUM_QUANTITY)
-            .maximumQuantity(UPDATED_MAXIMUM_QUANTITY)
             .createdDate(UPDATED_CREATED_DATE)
             .modifiedDate(UPDATED_MODIFIED_DATE);
         // Add required entity
@@ -204,13 +198,12 @@ class ProductPriceResourceIT {
         ProductPrice testProductPrice = productPriceList.get(productPriceList.size() - 1);
         assertThat(testProductPrice.getBasePrice()).isEqualByComparingTo(DEFAULT_BASE_PRICE);
         assertThat(testProductPrice.getSalePrice()).isEqualByComparingTo(DEFAULT_SALE_PRICE);
+        assertThat(testProductPrice.getDiscountPrice()).isEqualByComparingTo(DEFAULT_DISCOUNT_PRICE);
         assertThat(testProductPrice.getCurrency()).isEqualTo(DEFAULT_CURRENCY);
         assertThat(testProductPrice.getIsActive()).isEqualTo(DEFAULT_IS_ACTIVE);
         assertThat(testProductPrice.getStartDate()).isEqualTo(DEFAULT_START_DATE);
         assertThat(testProductPrice.getEndDate()).isEqualTo(DEFAULT_END_DATE);
         assertThat(testProductPrice.getPriceType()).isEqualTo(DEFAULT_PRICE_TYPE);
-        assertThat(testProductPrice.getMinimumQuantity()).isEqualTo(DEFAULT_MINIMUM_QUANTITY);
-        assertThat(testProductPrice.getMaximumQuantity()).isEqualTo(DEFAULT_MAXIMUM_QUANTITY);
         assertThat(testProductPrice.getCreatedDate()).isEqualTo(DEFAULT_CREATED_DATE);
         assertThat(testProductPrice.getModifiedDate()).isEqualTo(DEFAULT_MODIFIED_DATE);
     }
@@ -368,13 +361,12 @@ class ProductPriceResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(productPrice.getId().intValue())))
             .andExpect(jsonPath("$.[*].basePrice").value(hasItem(sameNumber(DEFAULT_BASE_PRICE))))
             .andExpect(jsonPath("$.[*].salePrice").value(hasItem(sameNumber(DEFAULT_SALE_PRICE))))
+            .andExpect(jsonPath("$.[*].discountPrice").value(hasItem(sameNumber(DEFAULT_DISCOUNT_PRICE))))
             .andExpect(jsonPath("$.[*].currency").value(hasItem(DEFAULT_CURRENCY)))
             .andExpect(jsonPath("$.[*].isActive").value(hasItem(DEFAULT_IS_ACTIVE.booleanValue())))
             .andExpect(jsonPath("$.[*].startDate").value(hasItem(DEFAULT_START_DATE.toString())))
             .andExpect(jsonPath("$.[*].endDate").value(hasItem(DEFAULT_END_DATE.toString())))
             .andExpect(jsonPath("$.[*].priceType").value(hasItem(DEFAULT_PRICE_TYPE.toString())))
-            .andExpect(jsonPath("$.[*].minimumQuantity").value(hasItem(DEFAULT_MINIMUM_QUANTITY)))
-            .andExpect(jsonPath("$.[*].maximumQuantity").value(hasItem(DEFAULT_MAXIMUM_QUANTITY)))
             .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
             .andExpect(jsonPath("$.[*].modifiedDate").value(hasItem(DEFAULT_MODIFIED_DATE.toString())));
     }
@@ -393,13 +385,12 @@ class ProductPriceResourceIT {
             .andExpect(jsonPath("$.id").value(productPrice.getId().intValue()))
             .andExpect(jsonPath("$.basePrice").value(sameNumber(DEFAULT_BASE_PRICE)))
             .andExpect(jsonPath("$.salePrice").value(sameNumber(DEFAULT_SALE_PRICE)))
+            .andExpect(jsonPath("$.discountPrice").value(sameNumber(DEFAULT_DISCOUNT_PRICE)))
             .andExpect(jsonPath("$.currency").value(DEFAULT_CURRENCY))
             .andExpect(jsonPath("$.isActive").value(DEFAULT_IS_ACTIVE.booleanValue()))
             .andExpect(jsonPath("$.startDate").value(DEFAULT_START_DATE.toString()))
             .andExpect(jsonPath("$.endDate").value(DEFAULT_END_DATE.toString()))
             .andExpect(jsonPath("$.priceType").value(DEFAULT_PRICE_TYPE.toString()))
-            .andExpect(jsonPath("$.minimumQuantity").value(DEFAULT_MINIMUM_QUANTITY))
-            .andExpect(jsonPath("$.maximumQuantity").value(DEFAULT_MAXIMUM_QUANTITY))
             .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
             .andExpect(jsonPath("$.modifiedDate").value(DEFAULT_MODIFIED_DATE.toString()));
     }
@@ -827,188 +818,6 @@ class ProductPriceResourceIT {
 
     @Test
     @Transactional
-    void getAllProductPricesByMinimumQuantityIsEqualToSomething() throws Exception {
-        // Initialize the database
-        productPriceRepository.saveAndFlush(productPrice);
-
-        // Get all the productPriceList where minimumQuantity equals to DEFAULT_MINIMUM_QUANTITY
-        defaultProductPriceShouldBeFound("minimumQuantity.equals=" + DEFAULT_MINIMUM_QUANTITY);
-
-        // Get all the productPriceList where minimumQuantity equals to UPDATED_MINIMUM_QUANTITY
-        defaultProductPriceShouldNotBeFound("minimumQuantity.equals=" + UPDATED_MINIMUM_QUANTITY);
-    }
-
-    @Test
-    @Transactional
-    void getAllProductPricesByMinimumQuantityIsInShouldWork() throws Exception {
-        // Initialize the database
-        productPriceRepository.saveAndFlush(productPrice);
-
-        // Get all the productPriceList where minimumQuantity in DEFAULT_MINIMUM_QUANTITY or UPDATED_MINIMUM_QUANTITY
-        defaultProductPriceShouldBeFound("minimumQuantity.in=" + DEFAULT_MINIMUM_QUANTITY + "," + UPDATED_MINIMUM_QUANTITY);
-
-        // Get all the productPriceList where minimumQuantity equals to UPDATED_MINIMUM_QUANTITY
-        defaultProductPriceShouldNotBeFound("minimumQuantity.in=" + UPDATED_MINIMUM_QUANTITY);
-    }
-
-    @Test
-    @Transactional
-    void getAllProductPricesByMinimumQuantityIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        productPriceRepository.saveAndFlush(productPrice);
-
-        // Get all the productPriceList where minimumQuantity is not null
-        defaultProductPriceShouldBeFound("minimumQuantity.specified=true");
-
-        // Get all the productPriceList where minimumQuantity is null
-        defaultProductPriceShouldNotBeFound("minimumQuantity.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllProductPricesByMinimumQuantityIsGreaterThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        productPriceRepository.saveAndFlush(productPrice);
-
-        // Get all the productPriceList where minimumQuantity is greater than or equal to DEFAULT_MINIMUM_QUANTITY
-        defaultProductPriceShouldBeFound("minimumQuantity.greaterThanOrEqual=" + DEFAULT_MINIMUM_QUANTITY);
-
-        // Get all the productPriceList where minimumQuantity is greater than or equal to UPDATED_MINIMUM_QUANTITY
-        defaultProductPriceShouldNotBeFound("minimumQuantity.greaterThanOrEqual=" + UPDATED_MINIMUM_QUANTITY);
-    }
-
-    @Test
-    @Transactional
-    void getAllProductPricesByMinimumQuantityIsLessThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        productPriceRepository.saveAndFlush(productPrice);
-
-        // Get all the productPriceList where minimumQuantity is less than or equal to DEFAULT_MINIMUM_QUANTITY
-        defaultProductPriceShouldBeFound("minimumQuantity.lessThanOrEqual=" + DEFAULT_MINIMUM_QUANTITY);
-
-        // Get all the productPriceList where minimumQuantity is less than or equal to SMALLER_MINIMUM_QUANTITY
-        defaultProductPriceShouldNotBeFound("minimumQuantity.lessThanOrEqual=" + SMALLER_MINIMUM_QUANTITY);
-    }
-
-    @Test
-    @Transactional
-    void getAllProductPricesByMinimumQuantityIsLessThanSomething() throws Exception {
-        // Initialize the database
-        productPriceRepository.saveAndFlush(productPrice);
-
-        // Get all the productPriceList where minimumQuantity is less than DEFAULT_MINIMUM_QUANTITY
-        defaultProductPriceShouldNotBeFound("minimumQuantity.lessThan=" + DEFAULT_MINIMUM_QUANTITY);
-
-        // Get all the productPriceList where minimumQuantity is less than UPDATED_MINIMUM_QUANTITY
-        defaultProductPriceShouldBeFound("minimumQuantity.lessThan=" + UPDATED_MINIMUM_QUANTITY);
-    }
-
-    @Test
-    @Transactional
-    void getAllProductPricesByMinimumQuantityIsGreaterThanSomething() throws Exception {
-        // Initialize the database
-        productPriceRepository.saveAndFlush(productPrice);
-
-        // Get all the productPriceList where minimumQuantity is greater than DEFAULT_MINIMUM_QUANTITY
-        defaultProductPriceShouldNotBeFound("minimumQuantity.greaterThan=" + DEFAULT_MINIMUM_QUANTITY);
-
-        // Get all the productPriceList where minimumQuantity is greater than SMALLER_MINIMUM_QUANTITY
-        defaultProductPriceShouldBeFound("minimumQuantity.greaterThan=" + SMALLER_MINIMUM_QUANTITY);
-    }
-
-    @Test
-    @Transactional
-    void getAllProductPricesByMaximumQuantityIsEqualToSomething() throws Exception {
-        // Initialize the database
-        productPriceRepository.saveAndFlush(productPrice);
-
-        // Get all the productPriceList where maximumQuantity equals to DEFAULT_MAXIMUM_QUANTITY
-        defaultProductPriceShouldBeFound("maximumQuantity.equals=" + DEFAULT_MAXIMUM_QUANTITY);
-
-        // Get all the productPriceList where maximumQuantity equals to UPDATED_MAXIMUM_QUANTITY
-        defaultProductPriceShouldNotBeFound("maximumQuantity.equals=" + UPDATED_MAXIMUM_QUANTITY);
-    }
-
-    @Test
-    @Transactional
-    void getAllProductPricesByMaximumQuantityIsInShouldWork() throws Exception {
-        // Initialize the database
-        productPriceRepository.saveAndFlush(productPrice);
-
-        // Get all the productPriceList where maximumQuantity in DEFAULT_MAXIMUM_QUANTITY or UPDATED_MAXIMUM_QUANTITY
-        defaultProductPriceShouldBeFound("maximumQuantity.in=" + DEFAULT_MAXIMUM_QUANTITY + "," + UPDATED_MAXIMUM_QUANTITY);
-
-        // Get all the productPriceList where maximumQuantity equals to UPDATED_MAXIMUM_QUANTITY
-        defaultProductPriceShouldNotBeFound("maximumQuantity.in=" + UPDATED_MAXIMUM_QUANTITY);
-    }
-
-    @Test
-    @Transactional
-    void getAllProductPricesByMaximumQuantityIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        productPriceRepository.saveAndFlush(productPrice);
-
-        // Get all the productPriceList where maximumQuantity is not null
-        defaultProductPriceShouldBeFound("maximumQuantity.specified=true");
-
-        // Get all the productPriceList where maximumQuantity is null
-        defaultProductPriceShouldNotBeFound("maximumQuantity.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllProductPricesByMaximumQuantityIsGreaterThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        productPriceRepository.saveAndFlush(productPrice);
-
-        // Get all the productPriceList where maximumQuantity is greater than or equal to DEFAULT_MAXIMUM_QUANTITY
-        defaultProductPriceShouldBeFound("maximumQuantity.greaterThanOrEqual=" + DEFAULT_MAXIMUM_QUANTITY);
-
-        // Get all the productPriceList where maximumQuantity is greater than or equal to UPDATED_MAXIMUM_QUANTITY
-        defaultProductPriceShouldNotBeFound("maximumQuantity.greaterThanOrEqual=" + UPDATED_MAXIMUM_QUANTITY);
-    }
-
-    @Test
-    @Transactional
-    void getAllProductPricesByMaximumQuantityIsLessThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        productPriceRepository.saveAndFlush(productPrice);
-
-        // Get all the productPriceList where maximumQuantity is less than or equal to DEFAULT_MAXIMUM_QUANTITY
-        defaultProductPriceShouldBeFound("maximumQuantity.lessThanOrEqual=" + DEFAULT_MAXIMUM_QUANTITY);
-
-        // Get all the productPriceList where maximumQuantity is less than or equal to SMALLER_MAXIMUM_QUANTITY
-        defaultProductPriceShouldNotBeFound("maximumQuantity.lessThanOrEqual=" + SMALLER_MAXIMUM_QUANTITY);
-    }
-
-    @Test
-    @Transactional
-    void getAllProductPricesByMaximumQuantityIsLessThanSomething() throws Exception {
-        // Initialize the database
-        productPriceRepository.saveAndFlush(productPrice);
-
-        // Get all the productPriceList where maximumQuantity is less than DEFAULT_MAXIMUM_QUANTITY
-        defaultProductPriceShouldNotBeFound("maximumQuantity.lessThan=" + DEFAULT_MAXIMUM_QUANTITY);
-
-        // Get all the productPriceList where maximumQuantity is less than UPDATED_MAXIMUM_QUANTITY
-        defaultProductPriceShouldBeFound("maximumQuantity.lessThan=" + UPDATED_MAXIMUM_QUANTITY);
-    }
-
-    @Test
-    @Transactional
-    void getAllProductPricesByMaximumQuantityIsGreaterThanSomething() throws Exception {
-        // Initialize the database
-        productPriceRepository.saveAndFlush(productPrice);
-
-        // Get all the productPriceList where maximumQuantity is greater than DEFAULT_MAXIMUM_QUANTITY
-        defaultProductPriceShouldNotBeFound("maximumQuantity.greaterThan=" + DEFAULT_MAXIMUM_QUANTITY);
-
-        // Get all the productPriceList where maximumQuantity is greater than SMALLER_MAXIMUM_QUANTITY
-        defaultProductPriceShouldBeFound("maximumQuantity.greaterThan=" + SMALLER_MAXIMUM_QUANTITY);
-    }
-
-    @Test
-    @Transactional
     void getAllProductPricesByCreatedDateIsEqualToSomething() throws Exception {
         // Initialize the database
         productPriceRepository.saveAndFlush(productPrice);
@@ -1234,13 +1043,12 @@ class ProductPriceResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(productPrice.getId().intValue())))
             .andExpect(jsonPath("$.[*].basePrice").value(hasItem(sameNumber(DEFAULT_BASE_PRICE))))
             .andExpect(jsonPath("$.[*].salePrice").value(hasItem(sameNumber(DEFAULT_SALE_PRICE))))
+            .andExpect(jsonPath("$.[*].discountPrice").value(hasItem(sameNumber(DEFAULT_DISCOUNT_PRICE))))
             .andExpect(jsonPath("$.[*].currency").value(hasItem(DEFAULT_CURRENCY)))
             .andExpect(jsonPath("$.[*].isActive").value(hasItem(DEFAULT_IS_ACTIVE.booleanValue())))
             .andExpect(jsonPath("$.[*].startDate").value(hasItem(DEFAULT_START_DATE.toString())))
             .andExpect(jsonPath("$.[*].endDate").value(hasItem(DEFAULT_END_DATE.toString())))
             .andExpect(jsonPath("$.[*].priceType").value(hasItem(DEFAULT_PRICE_TYPE.toString())))
-            .andExpect(jsonPath("$.[*].minimumQuantity").value(hasItem(DEFAULT_MINIMUM_QUANTITY)))
-            .andExpect(jsonPath("$.[*].maximumQuantity").value(hasItem(DEFAULT_MAXIMUM_QUANTITY)))
             .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
             .andExpect(jsonPath("$.[*].modifiedDate").value(hasItem(DEFAULT_MODIFIED_DATE.toString())));
 
@@ -1295,13 +1103,12 @@ class ProductPriceResourceIT {
         updatedProductPrice
             .basePrice(UPDATED_BASE_PRICE)
             .salePrice(UPDATED_SALE_PRICE)
+            .discountPrice(UPDATED_DISCOUNT_PRICE)
             .currency(UPDATED_CURRENCY)
             .isActive(UPDATED_IS_ACTIVE)
             .startDate(UPDATED_START_DATE)
             .endDate(UPDATED_END_DATE)
             .priceType(UPDATED_PRICE_TYPE)
-            .minimumQuantity(UPDATED_MINIMUM_QUANTITY)
-            .maximumQuantity(UPDATED_MAXIMUM_QUANTITY)
             .createdDate(UPDATED_CREATED_DATE)
             .modifiedDate(UPDATED_MODIFIED_DATE);
         ProductPriceDTO productPriceDTO = productPriceMapper.toDto(updatedProductPrice);
@@ -1320,13 +1127,12 @@ class ProductPriceResourceIT {
         ProductPrice testProductPrice = productPriceList.get(productPriceList.size() - 1);
         assertThat(testProductPrice.getBasePrice()).isEqualByComparingTo(UPDATED_BASE_PRICE);
         assertThat(testProductPrice.getSalePrice()).isEqualByComparingTo(UPDATED_SALE_PRICE);
+        assertThat(testProductPrice.getDiscountPrice()).isEqualByComparingTo(UPDATED_DISCOUNT_PRICE);
         assertThat(testProductPrice.getCurrency()).isEqualTo(UPDATED_CURRENCY);
         assertThat(testProductPrice.getIsActive()).isEqualTo(UPDATED_IS_ACTIVE);
         assertThat(testProductPrice.getStartDate()).isEqualTo(UPDATED_START_DATE);
         assertThat(testProductPrice.getEndDate()).isEqualTo(UPDATED_END_DATE);
         assertThat(testProductPrice.getPriceType()).isEqualTo(UPDATED_PRICE_TYPE);
-        assertThat(testProductPrice.getMinimumQuantity()).isEqualTo(UPDATED_MINIMUM_QUANTITY);
-        assertThat(testProductPrice.getMaximumQuantity()).isEqualTo(UPDATED_MAXIMUM_QUANTITY);
         assertThat(testProductPrice.getCreatedDate()).isEqualTo(UPDATED_CREATED_DATE);
         assertThat(testProductPrice.getModifiedDate()).isEqualTo(UPDATED_MODIFIED_DATE);
         await()
@@ -1338,13 +1144,12 @@ class ProductPriceResourceIT {
                 ProductPrice testProductPriceSearch = productPriceSearchList.get(searchDatabaseSizeAfter - 1);
                 assertThat(testProductPriceSearch.getBasePrice()).isEqualByComparingTo(UPDATED_BASE_PRICE);
                 assertThat(testProductPriceSearch.getSalePrice()).isEqualByComparingTo(UPDATED_SALE_PRICE);
+                assertThat(testProductPriceSearch.getDiscountPrice()).isEqualByComparingTo(UPDATED_DISCOUNT_PRICE);
                 assertThat(testProductPriceSearch.getCurrency()).isEqualTo(UPDATED_CURRENCY);
                 assertThat(testProductPriceSearch.getIsActive()).isEqualTo(UPDATED_IS_ACTIVE);
                 assertThat(testProductPriceSearch.getStartDate()).isEqualTo(UPDATED_START_DATE);
                 assertThat(testProductPriceSearch.getEndDate()).isEqualTo(UPDATED_END_DATE);
                 assertThat(testProductPriceSearch.getPriceType()).isEqualTo(UPDATED_PRICE_TYPE);
-                assertThat(testProductPriceSearch.getMinimumQuantity()).isEqualTo(UPDATED_MINIMUM_QUANTITY);
-                assertThat(testProductPriceSearch.getMaximumQuantity()).isEqualTo(UPDATED_MAXIMUM_QUANTITY);
                 assertThat(testProductPriceSearch.getCreatedDate()).isEqualTo(UPDATED_CREATED_DATE);
                 assertThat(testProductPriceSearch.getModifiedDate()).isEqualTo(UPDATED_MODIFIED_DATE);
             });
@@ -1442,8 +1247,7 @@ class ProductPriceResourceIT {
             .salePrice(UPDATED_SALE_PRICE)
             .currency(UPDATED_CURRENCY)
             .priceType(UPDATED_PRICE_TYPE)
-            .minimumQuantity(UPDATED_MINIMUM_QUANTITY)
-            .maximumQuantity(UPDATED_MAXIMUM_QUANTITY)
+            .createdDate(UPDATED_CREATED_DATE)
             .modifiedDate(UPDATED_MODIFIED_DATE);
 
         restProductPriceMockMvc
@@ -1465,8 +1269,6 @@ class ProductPriceResourceIT {
         assertThat(testProductPrice.getStartDate()).isEqualTo(DEFAULT_START_DATE);
         assertThat(testProductPrice.getEndDate()).isEqualTo(DEFAULT_END_DATE);
         assertThat(testProductPrice.getPriceType()).isEqualTo(UPDATED_PRICE_TYPE);
-        assertThat(testProductPrice.getMinimumQuantity()).isEqualTo(UPDATED_MINIMUM_QUANTITY);
-        assertThat(testProductPrice.getMaximumQuantity()).isEqualTo(UPDATED_MAXIMUM_QUANTITY);
         assertThat(testProductPrice.getCreatedDate()).isEqualTo(DEFAULT_CREATED_DATE);
         assertThat(testProductPrice.getModifiedDate()).isEqualTo(UPDATED_MODIFIED_DATE);
     }
@@ -1491,8 +1293,6 @@ class ProductPriceResourceIT {
             .startDate(UPDATED_START_DATE)
             .endDate(UPDATED_END_DATE)
             .priceType(UPDATED_PRICE_TYPE)
-            .minimumQuantity(UPDATED_MINIMUM_QUANTITY)
-            .maximumQuantity(UPDATED_MAXIMUM_QUANTITY)
             .createdDate(UPDATED_CREATED_DATE)
             .modifiedDate(UPDATED_MODIFIED_DATE);
 
@@ -1515,8 +1315,6 @@ class ProductPriceResourceIT {
         assertThat(testProductPrice.getStartDate()).isEqualTo(UPDATED_START_DATE);
         assertThat(testProductPrice.getEndDate()).isEqualTo(UPDATED_END_DATE);
         assertThat(testProductPrice.getPriceType()).isEqualTo(UPDATED_PRICE_TYPE);
-        assertThat(testProductPrice.getMinimumQuantity()).isEqualTo(UPDATED_MINIMUM_QUANTITY);
-        assertThat(testProductPrice.getMaximumQuantity()).isEqualTo(UPDATED_MAXIMUM_QUANTITY);
         assertThat(testProductPrice.getCreatedDate()).isEqualTo(UPDATED_CREATED_DATE);
         assertThat(testProductPrice.getModifiedDate()).isEqualTo(UPDATED_MODIFIED_DATE);
     }
@@ -1638,13 +1436,12 @@ class ProductPriceResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(productPrice.getId().intValue())))
             .andExpect(jsonPath("$.[*].basePrice").value(hasItem(sameNumber(DEFAULT_BASE_PRICE))))
             .andExpect(jsonPath("$.[*].salePrice").value(hasItem(sameNumber(DEFAULT_SALE_PRICE))))
+            .andExpect(jsonPath("$.[*].discountPrice").value(hasItem(sameNumber(DEFAULT_DISCOUNT_PRICE))))
             .andExpect(jsonPath("$.[*].currency").value(hasItem(DEFAULT_CURRENCY)))
             .andExpect(jsonPath("$.[*].isActive").value(hasItem(DEFAULT_IS_ACTIVE.booleanValue())))
             .andExpect(jsonPath("$.[*].startDate").value(hasItem(DEFAULT_START_DATE.toString())))
             .andExpect(jsonPath("$.[*].endDate").value(hasItem(DEFAULT_END_DATE.toString())))
             .andExpect(jsonPath("$.[*].priceType").value(hasItem(DEFAULT_PRICE_TYPE.toString())))
-            .andExpect(jsonPath("$.[*].minimumQuantity").value(hasItem(DEFAULT_MINIMUM_QUANTITY)))
-            .andExpect(jsonPath("$.[*].maximumQuantity").value(hasItem(DEFAULT_MAXIMUM_QUANTITY)))
             .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
             .andExpect(jsonPath("$.[*].modifiedDate").value(hasItem(DEFAULT_MODIFIED_DATE.toString())));
     }
