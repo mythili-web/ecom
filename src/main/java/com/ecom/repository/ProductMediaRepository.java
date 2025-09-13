@@ -16,5 +16,5 @@ public interface ProductMediaRepository extends JpaRepository<ProductMedia, Long
     @Query("select productMedia from ProductMedia productMedia where productMedia.modifiedBy.login = ?#{principal.username}")
     List<ProductMedia> findByModifiedByIsCurrentUser();
 
-    List<ProductMedia> findByProductIdAndIsActive(Long productId, Boolean isActive);
+    List<ProductMedia> findByProductIdAndIsActiveOrderBySortOrderAsc(Long productId, Boolean isActive);
 }

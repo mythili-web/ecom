@@ -176,7 +176,7 @@ public class ProductService {
         }
         Product product = productOpt.get();
         ProductPrice price = priceOpt.get();
-        List<ProductMedia> mediaList = productMediaRepository.findByProductIdAndIsActive(productId, true);
+        List<ProductMedia> mediaList = productMediaRepository.findByProductIdAndIsActiveOrderBySortOrderAsc(productId, true);
         ProductDetailsDTO dto = new ProductDetailsDTO();
         dto.id = product.getId();
         dto.name = product.getName();
@@ -195,6 +195,7 @@ public class ProductService {
             ProductDetailsDTO.MediaDTO mediaDTO = new ProductDetailsDTO.MediaDTO();
             mediaDTO.mediaType = m.getMediaType() != null ? m.getMediaType().name() : null;
             mediaDTO.mediaUrl = m.getMediaUrl();
+            mediaDTO.isMain = m.getIsMain() == null ? false : m.getIsMain();
             dto.media.add(mediaDTO);
         }
         return Optional.of(dto);
