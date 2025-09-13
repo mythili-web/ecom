@@ -2,12 +2,15 @@ package com.ecom.web.rest;
 
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
+import com.ecom.config.Constants;
 import com.ecom.repository.ProductRepository;
 import com.ecom.service.ProductQueryService;
 import com.ecom.service.ProductService;
 import com.ecom.service.criteria.ProductCriteria;
 import com.ecom.service.dto.ProductDTO;
+import com.ecom.service.dto.ProductDetailsDTO;
 import com.ecom.web.rest.errors.BadRequestAlertException;
+import com.sm.util.AppHelperUtil;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
@@ -221,5 +224,18 @@ public class ProductResource {
         Page<ProductDTO> page = productService.search(query, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    @GetMapping("/product/details")
+    public ResponseEntity<Object> getProductDetails(
+        @RequestParam(required = true, name = "productId") Long productId,
+        @RequestParam(required = true, name = "countryId") Long countryId
+    ) {
+        Optional<ProductDetailsDTO> dto = productService.getProductDetailsByProductIdAndCountryId(productId, countryId);
+        if (dto.isEmpty()) {
+            return AppHelperUtil.prepareErrorResponse(Constants.HTTP_NOT_FOUND, Constants.NO_DATA_FOUND_MSG);
+        }
+
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, dto);
     }
 }
