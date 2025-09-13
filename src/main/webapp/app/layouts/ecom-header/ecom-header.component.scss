@@ -87,13 +87,6 @@
 }
 
 // Navigation
-// Prevent horizontal scroll on body and html
-html,
-body {
-  overflow-x: hidden;
-  width: 100vw;
-}
-
 .navbar {
   .navbar-nav {
     display: flex;
@@ -101,16 +94,6 @@ body {
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    min-width: 0;
-    gap: 0.2rem;
-    overflow-x: hidden;
-    white-space: nowrap;
-  }
-  .nav-item {
-    flex: 1 1 0;
-    text-align: center;
-    min-width: 80px;
-    max-width: 140px;
   }
   .nav-link {
     font-weight: 500;
