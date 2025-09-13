@@ -33,6 +33,10 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
           loadChildren: () => import('./signin/signin.module').then(m => m.SignInModule),
         },
         {
+          path: 'product/:productId',
+          loadChildren: () => import('./pdp/pdp.module').then(m => m.PdpModule),
+        },
+        {
           path: '',
           loadChildren: () => import(`./entities/entity-routing.module`).then(m => m.EntityRoutingModule),
         },

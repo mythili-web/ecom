@@ -1,0 +1,40 @@
+<div class="pdp-container" *ngIf="!loading && product; else loadingTpl">
+  <div class="pdp-gallery">
+    <ng-container *ngFor="let media of product.media">
+      <img *ngIf="media.mediaType === 'IMAGE'" [src]="media.mediaUrl" alt="Product Image" class="pdp-image" />
+      <iframe
+        *ngIf="media.mediaType === 'VIDEO'"
+        [src]="media.mediaUrl | safeUrl"
+        frameborder="0"
+        allowfullscreen
+        class="pdp-video"
+      ></iframe>
+    </ng-container>
+  </div>
+  <div class="pdp-details">
+    <h1>{{ product.name }}</h1>
+    <div class="pdp-rating">
+      <ng-container *ngFor="let star of getStarsArray(product.averageRating); let i = index">
+        <span class="star" [class.filled]="star === 1">&#9733;</span>
+      </ng-container>
+      <span class="review-count">({{ product.totalReviews }} reviews)</span>
+    </div>
+    <div class="pdp-short-desc">{{ product.shortDescription }}</div>
+    <div class="pdp-desc">{{ product.description }}</div>
+    <div class="pdp-price">
+      <span class="discount-price">{{ product.discountPrice | currency: product.currency }}</span>
+      <span class="base-price" *ngIf="product.discountPrice < product.basePrice">{{ product.basePrice | currency: product.currency }}</span>
+    </div>
+    <div class="pdp-stock" [class.in-stock]="product.stockStatus === 'IN_STOCK'" [class.out-of-stock]="product.stockStatus !== 'IN_STOCK'">
+      {{ product.stockStatus === 'IN_STOCK' ? 'In Stock' : 'Out of Stock' }}
+    </div>
+    <div class="pdp-quantity">
+      <label for="quantity">Quantity:</label>
+      <input type="number" id="quantity" [min]="product.minimumQuantity" [max]="product.maximumQuantity" value="product.minimumQuantity" />
+    </div>
+  </div>
+</div>
+<ng-template #loadingTpl>
+  <div class="pdp-loading">Loading product details...</div>
+</ng-template>
+<div *ngIf="error" class="pdp-error">{{ error }}</div>
