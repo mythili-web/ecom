@@ -176,7 +176,7 @@ public class ProductService {
         }
         Product product = productOpt.get();
         ProductPrice price = priceOpt.get();
-        List<ProductMedia> mediaList = productMediaRepository.findActiveByProductId(productId);
+        List<ProductMedia> mediaList = productMediaRepository.findByProductIdAndIsActive(productId, true);
         ProductDetailsDTO dto = new ProductDetailsDTO();
         dto.id = product.getId();
         dto.name = product.getName();
