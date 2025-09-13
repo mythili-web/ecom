@@ -55,25 +55,12 @@ public class Product implements Serializable {
     @Column(name = "barcode", length = 50, unique = true)
     private String barcode;
 
-    @NotNull
-    @DecimalMin(value = "0")
-    @Column(name = "price", precision = 21, scale = 2, nullable = false)
-    private BigDecimal price;
-
-    @DecimalMin(value = "0")
-    @Column(name = "discount_price", precision = 21, scale = 2)
-    private BigDecimal discountPrice;
-
     @Column(name = "weight")
     private Double weight;
 
     @Size(max = 50)
     @Column(name = "dimensions", length = 50)
     private String dimensions;
-
-    @NotNull
-    @Column(name = "is_active", nullable = false)
-    private Boolean isActive;
 
     @Column(name = "is_featured")
     private Boolean isFeatured;
@@ -305,32 +292,6 @@ public class Product implements Serializable {
         this.barcode = barcode;
     }
 
-    public BigDecimal getPrice() {
-        return this.price;
-    }
-
-    public Product price(BigDecimal price) {
-        this.setPrice(price);
-        return this;
-    }
-
-    public void setPrice(BigDecimal price) {
-        this.price = price;
-    }
-
-    public BigDecimal getDiscountPrice() {
-        return this.discountPrice;
-    }
-
-    public Product discountPrice(BigDecimal discountPrice) {
-        this.setDiscountPrice(discountPrice);
-        return this;
-    }
-
-    public void setDiscountPrice(BigDecimal discountPrice) {
-        this.discountPrice = discountPrice;
-    }
-
     public Double getWeight() {
         return this.weight;
     }
@@ -355,19 +316,6 @@ public class Product implements Serializable {
 
     public void setDimensions(String dimensions) {
         this.dimensions = dimensions;
-    }
-
-    public Boolean getIsActive() {
-        return this.isActive;
-    }
-
-    public Product isActive(Boolean isActive) {
-        this.setIsActive(isActive);
-        return this;
-    }
-
-    public void setIsActive(Boolean isActive) {
-        this.isActive = isActive;
     }
 
     public Boolean getIsFeatured() {
@@ -1021,34 +969,31 @@ public class Product implements Serializable {
     public String toString() {
         return "Product{" +
             "id=" + getId() +
-            ", name='" + getName() + "'" +
-            ", description='" + getDescription() + "'" +
-            ", shortDescription='" + getShortDescription() + "'" +
-            ", sku='" + getSku() + "'" +
-            ", barcode='" + getBarcode() + "'" +
-            ", price=" + getPrice() +
-            ", discountPrice=" + getDiscountPrice() +
+            ", name='" + getName() + '\'' +
+            ", description='" + getDescription() + '\'' +
+            ", shortDescription='" + getShortDescription() + '\'' +
+            ", sku='" + getSku() + '\'' +
+            ", barcode='" + getBarcode() + '\'' +
             ", weight=" + getWeight() +
-            ", dimensions='" + getDimensions() + "'" +
-            ", isActive='" + getIsActive() + "'" +
-            ", isFeatured='" + getIsFeatured() + "'" +
-            ", isDigital='" + getIsDigital() + "'" +
-            ", isVirtual='" + getIsVirtual() + "'" +
-            ", allowBackorder='" + getAllowBackorder() + "'" +
-            ", trackQuantity='" + getTrackQuantity() + "'" +
+            ", dimensions='" + getDimensions() + '\'' +
+            ", isFeatured='" + getIsFeatured() + '\'' +
+            ", isDigital='" + getIsDigital() + '\'' +
+            ", isVirtual='" + getIsVirtual() + '\'' +
+            ", allowBackorder='" + getAllowBackorder() + '\'' +
+            ", trackQuantity='" + getTrackQuantity() + '\'' +
             ", minimumQuantity=" + getMinimumQuantity() +
             ", maximumQuantity=" + getMaximumQuantity() +
-            ", stockStatus='" + getStockStatus() + "'" +
-            ", visibility='" + getVisibility() + "'" +
-            ", metaTitle='" + getMetaTitle() + "'" +
-            ", metaDescription='" + getMetaDescription() + "'" +
-            ", metaKeywords='" + getMetaKeywords() + "'" +
-            ", tags='" + getTags() + "'" +
+            ", stockStatus='" + getStockStatus() + '\'' +
+            ", visibility='" + getVisibility() + '\'' +
+            ", metaTitle='" + getMetaTitle() + '\'' +
+            ", metaDescription='" + getMetaDescription() + '\'' +
+            ", metaKeywords='" + getMetaKeywords() + '\'' +
+            ", tags='" + getTags() + '\'' +
             ", averageRating=" + getAverageRating() +
             ", totalReviews=" + getTotalReviews() +
             ", totalSales=" + getTotalSales() +
-            ", createdDate='" + getCreatedDate() + "'" +
-            ", modifiedDate='" + getModifiedDate() + "'" +
+            ", createdDate='" + getCreatedDate() + '\'' +
+            ", modifiedDate='" + getModifiedDate() + '\'' +
             "}";
     }
 }

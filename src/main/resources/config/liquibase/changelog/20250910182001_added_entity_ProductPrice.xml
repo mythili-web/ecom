@@ -20,6 +20,9 @@
             <column name="sale_price" type="decimal(21,2)">
                 <constraints nullable="true" />
             </column>
+            <column name="discount_price" type="decimal(21,2)">
+                <constraints nullable="true" />
+            </column>
             <column name="currency" type="varchar(3)">
                 <constraints nullable="false" />
             </column>
@@ -74,6 +77,17 @@
     </changeSet>
 
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+        <changeSet id="20250913121501-drop-product-columns" author="copilot">
+            <dropColumn tableName="product" columnName="price"/>
+            <dropColumn tableName="product" columnName="discount_price"/>
+            <dropColumn tableName="product" columnName="is_active"/>
+        </changeSet>
+        <changeSet id="20250913120501-drop-maximum-quantity" author="copilot">
+            <dropColumn tableName="product_price" columnName="maximum_quantity"/>
+        </changeSet>
+        <changeSet id="20250913120001-drop-minimum-quantity" author="copilot">
+            <dropColumn tableName="product_price" columnName="minimum_quantity"/>
+        </changeSet>
 
     <!--
         Load sample data generated with Faker.js
@@ -92,13 +106,12 @@
             <column name="id" type="numeric"/>
             <column name="base_price" type="numeric"/>
             <column name="sale_price" type="numeric"/>
+            <column name="discount_price" type="numeric"/>
             <column name="currency" type="string"/>
             <column name="is_active" type="boolean"/>
             <column name="start_date" type="date"/>
             <column name="end_date" type="date"/>
             <column name="price_type" type="string"/>
-            <column name="minimum_quantity" type="numeric"/>
-            <column name="maximum_quantity" type="numeric"/>
             <column name="created_date" type="date"/>
             <column name="modified_date" type="date"/>
             <column name="created_by_id" type="numeric"/>

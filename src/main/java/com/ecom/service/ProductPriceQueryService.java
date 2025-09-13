@@ -119,12 +119,6 @@ public class ProductPriceQueryService extends QueryService<ProductPrice> {
             if (criteria.getPriceType() != null) {
                 specification = specification.and(buildSpecification(criteria.getPriceType(), ProductPrice_.priceType));
             }
-            if (criteria.getMinimumQuantity() != null) {
-                specification = specification.and(buildRangeSpecification(criteria.getMinimumQuantity(), ProductPrice_.minimumQuantity));
-            }
-            if (criteria.getMaximumQuantity() != null) {
-                specification = specification.and(buildRangeSpecification(criteria.getMaximumQuantity(), ProductPrice_.maximumQuantity));
-            }
             if (criteria.getCreatedDate() != null) {
                 specification = specification.and(buildRangeSpecification(criteria.getCreatedDate(), ProductPrice_.createdDate));
             }

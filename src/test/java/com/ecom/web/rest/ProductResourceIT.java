@@ -193,11 +193,8 @@ class ProductResourceIT {
             .shortDescription(DEFAULT_SHORT_DESCRIPTION)
             .sku(DEFAULT_SKU)
             .barcode(DEFAULT_BARCODE)
-            .price(DEFAULT_PRICE)
-            .discountPrice(DEFAULT_DISCOUNT_PRICE)
             .weight(DEFAULT_WEIGHT)
             .dimensions(DEFAULT_DIMENSIONS)
-            .isActive(DEFAULT_IS_ACTIVE)
             .isFeatured(DEFAULT_IS_FEATURED)
             .isDigital(DEFAULT_IS_DIGITAL)
             .isVirtual(DEFAULT_IS_VIRTUAL)
@@ -237,11 +234,8 @@ class ProductResourceIT {
             .shortDescription(UPDATED_SHORT_DESCRIPTION)
             .sku(UPDATED_SKU)
             .barcode(UPDATED_BARCODE)
-            .price(UPDATED_PRICE)
-            .discountPrice(UPDATED_DISCOUNT_PRICE)
             .weight(UPDATED_WEIGHT)
             .dimensions(UPDATED_DIMENSIONS)
-            .isActive(UPDATED_IS_ACTIVE)
             .isFeatured(UPDATED_IS_FEATURED)
             .isDigital(UPDATED_IS_DIGITAL)
             .isVirtual(UPDATED_IS_VIRTUAL)
@@ -305,11 +299,8 @@ class ProductResourceIT {
         assertThat(testProduct.getShortDescription()).isEqualTo(DEFAULT_SHORT_DESCRIPTION);
         assertThat(testProduct.getSku()).isEqualTo(DEFAULT_SKU);
         assertThat(testProduct.getBarcode()).isEqualTo(DEFAULT_BARCODE);
-        assertThat(testProduct.getPrice()).isEqualByComparingTo(DEFAULT_PRICE);
-        assertThat(testProduct.getDiscountPrice()).isEqualByComparingTo(DEFAULT_DISCOUNT_PRICE);
         assertThat(testProduct.getWeight()).isEqualTo(DEFAULT_WEIGHT);
         assertThat(testProduct.getDimensions()).isEqualTo(DEFAULT_DIMENSIONS);
-        assertThat(testProduct.getIsActive()).isEqualTo(DEFAULT_IS_ACTIVE);
         assertThat(testProduct.getIsFeatured()).isEqualTo(DEFAULT_IS_FEATURED);
         assertThat(testProduct.getIsDigital()).isEqualTo(DEFAULT_IS_DIGITAL);
         assertThat(testProduct.getIsVirtual()).isEqualTo(DEFAULT_IS_VIRTUAL);
@@ -399,8 +390,6 @@ class ProductResourceIT {
     void checkPriceIsRequired() throws Exception {
         int databaseSizeBeforeTest = productRepository.findAll().size();
         int searchDatabaseSizeBefore = IterableUtil.sizeOf(productSearchRepository.findAll());
-        // set the field null
-        product.setPrice(null);
 
         // Create the Product, which fails.
         ProductDTO productDTO = productMapper.toDto(product);
@@ -420,8 +409,6 @@ class ProductResourceIT {
     void checkIsActiveIsRequired() throws Exception {
         int databaseSizeBeforeTest = productRepository.findAll().size();
         int searchDatabaseSizeBefore = IterableUtil.sizeOf(productSearchRepository.findAll());
-        // set the field null
-        product.setIsActive(null);
 
         // Create the Product, which fails.
         ProductDTO productDTO = productMapper.toDto(product);
@@ -2699,11 +2686,8 @@ class ProductResourceIT {
             .shortDescription(UPDATED_SHORT_DESCRIPTION)
             .sku(UPDATED_SKU)
             .barcode(UPDATED_BARCODE)
-            .price(UPDATED_PRICE)
-            .discountPrice(UPDATED_DISCOUNT_PRICE)
             .weight(UPDATED_WEIGHT)
             .dimensions(UPDATED_DIMENSIONS)
-            .isActive(UPDATED_IS_ACTIVE)
             .isFeatured(UPDATED_IS_FEATURED)
             .isDigital(UPDATED_IS_DIGITAL)
             .isVirtual(UPDATED_IS_VIRTUAL)
@@ -2741,11 +2725,8 @@ class ProductResourceIT {
         assertThat(testProduct.getShortDescription()).isEqualTo(UPDATED_SHORT_DESCRIPTION);
         assertThat(testProduct.getSku()).isEqualTo(UPDATED_SKU);
         assertThat(testProduct.getBarcode()).isEqualTo(UPDATED_BARCODE);
-        assertThat(testProduct.getPrice()).isEqualByComparingTo(UPDATED_PRICE);
-        assertThat(testProduct.getDiscountPrice()).isEqualByComparingTo(UPDATED_DISCOUNT_PRICE);
         assertThat(testProduct.getWeight()).isEqualTo(UPDATED_WEIGHT);
         assertThat(testProduct.getDimensions()).isEqualTo(UPDATED_DIMENSIONS);
-        assertThat(testProduct.getIsActive()).isEqualTo(UPDATED_IS_ACTIVE);
         assertThat(testProduct.getIsFeatured()).isEqualTo(UPDATED_IS_FEATURED);
         assertThat(testProduct.getIsDigital()).isEqualTo(UPDATED_IS_DIGITAL);
         assertThat(testProduct.getIsVirtual()).isEqualTo(UPDATED_IS_VIRTUAL);
@@ -2776,11 +2757,8 @@ class ProductResourceIT {
                 assertThat(testProductSearch.getShortDescription()).isEqualTo(UPDATED_SHORT_DESCRIPTION);
                 assertThat(testProductSearch.getSku()).isEqualTo(UPDATED_SKU);
                 assertThat(testProductSearch.getBarcode()).isEqualTo(UPDATED_BARCODE);
-                assertThat(testProductSearch.getPrice()).isEqualByComparingTo(UPDATED_PRICE);
-                assertThat(testProductSearch.getDiscountPrice()).isEqualByComparingTo(UPDATED_DISCOUNT_PRICE);
                 assertThat(testProductSearch.getWeight()).isEqualTo(UPDATED_WEIGHT);
                 assertThat(testProductSearch.getDimensions()).isEqualTo(UPDATED_DIMENSIONS);
-                assertThat(testProductSearch.getIsActive()).isEqualTo(UPDATED_IS_ACTIVE);
                 assertThat(testProductSearch.getIsFeatured()).isEqualTo(UPDATED_IS_FEATURED);
                 assertThat(testProductSearch.getIsDigital()).isEqualTo(UPDATED_IS_DIGITAL);
                 assertThat(testProductSearch.getIsVirtual()).isEqualTo(UPDATED_IS_VIRTUAL);
@@ -2890,7 +2868,6 @@ class ProductResourceIT {
 
         partialUpdatedProduct
             .barcode(UPDATED_BARCODE)
-            .price(UPDATED_PRICE)
             .isFeatured(UPDATED_IS_FEATURED)
             .allowBackorder(UPDATED_ALLOW_BACKORDER)
             .stockStatus(UPDATED_STOCK_STATUS)
@@ -2919,11 +2896,8 @@ class ProductResourceIT {
         assertThat(testProduct.getShortDescription()).isEqualTo(DEFAULT_SHORT_DESCRIPTION);
         assertThat(testProduct.getSku()).isEqualTo(DEFAULT_SKU);
         assertThat(testProduct.getBarcode()).isEqualTo(UPDATED_BARCODE);
-        assertThat(testProduct.getPrice()).isEqualByComparingTo(UPDATED_PRICE);
-        assertThat(testProduct.getDiscountPrice()).isEqualByComparingTo(DEFAULT_DISCOUNT_PRICE);
         assertThat(testProduct.getWeight()).isEqualTo(DEFAULT_WEIGHT);
         assertThat(testProduct.getDimensions()).isEqualTo(DEFAULT_DIMENSIONS);
-        assertThat(testProduct.getIsActive()).isEqualTo(DEFAULT_IS_ACTIVE);
         assertThat(testProduct.getIsFeatured()).isEqualTo(UPDATED_IS_FEATURED);
         assertThat(testProduct.getIsDigital()).isEqualTo(DEFAULT_IS_DIGITAL);
         assertThat(testProduct.getIsVirtual()).isEqualTo(DEFAULT_IS_VIRTUAL);
@@ -2962,11 +2936,8 @@ class ProductResourceIT {
             .shortDescription(UPDATED_SHORT_DESCRIPTION)
             .sku(UPDATED_SKU)
             .barcode(UPDATED_BARCODE)
-            .price(UPDATED_PRICE)
-            .discountPrice(UPDATED_DISCOUNT_PRICE)
             .weight(UPDATED_WEIGHT)
             .dimensions(UPDATED_DIMENSIONS)
-            .isActive(UPDATED_IS_ACTIVE)
             .isFeatured(UPDATED_IS_FEATURED)
             .isDigital(UPDATED_IS_DIGITAL)
             .isVirtual(UPDATED_IS_VIRTUAL)
@@ -3003,11 +2974,8 @@ class ProductResourceIT {
         assertThat(testProduct.getShortDescription()).isEqualTo(UPDATED_SHORT_DESCRIPTION);
         assertThat(testProduct.getSku()).isEqualTo(UPDATED_SKU);
         assertThat(testProduct.getBarcode()).isEqualTo(UPDATED_BARCODE);
-        assertThat(testProduct.getPrice()).isEqualByComparingTo(UPDATED_PRICE);
-        assertThat(testProduct.getDiscountPrice()).isEqualByComparingTo(UPDATED_DISCOUNT_PRICE);
         assertThat(testProduct.getWeight()).isEqualTo(UPDATED_WEIGHT);
         assertThat(testProduct.getDimensions()).isEqualTo(UPDATED_DIMENSIONS);
-        assertThat(testProduct.getIsActive()).isEqualTo(UPDATED_IS_ACTIVE);
         assertThat(testProduct.getIsFeatured()).isEqualTo(UPDATED_IS_FEATURED);
         assertThat(testProduct.getIsDigital()).isEqualTo(UPDATED_IS_DIGITAL);
         assertThat(testProduct.getIsVirtual()).isEqualTo(UPDATED_IS_VIRTUAL);

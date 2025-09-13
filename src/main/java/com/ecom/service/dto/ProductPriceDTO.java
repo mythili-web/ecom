@@ -36,12 +36,10 @@ public class ProductPriceDTO implements Serializable {
     @NotNull
     private PriceType priceType;
 
-    @Min(value = 1)
-    private Integer minimumQuantity;
-
-    private Integer maximumQuantity;
-
     @NotNull
+    @DecimalMin(value = "0")
+    private BigDecimal discountPrice;
+
     private Instant createdDate;
 
     private Instant modifiedDate;
@@ -122,20 +120,12 @@ public class ProductPriceDTO implements Serializable {
         this.priceType = priceType;
     }
 
-    public Integer getMinimumQuantity() {
-        return minimumQuantity;
+    public BigDecimal getDiscountPrice() {
+        return discountPrice;
     }
 
-    public void setMinimumQuantity(Integer minimumQuantity) {
-        this.minimumQuantity = minimumQuantity;
-    }
-
-    public Integer getMaximumQuantity() {
-        return maximumQuantity;
-    }
-
-    public void setMaximumQuantity(Integer maximumQuantity) {
-        this.maximumQuantity = maximumQuantity;
+    public void setDiscountPrice(BigDecimal discountPrice) {
+        this.discountPrice = discountPrice;
     }
 
     public Instant getCreatedDate() {
@@ -235,8 +225,7 @@ public class ProductPriceDTO implements Serializable {
             ", startDate='" + getStartDate() + "'" +
             ", endDate='" + getEndDate() + "'" +
             ", priceType='" + getPriceType() + "'" +
-            ", minimumQuantity=" + getMinimumQuantity() +
-            ", maximumQuantity=" + getMaximumQuantity() +
+            ", discountPrice=" + getDiscountPrice() +
             ", createdDate='" + getCreatedDate() + "'" +
             ", modifiedDate='" + getModifiedDate() + "'" +
             ", variant=" + getVariant() +
