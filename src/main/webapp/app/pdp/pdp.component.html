@@ -81,7 +81,7 @@
         />
         <iframe
           *ngIf="mediaList[selectedMediaIndex]?.mediaType === 'VIDEO'"
-          [src]="mediaList[selectedMediaIndex]?.mediaUrl | safeUrl"
+          [src]="getEmbedUrl(mediaList[selectedMediaIndex]?.mediaUrl) | safeUrl"
           frameborder="0"
           allowfullscreen
           class="pdp-video"
