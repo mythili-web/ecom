@@ -90,6 +90,7 @@
   </div>
   <div class="pdp-details">
     <h1>{{ product.name }}</h1>
+    <div class="pdp-short-desc" style="font-size: 1.1rem; color: #444; margin-bottom: 8px">{{ product.shortDescription }}</div>
     <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px">
       <span
         style="
@@ -108,23 +109,42 @@
       </span>
       <span style="color: #888; font-size: 1.1rem">{{ product.totalReviews | number }} Ratings</span>
     </div>
-    <div class="pdp-short-desc">{{ product.shortDescription }}</div>
-    <div class="pdp-desc">{{ product.description }}</div>
-    <div class="pdp-price">
-      <span class="discount-price">{{ product.discountPrice | currency: product.currency }}</span>
-      <span class="base-price" *ngIf="product.discountPrice < product.basePrice">{{ product.basePrice | currency: product.currency }}</span>
+
+    <div style="margin-bottom: 8px">
+      <span style="color: #1976d2; font-weight: bold; font-size: 1rem">Special price</span><br />
+      <span style="color: #388e3c; font-size: 2rem; font-weight: bold; margin-left: 8px">{{
+        product.discountPrice | currency: product.currency
+      }}</span>
+      <span style="color: #888; font-size: 1.3rem; text-decoration: line-through; margin-left: 8px">{{
+        product.basePrice | currency: product.currency
+      }}</span>
+      <span style="color: #388e3c; font-weight: bold; margin-left: 8px"
+        >{{ (1 - product.discountPrice / product.basePrice) * 100 | number: '1.0-0' }}% off</span
+      >
     </div>
-    <div class="pdp-stock" [class.in-stock]="product.stockStatus === 'IN_STOCK'" [class.out-of-stock]="product.stockStatus !== 'IN_STOCK'">
+    <div
+      class="pdp-stock"
+      [class.in-stock]="product.stockStatus === 'IN_STOCK'"
+      [class.out-of-stock]="product.stockStatus !== 'IN_STOCK'"
+      style="margin-bottom: 8px"
+    >
       {{ product.stockStatus === 'IN_STOCK' ? 'In Stock' : 'Out of Stock' }}
     </div>
-    <div class="pdp-quantity">
-      <label for="quantity">Quantity:</label>
-      <input type="number" id="quantity" [min]="product.minimumQuantity" [max]="product.maximumQuantity" value="product.minimumQuantity" />
-    </div>
-    <div class="pdp-actions">
+    <div class="pdp-actions" style="display: flex; gap: 12px; margin-bottom: 16px">
       <button class="btn btn-primary" type="button">Add to Cart</button>
       <button class="btn btn-success" type="button">Buy Now</button>
+      <button class="btn btn-outline-secondary" type="button" style="display: flex; align-items: center; gap: 4px">
+        <span style="font-size: 1.2em">&#9825;</span> Wishlist
+      </button>
     </div>
+    <div style="border-bottom: 1px solid #eee; margin-bottom: 16px">
+      <div style="display: flex; gap: 32px">
+        <button type="button" class="btn btn-link" style="font-weight: bold; color: #1976d2; padding: 0">Description</button>
+        <button type="button" class="btn btn-link" style="font-weight: bold; color: #1976d2; padding: 0">Reviews & Ratings</button>
+      </div>
+    </div>
+    <div class="pdp-desc" style="font-size: 1rem; color: #444">{{ product.description }}</div>
+    <!-- Reviews & Ratings section can be added here as a tab content -->
   </div>
 </div>
 <ng-template #loadingTpl>
