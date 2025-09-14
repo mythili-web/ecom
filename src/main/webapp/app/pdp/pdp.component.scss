@@ -1,0 +1,96 @@
+.pdp-container {
+  display: flex;
+  flex-direction: row;
+  width: 100vw;
+  min-height: 100vh;
+  background: #f8f9fa;
+  padding: 40px;
+  box-sizing: border-box;
+}
+.pdp-gallery {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.pdp-image {
+  max-width: 400px;
+  max-height: 300px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.pdp-video {
+  width: 400px;
+  height: 225px;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+.pdp-details {
+  flex: 2;
+  padding-left: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.pdp-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.star {
+  font-size: 1.5rem;
+  color: #ccc;
+}
+.star.filled {
+  color: #ffc107;
+}
+.review-count {
+  font-size: 1rem;
+  color: #666;
+}
+.pdp-short-desc {
+  font-size: 1.1rem;
+  color: #444;
+}
+.pdp-desc {
+  font-size: 1rem;
+  color: #666;
+}
+.pdp-price {
+  font-size: 1.5rem;
+  color: #28a745;
+  font-weight: bold;
+}
+.base-price {
+  text-decoration: line-through;
+  color: #888;
+  margin-left: 12px;
+  font-size: 1.1rem;
+}
+.pdp-stock {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+.pdp-stock.in-stock {
+  color: #28a745;
+}
+.pdp-stock.out-of-stock {
+  color: #dc3545;
+}
+.pdp-quantity {
+  margin-top: 12px;
+}
+.pdp-loading {
+  font-size: 1.2rem;
+  color: #007bff;
+  text-align: center;
+  margin-top: 40px;
+}
+.pdp-error {
+  color: #dc3545;
+  font-size: 1.1rem;
+  text-align: center;
+  margin-top: 20px;
+}

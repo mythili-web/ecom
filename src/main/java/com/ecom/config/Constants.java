@@ -57,6 +57,7 @@ public final class Constants {
     public static final String SUCCESS_MSG = "Success";
     public static final String FAILURE_MSG = "Failure";
     public static final String ACCOUNT_CREATED_SUCCESS_MSG = "Account created successfully";
+    public static final String NO_DATA_FOUND_MSG = "No data found";
 
     // HTTP Status Codes
     public static final int HTTP_OK = 200;

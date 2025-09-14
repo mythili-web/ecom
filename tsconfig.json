@@ -23,6 +23,7 @@
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true,
     "strictTemplates": true,
-    "preserveWhitespaces": true
+    "preserveWhitespaces": true,
+    "allowedCommonJsDependencies": ["sockjs-client", "webstomp-client"]
   }
 }

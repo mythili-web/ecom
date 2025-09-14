@@ -8,7 +8,6 @@ import org.springframework.stereotype.Repository;
 /**
  * Spring Data JPA repository for the ProductMedia entity.
  */
-@SuppressWarnings("unused")
 @Repository
 public interface ProductMediaRepository extends JpaRepository<ProductMedia, Long> {
     @Query("select productMedia from ProductMedia productMedia where productMedia.createdBy.login = ?#{principal.username}")
@@ -16,4 +15,6 @@ public interface ProductMediaRepository extends JpaRepository<ProductMedia, Long
 
     @Query("select productMedia from ProductMedia productMedia where productMedia.modifiedBy.login = ?#{principal.username}")
     List<ProductMedia> findByModifiedByIsCurrentUser();
+
+    List<ProductMedia> findByProductIdAndIsActiveOrderBySortOrderAsc(Long productId, Boolean isActive);
 }

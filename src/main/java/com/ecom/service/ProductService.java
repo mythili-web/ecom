@@ -3,13 +3,20 @@ package com.ecom.service;
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
 import com.ecom.domain.Product;
+import com.ecom.domain.ProductMedia;
+import com.ecom.domain.ProductPrice;
+import com.ecom.repository.ProductMediaRepository;
+import com.ecom.repository.ProductPriceRepository;
 import com.ecom.repository.ProductRepository;
 import com.ecom.repository.search.ProductSearchRepository;
 import com.ecom.service.dto.ProductDTO;
+import com.ecom.service.dto.ProductDetailsDTO;
 import com.ecom.service.mapper.ProductMapper;
+import java.util.List;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -29,6 +36,12 @@ public class ProductService {
     private final ProductMapper productMapper;
 
     private final ProductSearchRepository productSearchRepository;
+
+    @Autowired
+    private ProductPriceRepository productPriceRepository;
+
+    @Autowired
+    private ProductMediaRepository productMediaRepository;
 
     public ProductService(
         ProductRepository productRepository,
@@ -141,5 +154,50 @@ public class ProductService {
     public Page<ProductDTO> search(String query, Pageable pageable) {
         log.debug("Request to search for a page of Products for query {}", query);
         return productSearchRepository.search(query, pageable).map(productMapper::toDto);
+    }
+
+    /**
+     * Get product details by product id and country id.
+     *
+     * @param productId the id of the product.
+     * @param countryId the id of the country.
+     * @param productPriceRepository the product price repository.
+     * @param productMediaRepository the product media repository.
+     * @return the product details.
+     */
+    public Optional<ProductDetailsDTO> getProductDetailsByProductIdAndCountryId(Long productId, Long countryId) {
+        Optional<ProductPrice> priceOpt = productPriceRepository.findActiveByProductIdAndCountryId(productId, countryId);
+        if (priceOpt.isEmpty()) {
+            return Optional.empty();
+        }
+        Optional<Product> productOpt = productRepository.findById(productId);
+        if (productOpt.isEmpty()) {
+            return Optional.empty();
+        }
+        Product product = productOpt.get();
+        ProductPrice price = priceOpt.get();
+        List<ProductMedia> mediaList = productMediaRepository.findByProductIdAndIsActiveOrderBySortOrderAsc(productId, true);
+        ProductDetailsDTO dto = new ProductDetailsDTO();
+        dto.id = product.getId();
+        dto.name = product.getName();
+        dto.description = product.getDescription();
+        dto.shortDescription = product.getShortDescription();
+        dto.minimumQuantity = product.getMinimumQuantity();
+        dto.maximumQuantity = product.getMaximumQuantity();
+        dto.stockStatus = product.getStockStatus() != null ? product.getStockStatus().name() : null;
+        dto.totalReviews = product.getTotalReviews();
+        dto.averageRating = product.getAverageRating();
+        dto.basePrice = price.getBasePrice() != null ? price.getBasePrice().doubleValue() : null;
+        dto.discountPrice = price.getDiscountPrice() != null ? price.getDiscountPrice().doubleValue() : null;
+        dto.currency = price.getCurrency();
+        dto.media = new java.util.ArrayList<>();
+        for (ProductMedia m : mediaList) {
+            ProductDetailsDTO.MediaDTO mediaDTO = new ProductDetailsDTO.MediaDTO();
+            mediaDTO.mediaType = m.getMediaType() != null ? m.getMediaType().name() : null;
+            mediaDTO.mediaUrl = m.getMediaUrl();
+            mediaDTO.isMain = m.getIsMain() == null ? false : m.getIsMain();
+            dto.media.add(mediaDTO);
+        }
+        return Optional.of(dto);
     }
 }
