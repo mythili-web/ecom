@@ -7,31 +7,41 @@
         Added the constraints for entity SupportAgent.
     -->
     <changeSet id="20250910190501-2" author="jhipster">
-
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="fk_support_agent__user_id"/>
+            </not>
+        </preConditions>
         <addForeignKeyConstraint baseColumnNames="user_id"
                                  baseTableName="support_agent"
                                  constraintName="fk_support_agent__user_id"
                                  referencedColumnNames="id"
                                  referencedTableName="sys_user"/>
-
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="fk_support_agent__created_by_id"/>
+            </not>
+        </preConditions>
         <addForeignKeyConstraint baseColumnNames="created_by_id"
                                  baseTableName="support_agent"
                                  constraintName="fk_support_agent__created_by_id"
                                  referencedColumnNames="id"
                                  referencedTableName="sys_user"/>
-
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="fk_support_agent__modified_by_id"/>
+            </not>
+        </preConditions>
         <addForeignKeyConstraint baseColumnNames="modified_by_id"
                                  baseTableName="support_agent"
                                  constraintName="fk_support_agent__modified_by_id"
                                  referencedColumnNames="id"
                                  referencedTableName="sys_user"/>
-
-        <addForeignKeyConstraint baseColumnNames="team_id"
-                                 baseTableName="support_agent"
-                                 constraintName="fk_support_agent__team_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="support_team"/>
-
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="fk_support_agent__team_id"/>
+            </not>
+        </preConditions>
         <addForeignKeyConstraint baseColumnNames="team_id"
                                  baseTableName="support_agent"
                                  constraintName="fk_support_agent__team_id"

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="00000000000010-create-cart-item-table" author="copilot">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="cart_item"/>
+            </not>
+        </preConditions>
+        <createTable tableName="cart_item">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="item_seq_id" type="integer">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quantity" type="integer">
+                <constraints nullable="false"/>
+            </column>
+            <column name="unit_price" type="decimal(21,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="total_price" type="decimal(21,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="added_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="variant_info" type="varchar(255)"/>
+            <column name="variant_id" type="bigint"/>
+            <column name="product_id" type="bigint"/>
+            <column name="cart_id" type="bigint"/>
+        </createTable>
+        <!-- Add foreign keys if needed -->
+    </changeSet>
+</databaseChangeLog>
