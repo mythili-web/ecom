@@ -92,21 +92,14 @@
     <h1>{{ product.name }}</h1>
     <div class="pdp-short-desc" style="font-size: 1.1rem; color: #444; margin-bottom: 8px">{{ product.shortDescription }}</div>
     <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px">
-      <span
-        style="
-          background: #34a853;
-          color: #fff;
-          font-weight: bold;
-          border-radius: 4px;
-          padding: 4px 10px;
-          display: flex;
-          align-items: center;
-          font-size: 1.1rem;
-        "
-      >
-        {{ product.averageRating | number: '1.1-1' }}
-        <span style="margin-left: 4px; font-size: 1.1em">&#9733;</span>
-      </span>
+      <div style="display: flex; align-items: center; gap: 4px">
+        <ng-container *ngFor="let star of getStarsArray(product.averageRating)">
+          <span style="color: #ffc107; font-size: 1.1em">&#9733;</span>
+        </ng-container>
+        <ng-container *ngFor="let emptyStar of getStarsArray(5 - product.averageRating)">
+          <span style="color: #ddd; font-size: 1.1em">&#9734;</span>
+        </ng-container>
+      </div>
       <span style="color: #888; font-size: 1.1rem">{{ product.totalReviews | number }} Ratings</span>
     </div>
 
@@ -131,7 +124,7 @@
       {{ product.stockStatus === 'IN_STOCK' ? 'In Stock' : 'Out of Stock' }}
     </div>
     <div class="pdp-actions" style="display: flex; gap: 12px; margin-bottom: 16px">
-      <button class="btn btn-primary" type="button">Add to Cart</button>
+      <button class="btn btn-primary" type="button" (click)="addToCart()">Add to Cart</button>
       <button class="btn btn-success" type="button">Buy Now</button>
       <button class="btn btn-outline-secondary" type="button" style="display: flex; align-items: center; gap: 4px">
         <span style="font-size: 1.2em">&#9825;</span> Wishlist
