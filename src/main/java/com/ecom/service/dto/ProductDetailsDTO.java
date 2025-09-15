@@ -22,5 +22,6 @@ public class ProductDetailsDTO {
 
         public String mediaType;
         public String mediaUrl;
+        public Boolean isMain;
     }
 }

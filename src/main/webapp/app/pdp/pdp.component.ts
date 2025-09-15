@@ -9,9 +9,21 @@ import { PDP_CONSTANTS } from './pdp.constants';
   styleUrls: ['./pdp.component.scss'],
 })
 export class PdpComponent implements OnInit {
+  getEmbedUrl(url: string): string {
+    // If YouTube URL, convert to embed format
+    const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
+    if (ytMatch) {
+      return `https://www.youtube.com/embed/${ytMatch[1]}`;
+    }
+    return url;
+  }
   productId: string | null = null;
   countryId: string | null = null;
   product: any = null;
+  mediaList: any[] = [];
+  selectedMediaIndex: number = 0;
+  thumbnailStart: number = 0;
+  thumbnailVisibleCount: number = 5;
   loading = true;
   error = '';
 
@@ -38,6 +50,7 @@ export class PdpComponent implements OnInit {
       next: (res: any) => {
         if (res.statusCode === 200) {
           this.product = res.output;
+          this.prepareMediaList();
         } else {
           this.error = res.message || 'Error fetching product details.';
         }
@@ -48,6 +61,30 @@ export class PdpComponent implements OnInit {
         this.loading = false;
       },
     });
+  }
+
+  prepareMediaList(): void {
+    if (this.product && this.product.media) {
+      this.mediaList = this.product.media.filter((m: any) => m.mediaType === 'IMAGE' || m.mediaType === 'VIDEO');
+      const mainIdx = this.mediaList.findIndex((m: any) => m.isMain);
+      this.selectedMediaIndex = mainIdx >= 0 ? mainIdx : 0;
+    } else {
+      this.mediaList = [];
+      this.selectedMediaIndex = 0;
+    }
+    this.thumbnailStart = 0;
+  }
+
+  selectMedia(idx: number): void {
+    this.selectedMediaIndex = idx;
+  }
+
+  scrollThumbnails(direction: 'up' | 'down'): void {
+    if (direction === 'up' && this.thumbnailStart > 0) {
+      this.thumbnailStart--;
+    } else if (direction === 'down' && this.thumbnailStart + this.thumbnailVisibleCount < this.mediaList.length) {
+      this.thumbnailStart++;
+    }
   }
 
   getCountryIdFromCookieOrSession(): string | null {

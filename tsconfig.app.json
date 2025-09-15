@@ -11,5 +11,8 @@
     "src/main/webapp/**/*.test-samples.ts",
     "src/main/webapp/app/config/uib-pagination.config.ts",
     "src/main/webapp/app/core/util/parse-links.service.ts"
-  ]
+  ],
+  "angularCompilerOptions": {
+    "allowedCommonJsDependencies": ["sockjs-client", "webstomp-client"]
+  }
 }
