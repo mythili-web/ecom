@@ -4,14 +4,33 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-    <changeSet id="20250913-01-update-product-price-fields" author="copilot">
+    <!-- Split into separate changeSets and add preConditions so Liquibase won't fail if columns are absent/present -->
+
+    <changeSet id="20250913-01-drop-minimum-quantity" author="copilot">
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="product_price" columnName="minimum_quantity"/>
+        </preConditions>
         <dropColumn tableName="product_price" columnName="minimum_quantity"/>
+    </changeSet>
+
+    <changeSet id="20250913-02-drop-maximum-quantity" author="copilot">
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="product_price" columnName="maximum_quantity"/>
+        </preConditions>
         <dropColumn tableName="product_price" columnName="maximum_quantity"/>
+    </changeSet>
+
+    <changeSet id="20250913-03-add-discount-price" author="copilot">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="product_price" columnName="discount_price"/>
+            </not>
+        </preConditions>
         <addColumn tableName="product_price">
             <column name="discount_price" type="numeric(21,2)" defaultValueNumeric="0">
                 <constraints nullable="false"/>
             </column>
         </addColumn>
     </changeSet>
-</databaseChangeLog>
 
+</databaseChangeLog>

@@ -1,5 +1,6 @@
 package com.ecom.web.rest.errors;
 
+import com.ecom.util.AppHelperUtil;
 import java.net.URI;
 import java.util.Arrays;
 import java.util.Collection;
@@ -20,6 +21,8 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.context.request.NativeWebRequest;
 import org.zalando.problem.DefaultProblem;
 import org.zalando.problem.Problem;
@@ -51,6 +54,16 @@ public class ExceptionTranslator implements ProblemHandling, SecurityAdviceTrait
 
     public ExceptionTranslator(Environment env) {
         this.env = env;
+    }
+
+    @ExceptionHandler(BaseException.class)
+    @ResponseBody
+    public ResponseEntity<Object> handleBaseException(BaseException ex, NativeWebRequest request) {
+        // Use AppHelperUtil to prepare ApiResponseDTO-shaped error response so controllers
+        // and clients consistently receive ApiResponseDTO via prepareErrorResponse.
+        int status = ex.getStatus() == null ? 500 : ex.getStatus().value();
+        Object payload = ex.getPayload() != null ? ex.getPayload() : ex.getMessage();
+        return AppHelperUtil.prepareErrorResponse(status, payload);
     }
 
     /**

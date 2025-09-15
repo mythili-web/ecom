@@ -10,7 +10,7 @@ import com.ecom.repository.search.OtpVerificationSearchRepository;
 import com.ecom.service.dto.OtpSendResponseDTO;
 import com.ecom.service.dto.OtpVerificationDTO;
 import com.ecom.service.mapper.OtpVerificationMapper;
-import com.sm.util.AppHelperUtil;
+import com.ecom.util.AppHelperUtil;
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;

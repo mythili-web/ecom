@@ -107,9 +107,6 @@ class CartResourceIT {
             .createdAt(DEFAULT_CREATED_AT)
             .updatedAt(DEFAULT_UPDATED_AT)
             .expiresAt(DEFAULT_EXPIRES_AT)
-            .totalItems(DEFAULT_TOTAL_ITEMS)
-            .totalAmount(DEFAULT_TOTAL_AMOUNT)
-            .currency(DEFAULT_CURRENCY)
             .status(DEFAULT_STATUS);
         return cart;
     }
@@ -126,9 +123,6 @@ class CartResourceIT {
             .createdAt(UPDATED_CREATED_AT)
             .updatedAt(UPDATED_UPDATED_AT)
             .expiresAt(UPDATED_EXPIRES_AT)
-            .totalItems(UPDATED_TOTAL_ITEMS)
-            .totalAmount(UPDATED_TOTAL_AMOUNT)
-            .currency(UPDATED_CURRENCY)
             .status(UPDATED_STATUS);
         return cart;
     }
@@ -169,9 +163,6 @@ class CartResourceIT {
         assertThat(testCart.getCreatedAt()).isEqualTo(DEFAULT_CREATED_AT);
         assertThat(testCart.getUpdatedAt()).isEqualTo(DEFAULT_UPDATED_AT);
         assertThat(testCart.getExpiresAt()).isEqualTo(DEFAULT_EXPIRES_AT);
-        assertThat(testCart.getTotalItems()).isEqualTo(DEFAULT_TOTAL_ITEMS);
-        assertThat(testCart.getTotalAmount()).isEqualByComparingTo(DEFAULT_TOTAL_AMOUNT);
-        assertThat(testCart.getCurrency()).isEqualTo(DEFAULT_CURRENCY);
         assertThat(testCart.getStatus()).isEqualTo(DEFAULT_STATUS);
     }
 
@@ -309,9 +300,6 @@ class CartResourceIT {
             .createdAt(UPDATED_CREATED_AT)
             .updatedAt(UPDATED_UPDATED_AT)
             .expiresAt(UPDATED_EXPIRES_AT)
-            .totalItems(UPDATED_TOTAL_ITEMS)
-            .totalAmount(UPDATED_TOTAL_AMOUNT)
-            .currency(UPDATED_CURRENCY)
             .status(UPDATED_STATUS);
         CartDTO cartDTO = cartMapper.toDto(updatedCart);
 
@@ -331,9 +319,6 @@ class CartResourceIT {
         assertThat(testCart.getCreatedAt()).isEqualTo(UPDATED_CREATED_AT);
         assertThat(testCart.getUpdatedAt()).isEqualTo(UPDATED_UPDATED_AT);
         assertThat(testCart.getExpiresAt()).isEqualTo(UPDATED_EXPIRES_AT);
-        assertThat(testCart.getTotalItems()).isEqualTo(UPDATED_TOTAL_ITEMS);
-        assertThat(testCart.getTotalAmount()).isEqualByComparingTo(UPDATED_TOTAL_AMOUNT);
-        assertThat(testCart.getCurrency()).isEqualTo(UPDATED_CURRENCY);
         assertThat(testCart.getStatus()).isEqualTo(UPDATED_STATUS);
         await()
             .atMost(5, TimeUnit.SECONDS)
@@ -346,9 +331,6 @@ class CartResourceIT {
                 assertThat(testCartSearch.getCreatedAt()).isEqualTo(UPDATED_CREATED_AT);
                 assertThat(testCartSearch.getUpdatedAt()).isEqualTo(UPDATED_UPDATED_AT);
                 assertThat(testCartSearch.getExpiresAt()).isEqualTo(UPDATED_EXPIRES_AT);
-                assertThat(testCartSearch.getTotalItems()).isEqualTo(UPDATED_TOTAL_ITEMS);
-                assertThat(testCartSearch.getTotalAmount()).isEqualByComparingTo(UPDATED_TOTAL_AMOUNT);
-                assertThat(testCartSearch.getCurrency()).isEqualTo(UPDATED_CURRENCY);
                 assertThat(testCartSearch.getStatus()).isEqualTo(UPDATED_STATUS);
             });
     }
@@ -439,12 +421,7 @@ class CartResourceIT {
         Cart partialUpdatedCart = new Cart();
         partialUpdatedCart.setId(cart.getId());
 
-        partialUpdatedCart
-            .sessionId(UPDATED_SESSION_ID)
-            .updatedAt(UPDATED_UPDATED_AT)
-            .totalItems(UPDATED_TOTAL_ITEMS)
-            .currency(UPDATED_CURRENCY)
-            .status(UPDATED_STATUS);
+        partialUpdatedCart.sessionId(UPDATED_SESSION_ID).updatedAt(UPDATED_UPDATED_AT).status(UPDATED_STATUS);
 
         restCartMockMvc
             .perform(
@@ -462,9 +439,6 @@ class CartResourceIT {
         assertThat(testCart.getCreatedAt()).isEqualTo(DEFAULT_CREATED_AT);
         assertThat(testCart.getUpdatedAt()).isEqualTo(UPDATED_UPDATED_AT);
         assertThat(testCart.getExpiresAt()).isEqualTo(DEFAULT_EXPIRES_AT);
-        assertThat(testCart.getTotalItems()).isEqualTo(UPDATED_TOTAL_ITEMS);
-        assertThat(testCart.getTotalAmount()).isEqualByComparingTo(DEFAULT_TOTAL_AMOUNT);
-        assertThat(testCart.getCurrency()).isEqualTo(UPDATED_CURRENCY);
         assertThat(testCart.getStatus()).isEqualTo(UPDATED_STATUS);
     }
 
@@ -485,9 +459,6 @@ class CartResourceIT {
             .createdAt(UPDATED_CREATED_AT)
             .updatedAt(UPDATED_UPDATED_AT)
             .expiresAt(UPDATED_EXPIRES_AT)
-            .totalItems(UPDATED_TOTAL_ITEMS)
-            .totalAmount(UPDATED_TOTAL_AMOUNT)
-            .currency(UPDATED_CURRENCY)
             .status(UPDATED_STATUS);
 
         restCartMockMvc
@@ -506,9 +477,6 @@ class CartResourceIT {
         assertThat(testCart.getCreatedAt()).isEqualTo(UPDATED_CREATED_AT);
         assertThat(testCart.getUpdatedAt()).isEqualTo(UPDATED_UPDATED_AT);
         assertThat(testCart.getExpiresAt()).isEqualTo(UPDATED_EXPIRES_AT);
-        assertThat(testCart.getTotalItems()).isEqualTo(UPDATED_TOTAL_ITEMS);
-        assertThat(testCart.getTotalAmount()).isEqualByComparingTo(UPDATED_TOTAL_AMOUNT);
-        assertThat(testCart.getCurrency()).isEqualTo(UPDATED_CURRENCY);
         assertThat(testCart.getStatus()).isEqualTo(UPDATED_STATUS);
     }
 

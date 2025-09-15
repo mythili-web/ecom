@@ -4,8 +4,17 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
-import javax.persistence.*;
-import javax.validation.constraints.*;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.ManyToOne;
+import javax.persistence.SequenceGenerator;
+import javax.persistence.Table;
+import javax.validation.constraints.DecimalMin;
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotNull;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 
@@ -36,6 +45,10 @@ public class CartItem implements Serializable {
     @DecimalMin(value = "0")
     @Column(name = "unit_price", precision = 21, scale = 2, nullable = false)
     private BigDecimal unitPrice;
+
+    @NotNull
+    @Column(name = "item_seq_id", nullable = false)
+    private Integer itemSeqId;
 
     @NotNull
     @DecimalMin(value = "0")
@@ -199,7 +212,21 @@ public class CartItem implements Serializable {
         return this;
     }
 
-    // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
+    // jhipster-needle-entity-add-getters-setters - JHipster will add getters and
+    // setters here
+
+    public Integer getItemSeqId() {
+        return this.itemSeqId;
+    }
+
+    public CartItem itemSeqId(Integer itemSeqId) {
+        this.setItemSeqId(itemSeqId);
+        return this;
+    }
+
+    public void setItemSeqId(Integer itemSeqId) {
+        this.itemSeqId = itemSeqId;
+    }
 
     @Override
     public boolean equals(Object o) {
@@ -214,20 +241,16 @@ public class CartItem implements Serializable {
 
     @Override
     public int hashCode() {
-        // see https://vladmihalcea.com/how-to-implement-equals-and-hashcode-using-the-jpa-entity-identifier/
+        // see
+        // https://vladmihalcea.com/how-to-implement-equals-and-hashcode-using-the-jpa-entity-identifier/
         return getClass().hashCode();
     }
 
     // prettier-ignore
-    @Override
-    public String toString() {
-        return "CartItem{" +
-            "id=" + getId() +
-            ", quantity=" + getQuantity() +
-            ", unitPrice=" + getUnitPrice() +
-            ", totalPrice=" + getTotalPrice() +
-            ", addedAt='" + getAddedAt() + "'" +
-            ", variantInfo='" + getVariantInfo() + "'" +
-            "}";
-    }
+	@Override
+	public String toString() {
+		return "CartItem{" + "id=" + getId() + ", quantity=" + getQuantity() + ", unitPrice=" + getUnitPrice()
+				+ ", totalPrice=" + getTotalPrice() + ", addedAt='" + getAddedAt() + "'" + ", variantInfo='"
+				+ getVariantInfo() + "'" + "}";
+	}
 }

@@ -45,18 +45,6 @@ public class Cart implements Serializable {
     @Column(name = "expires_at")
     private Instant expiresAt;
 
-    @Min(value = 0)
-    @Column(name = "total_items")
-    private Integer totalItems;
-
-    @DecimalMin(value = "0")
-    @Column(name = "total_amount", precision = 21, scale = 2)
-    private BigDecimal totalAmount;
-
-    @Size(max = 3)
-    @Column(name = "currency", length = 3)
-    private String currency;
-
     @Enumerated(EnumType.STRING)
     @Column(name = "status")
     private CartStatus status;
@@ -163,44 +151,7 @@ public class Cart implements Serializable {
         this.expiresAt = expiresAt;
     }
 
-    public Integer getTotalItems() {
-        return this.totalItems;
-    }
-
-    public Cart totalItems(Integer totalItems) {
-        this.setTotalItems(totalItems);
-        return this;
-    }
-
-    public void setTotalItems(Integer totalItems) {
-        this.totalItems = totalItems;
-    }
-
-    public BigDecimal getTotalAmount() {
-        return this.totalAmount;
-    }
-
-    public Cart totalAmount(BigDecimal totalAmount) {
-        this.setTotalAmount(totalAmount);
-        return this;
-    }
-
-    public void setTotalAmount(BigDecimal totalAmount) {
-        this.totalAmount = totalAmount;
-    }
-
-    public String getCurrency() {
-        return this.currency;
-    }
-
-    public Cart currency(String currency) {
-        this.setCurrency(currency);
-        return this;
-    }
-
-    public void setCurrency(String currency) {
-        this.currency = currency;
-    }
+    // ...existing code...
 
     public CartStatus getStatus() {
         return this.status;
@@ -287,9 +238,7 @@ public class Cart implements Serializable {
             ", createdAt='" + getCreatedAt() + "'" +
             ", updatedAt='" + getUpdatedAt() + "'" +
             ", expiresAt='" + getExpiresAt() + "'" +
-            ", totalItems=" + getTotalItems() +
-            ", totalAmount=" + getTotalAmount() +
-            ", currency='" + getCurrency() + "'" +
+            // ...existing code...
             ", status='" + getStatus() + "'" +
             "}";
     }

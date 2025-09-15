@@ -709,6 +709,7 @@ entity Cart {
 }
 
 entity CartItem {
+  itemSeqId Integer required
   quantity Integer required min(1)
   unitPrice BigDecimal required min(0)
   totalPrice BigDecimal required min(0)
