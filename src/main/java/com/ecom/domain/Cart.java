@@ -45,9 +45,6 @@ public class Cart implements Serializable {
     @Column(name = "expires_at")
     private Instant expiresAt;
 
-    @Min(value = 0)
-    // ...existing code...
-
     @Enumerated(EnumType.STRING)
     @Column(name = "status")
     private CartStatus status;

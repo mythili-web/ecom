@@ -6,7 +6,7 @@
     <!--
         Added the constraints for entity SupportAgent.
     -->
-    <changeSet id="20250910190501-2" author="jhipster">
+    <changeSet id="20250910190501-2-user" author="jhipster">
         <preConditions onFail="MARK_RAN">
             <not>
                 <foreignKeyConstraintExists foreignKeyName="fk_support_agent__user_id"/>
@@ -17,6 +17,9 @@
                                  constraintName="fk_support_agent__user_id"
                                  referencedColumnNames="id"
                                  referencedTableName="sys_user"/>
+    </changeSet>
+
+    <changeSet id="20250910190501-2-created-by" author="jhipster">
         <preConditions onFail="MARK_RAN">
             <not>
                 <foreignKeyConstraintExists foreignKeyName="fk_support_agent__created_by_id"/>
@@ -27,6 +30,9 @@
                                  constraintName="fk_support_agent__created_by_id"
                                  referencedColumnNames="id"
                                  referencedTableName="sys_user"/>
+    </changeSet>
+
+    <changeSet id="20250910190501-2-modified-by" author="jhipster">
         <preConditions onFail="MARK_RAN">
             <not>
                 <foreignKeyConstraintExists foreignKeyName="fk_support_agent__modified_by_id"/>
@@ -37,6 +43,9 @@
                                  constraintName="fk_support_agent__modified_by_id"
                                  referencedColumnNames="id"
                                  referencedTableName="sys_user"/>
+    </changeSet>
+
+    <changeSet id="20250910190501-2-team" author="jhipster">
         <preConditions onFail="MARK_RAN">
             <not>
                 <foreignKeyConstraintExists foreignKeyName="fk_support_agent__team_id"/>

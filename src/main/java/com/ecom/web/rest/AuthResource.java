@@ -2,7 +2,7 @@ package com.ecom.web.rest;
 
 import com.ecom.service.AuthService;
 import com.ecom.service.dto.*;
-import com.sm.util.AppHelperUtil;
+import com.ecom.util.AppHelperUtil;
 import javax.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -55,7 +55,7 @@ public class AuthResource {
     public ResponseEntity<Object> registerUser(@Valid @RequestBody RegisterUserRequestDTO request) {
         log.debug("REST request to register user: {}", request.getEmail());
         Object result = authService.registerEcomUser(request); // Use new method
-        return com.sm.util.AppHelperUtil.prepareSuccessResponse(com.ecom.config.Constants.HTTP_OK, result);
+        return com.ecom.util.AppHelperUtil.prepareSuccessResponse(com.ecom.config.Constants.HTTP_OK, result);
     }
 
     /**
