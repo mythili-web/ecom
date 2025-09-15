@@ -1,45 +1,28 @@
 package com.ecom.web.rest;
 
-import com.ecom.config.Constants;
-import com.ecom.domain.Product;
-import com.ecom.domain.UserProfile;
+import static org.elasticsearch.index.query.QueryBuilders.*;
+
 import com.ecom.repository.CartRepository;
-import com.ecom.service.CartItemService;
 import com.ecom.service.CartService;
-import com.ecom.service.ProductService;
-import com.ecom.service.UserProfileService;
-import com.ecom.service.dto.AddCartItemDTO;
 import com.ecom.service.dto.CartDTO;
-import com.ecom.service.dto.CartItemDTO;
-import com.ecom.util.AppDataUtil;
-import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
-import java.math.BigDecimal;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.StreamSupport;
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
 import tech.jhipster.web.util.PaginationUtil;
@@ -63,27 +46,9 @@ public class CartResource {
 
     private final CartRepository cartRepository;
 
-    private final CartItemService cartItemService;
-
-    private final ProductService productService;
-
-    private final UserProfileService userProfileService;
-
-    @Autowired
-    private AppDataUtil appDataUtil;
-
-    public CartResource(
-        CartService cartService,
-        CartRepository cartRepository,
-        CartItemService cartItemService,
-        ProductService productService,
-        UserProfileService userProfileService
-    ) {
+    public CartResource(CartService cartService, CartRepository cartRepository) {
         this.cartService = cartService;
         this.cartRepository = cartRepository;
-        this.cartItemService = cartItemService;
-        this.productService = productService;
-        this.userProfileService = userProfileService;
     }
 
     /**
@@ -236,54 +201,5 @@ public class CartResource {
         Page<CartDTO> page = cartService.search(query, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
-    }
-
-    @PostMapping("/cart/create")
-    public ResponseEntity<Object> createCartForCurrentUser() {
-        log.debug("REST request to create or get Cart for current user");
-        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, cartService.createCartForUser());
-    }
-
-    @PostMapping("/cart/add")
-    public ResponseEntity<Object> addProductToCart(@Valid @RequestBody AddCartItemDTO dto) {
-        log.debug(": REST request to add product to cart: {}, {}", dto.getProductId(), dto.getQuantity());
-        UserProfile userProfile = appDataUtil.getCurrentUserProfile();
-        Product product = appDataUtil.getProductById(dto.getProductId());
-        CartItemDTO item = cartService.addOrUpdateCartItem(dto, userProfile, product);
-        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, item);
-    }
-
-    @GetMapping("/cart/items")
-    public ResponseEntity<Object> getCartItems() {
-        log.debug("REST request to get cart items for current user");
-        List<CartItemDTO> items = cartService.getCartItems();
-        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, items);
-    }
-
-    @PutMapping("/cart/update")
-    public ResponseEntity<Object> updateCart(@RequestParam Long itemId, @RequestParam Integer quantity) {
-        appDataUtil.getCurrentUserLogin();
-        Optional<CartItemDTO> itemOpt = cartItemService.findOne(itemId);
-        if (itemOpt.isEmpty()) {
-            return AppHelperUtil.prepareErrorResponse(Constants.HTTP_NOT_FOUND, Constants.NO_DATA_FOUND_MSG);
-        }
-        CartItemDTO item = itemOpt.get();
-        item.setQuantity(quantity);
-        if (item.getUnitPrice() != null) {
-            item.setTotalPrice(item.getUnitPrice().multiply(BigDecimal.valueOf(quantity)));
-        }
-        CartItemDTO updated = cartItemService.update(item);
-        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, updated);
-    }
-
-    @DeleteMapping("/cart/item/{itemId}")
-    public ResponseEntity<Object> deleteCartItem(@PathVariable Long itemId) {
-        appDataUtil.getCurrentUserLogin();
-        Optional<CartItemDTO> itemOpt = cartItemService.findOne(itemId);
-        if (itemOpt.isEmpty()) {
-            return AppHelperUtil.prepareErrorResponse(Constants.HTTP_NOT_FOUND, Constants.NO_DATA_FOUND_MSG);
-        }
-        cartItemService.delete(itemId);
-        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, null);
     }
 }

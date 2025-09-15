@@ -38,9 +38,6 @@
     <include file="config/liquibase/changelog/20250910182701_added_entity_OrderItem.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182801_added_entity_OrderAddress.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182901_added_entity_ReturnOrder.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/00000000000010_create_cart_item_table.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20250914120000_add_item_seq_id_to_cart_item.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20250914120000_add_item_seq_id_to_cart_item.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910183001_added_entity_ReturnOrderItem.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910183101_added_entity_Review.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910183201_added_entity_ReviewResponse.xml" relativeToChangelogFile="false"/>

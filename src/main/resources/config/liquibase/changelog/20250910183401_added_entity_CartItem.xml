@@ -10,11 +10,6 @@
         Added the entity CartItem.
     -->
     <changeSet id="20250910183401-1" author="jhipster">
-        <preConditions onFail="MARK_RAN">
-            <not>
-                <tableExists tableName="cart_item"/>
-            </not>
-        </preConditions>
         <createTable tableName="cart_item">
             <column name="id" type="bigint">
                 <constraints primaryKey="true" nullable="false"/>

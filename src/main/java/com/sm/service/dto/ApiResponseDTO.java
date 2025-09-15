@@ -1,4 +1,4 @@
-package com.ecom.service.dto;
+package com.sm.service.dto;
 
 import java.io.Serializable;
 

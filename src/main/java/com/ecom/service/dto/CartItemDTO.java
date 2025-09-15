@@ -15,9 +15,6 @@ public class CartItemDTO implements Serializable {
     private Long id;
 
     @NotNull
-    private Integer itemSeqId;
-
-    @NotNull
     @Min(value = 1)
     private Integer quantity;
 
@@ -46,14 +43,6 @@ public class CartItemDTO implements Serializable {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public Integer getItemSeqId() {
-        return itemSeqId;
-    }
-
-    public void setItemSeqId(Integer itemSeqId) {
-        this.itemSeqId = itemSeqId;
     }
 
     public Integer getQuantity() {

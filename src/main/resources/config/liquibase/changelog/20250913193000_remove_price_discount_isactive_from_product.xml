@@ -4,24 +4,9 @@
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
-    <changeSet id="20250913193000-remove-price-from-product" author="copilot">
-        <preConditions onFail="MARK_RAN">
-            <columnExists tableName="product" columnName="price"/>
-        </preConditions>
+    <changeSet id="20250913193000-remove-price-discount-isactive-from-product" author="copilot">
         <dropColumn tableName="product" columnName="price"/>
-    </changeSet>
-
-    <changeSet id="20250913193000-remove-discount-price-from-product" author="copilot">
-        <preConditions onFail="MARK_RAN">
-            <columnExists tableName="product" columnName="discount_price"/>
-        </preConditions>
         <dropColumn tableName="product" columnName="discount_price"/>
-    </changeSet>
-
-    <changeSet id="20250913193000-remove-is-active-from-product" author="copilot">
-        <preConditions onFail="MARK_RAN">
-            <columnExists tableName="product" columnName="is_active"/>
-        </preConditions>
         <dropColumn tableName="product" columnName="is_active"/>
     </changeSet>
 </databaseChangeLog>

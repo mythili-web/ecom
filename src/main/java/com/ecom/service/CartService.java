@@ -1,27 +1,15 @@
 package com.ecom.service;
 
+import static org.elasticsearch.index.query.QueryBuilders.*;
+
 import com.ecom.domain.Cart;
-import com.ecom.domain.CartItem;
-import com.ecom.domain.Product;
-import com.ecom.domain.UserProfile;
-import com.ecom.domain.enumeration.CartStatus;
-import com.ecom.repository.CartItemRepository;
 import com.ecom.repository.CartRepository;
 import com.ecom.repository.search.CartSearchRepository;
-import com.ecom.service.dto.AddCartItemDTO;
 import com.ecom.service.dto.CartDTO;
-import com.ecom.service.dto.CartItemDTO;
-import com.ecom.service.mapper.CartItemMapper;
 import com.ecom.service.mapper.CartMapper;
-import com.ecom.util.AppDataUtil;
-import java.math.BigDecimal;
-import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -41,24 +29,11 @@ public class CartService {
     private final CartMapper cartMapper;
 
     private final CartSearchRepository cartSearchRepository;
-    private final CartItemRepository cartItemRepository;
-    private final CartItemMapper cartItemMapper;
 
-    @Autowired
-    private AppDataUtil appDataUtil;
-
-    public CartService(
-        CartRepository cartRepository,
-        CartMapper cartMapper,
-        CartSearchRepository cartSearchRepository,
-        CartItemRepository cartItemRepository,
-        CartItemMapper cartItemMapper
-    ) {
+    public CartService(CartRepository cartRepository, CartMapper cartMapper, CartSearchRepository cartSearchRepository) {
         this.cartRepository = cartRepository;
         this.cartMapper = cartMapper;
         this.cartSearchRepository = cartSearchRepository;
-        this.cartItemRepository = cartItemRepository;
-        this.cartItemMapper = cartItemMapper;
     }
 
     /**
@@ -138,88 +113,6 @@ public class CartService {
     public Optional<CartDTO> findOne(Long id) {
         log.debug("Request to get Cart : {}", id);
         return cartRepository.findById(id).map(cartMapper::toDto);
-    }
-
-    @Transactional(readOnly = true)
-    public Optional<CartDTO> findByUserId(Long userId) {
-        return cartRepository.findByUserId(userId).map(cartMapper::toDto);
-    }
-
-    @Transactional
-    public String createCartForUser() {
-        UserProfile userProfile = appDataUtil.getCurrentUserProfile();
-        Long userId = userProfile.getUser().getId();
-        Optional<Cart> opt = cartRepository.findByUserId(userId);
-        if (opt.isPresent()) {
-            return "Cart already exists";
-        }
-        Cart cart = new Cart();
-        cart.setUser(new com.ecom.domain.UserProfile());
-        cart.getUser().setId(userId);
-        cart.setCreatedAt(Instant.now());
-        cart.setSessionId("user-" + userId);
-        cart.setStatus(CartStatus.ACTIVE);
-        cart = cartRepository.save(cart);
-        cartSearchRepository.index(cart);
-        return "Created Successfully";
-    }
-
-    @Transactional(readOnly = true)
-    public List<CartItemDTO> getCartItems() {
-        UserProfile userProfile = appDataUtil.getCurrentUserProfile();
-        Optional<Cart> cart = cartRepository.findByUserId(userProfile.getUser().getId());
-        List<CartItem> items = cartItemRepository.findByCartId(cart.get().getId());
-        List<CartItemDTO> dtos = new ArrayList<>();
-        for (CartItem it : items) {
-            dtos.add(cartItemMapper.toDto(it));
-        }
-        return dtos;
-    }
-
-    @Transactional
-    public CartItemDTO addOrUpdateCartItem(AddCartItemDTO dto, UserProfile userProfile, Product product) {
-        Long userId = userProfile.getUser().getId();
-        boolean cartflag = appDataUtil.isCartCreatedByCurrentUser(userId);
-        Optional<Cart> cartOpt = null;
-        if (!cartflag) {
-            createCartForUser();
-        }
-
-        cartOpt = cartRepository.findByUserId(userId);
-        if (!cartOpt.isPresent()) {
-            throw new RuntimeException("Cart not found for user id: " + userId);
-        }
-
-        Cart cart = cartOpt.get();
-
-        // find existing item by product in cart
-        List<CartItem> items = cartItemRepository.findByCartId(cart.getId());
-        for (CartItem it : items) {
-            if (it.getProduct() != null && it.getProduct().getId().equals(product.getId())) {
-                it.setQuantity(dto.getQuantity());
-                it.setTotalPrice(it.getUnitPrice().multiply(BigDecimal.valueOf(dto.getQuantity())));
-                it = cartItemRepository.save(it);
-                return cartItemMapper.toDto(it);
-            }
-        }
-        CartItem newItem = new CartItem();
-        newItem.setCart(cart);
-        newItem.setProduct(product);
-        newItem.setQuantity(dto.getQuantity());
-        newItem.setUnitPrice(dto.getUnitPrice());
-        newItem.setTotalPrice(dto.getTotalPrice().multiply(BigDecimal.valueOf(dto.getQuantity())));
-        newItem.setAddedAt(Instant.now());
-        newItem.setItemSeqId(items.size() + 1);
-        newItem = cartItemRepository.save(newItem);
-        return cartItemMapper.toDto(newItem);
-    }
-
-    @Transactional
-    public void clearCart(Long cartId) {
-        List<CartItem> items = cartItemRepository.findByCartId(cartId);
-        for (CartItem it : items) {
-            cartItemRepository.delete(it);
-        }
     }
 
     /**

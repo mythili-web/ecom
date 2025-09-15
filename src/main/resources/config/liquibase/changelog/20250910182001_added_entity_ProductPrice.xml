@@ -77,22 +77,9 @@
     </changeSet>
 
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
-        <changeSet id="20250913121501-drop-product-price" author="copilot">
-            <preConditions onFail="MARK_RAN">
-                <columnExists tableName="product" columnName="price"/>
-            </preConditions>
+        <changeSet id="20250913121501-drop-product-columns" author="copilot">
             <dropColumn tableName="product" columnName="price"/>
-        </changeSet>
-        <changeSet id="20250913121501-drop-product-discount-price" author="copilot">
-            <preConditions onFail="MARK_RAN">
-                <columnExists tableName="product" columnName="discount_price"/>
-            </preConditions>
             <dropColumn tableName="product" columnName="discount_price"/>
-        </changeSet>
-        <changeSet id="20250913121501-drop-product-is-active" author="copilot">
-            <preConditions onFail="MARK_RAN">
-                <columnExists tableName="product" columnName="is_active"/>
-            </preConditions>
             <dropColumn tableName="product" columnName="is_active"/>
         </changeSet>
         <changeSet id="20250913120501-drop-maximum-quantity" author="copilot">

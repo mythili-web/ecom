@@ -15,14 +15,10 @@ import org.mapstruct.*;
  */
 @Mapper(componentModel = "spring")
 public interface CartItemMapper extends EntityMapper<CartItemDTO, CartItem> {
-    @Mapping(target = "itemSeqId", source = "itemSeqId")
     @Mapping(target = "variant", source = "variant", qualifiedByName = "productVariantId")
     @Mapping(target = "product", source = "product", qualifiedByName = "productId")
     @Mapping(target = "cart", source = "cart", qualifiedByName = "cartId")
     CartItemDTO toDto(CartItem s);
-
-    @Mapping(target = "itemSeqId", source = "itemSeqId")
-    CartItem toEntity(CartItemDTO cartItemDTO);
 
     @Named("productVariantId")
     @BeanMapping(ignoreByDefault = true)

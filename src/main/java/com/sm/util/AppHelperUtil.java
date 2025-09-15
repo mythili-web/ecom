@@ -1,7 +1,7 @@
-package com.ecom.util;
+package com.sm.util;
 
 import com.ecom.config.Constants;
-import com.ecom.service.dto.ApiResponseDTO;
+import com.sm.service.dto.ApiResponseDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 

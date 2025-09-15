@@ -4,25 +4,11 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
-    <changeSet id="20250913-01-remove-product-fields-price" author="copilot">
-        <preConditions onFail="MARK_RAN">
-            <columnExists tableName="product" columnName="price"/>
-        </preConditions>
+    <changeSet id="20250913-01-remove-product-fields" author="copilot">
         <dropColumn tableName="product" columnName="price"/>
-    </changeSet>
-
-    <changeSet id="20250913-01-remove-product-fields-discount-price" author="copilot">
-        <preConditions onFail="MARK_RAN">
-            <columnExists tableName="product" columnName="discount_price"/>
-        </preConditions>
         <dropColumn tableName="product" columnName="discount_price"/>
-    </changeSet>
-
-    <changeSet id="20250913-01-remove-product-fields-is-active" author="copilot">
-        <preConditions onFail="MARK_RAN">
-            <columnExists tableName="product" columnName="is_active"/>
-        </preConditions>
         <dropColumn tableName="product" columnName="is_active"/>
     </changeSet>
 
 </databaseChangeLog>
+
