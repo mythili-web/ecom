@@ -702,9 +702,6 @@ entity Cart {
   createdAt Instant required
   updatedAt Instant
   expiresAt Instant
-  totalItems Integer min(0)
-  totalAmount BigDecimal min(0)
-  currency String maxlength(3)
   status CartStatus
 }
 
