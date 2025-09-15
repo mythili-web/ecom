@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Remove totalItems, totalAmount, and currency columns from Cart entity.
+    -->
+    <changeSet id="20250915100000-1" author="jhipster">
+        <dropColumn tableName="cart" columnName="total_items"/>
+        <dropColumn tableName="cart" columnName="total_amount"/>
+        <dropColumn tableName="cart" columnName="currency"/>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { PDP_CONSTANTS } from './pdp.constants';
+import { AccountService } from 'app/core/auth/account.service';
+import { EcomLayoutService } from 'app/layouts/ecom-layout.service';
 
 @Component({
   selector: 'app-pdp',
@@ -23,11 +25,17 @@ export class PdpComponent implements OnInit {
   mediaList: any[] = [];
   selectedMediaIndex: number = 0;
   thumbnailStart: number = 0;
-  thumbnailVisibleCount: number = 5;
+  thumbnailVisibleCount: number = PDP_CONSTANTS.THUMBNAIL_VISIBLE_COUNT;
   loading = true;
   error = '';
 
-  constructor(private route: ActivatedRoute, private http: HttpClient) {}
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private http: HttpClient,
+    private accountService: AccountService,
+    private ecomLayoutService: EcomLayoutService
+  ) {}
 
   ngOnInit(): void {
     this.productId = this.route.snapshot.paramMap.get('productId');
@@ -48,7 +56,7 @@ export class PdpComponent implements OnInit {
     this.loading = true;
     this.http.get(`${PDP_CONSTANTS.API_URL}?productId=${this.productId}&countryId=${this.countryId}`).subscribe({
       next: (res: any) => {
-        if (res.statusCode === 200) {
+        if (res.statusCode === PDP_CONSTANTS.SUCCESS_STATUS_CODE) {
           this.product = res.output;
           this.prepareMediaList();
         } else {
@@ -92,8 +100,76 @@ export class PdpComponent implements OnInit {
     return null;
   }
 
+  addToCart(): void {
+    if (!this.product) {
+      return;
+    }
+
+    if (this.accountService.isAuthenticated()) {
+      this.addToCartAuthenticated();
+    } else {
+      this.addToCartGuest();
+    }
+  }
+
+  private addToCartAuthenticated(): void {
+    const cartData = {
+      productId: this.product.id,
+      quantity: PDP_CONSTANTS.DEFAULT_QUANTITY,
+      countryId: this.countryId,
+    };
+
+    this.http.post(PDP_CONSTANTS.CART_API_URL, cartData).subscribe({
+      next: (response: any) => {
+        if (response.statusCode === PDP_CONSTANTS.SUCCESS_STATUS_CODE) {
+          // Update cart count in header
+          this.ecomLayoutService.addToCart(this.product.id.toString(), PDP_CONSTANTS.DEFAULT_QUANTITY);
+          // TODO: Show success message
+          console.log('Product added to cart successfully');
+        } else {
+          // TODO: Show error message
+          console.error('Failed to add product to cart:', response.message);
+        }
+      },
+      error: error => {
+        // TODO: Show error message
+        console.error('Error adding product to cart:', error);
+      },
+    });
+  }
+
+  private addToCartGuest(): void {
+    const guestCart = this.getGuestCart();
+    const existingItemIndex = guestCart.findIndex((item: any) => item.productId === this.product.id);
+
+    if (existingItemIndex >= 0) {
+      guestCart[existingItemIndex].quantity += PDP_CONSTANTS.DEFAULT_QUANTITY;
+    } else {
+      guestCart.push({
+        productId: this.product.id,
+        quantity: PDP_CONSTANTS.DEFAULT_QUANTITY,
+        product: this.product,
+        addedAt: new Date().toISOString(),
+      });
+    }
+
+    this.saveGuestCart(guestCart);
+    this.ecomLayoutService.addToCart(this.product.id.toString(), PDP_CONSTANTS.DEFAULT_QUANTITY);
+    // TODO: Show success message
+    console.log('Product added to guest cart');
+  }
+
+  private getGuestCart(): any[] {
+    const cartData = localStorage.getItem(PDP_CONSTANTS.LOCAL_STORAGE_GUEST_CART);
+    return cartData ? JSON.parse(cartData) : [];
+  }
+
+  private saveGuestCart(cart: any[]): void {
+    localStorage.setItem(PDP_CONSTANTS.LOCAL_STORAGE_GUEST_CART, JSON.stringify(cart));
+  }
+
   getStarsArray(rating: number): number[] {
-    return Array(5)
+    return Array(PDP_CONSTANTS.STAR_COUNT)
       .fill(0)
       .map((_, i) => (i < Math.round(rating) ? 1 : 0));
   }
