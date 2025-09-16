@@ -12,4 +12,6 @@ public class ProductPLPDTO {
     public Double discountPrice;
     public String currency;
     public String mediaUrl;
+    // Average rating of the product (nullable)
+    public Double averageRating;
 }

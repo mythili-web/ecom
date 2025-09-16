@@ -237,6 +237,9 @@ public class ProductService {
                 dto.mediaUrl = mediaList.get(0).getMediaUrl();
             }
 
+            // Average rating
+            dto.averageRating = product.getAverageRating();
+
             return dto;
         });
     }

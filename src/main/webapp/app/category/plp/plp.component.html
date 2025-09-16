@@ -41,18 +41,29 @@
 
     <div class="plp-list">
       <div *ngFor="let p of products" class="plp-card">
-        <img class="plp-thumb" [src]="p.mediaUrl" alt="" />
-        <div class="plp-info">
-          <h4>{{ p.name }}</h4>
-          <div class="price">
-            <span class="discount" *ngIf="p.discountPrice">{{ p.discountPrice | currency }}</span>
-            <span class="base">{{ p.basePrice | currency }}</span>
+        <div class="card-media">
+          <img class="plp-thumb" [src]="p.mediaUrl" alt="{{ p.name }}" />
+          <div class="more-count" *ngIf="p.extraImagesCount &gt; 0">+{{ p.extraImagesCount }} More</div>
+        </div>
+
+        <div class="card-body">
+          <h3 class="product-name">{{ p.name }}</h3>
+
+          <div class="price-row">
+            <div class="price-left">
+              <div class="currency-price">
+                <span class="current">{{ p.discountPrice ? (p.discountPrice | currency) : (p.basePrice | currency) }}</span>
+                <span class="base" *ngIf="p.discountPrice">{{ p.basePrice | currency }}</span>
+              </div>
+            </div>
+            <!-- delivery badge removed -->
           </div>
-          <div class="rating">
-            <span *ngFor="let s of getStarsArray(p.averageRating || 0)">
-              <i class="fa" [ngClass]="s ? 'fa-star' : 'fa-star-o'"></i>
-            </span>
-            <small>({{ p.totalReviews || 0 }})</small>
+
+          <div class="rating-block">
+            <div class="rating-chip">
+              <span class="rating-value">{{ p.averageRating || 0 | number: '1.1-1' }}</span>
+            </div>
+            <div class="reviews-inline">{{ p.totalReviews || 0 }} Reviews</div>
           </div>
         </div>
       </div>
