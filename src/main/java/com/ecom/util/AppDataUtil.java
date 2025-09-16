@@ -3,12 +3,16 @@ package com.ecom.util;
 import com.ecom.config.Constants;
 import com.ecom.domain.Cart;
 import com.ecom.domain.Product;
+import com.ecom.domain.ProductPrice;
 import com.ecom.domain.User;
 import com.ecom.domain.UserProfile;
+import com.ecom.domain.enumeration.RoleCode;
 import com.ecom.repository.CartRepository;
+import com.ecom.repository.ProductPriceRepository;
 import com.ecom.repository.ProductRepository;
 import com.ecom.repository.UserProfileRepository;
 import com.ecom.repository.UserRepository;
+import com.ecom.repository.UserRoleRepository;
 import com.ecom.security.SecurityUtils;
 import com.ecom.web.rest.errors.BaseException;
 import java.util.Optional;
@@ -40,6 +44,12 @@ public class AppDataUtil {
 
     @Autowired
     private CartRepository cartRepository;
+
+    @Autowired
+    private UserRoleRepository userRoleRepository;
+
+    @Autowired
+    private ProductPriceRepository productPriceRepository;
 
     // user & user profile related utility methods start here
 
@@ -83,6 +93,20 @@ public class AppDataUtil {
         return userOpt.get();
     }
 
+    /**
+     * Check if current user has a specific role.
+     *
+     * @param roleCode the role code to check
+     * @return true if user has the role and it's active
+     */
+    public boolean hasCurrentUserRole(RoleCode roleCode) {
+        UserProfile userProfile = getCurrentUserProfile();
+        return userRoleRepository
+            .findByUserAndIsActiveTrue(userProfile)
+            .stream()
+            .anyMatch(userRole -> userRole.getRole() != null && roleCode.name().equals(userRole.getRole().getCode()));
+    }
+
     // user & user profile related utility methods end here
 
     // product related utility methods start here
@@ -93,6 +117,15 @@ public class AppDataUtil {
             throw new BaseException(HttpStatus.NOT_FOUND, Constants.NO_DATA_FOUND_MSG);
         }
         return productOpt.get();
+    }
+
+    public ProductPrice getProductPriceByProductIdAndCountryId(Long productId, Long countryId) {
+        Optional<ProductPrice> productPriceOpt = productPriceRepository.findActiveByProductIdAndCountryId(productId, countryId);
+        if (!productPriceOpt.isPresent()) {
+            log.error("No active product price found for productId: {} and countryId: {}", productId, countryId);
+            throw new BaseException(HttpStatus.NOT_FOUND, Constants.NO_DATA_FOUND_MSG);
+        }
+        return productPriceOpt.get();
     }
     // product related utility methods end here
 

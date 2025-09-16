@@ -7,7 +7,10 @@ export const PDP_CONSTANTS = {
   CART_DELETE_API_URL: '/api/cart/item',
   CART_SUMMARY_API_URL: '/api/cart/summary',
   CART_CLEAR_API_URL: '/api/cart',
-  LOCAL_STORAGE_COUNTRY_ID: 'countryId',
+  LOCAL_STORAGE_COUNTRY_ID: 'selectedCountryId',
+  SESSION_STORAGE_COUNTRY_ID: 'selectedCountryId',
+  COOKIE_COUNTRY_ID: 'selectedCountryId',
+  DEFAULT_COUNTRY_ID: 1, // Default country ID (e.g., United States)
   LOCAL_STORAGE_GUEST_CART: 'guestCart',
   ROUTE_PRODUCT: '/product',
   ROUTE_CART: '/cart',

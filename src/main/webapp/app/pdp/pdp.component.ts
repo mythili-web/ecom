@@ -30,6 +30,8 @@ export class PdpComponent implements OnInit {
   loading = true;
   error = '';
   selectedQuantity: number = PDP_CONSTANTS.DEFAULT_QUANTITY;
+  actionMessage: string | null = null;
+  actionMessageType: 'success' | 'error' | null = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -99,7 +101,28 @@ export class PdpComponent implements OnInit {
   }
 
   getCountryIdFromCookieOrSession(): string | null {
-    // Implement cookie/session logic if needed
+    // Try sessionStorage
+    const sessionCountryId = sessionStorage.getItem(PDP_CONSTANTS.SESSION_STORAGE_COUNTRY_ID);
+    if (sessionCountryId) {
+      return sessionCountryId;
+    }
+
+    // Try cookie
+    const cookieCountryId = this.getCookie(PDP_CONSTANTS.COOKIE_COUNTRY_ID);
+    if (cookieCountryId) {
+      return cookieCountryId;
+    }
+
+    // Default fallback - you can set a default country ID
+    return PDP_CONSTANTS.DEFAULT_COUNTRY_ID?.toString() || null;
+  }
+
+  private getCookie(name: string): string | null {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) {
+      return parts.pop()?.split(';').shift() || null;
+    }
     return null;
   }
 
@@ -118,17 +141,16 @@ export class PdpComponent implements OnInit {
   private addToCartAuthenticated(): void {
     const request: AddCartItemRequest = {
       productId: this.product.id,
-      quantity: PDP_CONSTANTS.DEFAULT_QUANTITY,
-      unitPrice: this.product.discountPrice || this.product.basePrice,
-      totalPrice: (this.product.discountPrice || this.product.basePrice) * PDP_CONSTANTS.DEFAULT_QUANTITY,
+      quantity: this.selectedQuantity,
+      countryId: parseInt(this.countryId!, 10),
     };
 
     this.userCartService.addToCart(request).subscribe({
-      next: cartItem => {
+      next: cart => {
         // Update cart count in header
         this.ecomLayoutService.addToCart(this.product.id.toString(), this.selectedQuantity);
         this.showSuccessMessage('Product added to cart successfully!');
-        console.log('Product added to cart successfully:', cartItem);
+        console.log('Product added to cart successfully:', cart);
       },
       error: error => {
         this.showErrorMessage(error.message || 'Failed to add product to cart');
@@ -190,13 +212,26 @@ export class PdpComponent implements OnInit {
   }
 
   private showSuccessMessage(message: string): void {
-    // TODO: Implement proper success notification
-    alert(message); // Temporary implementation
+    this.actionMessage = message;
+    this.actionMessageType = 'success';
+    // auto-hide after 4s
+    setTimeout(() => {
+      this.clearActionMessage();
+    }, 4000);
   }
 
-  private showErrorMessage(message: string): void {
-    // TODO: Implement proper error notification
-    alert(message); // Temporary implementation
+  private showErrorMessage(_message?: string): void {
+    // Always show a generic message for errors as requested
+    this.actionMessage = 'Something went wrong. Please try again.';
+    this.actionMessageType = 'error';
+    setTimeout(() => {
+      this.clearActionMessage();
+    }, 6000);
+  }
+
+  private clearActionMessage(): void {
+    this.actionMessage = null;
+    this.actionMessageType = null;
   }
 
   getStarsArray(rating: number): number[] {

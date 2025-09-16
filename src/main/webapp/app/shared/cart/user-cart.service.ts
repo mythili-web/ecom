@@ -5,9 +5,9 @@ import { map } from 'rxjs/operators';
 
 export interface AddCartItemRequest {
   productId: number;
+  variantId?: number;
   quantity: number;
-  unitPrice: number;
-  totalPrice: number;
+  countryId: number;
 }
 
 export interface UpdateCartItemRequest {
@@ -81,13 +81,13 @@ export class UserCartService {
   /**
    * Add product to cart
    */
-  addToCart(request: AddCartItemRequest): Observable<CartItemDTO> {
-    return this.http.post<ApiResponseDTO>(`${this.API_BASE}/cart/add`, request).pipe(
+  addToCart(request: AddCartItemRequest): Observable<CartDTO> {
+    return this.http.post<ApiResponseDTO>(`${this.API_BASE}/user/cart/items`, request).pipe(
       map(response => {
         if (response.statusCode === 200) {
-          const cartItem = response.output;
-          this.refreshCartItems();
-          return cartItem;
+          const cart = response.output;
+          this.cartSubject.next(cart);
+          return cart;
         }
         throw new Error(response.message || 'Failed to add item to cart');
       })

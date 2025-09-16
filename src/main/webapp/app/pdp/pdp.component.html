@@ -152,12 +152,22 @@
         </button>
       </div>
     </div>
-    <div class="pdp-actions" style="display: flex; gap: 12px; margin-bottom: 16px">
-      <button class="btn btn-primary" type="button" (click)="addToCart()">Add to Cart</button>
-      <button class="btn btn-success" type="button">Buy Now</button>
-      <button class="btn btn-outline-secondary" type="button" style="display: flex; align-items: center; gap: 4px">
-        <span style="font-size: 1.2em">&#9825;</span> Wishlist
-      </button>
+    <div class="pdp-actions" style="display: flex; gap: 12px; margin-bottom: 8px; flex-direction: column">
+      <div style="display: flex; gap: 12px; align-items: center">
+        <button class="btn btn-primary" type="button" (click)="addToCart()">Add to Cart</button>
+        <button class="btn btn-success" type="button">Buy Now</button>
+        <button class="btn btn-outline-secondary" type="button" style="display: flex; align-items: center; gap: 4px">
+          <span style="font-size: 1.2em">&#9825;</span> Wishlist
+        </button>
+      </div>
+
+      <div
+        *ngIf="actionMessage"
+        [ngClass]="{ 'text-success': actionMessageType === 'success', 'text-danger': actionMessageType === 'error' }"
+        style="margin-top: 8px; font-weight: 600"
+      >
+        {{ actionMessage }}
+      </div>
     </div>
     <div style="border-bottom: 1px solid #eee; margin-bottom: 16px">
       <div style="display: flex; gap: 32px">

@@ -1,13 +1,25 @@
 package com.ecom.service;
 
+import com.ecom.config.Constants;
 import com.ecom.domain.Cart;
+import com.ecom.domain.CartItem;
+import com.ecom.domain.Product;
+import com.ecom.domain.ProductPrice;
+import com.ecom.domain.UserProfile;
+import com.ecom.domain.enumeration.CartStatus;
+import com.ecom.domain.enumeration.RoleCode;
 import com.ecom.repository.CartItemRepository;
 import com.ecom.repository.CartRepository;
 import com.ecom.repository.search.CartSearchRepository;
+import com.ecom.service.dto.AddCartItemRequest;
 import com.ecom.service.dto.CartDTO;
+import com.ecom.service.dto.UpdateCartItemRequest;
 import com.ecom.service.mapper.CartItemMapper;
 import com.ecom.service.mapper.CartMapper;
 import com.ecom.util.AppDataUtil;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -162,5 +174,189 @@ public class CartService {
     public Page<CartDTO> search(String query, Pageable pageable) {
         log.debug("Request to search for a page of Carts for query {}", query);
         return cartSearchRepository.search(query, pageable).map(cartMapper::toDto);
+    }
+
+    /**
+     * Check if current user has access to cart operations.
+     */
+    private void checkUserAccess() {
+        if (!appDataUtil.hasCurrentUserRole(RoleCode.CUSTOMER)) {
+            throw new RuntimeException(Constants.CART_ACCESS_DENIED_CUSTOMER_MSG);
+        }
+    }
+
+    /**
+     * Get or create cart for current user.
+     *
+     * @return the cart DTO.
+     */
+    @Transactional
+    public CartDTO getOrCreateUserCart() {
+        log.debug("Request to get or create user cart");
+        checkUserAccess();
+        UserProfile userProfile = appDataUtil.getCurrentUserProfile();
+
+        Optional<Cart> existingCart = cartRepository.findByUserIdAndStatus(userProfile.getId(), CartStatus.ACTIVE);
+        if (existingCart.isPresent()) {
+            return cartMapper.toDto(existingCart.get());
+        }
+
+        // Create new cart
+        Cart cart = new Cart();
+        cart.setUser(userProfile);
+        cart.setSessionId(Constants.CART_SESSION_PREFIX + userProfile.getId());
+        cart.setStatus(CartStatus.ACTIVE);
+        cart.setCreatedAt(Instant.now());
+        cart.setUpdatedAt(Instant.now());
+
+        cart = cartRepository.save(cart);
+        cartSearchRepository.index(cart);
+        return cartMapper.toDto(cart);
+    }
+
+    /**
+     * Clear user's cart.
+     */
+    @Transactional
+    public void clearUserCart() {
+        log.debug("Request to clear user cart");
+        checkUserAccess();
+        UserProfile userProfile = appDataUtil.getCurrentUserProfile();
+
+        Optional<Cart> cartOpt = cartRepository.findByUserIdAndStatus(userProfile.getId(), CartStatus.ACTIVE);
+        if (cartOpt.isPresent()) {
+            Cart cart = cartOpt.get();
+            // Delete all cart items
+            cartItemRepository.deleteByCartId(cart.getId());
+            // Update cart
+            cart.setUpdatedAt(Instant.now());
+            cartRepository.save(cart);
+            cartSearchRepository.index(cart);
+        }
+    }
+
+    /**
+     * Add item to user's cart.
+     *
+     * @param request the request containing productId, variantId, quantity, and countryId
+     * @return the cart item DTO
+     */
+    @Transactional
+    public CartDTO addItemToCart(AddCartItemRequest request) {
+        log.debug("Request to add item to cart: {}", request);
+        checkUserAccess();
+
+        // Get or create cart
+        CartDTO cartDTO = getOrCreateUserCart();
+        Cart cart = cartMapper.toEntity(cartDTO);
+
+        // Get product
+        Product product = appDataUtil.getProductById(request.getProductId());
+
+        // Get next item sequence
+        List<CartItem> existingItems = cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId());
+        int nextSeqId = existingItems.stream().mapToInt(CartItem::getItemSeqId).max().orElse(0) + 1;
+
+        // Create cart item
+        CartItem cartItem = new CartItem();
+        cartItem.setCart(cart);
+        cartItem.setProduct(product);
+        cartItem.setQuantity(request.getQuantity());
+        cartItem.setItemSeqId(nextSeqId);
+        cartItem.setAddedAt(Instant.now());
+
+        // Get product price for the country
+        ProductPrice productPrice = appDataUtil.getProductPriceByProductIdAndCountryId(request.getProductId(), request.getCountryId());
+
+        // Set price from product pricing
+        cartItem.setUnitPrice(productPrice.getDiscountPrice());
+        cartItem.setTotalPrice(cartItem.getUnitPrice().multiply(BigDecimal.valueOf(request.getQuantity())));
+
+        if (request.getVariantId() != null) {
+            // TODO: Set variant
+        }
+
+        cartItem = cartItemRepository.save(cartItem);
+
+        // Update cart timestamp
+        cart.setUpdatedAt(Instant.now());
+        cartRepository.save(cart);
+        cartSearchRepository.index(cart);
+
+        return cartMapper.toDto(cart);
+    }
+
+    /**
+     * Update cart item quantity.
+     *
+     * @param itemId the cart item id
+     * @param request the request containing new quantity
+     * @return the updated cart DTO
+     */
+    @Transactional
+    public CartDTO updateCartItem(Long itemId, UpdateCartItemRequest request) {
+        log.debug("Request to update cart item: itemId={}, quantity={}", itemId, request.getQuantity());
+        checkUserAccess();
+
+        Optional<CartItem> cartItemOpt = cartItemRepository.findById(itemId);
+        if (!cartItemOpt.isPresent()) {
+            throw new RuntimeException(Constants.CART_ITEM_NOT_FOUND_MSG);
+        }
+
+        CartItem cartItem = cartItemOpt.get();
+
+        // Check if item belongs to current user's cart
+        UserProfile userProfile = appDataUtil.getCurrentUserProfile();
+        if (!cartItem.getCart().getUser().getId().equals(userProfile.getId())) {
+            throw new RuntimeException(Constants.CART_ACCESS_DENIED_MSG);
+        }
+
+        cartItem.setQuantity(request.getQuantity());
+        cartItem.setTotalPrice(cartItem.getUnitPrice().multiply(BigDecimal.valueOf(request.getQuantity())));
+
+        cartItemRepository.save(cartItem);
+
+        // Update cart timestamp
+        Cart cart = cartItem.getCart();
+        cart.setUpdatedAt(Instant.now());
+        cartRepository.save(cart);
+        cartSearchRepository.index(cart);
+
+        return cartMapper.toDto(cart);
+    }
+
+    /**
+     * Remove item from cart.
+     *
+     * @param itemId the cart item id
+     * @return the updated cart DTO
+     */
+    @Transactional
+    public CartDTO removeCartItem(Long itemId) {
+        log.debug("Request to remove cart item: itemId={}", itemId);
+        checkUserAccess();
+
+        Optional<CartItem> cartItemOpt = cartItemRepository.findById(itemId);
+        if (!cartItemOpt.isPresent()) {
+            throw new RuntimeException(Constants.CART_ITEM_NOT_FOUND_MSG);
+        }
+
+        CartItem cartItem = cartItemOpt.get();
+
+        // Check if item belongs to current user's cart
+        UserProfile userProfile = appDataUtil.getCurrentUserProfile();
+        if (!cartItem.getCart().getUser().getId().equals(userProfile.getId())) {
+            throw new RuntimeException(Constants.CART_ACCESS_DENIED_MSG);
+        }
+
+        Cart cart = cartItem.getCart();
+        cartItemRepository.delete(cartItem);
+
+        // Update cart timestamp
+        cart.setUpdatedAt(Instant.now());
+        cartRepository.save(cart);
+        cartSearchRepository.index(cart);
+
+        return cartMapper.toDto(cart);
     }
 }
