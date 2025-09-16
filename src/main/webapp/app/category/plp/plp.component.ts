@@ -153,4 +153,8 @@ export class PlpComponent implements OnInit {
       .fill(0)
       .map((_, i) => (i < Math.round(rating) ? 1 : 0));
   }
+
+  navigateToPDP(productId: number): void {
+    this.router.navigate(['/product', productId]);
+  }
 }
