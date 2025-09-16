@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { UserCartService, CartItemDTO, CartDTO } from 'app/shared/cart/user-cart.service';
@@ -20,7 +20,7 @@ export class ViewcartComponent implements OnInit, OnDestroy {
   readonly ROUTES = ECOMMERCE_ROUTES;
   readonly UI_CONFIG = UI_CONFIG;
 
-  constructor(private userCartService: UserCartService, private router: Router) {}
+  constructor(private userCartService: UserCartService, private router: Router, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.loadCartData();
@@ -33,31 +33,28 @@ export class ViewcartComponent implements OnInit, OnDestroy {
 
   private loadCartData(): void {
     this.isLoading = true;
+    console.log('Loading cart data...');
 
     // Load cart summary (this will also populate cart items via the service)
     this.userCartService
       .getCurrentCart()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: cart => {
+        next: (cart: CartDTO) => {
+          console.log('Cart data received:', cart);
+          console.log('Cart items:', cart?.items);
           this.cart = cart;
+          // Use items from the cart response directly
+          this.cartItems = cart?.items || [];
+          console.log('Cart items set to component:', this.cartItems);
           this.isLoading = false;
+          this.cdr.detectChanges(); // Force change detection
         },
-        error: error => {
+        error: (error: any) => {
           console.error('Failed to load cart:', error);
           this.isLoading = false;
         },
       });
-
-    // Subscribe to cart items changes (populated by getCurrentCart)
-    this.userCartService.cartItems$.pipe(takeUntil(this.destroy$)).subscribe({
-      next: items => {
-        this.cartItems = items;
-      },
-      error: error => {
-        console.error('Failed to load cart items:', error);
-      },
-    });
   }
 
   updateQuantity(itemId: number, newQuantity: number): void {
@@ -84,10 +81,13 @@ export class ViewcartComponent implements OnInit, OnDestroy {
       .updateCartItem({ itemId, quantity: newQuantity })
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: () => {
-          // Cart will be updated via the service observable
+        next: (updatedCart: CartDTO) => {
+          // Update cart and items with the response
+          this.cart = updatedCart;
+          this.cartItems = updatedCart.items || [];
+          this.cdr.detectChanges(); // Force change detection
         },
-        error: error => {
+        error: (error: any) => {
           console.error('Failed to update quantity:', error);
         },
       });
@@ -116,10 +116,13 @@ export class ViewcartComponent implements OnInit, OnDestroy {
       .deleteCartItem(itemId)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: () => {
-          // Cart items will be updated via the service observable
+        next: (updatedCart: CartDTO) => {
+          // Update cart and items with the response
+          this.cart = updatedCart;
+          this.cartItems = updatedCart.items || [];
+          this.cdr.detectChanges(); // Force change detection
         },
-        error: error => {
+        error: (error: any) => {
           console.error('Failed to remove item:', error);
         },
       });
@@ -130,10 +133,13 @@ export class ViewcartComponent implements OnInit, OnDestroy {
       .clearCart()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: () => {
-          // Cart will be cleared via the service observable
+        next: (message: string) => {
+          // Cart has been cleared
+          this.cart = null;
+          this.cartItems = [];
+          this.cdr.detectChanges(); // Force change detection
         },
-        error: error => {
+        error: (error: any) => {
           console.error('Failed to clear cart:', error);
         },
       });

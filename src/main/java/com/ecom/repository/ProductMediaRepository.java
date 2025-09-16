@@ -23,4 +23,9 @@ public interface ProductMediaRepository extends JpaRepository<ProductMedia, Long
         "SELECT pm FROM ProductMedia pm WHERE pm.product.id = :productId AND pm.isActive = true AND pm.isMain = true ORDER BY pm.sortOrder ASC"
     )
     List<ProductMedia> findMainByProductId(@Param("productId") Long productId);
+
+    @Query(
+        "SELECT pm FROM ProductMedia pm WHERE pm.product.id IN :productIds AND pm.isActive = true AND pm.isMain = true ORDER BY pm.product.id, pm.sortOrder ASC"
+    )
+    List<ProductMedia> findMainByProductIds(@Param("productIds") List<Long> productIds);
 }

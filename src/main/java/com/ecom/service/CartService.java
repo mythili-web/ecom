@@ -24,7 +24,9 @@ import com.ecom.util.AppDataUtil;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -226,11 +228,39 @@ public class CartService {
      * Set image URLs for cart items by fetching main ProductMedia.
      */
     private void setImageUrlsForCartItems(List<CartItemDTO> cartItemDTOs) {
+        if (cartItemDTOs.isEmpty()) {
+            return;
+        }
+
+        // Get all product IDs from cart items
+        List<Long> productIds = cartItemDTOs
+            .stream()
+            .filter(item -> item.getProduct() != null && item.getProduct().getId() != null)
+            .map(item -> item.getProduct().getId())
+            .distinct()
+            .collect(Collectors.toList());
+
+        if (productIds.isEmpty()) {
+            return;
+        }
+
+        // Fetch all main media for these products in a single query
+        List<ProductMedia> mediaList = productMediaRepository.findMainByProductIds(productIds);
+
+        // Create a map of productId -> main media URL
+        Map<Long, String> productMediaMap = new java.util.HashMap<>();
+        for (ProductMedia media : mediaList) {
+            if (media.getProduct() != null && media.getIsMain() != null && media.getIsMain()) {
+                productMediaMap.putIfAbsent(media.getProduct().getId(), media.getMediaUrl());
+            }
+        }
+
+        // Set image URLs on cart items
         for (CartItemDTO item : cartItemDTOs) {
             if (item.getProduct() != null && item.getProduct().getId() != null) {
-                List<ProductMedia> mediaList = productMediaRepository.findMainByProductId(item.getProduct().getId());
-                if (!mediaList.isEmpty()) {
-                    item.setImageUrl(mediaList.get(0).getMediaUrl());
+                String imageUrl = productMediaMap.get(item.getProduct().getId());
+                if (imageUrl != null) {
+                    item.setImageUrl(imageUrl);
                 }
             }
         }
