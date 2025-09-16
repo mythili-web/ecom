@@ -9,6 +9,4 @@ import org.springframework.stereotype.Repository;
  * Spring Data JPA repository for the Cart entity.
  */
 @Repository
-public interface CartRepository extends JpaRepository<Cart, Long> {
-    Optional<Cart> findByUserId(Long userId);
-}
+public interface CartRepository extends JpaRepository<Cart, Long> {}
