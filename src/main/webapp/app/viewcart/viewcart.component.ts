@@ -133,13 +133,30 @@ export class ViewcartComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   updateQuantity(itemId: number, quantity: string | number): void {
+    // Find the cart item so we can use product-specific min/max if present
+    const item = this.cartItems.find(i => i.id === itemId);
+    if (!item) {
+      return;
+    }
+
+    const minQty = item.product?.minimumQuantity ?? this.CONSTANTS.MIN_QUANTITY;
+    const maxQty = item.product?.maximumQuantity ?? this.CONSTANTS.MAX_QUANTITY;
+
     const qty = typeof quantity === 'string' ? parseInt(quantity, 10) : quantity;
-    if (isNaN(qty) || qty < this.CONSTANTS.MIN_QUANTITY || qty > this.CONSTANTS.MAX_QUANTITY) {
+    if (isNaN(qty)) {
+      return;
+    }
+
+    // Clamp requested quantity to product-specific limits
+    const clamped = Math.max(minQty, Math.min(maxQty, qty));
+
+    // If after clamping the quantity didn't change from current, do nothing
+    if (clamped === item.quantity) {
       return;
     }
 
     this.userCartService
-      .updateCartItem({ itemId, quantity: qty })
+      .updateCartItem({ itemId, quantity: clamped })
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         () => {
