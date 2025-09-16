@@ -41,17 +41,6 @@ public class AppDataUtil {
     @Autowired
     private CartRepository cartRepository;
 
-    // Cart related utility methods start here
-    public boolean isCartCreatedByCurrentUser(Long userId) {
-        Optional<Cart> opt = cartRepository.findByUserId(userId);
-        if (opt.isPresent()) {
-            return true;
-        }
-        return false;
-    }
-
-    // Cart related utility methods end here
-
     // user & user profile related utility methods start here
 
     /**
