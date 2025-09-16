@@ -64,6 +64,23 @@ public class CartService {
     }
 
     /**
+     * Compute total items and amount for a cart and set fields on the entity (no DB
+     * write).
+     */
+    private void computeTotals(Cart cart) {
+        List<CartItem> items = cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId());
+        int totalItems = items.stream().mapToInt(CartItem::getQuantity).sum();
+        java.math.BigDecimal totalAmount = items
+            .stream()
+            .map(CartItem::getTotalPrice)
+            .filter(p -> p != null)
+            .reduce(java.math.BigDecimal.ZERO, java.math.BigDecimal::add);
+
+        cart.setTotalItems(totalItems);
+        cart.setTotalAmount(totalAmount);
+    }
+
+    /**
      * Save a cart.
      *
      * @param cartDTO the entity to save.
@@ -250,7 +267,8 @@ public class CartService {
     /**
      * Add item to user's cart.
      *
-     * @param request the request containing productId, variantId, quantity, and countryId
+     * @param request the request containing productId, variantId, quantity, and
+     *                countryId
      * @return the cart item DTO
      */
     @Transactional
@@ -290,7 +308,8 @@ public class CartService {
 
         cartItem = cartItemRepository.save(cartItem);
 
-        // Update cart timestamp
+        // Recompute totals after adding item and persist once
+        computeTotals(cart);
         cart.setUpdatedAt(Instant.now());
         cartRepository.save(cart);
         cartSearchRepository.index(cart);
@@ -305,7 +324,7 @@ public class CartService {
     /**
      * Update cart item quantity.
      *
-     * @param itemId the cart item id
+     * @param itemId  the cart item id
      * @param request the request containing new quantity
      * @return the updated cart DTO
      */
@@ -332,8 +351,9 @@ public class CartService {
 
         cartItemRepository.save(cartItem);
 
-        // Update cart timestamp
+        // Recompute totals after quantity update and persist once
         Cart cart = cartItem.getCart();
+        computeTotals(cart);
         cart.setUpdatedAt(Instant.now());
         cartRepository.save(cart);
         cartSearchRepository.index(cart);
@@ -371,7 +391,8 @@ public class CartService {
         Cart cart = cartItem.getCart();
         cartItemRepository.delete(cartItem);
 
-        // Update cart timestamp
+        // Recompute totals after removal and persist once
+        computeTotals(cart);
         cart.setUpdatedAt(Instant.now());
         cartRepository.save(cart);
         cartSearchRepository.index(cart);
