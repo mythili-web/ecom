@@ -137,10 +137,40 @@ export class UserCartService {
    * Get cart items
    */
   getCartItems(): Observable<CartItemDTO[]> {
-    return this.http.get<ApiResponseDTO>(`${this.API_BASE}/cart/items`).pipe(
+    // Use the unified user cart endpoint which may return the cart object or an items array
+    return this.http.get<ApiResponseDTO>(`${this.API_BASE}/user/cart`).pipe(
       map(response => {
         if (response.statusCode === 200) {
-          const items = response.output || [];
+          const out = response.output;
+          // If the backend returns an array, treat it as items
+          if (Array.isArray(out)) {
+            const items = out as CartItemDTO[];
+            this.cartItemsSubject.next(items);
+            return items;
+          }
+
+          // If backend returns an object that contains `items`
+          if (out && Array.isArray(out.items)) {
+            const items = out.items as CartItemDTO[];
+            this.cartItemsSubject.next(items);
+            // if cart metadata present, update cart subject
+            if (out.cart) {
+              this.cartSubject.next(out.cart as CartDTO);
+            }
+            return items;
+          }
+
+          // If backend returns a cart object (no items list), return empty items and update cart
+          if (out && typeof out === 'object') {
+            const cart = out as CartDTO;
+            this.cartSubject.next(cart);
+            const items: CartItemDTO[] = [];
+            this.cartItemsSubject.next(items);
+            return items;
+          }
+
+          // Fallback
+          const items: CartItemDTO[] = [];
           this.cartItemsSubject.next(items);
           return items;
         }
@@ -184,12 +214,60 @@ export class UserCartService {
    * Get current user's cart
    */
   getCurrentCart(): Observable<CartDTO> {
-    return this.http.get<ApiResponseDTO>(`${this.API_BASE}/cart`).pipe(
+    // Use unified user cart endpoint
+    return this.http.get<ApiResponseDTO>(`${this.API_BASE}/user/cart`).pipe(
       map(response => {
         if (response.statusCode === 200) {
-          const cart = response.output;
-          this.cartSubject.next(cart);
-          return cart;
+          const out = response.output;
+
+          // If backend returns cart object directly
+          if (out && typeof out === 'object' && !Array.isArray(out) && !out.items) {
+            const cart = out as CartDTO;
+            this.cartSubject.next(cart);
+            return cart;
+          }
+
+          // If backend returns an object with cart and items
+          if (out && typeof out === 'object' && Array.isArray(out.items)) {
+            if (out.cart) {
+              const cart = out.cart as CartDTO;
+              this.cartSubject.next(cart);
+              // also hydrate items
+              this.cartItemsSubject.next(out.items as CartItemDTO[]);
+              return cart;
+            }
+            // if there's no explicit cart, build a minimal summary
+            const items = out.items as CartItemDTO[];
+            this.cartItemsSubject.next(items || []);
+            const cart: CartDTO = {
+              id: -1,
+              sessionId: '',
+              createdAt: new Date().toISOString(),
+              totalItems: items?.length || 0,
+              totalAmount: items?.reduce((t: number, it: CartItemDTO) => t + (it.totalPrice || 0), 0),
+              status: 'OPEN',
+            } as unknown as CartDTO;
+            this.cartSubject.next(cart);
+            return cart;
+          }
+
+          // If backend returns an array (items only), compute a minimal cart summary
+          if (Array.isArray(out)) {
+            const items = out as CartItemDTO[];
+            this.cartItemsSubject.next(items);
+            const cart: CartDTO = {
+              id: -1,
+              sessionId: '',
+              createdAt: new Date().toISOString(),
+              totalItems: items.length,
+              totalAmount: items.reduce((t: number, it: CartItemDTO) => t + (it.totalPrice || 0), 0),
+              status: 'OPEN',
+            } as unknown as CartDTO;
+            this.cartSubject.next(cart);
+            return cart;
+          }
+
+          throw new Error('Unexpected cart response');
         }
         throw new Error(response.message || 'Failed to get cart');
       })
@@ -233,9 +311,9 @@ export class UserCartService {
    * Refresh cart items (helper method)
    */
   private refreshCartItems(): void {
-    this.getCartItems().subscribe({
-      next: items => {
-        // Items are already updated via the observable
+    this.getCurrentCart().subscribe({
+      next: cart => {
+        // Cart and items are already updated via the observable
       },
       error: error => {
         console.error('Failed to refresh cart items:', error);

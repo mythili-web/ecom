@@ -143,7 +143,7 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   }
 
   goToCart(): void {
-    this.router.navigate([this.ROUTES.CART]);
+    this.router.navigate([this.ROUTES.VIEWCART]);
   }
 
   goToWishlist(): void {
