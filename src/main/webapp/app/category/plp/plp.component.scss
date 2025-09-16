@@ -245,18 +245,18 @@
   .plp-list {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px 22px; /* slightly tighter vertical gap */
+    gap: 16px 18px; /* tighter grid gap to reduce whitespace */
   }
 
   .plp-card {
     background: #fff;
     border-radius: 10px;
-    padding: 18px 18px 20px; /* slightly more bottom padding for breathing room */
+    padding: 12px 12px 14px; /* reduced padding to shrink white space */
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    min-height: 380px; /* slightly taller cards */
+    min-height: 300px; /* slightly reduced to compact cards */
   }
 
   .card-media {
@@ -264,7 +264,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 220px; /* increased image area further */
+    height: 160px; /* reduced image area to reduce white margins around media */
     overflow: hidden;
     border-radius: 8px;
     background: #fafafa;
@@ -288,10 +288,9 @@
   }
 
   .card-body {
-    padding-top: 12px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
   .product-name {
@@ -300,7 +299,7 @@
     color: #333;
     margin: 0;
     line-height: 1.1;
-    height: 64px; /* allow two lines comfortably and more spacing */
+    height: 48px; /* allow two lines but reduce vertical space */
     overflow: hidden;
   }
 
