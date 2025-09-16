@@ -442,10 +442,15 @@ public class CartService {
      */
     private void computeTotals(Cart cart) {
         List<CartItem> items = cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId());
-        int totalItems = items.stream().mapToInt(CartItem::getQuantity).sum();
-        BigDecimal totalAmount = items.stream().map(CartItem::getTotalPrice).reduce(BigDecimal.ZERO, BigDecimal::add);
+        // totalItems should represent the number of distinct product records (cart lines),
+        // not the sum of quantities. For example, if a cart item has quantity 6, it counts as 1.
+        int totalItems = (items == null) ? 0 : items.size();
+        BigDecimal totalAmount = BigDecimal.ZERO;
+        if (items != null) {
+            totalAmount = items.stream().map(CartItem::getTotalPrice).filter(p -> p != null).reduce(BigDecimal.ZERO, BigDecimal::add);
+        }
 
         cart.setTotalItems(totalItems);
-        cart.setTotalAmount(totalAmount);
+        cart.setTotalAmount(totalAmount == null ? BigDecimal.ZERO : totalAmount);
     }
 }

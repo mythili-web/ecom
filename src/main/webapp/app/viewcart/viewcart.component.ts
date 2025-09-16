@@ -169,17 +169,42 @@ export class ViewcartComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   removeItem(itemId: number): void {
-    this.userCartService
-      .deleteCartItem(itemId)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(
-        () => {
-          this.loadCartSummary(); // Reload cart after removal
-        },
-        (error: any) => {
-          console.error('Failed to remove cart item:', error);
-        }
-      );
+    // Determine current total items from cart summary if available, otherwise use local cartItems length
+    const totalItems = this.cart?.totalItems ?? this.cartItems.length;
+
+    if (totalItems === 1) {
+      // If this is the last item, clear the entire cart
+      this.userCartService
+        .clearCart()
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(
+          () => {
+            // cart cleared
+            this.cart = null;
+            this.cartItems = [];
+            this.cdr.detectChanges();
+          },
+          (error: any) => {
+            console.error('Failed to clear cart:', error);
+          }
+        );
+    } else {
+      // Multiple items remain; delete a single item
+      this.userCartService
+        .deleteCartItem(itemId)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(
+          updatedCart => {
+            // update the local state from the returned cart
+            this.cart = updatedCart;
+            this.cartItems = updatedCart.items || [];
+            this.cdr.detectChanges();
+          },
+          (error: any) => {
+            console.error('Failed to remove cart item:', error);
+          }
+        );
+    }
   }
 
   get subtotal(): number {

@@ -171,12 +171,15 @@ export class UserCartService {
   /**
    * Delete cart item
    */
-  deleteCartItem(itemId: number): Observable<void> {
-    return this.http.delete<ApiResponseDTO>(`${this.API_BASE}/user/cart/item/${itemId}`).pipe(
+  deleteCartItem(itemId: number): Observable<CartDTO> {
+    return this.http.delete<ApiResponseDTO>(`${this.API_BASE}/user/cart/items/${itemId}`).pipe(
       map(response => {
         if (response.statusCode === 200) {
-          this.refreshCartItems();
-          return;
+          const updatedCart: CartDTO = response.output;
+          // publish updated cart and items so subscribers (header/viewcart) update immediately
+          this.cartSubject.next(updatedCart);
+          this.cartItemsSubject.next(updatedCart.items || []);
+          return updatedCart;
         }
         throw new Error(response.message || 'Failed to delete cart item');
       })
