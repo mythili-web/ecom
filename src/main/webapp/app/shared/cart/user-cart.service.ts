@@ -26,6 +26,7 @@ export interface CartItemDTO {
   variant?: any;
   product?: any;
   cart?: any;
+  imageUrl?: string;
 }
 
 export interface CartDTO {

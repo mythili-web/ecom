@@ -56,7 +56,7 @@
               <div class="col-md-2 col-4">
                 <div class="product-image">
                   <img
-                    [src]="item.product?.imageUrl || UI_CONFIG.PLACEHOLDER_IMAGE"
+                    [src]="item.imageUrl || item.product?.imageUrl || UI_CONFIG.PLACEHOLDER_IMAGE"
                     [alt]="item.product?.name || 'Product'"
                     class="img-fluid rounded"
                   />
@@ -89,7 +89,7 @@
                       class="btn btn-outline-secondary"
                       type="button"
                       (click)="updateQuantity(item.id, (item.quantity || 1) - 1)"
-                      [disabled]="item.quantity === 1"
+                      [disabled]="(item.quantity || 1) <= (item.product?.minimumQuantity || 1)"
                     >
                       <fa-icon icon="minus"></fa-icon>
                     </button>
@@ -98,9 +98,15 @@
                       class="form-control text-center"
                       [value]="item.quantity || 1"
                       (change)="onQuantityInputChange(item.id, $event)"
-                      min="1"
+                      [min]="item.product?.minimumQuantity || 1"
+                      [max]="item.product?.maximumQuantity || 99"
                     />
-                    <button class="btn btn-outline-secondary" type="button" (click)="updateQuantity(item.id, (item.quantity || 1) + 1)">
+                    <button
+                      class="btn btn-outline-secondary"
+                      type="button"
+                      (click)="updateQuantity(item.id, (item.quantity || 1) + 1)"
+                      [disabled]="(item.quantity || 1) >= (item.product?.maximumQuantity || 99)"
+                    >
                       <fa-icon icon="plus"></fa-icon>
                     </button>
                   </div>

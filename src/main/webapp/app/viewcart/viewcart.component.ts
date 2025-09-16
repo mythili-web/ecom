@@ -61,6 +61,20 @@ export class ViewcartComponent implements OnInit, OnDestroy {
   }
 
   updateQuantity(itemId: number, newQuantity: number): void {
+    // Find the cart item to get product constraints
+    const cartItem = this.cartItems.find(item => item.id === itemId);
+    if (!cartItem) return;
+
+    const minQuantity = cartItem.product?.minimumQuantity || 1;
+    const maxQuantity = cartItem.product?.maximumQuantity || 99;
+
+    // Validate quantity against product constraints
+    if (newQuantity < minQuantity) {
+      newQuantity = minQuantity;
+    } else if (newQuantity > maxQuantity) {
+      newQuantity = maxQuantity;
+    }
+
     if (newQuantity <= 0) {
       this.removeItem(itemId);
       return;
@@ -85,7 +99,12 @@ export class ViewcartComponent implements OnInit, OnDestroy {
     if (!target) return;
     const raw = target.value;
     const parsed = parseInt(raw as string, 10);
-    if (isNaN(parsed) || parsed < 1) {
+
+    // Find the cart item to get minimum quantity
+    const cartItem = this.cartItems.find(item => item.id === itemId);
+    const minQuantity = cartItem?.product?.minimumQuantity || 1;
+
+    if (isNaN(parsed) || parsed < minQuantity) {
       // ignore invalid values
       return;
     }

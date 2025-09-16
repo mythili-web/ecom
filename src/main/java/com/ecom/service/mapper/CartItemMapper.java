@@ -31,10 +31,55 @@ public interface CartItemMapper extends EntityMapper<CartItemDTO, CartItem> {
     @Named("productId")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
+    @Mapping(target = "name", source = "name")
+    @Mapping(target = "description", source = "description")
+    @Mapping(target = "shortDescription", source = "shortDescription")
+    @Mapping(target = "sku", source = "sku")
+    @Mapping(target = "price", expression = "java(getProductPrice(product))")
+    @Mapping(target = "discountPrice", expression = "java(getProductDiscountPrice(product))")
+    @Mapping(target = "averageRating", source = "averageRating")
+    @Mapping(target = "totalReviews", source = "totalReviews")
+    @Mapping(target = "isActive", expression = "java(getProductIsActive(product))")
+    @Mapping(target = "isFeatured", source = "isFeatured")
+    @Mapping(target = "minimumQuantity", source = "minimumQuantity")
+    @Mapping(target = "maximumQuantity", source = "maximumQuantity")
     ProductDTO toDtoProductId(Product product);
 
     @Named("cartId")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
     CartDTO toDtoCartId(Cart cart);
+
+    default java.math.BigDecimal getProductPrice(Product product) {
+        if (product != null && product.getPrices() != null) {
+            return product
+                .getPrices()
+                .stream()
+                .filter(price -> Boolean.TRUE.equals(price.getIsActive()))
+                .findFirst()
+                .map(com.ecom.domain.ProductPrice::getBasePrice)
+                .orElse(null);
+        }
+        return null;
+    }
+
+    default java.math.BigDecimal getProductDiscountPrice(Product product) {
+        if (product != null && product.getPrices() != null) {
+            return product
+                .getPrices()
+                .stream()
+                .filter(price -> Boolean.TRUE.equals(price.getIsActive()))
+                .findFirst()
+                .map(com.ecom.domain.ProductPrice::getDiscountPrice)
+                .orElse(null);
+        }
+        return null;
+    }
+
+    default Boolean getProductIsActive(Product product) {
+        if (product != null && product.getPrices() != null) {
+            return product.getPrices().stream().anyMatch(price -> Boolean.TRUE.equals(price.getIsActive()));
+        }
+        return false;
+    }
 }
