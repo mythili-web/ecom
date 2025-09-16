@@ -16,16 +16,20 @@
     <div class="filters-box">
       <div class="filters-header">
         <h3>Filters</h3>
-        <button *ngIf="anyFilterApplied()" class="clear-all" (click)="onClearFilters()">CLEAR ALL</button>
+        <div class="filters-header-actions">
+          <button *ngIf="anyFilterApplied()" class="clear-all" (click)="onClearFilters()">CLEAR ALL</button>
+        </div>
       </div>
       <div class="filters-body">
         <div class="filter-group">
-          <label>Price Min</label>
-          <input type="number" [(ngModel)]="priceMin" />
-        </div>
-        <div class="filter-group">
-          <label>Price Max</label>
-          <input type="number" [(ngModel)]="priceMax" />
+          <label>Price</label>
+          <div class="price-range">
+            <input class="price-input" type="number" placeholder="Min" [(ngModel)]="priceMin" />
+            <input class="price-input" type="number" placeholder="Max" [(ngModel)]="priceMax" />
+          </div>
+          <div class="filter-actions">
+            <button class="apply-btn" (click)="onFilterApply()">Apply</button>
+          </div>
         </div>
         <div class="filter-group">
           <label>Rating</label>
@@ -44,7 +48,6 @@
       </div>
     </div>
   </div>
-
   <div class="plp-main">
     <!-- When no products and not loading, show a friendly message and hide filters/pagination -->
     <div class="no-products" *ngIf="!loading && products.length === 0">
