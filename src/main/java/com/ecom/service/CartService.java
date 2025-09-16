@@ -5,6 +5,7 @@ import com.ecom.domain.Cart;
 import com.ecom.domain.CartItem;
 import com.ecom.domain.Product;
 import com.ecom.domain.ProductPrice;
+import com.ecom.domain.User;
 import com.ecom.domain.UserProfile;
 import com.ecom.domain.enumeration.CartStatus;
 import com.ecom.domain.enumeration.RoleCode;
@@ -218,6 +219,7 @@ public class CartService {
     public CartDTO getOrCreateUserCart() {
         log.debug("Request to get or create user cart");
         checkUserAccess();
+        User tempUser = appDataUtil.getCurrentUser();
         UserProfile userProfile = appDataUtil.getCurrentUserProfile();
 
         Optional<Cart> existingCart = cartRepository.findByUserIdAndStatus(userProfile.getId(), CartStatus.ACTIVE);
@@ -277,8 +279,21 @@ public class CartService {
         checkUserAccess();
 
         // Get or create cart
-        CartDTO cartDTO = getOrCreateUserCart();
-        Cart cart = cartMapper.toEntity(cartDTO);
+        UserProfile userProfile = appDataUtil.getCurrentUserProfile();
+        Optional<Cart> existingCart = cartRepository.findByUserIdAndStatus(userProfile.getId(), CartStatus.ACTIVE);
+        Cart cart;
+        if (existingCart.isPresent()) {
+            cart = existingCart.get();
+        } else {
+            cart = new Cart();
+            cart.setUser(userProfile);
+            cart.setSessionId(Constants.CART_SESSION_PREFIX + userProfile.getId());
+            cart.setStatus(CartStatus.ACTIVE);
+            cart.setCreatedAt(Instant.now());
+            cart.setUpdatedAt(Instant.now());
+            cart = cartRepository.save(cart);
+            cartSearchRepository.index(cart);
+        }
 
         // Get product
         Product product = appDataUtil.getProductById(request.getProductId());

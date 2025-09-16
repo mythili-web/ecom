@@ -13,7 +13,7 @@ import { LoginService } from 'app/login/login.service';
 import { ECOMMERCE_ROUTES, COMPANY_INFO } from 'app/config/ecom.constants';
 import { SIGN_UP_ROUTES } from 'app/auth/sign-up/sign-up.constants';
 import { EcomLayoutService } from '../ecom-layout.service';
-import { UserCartService } from 'app/shared/cart/user-cart.service';
+import { UserCartService, CartDTO } from 'app/shared/cart/user-cart.service';
 
 @Component({
   selector: 'sys-ecom-header',
@@ -81,18 +81,18 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
       .getCartSummary()
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        summary => {
+        (summary: CartDTO) => {
           const count = summary?.totalItems || 0;
           this.ecomLayoutService.updateCartItemsCount(count);
         },
-        err => {
+        (err: any) => {
           // non-fatal: log and continue
           console.error('Failed to load cart summary:', err);
         }
       );
 
     // Keep header in sync with cart changes
-    this.userCartService.cart$.pipe(takeUntil(this.destroy$)).subscribe(cart => {
+    this.userCartService.cart$.pipe(takeUntil(this.destroy$)).subscribe((cart: CartDTO | null) => {
       const count = cart?.totalItems || 0;
       this.ecomLayoutService.updateCartItemsCount(count);
     });
