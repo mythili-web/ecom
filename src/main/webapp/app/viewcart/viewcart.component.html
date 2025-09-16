@@ -86,14 +86,16 @@
                 <div class="quantity-controls">
                   <div class="input-group input-group-sm">
                     <button
-                      class="btn btn-outline-secondary"
+                      class="btn btn-outline-secondary btn-sm"
                       type="button"
                       (click)="updateQuantity(item.id, (item.quantity || 1) - 1)"
                       [disabled]="(item.quantity || 1) <= (item.product?.minimumQuantity || 1)"
+                      title="Decrease quantity"
                     >
-                      <fa-icon icon="minus"></fa-icon>
+                      <fa-icon icon="minus" size="sm"></fa-icon>
                     </button>
                     <input
+                      #quantityInput
                       type="number"
                       class="form-control text-center"
                       [value]="item.quantity || 1"
@@ -102,12 +104,13 @@
                       [max]="item.product?.maximumQuantity || 99"
                     />
                     <button
-                      class="btn btn-outline-secondary"
+                      class="btn btn-outline-secondary btn-sm"
                       type="button"
                       (click)="updateQuantity(item.id, (item.quantity || 1) + 1)"
                       [disabled]="(item.quantity || 1) >= (item.product?.maximumQuantity || 99)"
+                      title="Increase quantity"
                     >
-                      <fa-icon icon="plus"></fa-icon>
+                      <fa-icon icon="plus" size="sm"></fa-icon>
                     </button>
                   </div>
                 </div>
@@ -122,9 +125,15 @@
               </div>
 
               <!-- Remove Button -->
-              <div class="col-md-2 col-3">
-                <button class="btn btn-outline-danger btn-sm w-100" (click)="removeItem(item.id)" title="Remove item">
-                  <fa-icon icon="trash"></fa-icon>
+              <div class="col-md-2 col-3 remove-button">
+                <button
+                  class="btn btn-outline-danger btn-sm w-100 d-flex align-items-center justify-content-center"
+                  (click)="removeItem(item.id)"
+                  title="Remove item from cart"
+                  type="button"
+                >
+                  <fa-icon icon="trash" size="sm" class="me-1"></fa-icon>
+                  <span class="d-none d-md-inline">Remove</span>
                 </button>
               </div>
             </div>
