@@ -19,6 +19,15 @@ export class PlpComponent implements OnInit {
   priceMin: number | null = null;
   priceMax: number | null = null;
   ratingMin: number | null = null;
+  // For checkbox-based rating filters
+  ratingOptions: Array<{ label: string; value: string }> = [
+    { label: '1 & above', value: '1.0' },
+    { label: '2 & above', value: '2.0' },
+    { label: '3 & above', value: '3.0' },
+    { label: '4 & above', value: '4.0' },
+    { label: '5 & above', value: '5.0' },
+  ];
+  selectedRatings: Set<string> = new Set();
   categoryId: string | null = null;
   countryId: string | null = null;
 
@@ -49,8 +58,49 @@ export class PlpComponent implements OnInit {
     params = params.set('sort', this.sort);
     if (this.priceMin !== null) params = params.set('price.greaterThanOrEqual', String(this.priceMin));
     if (this.priceMax !== null) params = params.set('price.lessThanOrEqual', String(this.priceMax));
-    if (this.ratingMin !== null) params = params.set('averageRating.greaterThanOrEqual', String(this.ratingMin));
+    // If user selected rating checkboxes, use them. Otherwise, fall back to ratingMin numeric filter
+    if (this.selectedRatings.size > 0) {
+      // Determine whether selected ratings are numeric thresholds (e.g. '4.0') or special tokens (e.g. 'm-trusted')
+      const values = Array.from(this.selectedRatings);
+      const numericVals: number[] = [];
+      const nonNumeric: string[] = [];
+      for (const v of values) {
+        const n = Number(v);
+        if (!Number.isNaN(n)) {
+          numericVals.push(n);
+        } else {
+          nonNumeric.push(v);
+        }
+      }
+
+      if (numericVals.length > 0 && nonNumeric.length === 0) {
+        // If all selected values are numeric thresholds, use greaterThanOrEqual with the smallest threshold
+        const minThreshold = Math.min(...numericVals);
+        params = params.set('averageRating.greaterThanOrEqual', String(minThreshold));
+      } else if (numericVals.length > 0 && nonNumeric.length > 0) {
+        // Mixed selection: include numeric thresholds as 'greaterThanOrEqual' using min, and also send non-numeric tokens as a separate filter if needed
+        const minThreshold = Math.min(...numericVals);
+        params = params.set('averageRating.greaterThanOrEqual', String(minThreshold));
+        // Send non-numeric tokens as an 'in' filter (backend may ignore unknown tokens)
+        params = params.set('averageRating.in', nonNumeric.join(','));
+      } else {
+        // No numeric selections - send as 'in' for non-numeric tokens
+        params = params.set('averageRating.in', values.join(','));
+      }
+    } else if (this.ratingMin !== null) {
+      params = params.set('averageRating.greaterThanOrEqual', String(this.ratingMin));
+    }
     return params;
+  }
+
+  toggleRating(value: string): void {
+    if (this.selectedRatings.has(value)) {
+      this.selectedRatings.delete(value);
+    } else {
+      this.selectedRatings.add(value);
+    }
+    // trigger a new load
+    this.loadPage(0);
   }
 
   loadPage(pageIndex: number = 0): void {

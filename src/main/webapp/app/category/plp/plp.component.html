@@ -27,11 +27,18 @@
           <input type="number" [(ngModel)]="priceMax" />
         </div>
         <div class="filter-group">
-          <label>Min Rating</label>
-          <select [(ngModel)]="ratingMin">
-            <option [ngValue]="null">All</option>
-            <option *ngFor="let r of [5, 4, 3, 2, 1]" [ngValue]="r">{{ r }}+</option>
-          </select>
+          <label>Rating</label>
+          <div class="rating-filters">
+            <div *ngFor="let opt of ratingOptions" class="rating-option">
+              <input
+                type="checkbox"
+                [id]="'rating_' + opt.value"
+                (change)="toggleRating(opt.value)"
+                [checked]="selectedRatings.has(opt.value)"
+              />
+              <label [for]="'rating_' + opt.value">{{ opt.label }}</label>
+            </div>
+          </div>
         </div>
         <div class="filter-actions">
           <button (click)="onFilterApply()">Apply</button>
