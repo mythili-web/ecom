@@ -4,28 +4,21 @@ import com.ecom.config.Constants;
 import com.ecom.domain.Cart;
 import com.ecom.domain.CartItem;
 import com.ecom.domain.Product;
-import com.ecom.domain.ProductMedia;
 import com.ecom.domain.ProductPrice;
 import com.ecom.domain.UserProfile;
 import com.ecom.domain.enumeration.CartStatus;
 import com.ecom.domain.enumeration.RoleCode;
 import com.ecom.repository.CartItemRepository;
 import com.ecom.repository.CartRepository;
-import com.ecom.repository.ProductMediaRepository;
-import com.ecom.repository.ProductRepository;
 import com.ecom.repository.search.CartSearchRepository;
 import com.ecom.service.dto.AddCartItemRequest;
 import com.ecom.service.dto.CartDTO;
-import com.ecom.service.dto.CartItemDTO;
-import com.ecom.service.dto.ProductDTO;
 import com.ecom.service.dto.UpdateCartItemRequest;
 import com.ecom.service.mapper.CartItemMapper;
 import com.ecom.service.mapper.CartMapper;
-import com.ecom.service.mapper.ProductMapper;
 import com.ecom.util.AppDataUtil;
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import org.slf4j.Logger;
@@ -52,9 +45,6 @@ public class CartService {
     private final CartSearchRepository cartSearchRepository;
     private final CartItemRepository cartItemRepository;
     private final CartItemMapper cartItemMapper;
-    private final ProductMediaRepository productMediaRepository;
-    private final ProductRepository productRepository;
-    private final ProductMapper productMapper;
 
     @Autowired
     private AppDataUtil appDataUtil;
@@ -64,42 +54,30 @@ public class CartService {
         CartMapper cartMapper,
         CartSearchRepository cartSearchRepository,
         CartItemRepository cartItemRepository,
-        CartItemMapper cartItemMapper,
-        ProductMediaRepository productMediaRepository,
-        ProductRepository productRepository,
-        ProductMapper productMapper
+        CartItemMapper cartItemMapper
     ) {
         this.cartRepository = cartRepository;
         this.cartMapper = cartMapper;
         this.cartSearchRepository = cartSearchRepository;
         this.cartItemRepository = cartItemRepository;
         this.cartItemMapper = cartItemMapper;
-        this.productMediaRepository = productMediaRepository;
-        this.productRepository = productRepository;
-        this.productMapper = productMapper;
     }
 
     /**
-     * Enrich cart items with product details and images.
+     * Compute total items and amount for a cart and set fields on the entity (no DB
+     * write).
      */
-    private void enrichCartItemsWithProductDetails(List<CartItemDTO> cartItems) {
-        for (CartItemDTO item : cartItems) {
-            if (item.getProduct() != null && item.getProduct().getId() != null) {
-                // Load full product details
-                Optional<Product> productOpt = productRepository.findById(item.getProduct().getId());
-                if (productOpt.isPresent()) {
-                    ProductDTO productDTO = productMapper.toDto(productOpt.get());
-                    // Set the full product details
-                    item.setProduct(productDTO);
-                }
+    private void computeTotals(Cart cart) {
+        List<CartItem> items = cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId());
+        int totalItems = items.stream().mapToInt(CartItem::getQuantity).sum();
+        java.math.BigDecimal totalAmount = items
+            .stream()
+            .map(CartItem::getTotalPrice)
+            .filter(p -> p != null)
+            .reduce(java.math.BigDecimal.ZERO, java.math.BigDecimal::add);
 
-                // Load product image
-                Optional<ProductMedia> mainImageOpt = productMediaRepository.findMainByProductId(item.getProduct().getId());
-                if (mainImageOpt.isPresent()) {
-                    item.getProduct().setImageUrl(mainImageOpt.get().getMediaUrl());
-                }
-            }
-        }
+        cart.setTotalItems(totalItems);
+        cart.setTotalAmount(totalAmount);
     }
 
     /**
@@ -247,8 +225,6 @@ public class CartService {
             Cart cart = existingCart.get();
             CartDTO dto = cartMapper.toDto(cart);
             dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId())));
-            // Enrich with product details and images
-            enrichCartItemsWithProductDetails(dto.getItems());
             return dto;
         }
 
@@ -264,8 +240,6 @@ public class CartService {
         cartSearchRepository.index(cart);
         CartDTO dto = cartMapper.toDto(cart);
         dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId())));
-        // Enrich with product details and images
-        enrichCartItemsWithProductDetails(dto.getItems());
         return dto;
     }
 
@@ -344,8 +318,6 @@ public class CartService {
         Cart freshCart = cartRepository.findById(cart.getId()).orElse(cart);
         CartDTO dto = cartMapper.toDto(freshCart);
         dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(freshCart.getId())));
-        // Enrich with product details and images
-        enrichCartItemsWithProductDetails(dto.getItems());
         return dto;
     }
 
@@ -389,8 +361,6 @@ public class CartService {
         Cart freshCart = cartRepository.findById(cart.getId()).orElse(cart);
         CartDTO dto = cartMapper.toDto(freshCart);
         dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(freshCart.getId())));
-        // Enrich with product details and images
-        enrichCartItemsWithProductDetails(dto.getItems());
         return dto;
     }
 
@@ -430,27 +400,6 @@ public class CartService {
         Cart freshCart = cartRepository.findById(cart.getId()).orElse(cart);
         CartDTO dto = cartMapper.toDto(freshCart);
         dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(freshCart.getId())));
-        // Enrich with product details and images
-        enrichCartItemsWithProductDetails(dto.getItems());
         return dto;
-    }
-
-    /**
-     * Compute cart totals (total items and total amount).
-     *
-     * @param cart the cart to compute totals for
-     */
-    private void computeTotals(Cart cart) {
-        List<CartItem> items = cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId());
-        // totalItems should represent the number of distinct product records (cart lines),
-        // not the sum of quantities. For example, if a cart item has quantity 6, it counts as 1.
-        int totalItems = (items == null) ? 0 : items.size();
-        BigDecimal totalAmount = BigDecimal.ZERO;
-        if (items != null) {
-            totalAmount = items.stream().map(CartItem::getTotalPrice).filter(p -> p != null).reduce(BigDecimal.ZERO, BigDecimal::add);
-        }
-
-        cart.setTotalItems(totalItems);
-        cart.setTotalAmount(totalAmount == null ? BigDecimal.ZERO : totalAmount);
     }
 }

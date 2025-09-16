@@ -39,7 +39,6 @@ export interface CartDTO {
   currency?: string;
   status: string;
   user?: any;
-  items?: CartItemDTO[]; // Add items array
 }
 
 export interface ApiResponseDTO {
@@ -106,7 +105,7 @@ export class UserCartService {
    * Create or get user's cart
    */
   createCart(): Observable<CartDTO> {
-    return this.http.post<ApiResponseDTO>(`${this.API_BASE}/user/cart/create`, {}).pipe(
+    return this.http.post<ApiResponseDTO>(`${this.API_BASE}/cart/create`, {}).pipe(
       map(response => {
         if (response.statusCode === 200) {
           const cart = response.output;
@@ -138,7 +137,7 @@ export class UserCartService {
    * Get cart items
    */
   getCartItems(): Observable<CartItemDTO[]> {
-    return this.http.get<ApiResponseDTO>(`${this.API_BASE}/user/cart/items`).pipe(
+    return this.http.get<ApiResponseDTO>(`${this.API_BASE}/cart/items`).pipe(
       map(response => {
         if (response.statusCode === 200) {
           const items = response.output || [];
@@ -153,15 +152,13 @@ export class UserCartService {
   /**
    * Update cart item quantity
    */
-  updateCartItem(request: UpdateCartItemRequest): Observable<CartDTO> {
-    return this.http.put<ApiResponseDTO>(`${this.API_BASE}/user/cart/items/${request.itemId}`, { quantity: request.quantity }).pipe(
+  updateCartItem(request: UpdateCartItemRequest): Observable<CartItemDTO> {
+    return this.http.put<ApiResponseDTO>(`${this.API_BASE}/cart/update`, request).pipe(
       map(response => {
         if (response.statusCode === 200) {
-          const updatedCart: CartDTO = response.output;
-          // publish updated cart and items directly to avoid an extra GET call
-          this.cartSubject.next(updatedCart);
-          this.cartItemsSubject.next(updatedCart.items || []);
-          return updatedCart;
+          const updatedItem = response.output;
+          this.refreshCartItems();
+          return updatedItem;
         }
         throw new Error(response.message || 'Failed to update cart item');
       })
@@ -171,15 +168,12 @@ export class UserCartService {
   /**
    * Delete cart item
    */
-  deleteCartItem(itemId: number): Observable<CartDTO> {
-    return this.http.delete<ApiResponseDTO>(`${this.API_BASE}/user/cart/items/${itemId}`).pipe(
+  deleteCartItem(itemId: number): Observable<void> {
+    return this.http.delete<ApiResponseDTO>(`${this.API_BASE}/cart/item/${itemId}`).pipe(
       map(response => {
         if (response.statusCode === 200) {
-          const updatedCart: CartDTO = response.output;
-          // publish updated cart and items so subscribers (header/viewcart) update immediately
-          this.cartSubject.next(updatedCart);
-          this.cartItemsSubject.next(updatedCart.items || []);
-          return updatedCart;
+          this.refreshCartItems();
+          return;
         }
         throw new Error(response.message || 'Failed to delete cart item');
       })
@@ -190,7 +184,7 @@ export class UserCartService {
    * Get current user's cart
    */
   getCurrentCart(): Observable<CartDTO> {
-    return this.http.get<ApiResponseDTO>(`${this.API_BASE}/user/cart`).pipe(
+    return this.http.get<ApiResponseDTO>(`${this.API_BASE}/cart`).pipe(
       map(response => {
         if (response.statusCode === 200) {
           const cart = response.output;
@@ -223,7 +217,7 @@ export class UserCartService {
    * Clear entire cart
    */
   clearCart(): Observable<void> {
-    return this.http.delete<ApiResponseDTO>(`${this.API_BASE}/user/cart`).pipe(
+    return this.http.delete<ApiResponseDTO>(`${this.API_BASE}/cart`).pipe(
       map(response => {
         if (response.statusCode === 200) {
           this.cartItemsSubject.next([]);
