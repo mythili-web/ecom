@@ -4,7 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { PDP_CONSTANTS } from './pdp.constants';
 import { AccountService } from 'app/core/auth/account.service';
 import { EcomLayoutService } from 'app/layouts/ecom-layout.service';
-import { UserCartService, AddCartItemRequest } from 'app/shared/cart/user-cart.service';
+import { UserCartService, AddCartItemRequest, CartDTO } from 'app/shared/cart/user-cart.service';
 
 @Component({
   selector: 'app-pdp',
@@ -146,13 +146,13 @@ export class PdpComponent implements OnInit {
     };
 
     this.userCartService.addToCart(request).subscribe({
-      next: cart => {
+      next: (cart: CartDTO) => {
         // Update cart count in header
         this.ecomLayoutService.addToCart(this.product.id.toString(), this.selectedQuantity);
         this.showSuccessMessage('Product added to cart successfully!');
         console.log('Product added to cart successfully:', cart);
       },
-      error: error => {
+      error: (error: any) => {
         this.showErrorMessage(error.message || 'Failed to add product to cart');
         console.error('Error adding product to cart:', error);
       },
