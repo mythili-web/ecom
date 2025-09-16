@@ -16,6 +16,7 @@
     <div class="filters-box">
       <div class="filters-header">
         <h3>Filters</h3>
+        <button *ngIf="anyFilterApplied()" class="clear-all" (click)="onClearFilters()">CLEAR ALL</button>
       </div>
       <div class="filters-body">
         <div class="filter-group">

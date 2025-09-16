@@ -64,6 +64,16 @@
     font-size: 13px;
   }
 
+  .clear-all {
+    background: transparent;
+    border: none;
+    color: #533f03; /* match global link color/theme */
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+
   .filters-body .filter-group {
     margin-bottom: 12px;
   }

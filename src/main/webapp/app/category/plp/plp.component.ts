@@ -135,9 +135,17 @@ export class PlpComponent implements OnInit {
   onClearFilters(): void {
     this.priceMin = null;
     this.priceMax = null;
-    this.ratingMin = null;
     this.sort = 'name,asc';
+    this.ratingMin = null;
+    // clear checkbox-based rating selections
+    this.selectedRatings.clear();
     this.loadPage(0);
+  }
+  anyFilterApplied(): boolean {
+    if (this.priceMin !== null || this.priceMax !== null) return true;
+    if (this.ratingMin !== null) return true;
+    if (this.selectedRatings && this.selectedRatings.size > 0) return true;
+    return false;
   }
 
   getStarsArray(rating: number): number[] {
