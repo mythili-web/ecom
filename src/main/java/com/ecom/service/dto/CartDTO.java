@@ -39,8 +39,6 @@ public class CartDTO implements Serializable {
 
     private CartStatus status;
 
-    private UserProfileDTO user;
-
     // Include cart items
     private List<com.ecom.service.dto.CartItemDTO> items = new ArrayList<>();
 
@@ -116,14 +114,6 @@ public class CartDTO implements Serializable {
         this.status = status;
     }
 
-    public UserProfileDTO getUser() {
-        return user;
-    }
-
-    public void setUser(UserProfileDTO user) {
-        this.user = user;
-    }
-
     public List<com.ecom.service.dto.CartItemDTO> getItems() {
         return items;
     }
@@ -166,7 +156,6 @@ public class CartDTO implements Serializable {
             ", totalAmount=" + getTotalAmount() +
             ", currency='" + getCurrency() + "'" +
             ", status='" + getStatus() + "'" +
-            ", user=" + getUser() +
             "}";
     }
 }
