@@ -45,7 +45,7 @@
           <div class="cart-header d-flex justify-content-between align-items-center mb-3">
             <h4 class="mb-0">Cart Items ({{ getTotalItems() }})</h4>
             <button class="btn btn-outline-danger btn-sm" (click)="clearCart()">
-              <fa-icon icon="trash" class="me-1"></fa-icon>
+              <fa-icon icon="trash-alt" class="me-1"></fa-icon>
               Clear Cart
             </button>
           </div>
@@ -92,13 +92,14 @@
                       [disabled]="(item.quantity || 1) <= (item.product?.minimumQuantity || 1)"
                       title="Decrease quantity"
                     >
-                      <fa-icon icon="minus" size="sm"></fa-icon>
+                      <span class="qty-symbol">−</span>
                     </button>
                     <input
                       #quantityInput
                       type="number"
                       class="form-control text-center"
-                      [value]="item.quantity || 1"
+                      [(ngModel)]="item.quantity"
+                      [ngModelOptions]="{ standalone: true }"
                       (change)="onQuantityInputChange(item.id, $event)"
                       [min]="item.product?.minimumQuantity || 1"
                       [max]="item.product?.maximumQuantity || 99"
@@ -110,7 +111,7 @@
                       [disabled]="(item.quantity || 1) >= (item.product?.maximumQuantity || 99)"
                       title="Increase quantity"
                     >
-                      <fa-icon icon="plus" size="sm"></fa-icon>
+                      <span class="qty-symbol">+</span>
                     </button>
                   </div>
                 </div>
@@ -132,7 +133,7 @@
                   title="Remove item from cart"
                   type="button"
                 >
-                  <fa-icon icon="trash" size="sm" class="me-1"></fa-icon>
+                  <fa-icon [icon]="faTrashAlt" size="sm" class="me-1"></fa-icon>
                   <span class="d-none d-md-inline">Remove</span>
                 </button>
               </div>

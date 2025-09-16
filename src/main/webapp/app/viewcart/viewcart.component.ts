@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { UserCartService, CartItemDTO, CartDTO } from 'app/shared/cart/user-cart.service';
+import { faMinus, faPlus, faTrashAlt } from '@fortawesome/free-solid-svg-icons';
 import { Router } from '@angular/router';
 import { ECOMMERCE_ROUTES, UI_CONFIG } from 'app/config/ecom.constants';
 
@@ -19,6 +20,11 @@ export class ViewcartComponent implements OnInit, OnDestroy {
   // Constants
   readonly ROUTES = ECOMMERCE_ROUTES;
   readonly UI_CONFIG = UI_CONFIG;
+
+  // FontAwesome icons used in template (exposed as component properties)
+  readonly faMinus = faMinus;
+  readonly faPlus = faPlus;
+  readonly faTrashAlt = faTrashAlt;
 
   constructor(private userCartService: UserCartService, private router: Router, private cdr: ChangeDetectorRef) {}
 
