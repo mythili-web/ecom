@@ -71,7 +71,7 @@
       <div *ngIf="error" class="error">{{ error }}</div>
 
       <div class="plp-list">
-        <div *ngFor="let p of products" class="plp-card">
+        <div *ngFor="let p of products" class="plp-card" (click)="navigateToPDP(p.id)" style="cursor: pointer">
           <div class="card-media">
             <img class="plp-thumb" [src]="p.mediaUrl" alt="{{ p.name }}" />
             <div class="more-count" *ngIf="p.extraImagesCount &gt; 0">+{{ p.extraImagesCount }} More</div>
