@@ -40,11 +40,20 @@
     }
 
     h3 {
-      color: #6c757d;
+      margin: 0.5rem 0 1rem 0;
     }
-  }
 
-  .cart-items {
+    .input-group {
+      max-width: 220px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
     .cart-header {
       background: white;
       padding: 1rem;
@@ -56,50 +65,60 @@
       background: white;
       margin-bottom: 1rem;
       padding: 1.5rem;
-      border-radius: 8px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-      transition: all 0.3s ease;
 
-      &:hover {
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-        transform: translateY(-2px);
-      }
+      .btn {
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.25rem;
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
 
-      .product-image {
-        img {
-          max-width: 100%;
-          height: auto;
-          object-fit: cover;
+        /* ensure buttons don't stretch vertically */
+        margin: 0;
+
+        &:hover:not(:disabled) {
+          background-color: #e9ecef;
+          border-color: #adb5bd;
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
         }
       }
 
-      .product-details {
-        .product-name {
-          a {
-            color: #2c3e50;
-
-            &:hover {
-              color: #007bff;
-            }
-          }
-        }
-
-        .product-rating {
-          display: flex;
-          align-items: center;
-        }
-      }
+      display: flex;
+      align-items: center;
 
       .quantity-controls {
         .input-group {
           max-width: 140px;
           margin: 0 auto;
 
+          .quantity-display {
+            background: transparent;
+            border: none;
+            padding: 0.375rem 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            min-width: 48px;
+            text-align: center;
+          }
+
           .form-control {
             text-align: center;
             font-weight: 500;
             border-left: none;
             border-right: none;
+            color: #2c3e50; /* ensure visible text color */
+            font-size: 1rem;
+            padding: 0.375rem 0.5rem;
+            background-color: transparent;
+            -webkit-appearance: none;
+            appearance: none;
           }
 
           .btn {
@@ -130,6 +149,7 @@
               cursor: not-allowed;
             }
           }
+
           .qty-symbol {
             font-size: 1rem;
             line-height: 1;

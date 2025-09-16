@@ -94,16 +94,8 @@
                     >
                       <span class="qty-symbol">−</span>
                     </button>
-                    <input
-                      #quantityInput
-                      type="number"
-                      class="form-control text-center"
-                      [(ngModel)]="item.quantity"
-                      [ngModelOptions]="{ standalone: true }"
-                      (change)="onQuantityInputChange(item.id, $event)"
-                      [min]="item.product?.minimumQuantity || 1"
-                      [max]="item.product?.maximumQuantity || 99"
-                    />
+                    <!-- show a simple quantity display to avoid timing issues with input binding -->
+                    <div class="form-control text-center quantity-display" role="status">{{ item.quantity || 1 }}</div>
                     <button
                       class="btn btn-outline-secondary btn-sm"
                       type="button"
