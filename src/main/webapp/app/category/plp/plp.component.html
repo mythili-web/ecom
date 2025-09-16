@@ -1,38 +1,59 @@
 <div class="plp-page">
   <div class="plp-sidebar">
-    <h3>Filters</h3>
-    <div class="filter-group">
-      <label>Price Min</label>
-      <input type="number" [(ngModel)]="priceMin" />
-    </div>
-    <div class="filter-group">
-      <label>Price Max</label>
-      <input type="number" [(ngModel)]="priceMax" />
-    </div>
-    <div class="filter-group">
-      <label>Min Rating</label>
-      <select [(ngModel)]="ratingMin">
-        <option [ngValue]="null">All</option>
-        <option *ngFor="let r of [5, 4, 3, 2, 1]" [ngValue]="r">{{ r }}+</option>
-      </select>
-    </div>
-    <div class="filter-actions">
-      <button (click)="onFilterApply()">Apply</button>
-      <button (click)="onClearFilters()">Clear</button>
-    </div>
-  </div>
-
-  <div class="plp-main">
-    <div class="plp-header">
-      <div class="sort">
-        <label>Sort by</label>
+    <div class="sort-box sidebar-sort">
+      <label class="sort-label">Sort by :</label>
+      <div class="sort-control">
         <select [(ngModel)]="sort" (change)="onFilterApply()">
           <option value="name,asc">Name A-Z</option>
           <option value="name,desc">Name Z-A</option>
           <option value="basePrice,asc">Price Low-High</option>
           <option value="basePrice,desc">Price High-Low</option>
-          <option value="averageRating,desc">Top Rated</option>
+          <option value="averageRating,desc">Ratings</option>
         </select>
+      </div>
+    </div>
+
+    <div class="filters-box">
+      <div class="filters-header">
+        <h3>Filters</h3>
+      </div>
+      <div class="filters-body">
+        <div class="filter-group">
+          <label>Price Min</label>
+          <input type="number" [(ngModel)]="priceMin" />
+        </div>
+        <div class="filter-group">
+          <label>Price Max</label>
+          <input type="number" [(ngModel)]="priceMax" />
+        </div>
+        <div class="filter-group">
+          <label>Min Rating</label>
+          <select [(ngModel)]="ratingMin">
+            <option [ngValue]="null">All</option>
+            <option *ngFor="let r of [5, 4, 3, 2, 1]" [ngValue]="r">{{ r }}+</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button (click)="onFilterApply()">Apply</button>
+          <button (click)="onClearFilters()">Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="plp-main">
+    <div class="plp-header">
+      <div class="sort-box">
+        <label class="sort-label">Sort by :</label>
+        <div class="sort-control">
+          <select [(ngModel)]="sort" (change)="onFilterApply()">
+            <option value="name,asc">Name A-Z</option>
+            <option value="name,desc">Name Z-A</option>
+            <option value="basePrice,asc">Price Low-High</option>
+            <option value="basePrice,desc">Price High-Low</option>
+            <option value="averageRating,desc">Ratings</option>
+          </select>
+        </div>
       </div>
     </div>
 
