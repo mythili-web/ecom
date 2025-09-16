@@ -9,8 +9,11 @@ import com.ecom.repository.ProductMediaRepository;
 import com.ecom.repository.ProductPriceRepository;
 import com.ecom.repository.ProductRepository;
 import com.ecom.repository.search.ProductSearchRepository;
+import com.ecom.service.ProductQueryService;
+import com.ecom.service.criteria.ProductCriteria;
 import com.ecom.service.dto.ProductDTO;
 import com.ecom.service.dto.ProductDetailsDTO;
+import com.ecom.service.dto.ProductPLPDTO;
 import com.ecom.service.mapper.ProductMapper;
 import java.util.List;
 import java.util.Optional;
@@ -199,5 +202,45 @@ public class ProductService {
             dto.media.add(mediaDTO);
         }
         return Optional.of(dto);
+    }
+
+    /**
+     * Get product PLP by category id and country id.
+     *
+     * @param categoryId the id of the category.
+     * @param countryId the id of the country.
+     * @param pageable the pagination information.
+     * @return the page of product PLP.
+     */
+    @Transactional(readOnly = true)
+    public Page<ProductPLPDTO> getProductPLPByCategoryIdAndCountryId(Long categoryId, Long countryId, Pageable pageable) {
+        Page<Product> products = productRepository.findByCategoryId(categoryId, pageable);
+        return products.map(product -> {
+            ProductPLPDTO dto = new ProductPLPDTO();
+            dto.id = product.getId();
+            dto.name = product.getName();
+            dto.stockStatus = product.getStockStatus() != null ? product.getStockStatus().name() : null;
+            dto.totalReviews = product.getTotalReviews();
+
+            // Get price
+            Optional<ProductPrice> priceOpt = productPriceRepository.findActiveByProductIdAndCountryId(product.getId(), countryId);
+            if (priceOpt.isPresent()) {
+                ProductPrice price = priceOpt.get();
+                dto.basePrice = price.getBasePrice() != null ? price.getBasePrice().doubleValue() : null;
+                dto.discountPrice = price.getDiscountPrice() != null ? price.getDiscountPrice().doubleValue() : null;
+                dto.currency = price.getCurrency();
+            }
+
+            // Get main media
+            List<ProductMedia> mediaList = productMediaRepository.findMainByProductId(product.getId());
+            if (!mediaList.isEmpty()) {
+                dto.mediaUrl = mediaList.get(0).getMediaUrl();
+            }
+
+            // Average rating
+            dto.averageRating = product.getAverageRating();
+
+            return dto;
+        });
     }
 }

@@ -1,5 +1,6 @@
 package com.ecom.service;
 
+import com.ecom.config.Constants;
 import com.ecom.domain.Cart;
 import com.ecom.domain.CartItem;
 import com.ecom.domain.Product;
@@ -11,6 +12,7 @@ import com.ecom.repository.search.CartSearchRepository;
 import com.ecom.service.dto.AddCartItemDTO;
 import com.ecom.service.dto.CartDTO;
 import com.ecom.service.dto.CartItemDTO;
+import com.ecom.service.dto.UpdateCartItemDTO;
 import com.ecom.service.mapper.CartItemMapper;
 import com.ecom.service.mapper.CartMapper;
 import com.ecom.util.AppDataUtil;
@@ -70,6 +72,10 @@ public class CartService {
     public CartDTO save(CartDTO cartDTO) {
         log.debug("Request to save Cart : {}", cartDTO);
         Cart cart = cartMapper.toEntity(cartDTO);
+        // Load user with authorities before any operations to prevent LazyInitializationException
+        if (cart.getUser() != null && cart.getUser().getUser() != null) {
+            cart.getUser().getUser().getAuthorities().size();
+        }
         cart = cartRepository.save(cart);
         CartDTO result = cartMapper.toDto(cart);
         cartSearchRepository.index(cart);
@@ -85,6 +91,10 @@ public class CartService {
     public CartDTO update(CartDTO cartDTO) {
         log.debug("Request to update Cart : {}", cartDTO);
         Cart cart = cartMapper.toEntity(cartDTO);
+        // Load user with authorities before any operations to prevent LazyInitializationException
+        if (cart.getUser() != null && cart.getUser().getUser() != null) {
+            cart.getUser().getUser().getAuthorities().size();
+        }
         cart = cartRepository.save(cart);
         CartDTO result = cartMapper.toDto(cart);
         cartSearchRepository.index(cart);
@@ -145,49 +155,48 @@ public class CartService {
         return cartRepository.findByUserId(userId).map(cartMapper::toDto);
     }
 
-    @Transactional
-    public String createCartForUser() {
-        UserProfile userProfile = appDataUtil.getCurrentUserProfile();
-        Long userId = userProfile.getUser().getId();
-        Optional<Cart> opt = cartRepository.findByUserId(userId);
-        if (opt.isPresent()) {
-            return "Cart already exists";
-        }
-        Cart cart = new Cart();
-        cart.setUser(new com.ecom.domain.UserProfile());
-        cart.getUser().setId(userId);
-        cart.setCreatedAt(Instant.now());
-        cart.setSessionId("user-" + userId);
-        cart.setStatus(CartStatus.ACTIVE);
-        cart = cartRepository.save(cart);
-        cartSearchRepository.index(cart);
-        return "Created Successfully";
-    }
-
     @Transactional(readOnly = true)
     public List<CartItemDTO> getCartItems() {
         UserProfile userProfile = appDataUtil.getCurrentUserProfile();
-        Optional<Cart> cart = cartRepository.findByUserId(userProfile.getUser().getId());
-        List<CartItem> items = cartItemRepository.findByCartId(cart.get().getId());
+        Optional<Cart> cartOpt = cartRepository.findByUserId(userProfile.getUser().getId());
+
+        if (cartOpt.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        List<CartItem> items = cartItemRepository.findByCartId(cartOpt.get().getId());
         List<CartItemDTO> dtos = new ArrayList<>();
-        for (CartItem it : items) {
-            dtos.add(cartItemMapper.toDto(it));
+        for (CartItem item : items) {
+            dtos.add(cartItemMapper.toDto(item));
         }
         return dtos;
     }
 
     @Transactional
     public CartItemDTO addOrUpdateCartItem(AddCartItemDTO dto, UserProfile userProfile, Product product) {
-        Long userId = userProfile.getUser().getId();
-        boolean cartflag = appDataUtil.isCartCreatedByCurrentUser(userId);
-        Optional<Cart> cartOpt = null;
-        if (!cartflag) {
-            createCartForUser();
+        // Ensure user authorities are loaded before any database operations
+        if (userProfile.getUser() != null) {
+            userProfile.getUser().getAuthorities().size();
         }
 
-        cartOpt = cartRepository.findByUserId(userId);
+        boolean cartflag = appDataUtil.isCartCreatedByCurrentUser(userProfile.getId());
+        Optional<Cart> cartOpt = null;
+        if (!cartflag) {
+            Cart cart = new Cart();
+            cart.setUser(userProfile);
+            cart.setCreatedAt(Instant.now());
+            cart.setSessionId(Constants.CART_SESSION_PREFIX + userProfile.getId());
+            cart.setStatus(CartStatus.ACTIVE);
+            cart.setCreatedAt(Instant.now());
+            cart.setUpdatedAt(Instant.now());
+
+            cart = cartRepository.save(cart);
+            cartSearchRepository.index(cart);
+        }
+
+        cartOpt = cartRepository.findByUserId(userProfile.getId());
         if (!cartOpt.isPresent()) {
-            throw new RuntimeException("Cart not found for user id: " + userId);
+            throw new RuntimeException("Cart not found for user id: " + userProfile.getUser().getId());
         }
 
         Cart cart = cartOpt.get();
@@ -222,6 +231,37 @@ public class CartService {
         }
     }
 
+    @Transactional
+    public CartItemDTO updateCartItem(UpdateCartItemDTO dto) {
+        UserProfile userProfile = appDataUtil.getCurrentUserProfile();
+        Optional<Cart> userCartOpt = cartRepository.findByUserId(userProfile.getUser().getId());
+
+        if (userCartOpt.isEmpty()) {
+            throw new RuntimeException("No cart found for current user");
+        }
+
+        Optional<CartItem> itemOpt = cartItemRepository.findById(dto.getItemId());
+        if (itemOpt.isEmpty()) {
+            throw new RuntimeException("Cart item not found");
+        }
+
+        CartItem item = itemOpt.get();
+
+        // Verify that the cart item belongs to the current user's cart
+        if (!item.getCart().getId().equals(userCartOpt.get().getId())) {
+            throw new RuntimeException("Cart item does not belong to current user");
+        }
+
+        // Update quantity and recalculate total price
+        item.setQuantity(dto.getQuantity());
+        if (item.getUnitPrice() != null) {
+            item.setTotalPrice(item.getUnitPrice().multiply(BigDecimal.valueOf(dto.getQuantity())));
+        }
+
+        item = cartItemRepository.save(item);
+        return cartItemMapper.toDto(item);
+    }
+
     /**
      * Delete the cart by id.
      *
@@ -231,6 +271,52 @@ public class CartService {
         log.debug("Request to delete Cart : {}", id);
         cartRepository.deleteById(id);
         cartSearchRepository.deleteById(id);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<CartDTO> getCurrentUserCart() {
+        UserProfile userProfile = appDataUtil.getCurrentUserProfile();
+        return cartRepository.findByUserId(userProfile.getUser().getId()).map(cartMapper::toDto);
+    }
+
+    @Transactional(readOnly = true)
+    public CartDTO getCartSummary() {
+        UserProfile userProfile = appDataUtil.getCurrentUserProfile();
+        Optional<Cart> cartOpt = cartRepository.findByUserId(userProfile.getUser().getId());
+
+        if (cartOpt.isEmpty()) {
+            // Return empty cart summary
+            CartDTO emptyCart = new CartDTO();
+            emptyCart.setTotalItems(0);
+            emptyCart.setTotalAmount(BigDecimal.ZERO);
+            emptyCart.setCurrency(Constants.DEFAULT_CURRENCY);
+            return emptyCart;
+        }
+
+        Cart cart = cartOpt.get();
+        List<CartItem> items = cartItemRepository.findByCartId(cart.getId());
+
+        CartDTO summary = cartMapper.toDto(cart);
+        summary.setTotalItems(items.size());
+        summary.setTotalAmount(
+            items
+                .stream()
+                .map(item -> item.getTotalPrice() != null ? item.getTotalPrice() : BigDecimal.ZERO)
+                .reduce(BigDecimal.ZERO, BigDecimal::add)
+        );
+        summary.setCurrency(Constants.DEFAULT_CURRENCY);
+
+        return summary;
+    }
+
+    @Transactional
+    public void clearCurrentUserCart() {
+        UserProfile userProfile = appDataUtil.getCurrentUserProfile();
+        Optional<Cart> cartOpt = cartRepository.findByUserId(userProfile.getUser().getId());
+
+        if (cartOpt.isPresent()) {
+            clearCart(cartOpt.get().getId());
+        }
     }
 
     /**

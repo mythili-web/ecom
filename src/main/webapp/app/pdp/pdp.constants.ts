@@ -1,6 +1,12 @@
 export const PDP_CONSTANTS = {
   API_URL: '/api/product/details',
   CART_API_URL: '/api/cart/add',
+  CART_CREATE_API_URL: '/api/cart/create',
+  CART_ITEMS_API_URL: '/api/cart/items',
+  CART_UPDATE_API_URL: '/api/cart/update',
+  CART_DELETE_API_URL: '/api/cart/item',
+  CART_SUMMARY_API_URL: '/api/cart/summary',
+  CART_CLEAR_API_URL: '/api/cart',
   LOCAL_STORAGE_COUNTRY_ID: 'countryId',
   LOCAL_STORAGE_GUEST_CART: 'guestCart',
   ROUTE_PRODUCT: '/product',

@@ -1,0 +1,110 @@
+<div class="plp-page">
+  <div class="plp-sidebar">
+    <div class="sort-box sidebar-sort">
+      <label class="sort-label">Sort by :</label>
+      <div class="sort-control">
+        <select [(ngModel)]="sort" (change)="onFilterApply()">
+          <option value="name,asc">Name A-Z</option>
+          <option value="name,desc">Name Z-A</option>
+          <option value="basePrice,asc">Price Low-High</option>
+          <option value="basePrice,desc">Price High-Low</option>
+          <option value="averageRating,desc">Ratings</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filters-box">
+      <div class="filters-header">
+        <h3>Filters</h3>
+        <div class="filters-header-actions">
+          <button *ngIf="anyFilterApplied()" class="clear-all" (click)="onClearFilters()">CLEAR ALL</button>
+        </div>
+      </div>
+      <div class="filters-body">
+        <div class="filter-group">
+          <label>Price</label>
+          <div class="price-range">
+            <input class="price-input" type="number" placeholder="Min" [(ngModel)]="priceMin" />
+            <input class="price-input" type="number" placeholder="Max" [(ngModel)]="priceMax" />
+          </div>
+          <div class="filter-actions">
+            <button class="apply-btn" (click)="onFilterApply()">Apply</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Rating</label>
+          <div class="rating-filters">
+            <div *ngFor="let opt of ratingOptions" class="rating-option">
+              <input
+                type="checkbox"
+                [id]="'rating_' + opt.value"
+                (change)="toggleRating(opt.value)"
+                [checked]="selectedRatings.has(opt.value)"
+              />
+              <label [for]="'rating_' + opt.value">{{ opt.label }}</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="plp-main">
+    <!-- When no products and not loading, show a friendly message and hide filters/pagination -->
+    <div class="no-products" *ngIf="!loading && products.length === 0">
+      <h3>No products found</h3>
+      <p>We couldn't find any products matching your criteria. Try clearing filters or selecting another category.</p>
+    </div>
+
+    <!-- Centered loading state -->
+    <div class="loading-center" *ngIf="loading">
+      <div class="loading-inner">
+        <div class="spinner" aria-hidden="true"></div>
+        <div class="loading-text">Loading products...</div>
+      </div>
+    </div>
+
+    <!-- Product results (only show when not loading and we have products) -->
+    <div *ngIf="!loading && products.length > 0">
+      <div class="plp-header"></div>
+
+      <div *ngIf="loading">Loading products...</div>
+      <div *ngIf="error" class="error">{{ error }}</div>
+
+      <div class="plp-list">
+        <div *ngFor="let p of products" class="plp-card">
+          <div class="card-media">
+            <img class="plp-thumb" [src]="p.mediaUrl" alt="{{ p.name }}" />
+            <div class="more-count" *ngIf="p.extraImagesCount &gt; 0">+{{ p.extraImagesCount }} More</div>
+          </div>
+
+          <div class="card-body">
+            <h3 class="product-name">{{ p.name }}</h3>
+
+            <div class="price-row">
+              <div class="price-left">
+                <div class="currency-price">
+                  <span class="current">{{ p.discountPrice ? (p.discountPrice | currency) : (p.basePrice | currency) }}</span>
+                  <span class="base" *ngIf="p.discountPrice">{{ p.basePrice | currency }}</span>
+                </div>
+              </div>
+              <!-- delivery badge removed -->
+            </div>
+
+            <div class="rating-block">
+              <div class="rating-chip">
+                <span class="rating-value">{{ p.averageRating || 0 | number: '1.1-1' }}</span>
+              </div>
+              <div class="reviews-inline">{{ p.totalReviews || 0 }} Reviews</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="plp-footer" *ngIf="!loading && products.length > 0">
+        <button (click)="loadPage(page - 1)" [disabled]="page <= 0">Prev</button>
+        <span>Page {{ page + 1 }}</span>
+        <button (click)="loadPage(page + 1)" [disabled]="(page + 1) * size >= totalElements">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
