@@ -1,5 +1,6 @@
 package com.ecom.repository;
 
+import com.ecom.domain.UserProfile;
 import com.ecom.domain.UserRole;
 import java.util.List;
 import org.springframework.data.jpa.repository.*;
@@ -28,4 +29,6 @@ public interface UserRoleRepository extends JpaRepository<UserRole, Long> {
 
     @Query("select userRole from UserRole userRole where userRole.revokedBy.login = ?#{principal.username}")
     List<UserRole> findByRevokedByIsCurrentUser();
+
+    List<UserRole> findByUserAndIsActiveTrue(UserProfile user);
 }

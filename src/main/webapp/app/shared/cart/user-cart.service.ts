@@ -5,9 +5,9 @@ import { map } from 'rxjs/operators';
 
 export interface AddCartItemRequest {
   productId: number;
+  variantId?: number;
   quantity: number;
-  unitPrice: number;
-  totalPrice: number;
+  countryId: number;
 }
 
 export interface UpdateCartItemRequest {
@@ -62,6 +62,45 @@ export class UserCartService {
 
   constructor(private http: HttpClient) {}
 
+  private getCountryIdFromStorage(): number {
+    // Try localStorage, then sessionStorage, then cookie, else fallback to 1
+    const ls = localStorage.getItem('selectedCountryId') || localStorage.getItem('countryId');
+    if (ls) {
+      const v = parseInt(ls, 10);
+      if (!isNaN(v)) return v;
+    }
+    const ss = sessionStorage.getItem('selectedCountryId') || sessionStorage.getItem('countryId');
+    if (ss) {
+      const v = parseInt(ss, 10);
+      if (!isNaN(v)) return v;
+    }
+    // cookie
+    const name = 'selectedCountryId=';
+    const ca = document.cookie.split(';');
+    for (let i = 0; i < ca.length; i++) {
+      let c = ca[i].trim();
+      if (c.indexOf(name) === 0) {
+        const v = parseInt(c.substring(name.length), 10);
+        if (!isNaN(v)) return v;
+      }
+    }
+    return 1; // default fallback
+  }
+
+  /**
+   * Convenience method: build request with countryId automatically from storage.
+   */
+  addProductToCart(productId: number, variantId: number | null = null, quantity: number = 1): Observable<CartDTO> {
+    const countryId = this.getCountryIdFromStorage();
+    const request: AddCartItemRequest = {
+      productId,
+      variantId: variantId ?? undefined,
+      quantity,
+      countryId,
+    } as AddCartItemRequest;
+    return this.addToCart(request);
+  }
+
   /**
    * Create or get user's cart
    */
@@ -81,13 +120,13 @@ export class UserCartService {
   /**
    * Add product to cart
    */
-  addToCart(request: AddCartItemRequest): Observable<CartItemDTO> {
-    return this.http.post<ApiResponseDTO>(`${this.API_BASE}/cart/add`, request).pipe(
+  addToCart(request: AddCartItemRequest): Observable<CartDTO> {
+    return this.http.post<ApiResponseDTO>(`${this.API_BASE}/user/cart/items`, request).pipe(
       map(response => {
         if (response.statusCode === 200) {
-          const cartItem = response.output;
-          this.refreshCartItems();
-          return cartItem;
+          const cart = response.output;
+          this.cartSubject.next(cart);
+          return cart;
         }
         throw new Error(response.message || 'Failed to add item to cart');
       })
@@ -161,7 +200,8 @@ export class UserCartService {
    * Get cart summary
    */
   getCartSummary(): Observable<CartDTO> {
-    return this.http.get<ApiResponseDTO>(`${this.API_BASE}/cart/summary`).pipe(
+    // Backend exposes current user's cart at /api/user/cart
+    return this.http.get<ApiResponseDTO>(`${this.API_BASE}/user/cart`).pipe(
       map(response => {
         if (response.statusCode === 200) {
           const summary = response.output;

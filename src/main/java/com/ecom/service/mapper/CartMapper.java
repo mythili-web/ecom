@@ -9,9 +9,9 @@ import org.mapstruct.*;
 /**
  * Mapper for the entity {@link Cart} and its DTO {@link CartDTO}.
  */
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = { CartItemMapper.class })
 public interface CartMapper extends EntityMapper<CartDTO, Cart> {
-    @Mapping(target = "user", source = "user", qualifiedByName = "userProfileId")
+    @Mapping(target = "items", source = "items")
     CartDTO toDto(Cart s);
 
     @Named("userProfileId")

@@ -38,8 +38,6 @@ public class CartItemDTO implements Serializable {
 
     private ProductDTO product;
 
-    private CartDTO cart;
-
     public Long getId() {
         return id;
     }
@@ -112,14 +110,6 @@ public class CartItemDTO implements Serializable {
         this.product = product;
     }
 
-    public CartDTO getCart() {
-        return cart;
-    }
-
-    public void setCart(CartDTO cart) {
-        this.cart = cart;
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -153,7 +143,6 @@ public class CartItemDTO implements Serializable {
             ", variantInfo='" + getVariantInfo() + "'" +
             ", variant=" + getVariant() +
             ", product=" + getProduct() +
-            ", cart=" + getCart() +
             "}";
     }
 }

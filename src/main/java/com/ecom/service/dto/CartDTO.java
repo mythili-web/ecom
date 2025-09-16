@@ -4,6 +4,8 @@ import com.ecom.domain.enumeration.CartStatus;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import javax.validation.constraints.*;
 
@@ -37,7 +39,8 @@ public class CartDTO implements Serializable {
 
     private CartStatus status;
 
-    private UserProfileDTO user;
+    // Include cart items
+    private List<com.ecom.service.dto.CartItemDTO> items = new ArrayList<>();
 
     public Long getId() {
         return id;
@@ -111,12 +114,12 @@ public class CartDTO implements Serializable {
         this.status = status;
     }
 
-    public UserProfileDTO getUser() {
-        return user;
+    public List<com.ecom.service.dto.CartItemDTO> getItems() {
+        return items;
     }
 
-    public void setUser(UserProfileDTO user) {
-        this.user = user;
+    public void setItems(List<com.ecom.service.dto.CartItemDTO> items) {
+        this.items = items;
     }
 
     @Override
@@ -153,7 +156,6 @@ public class CartDTO implements Serializable {
             ", totalAmount=" + getTotalAmount() +
             ", currency='" + getCurrency() + "'" +
             ", status='" + getStatus() + "'" +
-            ", user=" + getUser() +
             "}";
     }
 }
