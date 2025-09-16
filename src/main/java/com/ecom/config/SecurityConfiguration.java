@@ -84,6 +84,7 @@ public class SecurityConfiguration {
             .antMatchers("/api/account/reset-password/finish").permitAll()
             .antMatchers("/api/categories/home").permitAll()
             .antMatchers("/api/product/details").permitAll()
+            .antMatchers("/api/check/delivery-available/**").permitAll()
             .antMatchers("/api/users/auth/register").permitAll()
             .antMatchers("/api/country-id-by-name").permitAll()
             .antMatchers("/api/send-otp").permitAll()

@@ -133,7 +133,7 @@ public class PincodeService {
     /**
      * Search for the pincode corresponding to the query.
      *
-     * @param query the query of the search.
+     * @param query    the query of the search.
      * @param pageable the pagination information.
      * @return the list of entities.
      */
@@ -141,5 +141,11 @@ public class PincodeService {
     public Page<PincodeDTO> search(String query, Pageable pageable) {
         log.debug("Request to search for a page of Pincodes for query {}", query);
         return pincodeSearchRepository.search(query, pageable).map(pincodeMapper::toDto);
+    }
+
+    @Transactional(readOnly = true)
+    public boolean checkDeliveryAvailable(String code) {
+        log.debug("Request to checkDeliveryAvailable {}", code);
+        return pincodeRepository.findByCodeAndDeliveryAvailableTrue(code).isPresent();
     }
 }
