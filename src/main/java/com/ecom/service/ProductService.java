@@ -232,9 +232,9 @@ public class ProductService {
             }
 
             // Get main media
-            List<ProductMedia> mediaList = productMediaRepository.findMainByProductId(product.getId());
-            if (!mediaList.isEmpty()) {
-                dto.mediaUrl = mediaList.get(0).getMediaUrl();
+            Optional<ProductMedia> mainMediaOpt = productMediaRepository.findMainByProductId(product.getId());
+            if (mainMediaOpt.isPresent()) {
+                dto.mediaUrl = mainMediaOpt.get().getMediaUrl();
             }
 
             // Average rating

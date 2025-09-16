@@ -143,7 +143,13 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   }
 
   goToCart(): void {
-    this.router.navigate([this.ROUTES.CART]);
+    // Navigate to cart and force a small layout recalculation after navigation
+    // to ensure the cart page layout (sticky right column, badges) renders
+    // correctly when navigating via the header icon (soft navigation).
+    this.router.navigate([this.ROUTES.VIEW_CART]).then(() => {
+      // give router a tick to render the new component, then dispatch resize
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
+    });
   }
 
   goToWishlist(): void {

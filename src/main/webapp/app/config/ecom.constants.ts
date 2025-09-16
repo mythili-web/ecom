@@ -24,6 +24,7 @@ export const ECOMMERCE_ROUTES = {
   CATEGORIES_HOME_GARDEN: '/categories/home-garden',
   CATEGORIES_SPORTS: '/categories/sports',
   CART: '/cart',
+  VIEW_CART: '/viewcart',
   CHECKOUT: '/checkout',
   ORDERS: '/orders',
   PROFILE: '/profile',

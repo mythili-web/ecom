@@ -5,13 +5,10 @@ import com.ecom.domain.enumeration.StockStatus;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 import java.util.Objects;
 import javax.persistence.Lob;
-import javax.validation.constraints.DecimalMax;
-import javax.validation.constraints.DecimalMin;
-import javax.validation.constraints.Min;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
+import javax.validation.constraints.*;
 
 /**
  * A DTO for the {@link com.ecom.domain.Product} entity.
@@ -100,6 +97,8 @@ public class ProductDTO implements Serializable {
     private Instant modifiedDate;
 
     private CategoryDTO category;
+
+    private String imageUrl;
 
     public Long getId() {
         return id;
@@ -341,6 +340,14 @@ public class ProductDTO implements Serializable {
         this.category = category;
     }
 
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -395,6 +402,7 @@ public class ProductDTO implements Serializable {
             ", totalSales=" + getTotalSales() +
             ", createdDate='" + getCreatedDate() + "'" +
             ", modifiedDate='" + getModifiedDate() + "'" +
+            ", imageUrl='" + getImageUrl() + "'" +
             "}";
     }
 }

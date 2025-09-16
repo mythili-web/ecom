@@ -31,6 +31,8 @@ public interface CartItemMapper extends EntityMapper<CartItemDTO, CartItem> {
     @Named("productId")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
+    @Mapping(target = "name", source = "name")
+    @Mapping(target = "averageRating", source = "averageRating")
     ProductDTO toDtoProductId(Product product);
 
     @Named("cartId")
