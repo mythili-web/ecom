@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener, OnDestroy } from '@angular/core';
+import { Component, OnInit, HostListener, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { AUTH_ROUTES } from 'app/config/ecom.constants';
@@ -50,7 +50,8 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
     private translateService: TranslateService,
     private ecomLayoutService: EcomLayoutService,
     private userCartService: UserCartService,
-    private http: HttpClient
+    private http: HttpClient,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -67,6 +68,7 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(count => {
         this.cartItemsCount = count;
+        this.cdr.detectChanges();
       });
 
     this.ecomLayoutService
@@ -95,6 +97,7 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
     this.userCartService.cart$.pipe(takeUntil(this.destroy$)).subscribe(cart => {
       const count = cart?.totalItems || 0;
       this.ecomLayoutService.updateCartItemsCount(count);
+      this.cdr.detectChanges();
     });
 
     // Fetch categories for Shop menu

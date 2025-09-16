@@ -127,27 +127,27 @@
           <div class="card-body">
             <div class="summary-row d-flex justify-content-between mb-2">
               <span>{{ CONSTANTS.SUBTOTAL_LABEL }}:</span>
-              <span>{{ CONSTANTS.CURRENCY_SYMBOL }}{{ getSubtotal().toFixed(2) }}</span>
+              <span>{{ CONSTANTS.CURRENCY_SYMBOL }}{{ subtotal.toFixed(2) }}</span>
             </div>
             <div class="summary-row d-flex justify-content-between mb-2">
               <span>{{ CONSTANTS.TAX_LABEL }}:</span>
-              <span>{{ CONSTANTS.CURRENCY_SYMBOL }}{{ getTax().toFixed(2) }}</span>
+              <span>{{ CONSTANTS.CURRENCY_SYMBOL }}{{ tax.toFixed(2) }}</span>
             </div>
             <div class="summary-row d-flex justify-content-between mb-3">
               <span>{{ CONSTANTS.SHIPPING_LABEL }}:</span>
-              <span>{{ CONSTANTS.CURRENCY_SYMBOL }}{{ getShipping().toFixed(2) }}</span>
+              <span>{{ CONSTANTS.CURRENCY_SYMBOL }}{{ shipping.toFixed(2) }}</span>
             </div>
 
             <!-- Free Shipping Message -->
-            <div class="free-shipping-alert alert alert-info py-2 mb-3" *ngIf="getFreeShippingMessage()">
-              <small>{{ getFreeShippingMessage() }}</small>
+            <div class="free-shipping-alert alert alert-info py-2 mb-3" *ngIf="freeShippingMessage">
+              <small>{{ freeShippingMessage }}</small>
             </div>
 
             <hr />
 
             <div class="summary-row d-flex justify-content-between mb-4">
               <strong>{{ CONSTANTS.GRAND_TOTAL_LABEL }}:</strong>
-              <strong class="text-primary">{{ CONSTANTS.CURRENCY_SYMBOL }}{{ getGrandTotal().toFixed(2) }}</strong>
+              <strong class="text-primary">{{ CONSTANTS.CURRENCY_SYMBOL }}{{ grandTotal.toFixed(2) }}</strong>
             </div>
 
             <button class="btn btn-primary w-100 mb-2" (click)="proceedToCheckout()">

@@ -153,13 +153,15 @@ export class UserCartService {
   /**
    * Update cart item quantity
    */
-  updateCartItem(request: UpdateCartItemRequest): Observable<CartItemDTO> {
-    return this.http.put<ApiResponseDTO>(`${this.API_BASE}/user/cart/update`, request).pipe(
+  updateCartItem(request: UpdateCartItemRequest): Observable<CartDTO> {
+    return this.http.put<ApiResponseDTO>(`${this.API_BASE}/user/cart/items/${request.itemId}`, { quantity: request.quantity }).pipe(
       map(response => {
         if (response.statusCode === 200) {
-          const updatedItem = response.output;
-          this.refreshCartItems();
-          return updatedItem;
+          const updatedCart: CartDTO = response.output;
+          // publish updated cart and items directly to avoid an extra GET call
+          this.cartSubject.next(updatedCart);
+          this.cartItemsSubject.next(updatedCart.items || []);
+          return updatedCart;
         }
         throw new Error(response.message || 'Failed to update cart item');
       })

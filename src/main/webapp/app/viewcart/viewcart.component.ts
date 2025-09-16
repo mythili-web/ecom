@@ -165,26 +165,26 @@ export class ViewcartComponent implements OnInit, OnDestroy, AfterViewInit {
       );
   }
 
-  getSubtotal(): number {
+  get subtotal(): number {
     return this.cartItems.reduce((sum, item) => sum + item.totalPrice, 0);
   }
 
-  getTax(): number {
+  get tax(): number {
     // Assuming 8% tax, this could be configurable
-    return this.getSubtotal() * this.CONSTANTS.TAX_RATE;
+    return this.subtotal * this.CONSTANTS.TAX_RATE;
   }
 
-  getShipping(): number {
-    const subtotal = this.getSubtotal();
+  get shipping(): number {
+    const subtotal = this.subtotal;
     return subtotal >= this.CONSTANTS.FREE_SHIPPING_THRESHOLD ? 0 : this.CONSTANTS.SHIPPING_COST;
   }
 
-  getGrandTotal(): number {
-    return this.getSubtotal() + this.getTax() + this.getShipping();
+  get grandTotal(): number {
+    return this.subtotal + this.tax + this.shipping;
   }
 
-  getFreeShippingMessage(): string {
-    const subtotal = this.getSubtotal();
+  get freeShippingMessage(): string {
+    const subtotal = this.subtotal;
     const remaining = this.CONSTANTS.FREE_SHIPPING_THRESHOLD - subtotal;
     if (remaining > 0) {
       return this.CONSTANTS.FREE_SHIPPING_MESSAGE.replace('XX', remaining.toFixed(2));
