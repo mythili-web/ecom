@@ -165,7 +165,7 @@ export const UI_CONFIG = {
 // API Endpoints (if using microservices)
 export const API_ENDPOINTS = {
   PRODUCTS: '/api/products',
-  CART: '/api/cart',
+  CART: '/api/user/cart',
   ORDERS: '/api/orders',
   USERS: '/api/users',
   REVIEWS: '/api/reviews',

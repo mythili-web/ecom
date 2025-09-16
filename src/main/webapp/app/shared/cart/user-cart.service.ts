@@ -200,7 +200,8 @@ export class UserCartService {
    * Get cart summary
    */
   getCartSummary(): Observable<CartDTO> {
-    return this.http.get<ApiResponseDTO>(`${this.API_BASE}/cart/summary`).pipe(
+    // Backend exposes current user's cart at /api/user/cart
+    return this.http.get<ApiResponseDTO>(`${this.API_BASE}/user/cart`).pipe(
       map(response => {
         if (response.statusCode === 200) {
           const summary = response.output;

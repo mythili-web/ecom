@@ -79,6 +79,8 @@ public class CartService {
         }
         cart = cartRepository.save(cart);
         CartDTO result = cartMapper.toDto(cart);
+        // Populate items explicitly
+        result.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId())));
         cartSearchRepository.index(cart);
         return result;
     }
@@ -99,6 +101,7 @@ public class CartService {
         }
         cart = cartRepository.save(cart);
         CartDTO result = cartMapper.toDto(cart);
+        result.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId())));
         cartSearchRepository.index(cart);
         return result;
     }
@@ -125,7 +128,11 @@ public class CartService {
 
                 return savedCart;
             })
-            .map(cartMapper::toDto);
+            .map(savedCart -> {
+                CartDTO dto = cartMapper.toDto(savedCart);
+                dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(savedCart.getId())));
+                return dto;
+            });
     }
 
     /**
@@ -198,7 +205,10 @@ public class CartService {
 
         Optional<Cart> existingCart = cartRepository.findByUserIdAndStatus(userProfile.getId(), CartStatus.ACTIVE);
         if (existingCart.isPresent()) {
-            return cartMapper.toDto(existingCart.get());
+            Cart cart = existingCart.get();
+            CartDTO dto = cartMapper.toDto(cart);
+            dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId())));
+            return dto;
         }
 
         // Create new cart
@@ -211,7 +221,9 @@ public class CartService {
 
         cart = cartRepository.save(cart);
         cartSearchRepository.index(cart);
-        return cartMapper.toDto(cart);
+        CartDTO dto = cartMapper.toDto(cart);
+        dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId())));
+        return dto;
     }
 
     /**
@@ -283,7 +295,11 @@ public class CartService {
         cartRepository.save(cart);
         cartSearchRepository.index(cart);
 
-        return cartMapper.toDto(cart);
+        // Reload cart to ensure items collection is fresh and map items explicitly
+        Cart freshCart = cartRepository.findById(cart.getId()).orElse(cart);
+        CartDTO dto = cartMapper.toDto(freshCart);
+        dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(freshCart.getId())));
+        return dto;
     }
 
     /**
@@ -322,7 +338,10 @@ public class CartService {
         cartRepository.save(cart);
         cartSearchRepository.index(cart);
 
-        return cartMapper.toDto(cart);
+        Cart freshCart = cartRepository.findById(cart.getId()).orElse(cart);
+        CartDTO dto = cartMapper.toDto(freshCart);
+        dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(freshCart.getId())));
+        return dto;
     }
 
     /**
@@ -357,6 +376,9 @@ public class CartService {
         cartRepository.save(cart);
         cartSearchRepository.index(cart);
 
-        return cartMapper.toDto(cart);
+        Cart freshCart = cartRepository.findById(cart.getId()).orElse(cart);
+        CartDTO dto = cartMapper.toDto(freshCart);
+        dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(freshCart.getId())));
+        return dto;
     }
 }

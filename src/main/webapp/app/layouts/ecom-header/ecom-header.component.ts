@@ -13,6 +13,7 @@ import { LoginService } from 'app/login/login.service';
 import { ECOMMERCE_ROUTES, COMPANY_INFO } from 'app/config/ecom.constants';
 import { SIGN_UP_ROUTES } from 'app/auth/sign-up/sign-up.constants';
 import { EcomLayoutService } from '../ecom-layout.service';
+import { UserCartService } from 'app/shared/cart/user-cart.service';
 
 @Component({
   selector: 'sys-ecom-header',
@@ -48,6 +49,7 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
     private router: Router,
     private translateService: TranslateService,
     private ecomLayoutService: EcomLayoutService,
+    private userCartService: UserCartService,
     private http: HttpClient
   ) {}
 
@@ -73,6 +75,27 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
       .subscribe(count => {
         this.wishlistItemsCount = count;
       });
+
+    // Hydrate cart count from backend on header init so it persists across refresh
+    this.userCartService
+      .getCartSummary()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        summary => {
+          const count = summary?.totalItems || 0;
+          this.ecomLayoutService.updateCartItemsCount(count);
+        },
+        err => {
+          // non-fatal: log and continue
+          console.error('Failed to load cart summary:', err);
+        }
+      );
+
+    // Keep header in sync with cart changes
+    this.userCartService.cart$.pipe(takeUntil(this.destroy$)).subscribe(cart => {
+      const count = cart?.totalItems || 0;
+      this.ecomLayoutService.updateCartItemsCount(count);
+    });
 
     // Fetch categories for Shop menu
     this.http.get<any>('/api/categories/home').subscribe(res => {
