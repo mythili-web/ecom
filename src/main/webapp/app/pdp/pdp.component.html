@@ -123,6 +123,35 @@
     >
       {{ product.stockStatus === 'IN_STOCK' ? 'In Stock' : 'Out of Stock' }}
     </div>
+    <div class="pdp-quantity" style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px">
+      <label style="font-weight: bold; color: #333">Quantity:</label>
+      <div style="display: flex; align-items: center; border: 1px solid #ddd; border-radius: 4px">
+        <button
+          type="button"
+          (click)="decreaseQuantity()"
+          [disabled]="selectedQuantity <= 1"
+          style="background: none; border: none; padding: 8px 12px; cursor: pointer; color: #666"
+        >
+          -
+        </button>
+        <input
+          type="number"
+          [value]="selectedQuantity"
+          (input)="onQuantityChange($any($event.target).value)"
+          min="1"
+          max="99"
+          style="width: 60px; text-align: center; border: none; padding: 8px; font-size: 1rem"
+        />
+        <button
+          type="button"
+          (click)="increaseQuantity()"
+          [disabled]="selectedQuantity >= 99"
+          style="background: none; border: none; padding: 8px 12px; cursor: pointer; color: #666"
+        >
+          +
+        </button>
+      </div>
+    </div>
     <div class="pdp-actions" style="display: flex; gap: 12px; margin-bottom: 16px">
       <button class="btn btn-primary" type="button" (click)="addToCart()">Add to Cart</button>
       <button class="btn btn-success" type="button">Buy Now</button>

@@ -1,0 +1,67 @@
+<div class="plp-page">
+  <div class="plp-sidebar">
+    <h3>Filters</h3>
+    <div class="filter-group">
+      <label>Price Min</label>
+      <input type="number" [(ngModel)]="priceMin" />
+    </div>
+    <div class="filter-group">
+      <label>Price Max</label>
+      <input type="number" [(ngModel)]="priceMax" />
+    </div>
+    <div class="filter-group">
+      <label>Min Rating</label>
+      <select [(ngModel)]="ratingMin">
+        <option [ngValue]="null">All</option>
+        <option *ngFor="let r of [5, 4, 3, 2, 1]" [ngValue]="r">{{ r }}+</option>
+      </select>
+    </div>
+    <div class="filter-actions">
+      <button (click)="onFilterApply()">Apply</button>
+      <button (click)="onClearFilters()">Clear</button>
+    </div>
+  </div>
+
+  <div class="plp-main">
+    <div class="plp-header">
+      <div class="sort">
+        <label>Sort by</label>
+        <select [(ngModel)]="sort" (change)="onFilterApply()">
+          <option value="name,asc">Name A-Z</option>
+          <option value="name,desc">Name Z-A</option>
+          <option value="basePrice,asc">Price Low-High</option>
+          <option value="basePrice,desc">Price High-Low</option>
+          <option value="averageRating,desc">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <div *ngIf="loading">Loading products...</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <div class="plp-list">
+      <div *ngFor="let p of products" class="plp-card">
+        <img class="plp-thumb" [src]="p.mediaUrl" alt="" />
+        <div class="plp-info">
+          <h4>{{ p.name }}</h4>
+          <div class="price">
+            <span class="discount" *ngIf="p.discountPrice">{{ p.discountPrice | currency }}</span>
+            <span class="base">{{ p.basePrice | currency }}</span>
+          </div>
+          <div class="rating">
+            <span *ngFor="let s of getStarsArray(p.averageRating || 0)">
+              <i class="fa" [ngClass]="s ? 'fa-star' : 'fa-star-o'"></i>
+            </span>
+            <small>({{ p.totalReviews || 0 }})</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="plp-footer">
+      <button (click)="loadPage(page - 1)" [disabled]="page <= 0">Prev</button>
+      <span>Page {{ page + 1 }}</span>
+      <button (click)="loadPage(page + 1)" [disabled]="(page + 1) * size >= totalElements">Next</button>
+    </div>
+  </div>
+</div>

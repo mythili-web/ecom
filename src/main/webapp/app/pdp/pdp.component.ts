@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { PDP_CONSTANTS } from './pdp.constants';
 import { AccountService } from 'app/core/auth/account.service';
 import { EcomLayoutService } from 'app/layouts/ecom-layout.service';
+import { UserCartService, AddCartItemRequest } from 'app/shared/cart/user-cart.service';
 
 @Component({
   selector: 'app-pdp',
@@ -28,13 +29,15 @@ export class PdpComponent implements OnInit {
   thumbnailVisibleCount: number = PDP_CONSTANTS.THUMBNAIL_VISIBLE_COUNT;
   loading = true;
   error = '';
+  selectedQuantity: number = PDP_CONSTANTS.DEFAULT_QUANTITY;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private http: HttpClient,
     private accountService: AccountService,
-    private ecomLayoutService: EcomLayoutService
+    private ecomLayoutService: EcomLayoutService,
+    private userCartService: UserCartService
   ) {}
 
   ngOnInit(): void {
@@ -113,26 +116,22 @@ export class PdpComponent implements OnInit {
   }
 
   private addToCartAuthenticated(): void {
-    const cartData = {
+    const request: AddCartItemRequest = {
       productId: this.product.id,
       quantity: PDP_CONSTANTS.DEFAULT_QUANTITY,
-      countryId: this.countryId,
+      unitPrice: this.product.discountPrice || this.product.basePrice,
+      totalPrice: (this.product.discountPrice || this.product.basePrice) * PDP_CONSTANTS.DEFAULT_QUANTITY,
     };
 
-    this.http.post(PDP_CONSTANTS.CART_API_URL, cartData).subscribe({
-      next: (response: any) => {
-        if (response.statusCode === PDP_CONSTANTS.SUCCESS_STATUS_CODE) {
-          // Update cart count in header
-          this.ecomLayoutService.addToCart(this.product.id.toString(), PDP_CONSTANTS.DEFAULT_QUANTITY);
-          // TODO: Show success message
-          console.log('Product added to cart successfully');
-        } else {
-          // TODO: Show error message
-          console.error('Failed to add product to cart:', response.message);
-        }
+    this.userCartService.addToCart(request).subscribe({
+      next: cartItem => {
+        // Update cart count in header
+        this.ecomLayoutService.addToCart(this.product.id.toString(), this.selectedQuantity);
+        this.showSuccessMessage('Product added to cart successfully!');
+        console.log('Product added to cart successfully:', cartItem);
       },
       error: error => {
-        // TODO: Show error message
+        this.showErrorMessage(error.message || 'Failed to add product to cart');
         console.error('Error adding product to cart:', error);
       },
     });
@@ -143,19 +142,19 @@ export class PdpComponent implements OnInit {
     const existingItemIndex = guestCart.findIndex((item: any) => item.productId === this.product.id);
 
     if (existingItemIndex >= 0) {
-      guestCart[existingItemIndex].quantity += PDP_CONSTANTS.DEFAULT_QUANTITY;
+      guestCart[existingItemIndex].quantity += this.selectedQuantity;
     } else {
       guestCart.push({
         productId: this.product.id,
-        quantity: PDP_CONSTANTS.DEFAULT_QUANTITY,
+        quantity: this.selectedQuantity,
         product: this.product,
         addedAt: new Date().toISOString(),
       });
     }
 
     this.saveGuestCart(guestCart);
-    this.ecomLayoutService.addToCart(this.product.id.toString(), PDP_CONSTANTS.DEFAULT_QUANTITY);
-    // TODO: Show success message
+    this.ecomLayoutService.addToCart(this.product.id.toString(), this.selectedQuantity);
+    this.showSuccessMessage(`Product added to guest cart! Quantity: ${this.selectedQuantity}`);
     console.log('Product added to guest cart');
   }
 
@@ -166,6 +165,38 @@ export class PdpComponent implements OnInit {
 
   private saveGuestCart(cart: any[]): void {
     localStorage.setItem(PDP_CONSTANTS.LOCAL_STORAGE_GUEST_CART, JSON.stringify(cart));
+  }
+
+  increaseQuantity(): void {
+    if (this.selectedQuantity < 99) {
+      // Max quantity limit
+      this.selectedQuantity++;
+    }
+  }
+
+  decreaseQuantity(): void {
+    if (this.selectedQuantity > 1) {
+      this.selectedQuantity--;
+    }
+  }
+
+  onQuantityChange(value: string): void {
+    const quantity = parseInt(value, 10);
+    if (!isNaN(quantity) && quantity >= 1 && quantity <= 99) {
+      this.selectedQuantity = quantity;
+    } else {
+      this.selectedQuantity = PDP_CONSTANTS.DEFAULT_QUANTITY;
+    }
+  }
+
+  private showSuccessMessage(message: string): void {
+    // TODO: Implement proper success notification
+    alert(message); // Temporary implementation
+  }
+
+  private showErrorMessage(message: string): void {
+    // TODO: Implement proper error notification
+    alert(message); // Temporary implementation
   }
 
   getStarsArray(rating: number): number[] {
