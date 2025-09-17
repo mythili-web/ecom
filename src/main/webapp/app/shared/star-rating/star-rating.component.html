@@ -1,0 +1,13 @@
+<div class="star-rating" [ngClass]="getSizeClass()">
+  <span
+    *ngFor="let star of stars"
+    class="star"
+    [class.readonly]="readonly"
+    [class.clickable]="!readonly"
+    (click)="onStarClick(star)"
+    (mouseenter)="onStarHover(star)"
+  >
+    <fa-icon [icon]="getStarIcon(star)" class="star-icon"></fa-icon>
+  </span>
+  <span *ngIf="showValue" class="rating-value ms-2"> ({{ rating.toFixed(1) }}) </span>
+</div>

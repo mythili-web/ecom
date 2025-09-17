@@ -9,8 +9,8 @@ import com.ecom.service.ProductService;
 import com.ecom.service.criteria.ProductCriteria;
 import com.ecom.service.dto.ProductDTO;
 import com.ecom.service.dto.ProductDetailsDTO;
+import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
-import com.sm.util.AppHelperUtil;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
@@ -237,5 +237,53 @@ public class ProductResource {
         }
 
         return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, dto);
+    }
+
+    /**
+     * PLP endpoint - get products list for a category filtered by ProductCriteria and countryId for prices.
+     * Authentication not required.
+     */
+    @GetMapping("/products/plp")
+    public ResponseEntity<Object> getProductsPlp(
+        @org.springdoc.api.annotations.ParameterObject ProductCriteria criteria,
+        @org.springdoc.api.annotations.ParameterObject Pageable pageable,
+        @RequestParam(required = false, name = "categoryId") Long categoryId,
+        @RequestParam(required = true, name = "countryId") Long countryId
+    ) {
+        // Accept either JHipster Criteria style (categoryId.equals=...) or legacy/simple ?categoryId=1
+        if (criteria == null) {
+            criteria = new ProductCriteria();
+        }
+        // If criteria doesn't contain categoryId.equals, but the caller provided a simple categoryId param, apply it.
+        if ((criteria.getCategoryId() == null || criteria.getCategoryId().getEquals() == null)) {
+            if (categoryId != null) {
+                tech.jhipster.service.filter.LongFilter lf = new tech.jhipster.service.filter.LongFilter();
+                lf.setEquals(categoryId);
+                criteria.setCategoryId(lf);
+            } else {
+                throw new BadRequestAlertException("categoryId is required", ENTITY_NAME, "categoryIdrequired");
+            }
+        }
+        Long categoryIdVal = criteria.getCategoryId().getEquals();
+
+        Page<com.ecom.service.dto.ProductPLPDTO> page = productQueryService
+            .findByCriteria(criteria, pageable)
+            .map(p -> {
+                // Map ProductDTO to ProductPLPDTO by fetching price and media from service
+                return productService
+                    .getProductPLPByCategoryIdAndCountryId(p.getCategory() != null ? p.getCategory().getId() : null, countryId, pageable)
+                    .getContent()
+                    .stream()
+                    .filter(item -> item.id.equals(p.getId()))
+                    .findFirst()
+                    .orElse(null);
+            });
+
+        // build pagination headers and ApiResponseDTO
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
+        return AppHelperUtil.prepareSuccessResponse(
+            Constants.HTTP_OK,
+            new org.springframework.data.domain.PageImpl<>(page.getContent(), pageable, page.getTotalElements())
+        );
     }
 }

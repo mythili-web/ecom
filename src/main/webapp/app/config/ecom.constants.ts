@@ -24,6 +24,7 @@ export const ECOMMERCE_ROUTES = {
   CATEGORIES_HOME_GARDEN: '/categories/home-garden',
   CATEGORIES_SPORTS: '/categories/sports',
   CART: '/cart',
+  VIEWCART: '/viewcart',
   CHECKOUT: '/checkout',
   ORDERS: '/orders',
   PROFILE: '/profile',
@@ -160,12 +161,15 @@ export const UI_CONFIG = {
   CURRENCY_CODE: 'USD',
   DATE_FORMAT: 'MM/dd/yyyy',
   TIME_FORMAT: 'hh:mm a',
+  PLACEHOLDER_IMAGE: '/content/images/placeholder-product.png',
+  TAX_RATE: 0.08,
+  FREE_SHIPPING_THRESHOLD: 50,
 };
 
 // API Endpoints (if using microservices)
 export const API_ENDPOINTS = {
   PRODUCTS: '/api/products',
-  CART: '/api/cart',
+  CART: '/api/user/cart',
   ORDERS: '/api/orders',
   USERS: '/api/users',
   REVIEWS: '/api/reviews',

@@ -13,6 +13,7 @@ import { LoginService } from 'app/login/login.service';
 import { ECOMMERCE_ROUTES, COMPANY_INFO } from 'app/config/ecom.constants';
 import { SIGN_UP_ROUTES } from 'app/auth/sign-up/sign-up.constants';
 import { EcomLayoutService } from '../ecom-layout.service';
+import { UserCartService, CartDTO } from 'app/shared/cart/user-cart.service';
 
 @Component({
   selector: 'sys-ecom-header',
@@ -48,6 +49,7 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
     private router: Router,
     private translateService: TranslateService,
     private ecomLayoutService: EcomLayoutService,
+    private userCartService: UserCartService,
     private http: HttpClient
   ) {}
 
@@ -57,6 +59,21 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(account => {
         this.account = account;
+        // When a user logs in (account becomes non-null), refresh cart summary so header shows correct count
+        if (this.account) {
+          this.userCartService
+            .getCartSummary()
+            .pipe(takeUntil(this.destroy$))
+            .subscribe(
+              (summary: CartDTO) => {
+                const count = summary?.totalItems || 0;
+                this.ecomLayoutService.updateCartItemsCount(count);
+              },
+              (err: any) => {
+                console.error('Failed to refresh cart after login:', err);
+              }
+            );
+        }
       });
 
     // Subscribe to cart and wishlist counts
@@ -73,6 +90,30 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
       .subscribe(count => {
         this.wishlistItemsCount = count;
       });
+
+    // Hydrate cart count from backend on header init so it persists across refresh
+    // Only fetch cart summary if user is already authenticated
+    if (this.accountService.isAuthenticated()) {
+      this.userCartService
+        .getCartSummary()
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(
+          (summary: CartDTO) => {
+            const count = summary?.totalItems || 0;
+            this.ecomLayoutService.updateCartItemsCount(count);
+          },
+          (err: any) => {
+            // non-fatal: log and continue
+            console.error('Failed to load cart summary:', err);
+          }
+        );
+    }
+
+    // Keep header in sync with cart changes
+    this.userCartService.cart$.pipe(takeUntil(this.destroy$)).subscribe((cart: CartDTO | null) => {
+      const count = cart?.totalItems || 0;
+      this.ecomLayoutService.updateCartItemsCount(count);
+    });
 
     // Fetch categories for Shop menu
     this.http.get<any>('/api/categories/home').subscribe(res => {
@@ -120,7 +161,7 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   }
 
   goToCart(): void {
-    this.router.navigate([this.ROUTES.CART]);
+    this.router.navigate([this.ROUTES.VIEWCART]);
   }
 
   goToWishlist(): void {

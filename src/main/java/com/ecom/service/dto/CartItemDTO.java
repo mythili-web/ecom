@@ -35,7 +35,7 @@ public class CartItemDTO implements Serializable {
 
     private ProductDTO product;
 
-    private CartDTO cart;
+    private String imageUrl;
 
     public Long getId() {
         return id;
@@ -101,12 +101,12 @@ public class CartItemDTO implements Serializable {
         this.product = product;
     }
 
-    public CartDTO getCart() {
-        return cart;
+    public String getImageUrl() {
+        return imageUrl;
     }
 
-    public void setCart(CartDTO cart) {
-        this.cart = cart;
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 
     @Override
@@ -142,7 +142,7 @@ public class CartItemDTO implements Serializable {
             ", variantInfo='" + getVariantInfo() + "'" +
             ", variant=" + getVariant() +
             ", product=" + getProduct() +
-            ", cart=" + getCart() +
+            ", imageUrl='" + getImageUrl() + "'" +
             "}";
     }
 }

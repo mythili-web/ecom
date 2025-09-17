@@ -45,17 +45,11 @@ public class Cart implements Serializable {
     @Column(name = "expires_at")
     private Instant expiresAt;
 
-    @Min(value = 0)
     @Column(name = "total_items")
     private Integer totalItems;
 
-    @DecimalMin(value = "0")
     @Column(name = "total_amount", precision = 21, scale = 2)
-    private BigDecimal totalAmount;
-
-    @Size(max = 3)
-    @Column(name = "currency", length = 3)
-    private String currency;
+    private java.math.BigDecimal totalAmount;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status")
@@ -176,31 +170,20 @@ public class Cart implements Serializable {
         this.totalItems = totalItems;
     }
 
-    public BigDecimal getTotalAmount() {
+    public java.math.BigDecimal getTotalAmount() {
         return this.totalAmount;
     }
 
-    public Cart totalAmount(BigDecimal totalAmount) {
+    public Cart totalAmount(java.math.BigDecimal totalAmount) {
         this.setTotalAmount(totalAmount);
         return this;
     }
 
-    public void setTotalAmount(BigDecimal totalAmount) {
+    public void setTotalAmount(java.math.BigDecimal totalAmount) {
         this.totalAmount = totalAmount;
     }
 
-    public String getCurrency() {
-        return this.currency;
-    }
-
-    public Cart currency(String currency) {
-        this.setCurrency(currency);
-        return this;
-    }
-
-    public void setCurrency(String currency) {
-        this.currency = currency;
-    }
+    // ...existing code...
 
     public CartStatus getStatus() {
         return this.status;
@@ -287,9 +270,7 @@ public class Cart implements Serializable {
             ", createdAt='" + getCreatedAt() + "'" +
             ", updatedAt='" + getUpdatedAt() + "'" +
             ", expiresAt='" + getExpiresAt() + "'" +
-            ", totalItems=" + getTotalItems() +
-            ", totalAmount=" + getTotalAmount() +
-            ", currency='" + getCurrency() + "'" +
+            // ...existing code...
             ", status='" + getStatus() + "'" +
             "}";
     }

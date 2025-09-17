@@ -92,5 +92,12 @@ public final class Constants {
     public static final String ROLE_CODE_CUSTOMER = "CUSTOMER";
     public static final String ROLE_CATEGORY_BUSINESS = "BUSINESS";
 
+    // Cart related constants
+    public static final String CART_SESSION_PREFIX = "user-";
+    public static final String CART_ACCESS_DENIED_CUSTOMER_MSG = "Access denied: User must be a customer";
+    public static final String CART_ITEM_NOT_FOUND_MSG = "Cart item not found";
+    public static final String CART_ACCESS_DENIED_MSG = "Access denied";
+    public static final String CART_CLEARED_SUCCESS_MSG = "Cart cleared successfully";
+
     private Constants() {}
 }

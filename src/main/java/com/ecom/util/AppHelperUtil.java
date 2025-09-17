@@ -1,4 +1,4 @@
-package com.sm.util;
+package com.ecom.util;
 
 import com.ecom.config.Constants;
 import com.sm.service.dto.ApiResponseDTO;

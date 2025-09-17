@@ -15,10 +15,7 @@ import org.mapstruct.*;
  */
 @Mapper(componentModel = "spring")
 public interface ProductMapper extends EntityMapper<ProductDTO, Product> {
-    @Mapping(target = "createdBy", source = "createdBy", qualifiedByName = "userId")
-    @Mapping(target = "modifiedBy", source = "modifiedBy", qualifiedByName = "userId")
     @Mapping(target = "category", source = "category", qualifiedByName = "categoryId")
-    @Mapping(target = "vendor", source = "vendor", qualifiedByName = "vendorId")
     ProductDTO toDto(Product s);
 
     @Named("userId")

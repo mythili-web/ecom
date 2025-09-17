@@ -2,9 +2,12 @@ package com.ecom.web.rest;
 
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
+import com.ecom.config.Constants;
+import com.ecom.domain.Pincode;
 import com.ecom.repository.PincodeRepository;
 import com.ecom.service.PincodeService;
 import com.ecom.service.dto.PincodeDTO;
+import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -201,5 +204,10 @@ public class PincodeResource {
         Page<PincodeDTO> page = pincodeService.search(query, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    @GetMapping("/check/delivery-available/{code}")
+    public ResponseEntity<Object> checkDeliveryAvailable(@PathVariable(required = true, name = "code") String code) {
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, pincodeService.checkDeliveryAvailable(code));
     }
 }

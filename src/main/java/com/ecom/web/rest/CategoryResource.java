@@ -217,6 +217,6 @@ public class CategoryResource {
     @GetMapping("/categories/home")
     public ResponseEntity<Object> getHomeCategories() {
         List<HomeCategoryDTO> output = categoryService.getHomeCategories();
-        return com.sm.util.AppHelperUtil.prepareSuccessResponse(com.ecom.config.Constants.HTTP_OK, output);
+        return com.ecom.util.AppHelperUtil.prepareSuccessResponse(com.ecom.config.Constants.HTTP_OK, output);
     }
 }

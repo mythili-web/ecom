@@ -154,5 +154,6 @@
     <include file="config/liquibase/changelog/20250913-01-remove-product-fields.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250913000100_update_product_price_fields.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250915100000_remove_cart_columns.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250916_add_cart_totals.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

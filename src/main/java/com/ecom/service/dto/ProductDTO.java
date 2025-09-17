@@ -7,7 +7,11 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Objects;
 import javax.persistence.Lob;
-import javax.validation.constraints.*;
+import javax.validation.constraints.DecimalMax;
+import javax.validation.constraints.DecimalMin;
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
 
 /**
  * A DTO for the {@link com.ecom.domain.Product} entity.
@@ -95,13 +99,7 @@ public class ProductDTO implements Serializable {
 
     private Instant modifiedDate;
 
-    private UserDTO createdBy;
-
-    private UserDTO modifiedBy;
-
     private CategoryDTO category;
-
-    private VendorDTO vendor;
 
     public Long getId() {
         return id;
@@ -335,36 +333,12 @@ public class ProductDTO implements Serializable {
         this.modifiedDate = modifiedDate;
     }
 
-    public UserDTO getCreatedBy() {
-        return createdBy;
-    }
-
-    public void setCreatedBy(UserDTO createdBy) {
-        this.createdBy = createdBy;
-    }
-
-    public UserDTO getModifiedBy() {
-        return modifiedBy;
-    }
-
-    public void setModifiedBy(UserDTO modifiedBy) {
-        this.modifiedBy = modifiedBy;
-    }
-
     public CategoryDTO getCategory() {
         return category;
     }
 
     public void setCategory(CategoryDTO category) {
         this.category = category;
-    }
-
-    public VendorDTO getVendor() {
-        return vendor;
-    }
-
-    public void setVendor(VendorDTO vendor) {
-        this.vendor = vendor;
     }
 
     @Override
@@ -421,10 +395,6 @@ public class ProductDTO implements Serializable {
             ", totalSales=" + getTotalSales() +
             ", createdDate='" + getCreatedDate() + "'" +
             ", modifiedDate='" + getModifiedDate() + "'" +
-            ", createdBy=" + getCreatedBy() +
-            ", modifiedBy=" + getModifiedBy() +
-            ", category=" + getCategory() +
-            ", vendor=" + getVendor() +
             "}";
     }
 }
