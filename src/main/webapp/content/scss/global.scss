@@ -6,12 +6,127 @@
 Bootstrap tweaks
 ===============================================================*/
 
+/* Base typography: enforce a single font-family and default weights across the app */
+html,
 body,
+sys-main,
+.main-content,
+app-root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+  font-weight: 400; /* default body weight */
+  color: #212529;
+}
+
+/* Headings keep a slightly lighter weight by default for visual rhythm */
 h1,
 h2,
 h3,
-h4 {
+h4,
+h5,
+h6 {
   font-weight: 300;
+}
+
+/* Global form / card styling to match My Profile */
+/* Apply a consistent, slightly lighter font for form headings */
+.form-label,
+.form-control-plaintext,
+.form-control,
+label {
+  font-family: inherit;
+  font-weight: 400;
+}
+
+/* Card border radius and soft shadow consistent across app */
+.card {
+  border: none;
+  border-radius: 0.6rem;
+}
+
+/* Shadow utility used by My Profile: use for any small panels */
+.shadow-sm {
+  box-shadow: 0 2px 6px rgba(33, 37, 41, 0.06), 0 1px 3px rgba(33, 37, 41, 0.04) !important;
+}
+
+/* Form header style: background color, padding, and consistent heading color */
+.card-header,
+.form-header {
+  background: linear-gradient(180deg, #f6f3ea 0%, #efe6cf 100%); /* soft warm gradient matching profile */
+  border-bottom: none;
+  padding: 1rem 1.25rem;
+  color: #2b2b2b;
+}
+
+/* Override Bootstrap's .bg-primary on card headers so forms keep the unified look
+   Bootstrap utilities like .bg-primary use !important, so use a more specific
+   selector and !important to ensure the card headers display the app's form style. */
+/* Ensure Bootstrap utilities like .bg-primary on card headers don't force a different
+   visual language for forms. We still keep this narrowly targeted to card headers. */
+.card .card-header.bg-primary,
+.card-header.bg-primary {
+  background: linear-gradient(180deg, #f6f3ea 0%, #efe6cf 100%) !important;
+  color: #2b2b2b !important;
+}
+
+/* Optional utility you can add to markup: <div class="form-header"> for consistent headers */
+.form-header {
+  background: linear-gradient(180deg, #f6f3ea 0%, #efe6cf 100%);
+  padding: 1rem 1.25rem;
+  color: #2b2b2b;
+}
+/* Make card body slightly elevated and consistent */
+.card-body {
+  padding: 1.25rem;
+}
+
+/* Inputs: subtle border and focus outline to match theme */
+.form-control {
+  background-color: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  transition: box-shadow 120ms ease-in-out, border-color 120ms ease-in-out;
+}
+
+.form-control:focus {
+  border-color: #a78a3c; /* warm accent similar to link color */
+  box-shadow: 0 0 0 0.15rem rgba(167, 138, 60, 0.12);
+}
+
+/* Make all text elements inherit the base font-family so component-level
+   styles don't accidentally switch fonts. This covers inputs, buttons, selects. */
+input,
+textarea,
+select,
+button,
+a,
+p,
+li,
+span,
+label {
+  font-family: inherit;
+}
+
+/* Normalize common title elements across the app to a single weight so pages
+   like View Cart and Address match profile. Use targeted !important only where
+   many components set explicit heavier weights. */
+.card-header h4,
+.page-title,
+.breadcrumb-item.active,
+.product-name a,
+.viewcart-container .page-title,
+.address-container .page-title {
+  font-weight: 400 !important;
+}
+
+/* If product names or other elements explicitly force 600/700 in local scss,
+   the selector above aims to override those for consistent application typography. */
+
+/* Utility class for consistent shadowed boxes if needed */
+.shadow-box {
+  background: #fff;
+  border-radius: 0.6rem;
+  padding: 1rem;
+  box-shadow: 0 6px 18px rgba(33, 37, 41, 0.06);
 }
 
 /* Increase contrast of links to get 100% on Lighthouse Accessability Audit. Override this color if you want to change the link color, or use a Bootswatch theme */

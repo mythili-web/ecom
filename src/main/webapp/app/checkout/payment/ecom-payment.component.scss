@@ -33,12 +33,16 @@
     border-radius: 12px;
     overflow: hidden;
 
+    /* Inherit the global card-header/form-header styles so the checkout
+       payment header uses the same font family and weight as the rest of the app. */
     .card-header {
-      border-bottom: none;
-      padding: 1.5rem;
+      @extend .card-header;
+      padding: 1.25rem;
 
       &.bg-primary {
-        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        /* map primary to the form header look so local .bg-primary doesn't force blue */
+        background: linear-gradient(180deg, #f6f3ea 0%, #efe6cf 100%) !important;
+        color: #2b2b2b !important;
       }
 
       &.bg-light {
@@ -48,7 +52,7 @@
 
       h4,
       h5 {
-        font-weight: 600;
+        font-weight: 400;
         margin: 0;
       }
     }

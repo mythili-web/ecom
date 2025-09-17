@@ -37,14 +37,16 @@
     overflow: hidden;
     box-shadow: 0 2px 24px rgba(0, 0, 0, 0.1);
 
+    /* Use the global .card-header/.form-header styles so header and fonts match
+       the rest of the application (My Profile). If a blue header is desired in
+       future, apply a semantic class like .form-header--primary explicitly. */
     .card-header {
-      background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
-      border-bottom: none;
-      padding: 1.5rem;
+      @extend .card-header; // inherit global card-header styles
+      padding: 1.25rem;
 
       h4 {
         font-size: 1.25rem;
-        font-weight: 600;
+        font-weight: 400; /* match global heading weight used in forms */
         margin: 0;
       }
     }
