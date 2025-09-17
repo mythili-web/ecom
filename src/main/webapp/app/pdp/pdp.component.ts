@@ -147,8 +147,7 @@ export class PdpComponent implements OnInit {
 
     this.userCartService.addToCart(request).subscribe({
       next: (cart: CartDTO) => {
-        // Update cart count in header
-        this.ecomLayoutService.addToCart(this.product.id.toString(), this.selectedQuantity);
+        // Cart count will be updated automatically through the cart subject subscription in header
         this.showSuccessMessage('Product added to cart successfully!');
         console.log('Product added to cart successfully:', cart);
       },
@@ -175,7 +174,9 @@ export class PdpComponent implements OnInit {
     }
 
     this.saveGuestCart(guestCart);
-    this.ecomLayoutService.addToCart(this.product.id.toString(), this.selectedQuantity);
+    // Update cart count with total quantity of all items
+    const totalQuantity = guestCart.reduce((sum: number, item: any) => sum + item.quantity, 0);
+    this.ecomLayoutService.updateCartItemsCount(totalQuantity);
     this.showSuccessMessage(`Product added to guest cart! Quantity: ${this.selectedQuantity}`);
     console.log('Product added to guest cart');
   }

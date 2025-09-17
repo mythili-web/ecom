@@ -164,7 +164,7 @@ export const UI_CONFIG = {
   DATE_FORMAT: 'MM/dd/yyyy',
   TIME_FORMAT: 'hh:mm a',
   PLACEHOLDER_IMAGE: '/content/images/placeholder-product.png',
-  TAX_RATE: 0.08,
+  TAX_RATE: 0,
   FREE_SHIPPING_THRESHOLD: 50,
 };
 
