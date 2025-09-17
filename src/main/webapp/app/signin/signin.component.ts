@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SIGNIN_FORM, SIGNIN_MESSAGES, SIGNIN_ROUTES } from './signin.constants';
 import { LoginService } from 'app/login/login.service';
+import { UserCartService } from 'app/shared/cart/user-cart.service';
 import { Login } from 'app/login/login.model';
 
 @Component({
@@ -17,7 +18,12 @@ export class SignInComponent {
   SIGNIN_ROUTES = SIGNIN_ROUTES;
   SIGNIN_MESSAGES = SIGNIN_MESSAGES;
 
-  constructor(private fb: FormBuilder, private loginService: LoginService, private router: Router) {
+  constructor(
+    private fb: FormBuilder,
+    private loginService: LoginService,
+    private router: Router,
+    private userCartService: UserCartService
+  ) {
     this.signinForm = this.fb.group({
       [SIGNIN_FORM.EMAIL]: ['', [Validators.required, Validators.email]],
       [SIGNIN_FORM.PASSWORD]: ['', [Validators.required]],
@@ -46,6 +52,16 @@ export class SignInComponent {
       next: () => {
         this.loading = false;
         this.errorMessage = '';
+        // Refresh cart summary so header count updates immediately after login
+        this.userCartService.getCartSummary().subscribe({
+          next: () => {
+            // ignore - header listens to cart observable
+          },
+          error: () => {
+            // non-fatal
+          },
+        });
+
         this.router.navigate(['']); // navigate to home on success
       },
       error: () => {

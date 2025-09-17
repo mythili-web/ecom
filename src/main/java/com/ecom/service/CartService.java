@@ -78,7 +78,8 @@ public class CartService {
      */
     private void computeTotals(Cart cart) {
         List<CartItem> items = cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId());
-        int totalItems = items.stream().mapToInt(CartItem::getQuantity).sum();
+        // totalItems should represent number of distinct products (items), not the sum of quantities
+        int totalItems = items == null ? 0 : items.size();
         java.math.BigDecimal totalAmount = items
             .stream()
             .map(CartItem::getTotalPrice)
