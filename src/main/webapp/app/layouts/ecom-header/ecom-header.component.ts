@@ -157,7 +157,14 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   }
 
   logout(): void {
+    // Perform logout
     this.loginService.logout();
+
+    // Reset header counts immediately on client side so UI reflects signed-out state
+    this.ecomLayoutService.updateCartItemsCount(0);
+    this.ecomLayoutService.updateWishlistItemsCount(0);
+
+    // Navigate back to home
     this.router.navigate(['']);
   }
 
