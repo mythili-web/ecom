@@ -7,6 +7,7 @@ import com.ecom.repository.PaymentMethodTypeRepository;
 import com.ecom.repository.search.PaymentMethodTypeSearchRepository;
 import com.ecom.service.dto.PaymentMethodTypeDTO;
 import com.ecom.service.mapper.PaymentMethodTypeMapper;
+import java.util.List;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -141,5 +142,18 @@ public class PaymentMethodTypeService {
     public Page<PaymentMethodTypeDTO> search(String query, Pageable pageable) {
         log.debug("Request to search for a page of PaymentMethodTypes for query {}", query);
         return paymentMethodTypeSearchRepository.search(query, pageable).map(paymentMethodTypeMapper::toDto);
+    }
+
+    /**
+     * Get active payment method types available for a given country.
+     *
+     * @param countryId the country id to filter by.
+     * @return list of active PaymentMethodTypeDTO
+     */
+    @Transactional(readOnly = true)
+    public List<PaymentMethodTypeDTO> findActiveByCountryId(Long countryId) {
+        log.debug("Request to get active PaymentMethodTypes for country : {}", countryId);
+        List<PaymentMethodType> methods = paymentMethodTypeRepository.findActiveByCountryId(countryId);
+        return paymentMethodTypeMapper.toDto(methods);
     }
 }
