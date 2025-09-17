@@ -37,7 +37,7 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
           loadChildren: () => import('./pdp/pdp.module').then(m => m.PdpModule),
         },
         {
-          path: 'myprofile',
+          path: 'profile',
           loadChildren: () => import('./myprofile/myprofile.module').then(m => m.MyprofileModule),
         },
         {
