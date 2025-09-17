@@ -4,9 +4,26 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-    <changeSet id="20250913-01-update-product-price-fields" author="copilot">
+    <changeSet id="20250913-01-update-product-price-fields-1" author="copilot">
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="product_price" columnName="minimum_quantity"/>
+        </preConditions>
         <dropColumn tableName="product_price" columnName="minimum_quantity"/>
+    </changeSet>
+
+    <changeSet id="20250913-01-update-product-price-fields-2" author="copilot">
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="product_price" columnName="maximum_quantity"/>
+        </preConditions>
         <dropColumn tableName="product_price" columnName="maximum_quantity"/>
+    </changeSet>
+
+    <changeSet id="20250913-01-update-product-price-fields-3" author="copilot">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="product_price" columnName="discount_price"/>
+            </not>
+        </preConditions>
         <addColumn tableName="product_price">
             <column name="discount_price" type="numeric(21,2)" defaultValueNumeric="0">
                 <constraints nullable="false"/>

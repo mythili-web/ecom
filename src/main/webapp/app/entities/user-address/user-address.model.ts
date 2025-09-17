@@ -13,6 +13,7 @@ export interface IUserAddress {
   addressLine1?: string | null;
   addressLine2?: string | null;
   landmark?: string | null;
+  name?: string | null;
   latitude?: number | null;
   longitude?: number | null;
   isDefault?: boolean | null;

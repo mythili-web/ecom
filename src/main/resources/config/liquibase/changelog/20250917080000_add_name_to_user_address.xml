@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!-- Safely add a NOT NULL 'name' column to user_address:
+         1) add column nullable with a default value
+         2) update existing rows if needed
+         3) set column to NOT NULL and drop default
+    -->
+    <changeSet id="20250917080000-1" author="dev">
+        <addColumn tableName="user_address">
+            <column name="name" type="varchar(255)" defaultValue="Unknown">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="20250917080000-2" author="dev">
+        <!-- Ensure no existing row has null name -->
+        <update tableName="user_address">
+            <column name="name" value="Unknown"/>
+            <where>name IS NULL</where>
+        </update>
+    </changeSet>
+
+    <changeSet id="20250917080000-3" author="dev">
+        <addNotNullConstraint tableName="user_address" columnName="name" columnDataType="varchar(255)"/>
+        <dropDefaultValue tableName="user_address" columnName="name" columnDataType="varchar(255)"/>
+    </changeSet>
+
+</databaseChangeLog>

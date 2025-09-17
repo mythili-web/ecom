@@ -36,6 +36,7 @@ type UserAddressFormGroupContent = {
   addressLine1: FormControl<UserAddressFormRawValue['addressLine1']>;
   addressLine2: FormControl<UserAddressFormRawValue['addressLine2']>;
   landmark: FormControl<UserAddressFormRawValue['landmark']>;
+  name: FormControl<UserAddressFormRawValue['name']>;
   latitude: FormControl<UserAddressFormRawValue['latitude']>;
   longitude: FormControl<UserAddressFormRawValue['longitude']>;
   isDefault: FormControl<UserAddressFormRawValue['isDefault']>;
@@ -79,6 +80,9 @@ export class UserAddressFormService {
       }),
       landmark: new FormControl(userAddressRawValue.landmark, {
         validators: [Validators.maxLength(100)],
+      }),
+      name: new FormControl(userAddressRawValue.name, {
+        validators: [Validators.required, Validators.maxLength(255)],
       }),
       latitude: new FormControl(userAddressRawValue.latitude),
       longitude: new FormControl(userAddressRawValue.longitude),

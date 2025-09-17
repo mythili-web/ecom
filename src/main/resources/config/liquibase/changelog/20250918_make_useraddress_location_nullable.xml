@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd
+        http://www.liquibase.org/xml/ns/pro
+        http://www.liquibase.org/xml/ns/pro/liquibase-pro-3.8.xsd">
+
+    <changeSet id="20250918-make-useraddress-location-nullable" author="auto-changes">
+        <comment>Make city_id, state_id and country_id nullable in user_address table</comment>
+        <modifyDataType tableName="user_address" columnName="city_id" newDataType="bigint"/>
+        <modifyDataType tableName="user_address" columnName="state_id" newDataType="bigint"/>
+        <modifyDataType tableName="user_address" columnName="country_id" newDataType="bigint"/>
+
+        <!-- Make columns nullable by dropping NOT NULL constraint where applicable -->
+        <dropNotNullConstraint tableName="user_address" columnName="city_id" columnDataType="bigint"/>
+        <dropNotNullConstraint tableName="user_address" columnName="state_id" columnDataType="bigint"/>
+        <dropNotNullConstraint tableName="user_address" columnName="country_id" columnDataType="bigint"/>
+    </changeSet>
+
+</databaseChangeLog>

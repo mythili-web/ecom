@@ -152,7 +152,9 @@ export class ViewcartComponent implements OnInit, OnDestroy {
   }
 
   proceedToCheckout(): void {
-    this.router.navigate([this.ROUTES.CHECKOUT]);
+    this.router.navigate([this.ROUTES.CHECKOUT_ADDRESS], {
+      queryParams: { context: 'checkout' },
+    });
   }
 
   continueShopping(): void {
