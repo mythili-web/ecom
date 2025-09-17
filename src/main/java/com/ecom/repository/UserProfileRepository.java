@@ -43,4 +43,7 @@ public interface UserProfileRepository extends JpaRepository<UserProfile, Long> 
 
     @Query("select userProfile from UserProfile userProfile left join fetch userProfile.user where userProfile.id =:id")
     Optional<UserProfile> findOneWithToOneRelationships(@Param("id") Long id);
+
+    // Find a UserProfile by the associated User's login (case-insensitive)
+    Optional<UserProfile> findByUserLoginIgnoreCase(String login);
 }

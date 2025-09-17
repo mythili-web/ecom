@@ -49,6 +49,9 @@ public class CartItem implements Serializable {
     @Column(name = "variant_info")
     private String variantInfo;
 
+    @Column(name = "item_seq_id")
+    private Integer itemSeqId;
+
     @ManyToOne
     @JsonIgnoreProperties(value = { "mediaAssociations", "createdBy", "modifiedBy", "product" }, allowSetters = true)
     private ProductVariant variant;
@@ -160,6 +163,19 @@ public class CartItem implements Serializable {
         this.variantInfo = variantInfo;
     }
 
+    public Integer getItemSeqId() {
+        return this.itemSeqId;
+    }
+
+    public CartItem itemSeqId(Integer itemSeqId) {
+        this.setItemSeqId(itemSeqId);
+        return this;
+    }
+
+    public void setItemSeqId(Integer itemSeqId) {
+        this.itemSeqId = itemSeqId;
+    }
+
     public ProductVariant getVariant() {
         return this.variant;
     }
@@ -228,6 +244,7 @@ public class CartItem implements Serializable {
             ", totalPrice=" + getTotalPrice() +
             ", addedAt='" + getAddedAt() + "'" +
             ", variantInfo='" + getVariantInfo() + "'" +
+            ", itemSeqId=" + getItemSeqId() +
             "}";
     }
 }

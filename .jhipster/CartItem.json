@@ -32,6 +32,11 @@
       "fieldName": "variantInfo",
       "fieldType": "String"
     }
+    ,
+    {
+      "fieldName": "itemSeqId",
+      "fieldType": "Integer"
+    }
   ],
   "fluentMethods": true,
   "jpaMetamodelFiltering": false,

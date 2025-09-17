@@ -60,6 +60,8 @@ class CartItemResourceIT {
 
     private static final String DEFAULT_VARIANT_INFO = "AAAAAAAAAA";
     private static final String UPDATED_VARIANT_INFO = "BBBBBBBBBB";
+    private static final Integer DEFAULT_ITEM_SEQ_ID = 1;
+    private static final Integer UPDATED_ITEM_SEQ_ID = 2;
 
     private static final String ENTITY_API_URL = "/api/cart-items";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -98,6 +100,7 @@ class CartItemResourceIT {
             .totalPrice(DEFAULT_TOTAL_PRICE)
             .addedAt(DEFAULT_ADDED_AT)
             .variantInfo(DEFAULT_VARIANT_INFO);
+        cartItem.setItemSeqId(DEFAULT_ITEM_SEQ_ID);
         return cartItem;
     }
 
@@ -114,6 +117,7 @@ class CartItemResourceIT {
             .totalPrice(UPDATED_TOTAL_PRICE)
             .addedAt(UPDATED_ADDED_AT)
             .variantInfo(UPDATED_VARIANT_INFO);
+        cartItem.setItemSeqId(UPDATED_ITEM_SEQ_ID);
         return cartItem;
     }
 
@@ -154,6 +158,7 @@ class CartItemResourceIT {
         assertThat(testCartItem.getTotalPrice()).isEqualByComparingTo(DEFAULT_TOTAL_PRICE);
         assertThat(testCartItem.getAddedAt()).isEqualTo(DEFAULT_ADDED_AT);
         assertThat(testCartItem.getVariantInfo()).isEqualTo(DEFAULT_VARIANT_INFO);
+        assertThat(testCartItem.getItemSeqId()).isEqualTo(DEFAULT_ITEM_SEQ_ID);
     }
 
     @Test
@@ -278,7 +283,8 @@ class CartItemResourceIT {
             .andExpect(jsonPath("$.[*].unitPrice").value(hasItem(sameNumber(DEFAULT_UNIT_PRICE))))
             .andExpect(jsonPath("$.[*].totalPrice").value(hasItem(sameNumber(DEFAULT_TOTAL_PRICE))))
             .andExpect(jsonPath("$.[*].addedAt").value(hasItem(DEFAULT_ADDED_AT.toString())))
-            .andExpect(jsonPath("$.[*].variantInfo").value(hasItem(DEFAULT_VARIANT_INFO)));
+            .andExpect(jsonPath("$.[*].variantInfo").value(hasItem(DEFAULT_VARIANT_INFO)))
+            .andExpect(jsonPath("$.[*].itemSeqId").value(hasItem(DEFAULT_ITEM_SEQ_ID)));
     }
 
     @Test
@@ -297,7 +303,8 @@ class CartItemResourceIT {
             .andExpect(jsonPath("$.unitPrice").value(sameNumber(DEFAULT_UNIT_PRICE)))
             .andExpect(jsonPath("$.totalPrice").value(sameNumber(DEFAULT_TOTAL_PRICE)))
             .andExpect(jsonPath("$.addedAt").value(DEFAULT_ADDED_AT.toString()))
-            .andExpect(jsonPath("$.variantInfo").value(DEFAULT_VARIANT_INFO));
+            .andExpect(jsonPath("$.variantInfo").value(DEFAULT_VARIANT_INFO))
+            .andExpect(jsonPath("$.itemSeqId").value(DEFAULT_ITEM_SEQ_ID));
     }
 
     @Test

@@ -31,6 +31,8 @@ public class CartItemDTO implements Serializable {
 
     private String variantInfo;
 
+    private Integer itemSeqId;
+
     private ProductVariantDTO variant;
 
     private ProductDTO product;
@@ -83,6 +85,14 @@ public class CartItemDTO implements Serializable {
 
     public void setVariantInfo(String variantInfo) {
         this.variantInfo = variantInfo;
+    }
+
+    public Integer getItemSeqId() {
+        return itemSeqId;
+    }
+
+    public void setItemSeqId(Integer itemSeqId) {
+        this.itemSeqId = itemSeqId;
     }
 
     public ProductVariantDTO getVariant() {
@@ -143,6 +153,7 @@ public class CartItemDTO implements Serializable {
             ", variant=" + getVariant() +
             ", product=" + getProduct() +
             ", imageUrl='" + getImageUrl() + "'" +
+            ", itemSeqId=" + getItemSeqId() +
             "}";
     }
 }

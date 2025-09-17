@@ -711,6 +711,7 @@ entity CartItem {
   totalPrice BigDecimal required min(0)
   addedAt Instant required
   variantInfo String // JSON for selected variants
+  itemSeqId Integer
 }
 
 // Wishlist Management
