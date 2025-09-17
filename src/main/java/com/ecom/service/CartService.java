@@ -4,6 +4,7 @@ import com.ecom.config.Constants;
 import com.ecom.domain.Cart;
 import com.ecom.domain.CartItem;
 import com.ecom.domain.Product;
+import com.ecom.domain.ProductMedia;
 import com.ecom.domain.ProductPrice;
 import com.ecom.domain.User;
 import com.ecom.domain.UserProfile;
@@ -11,9 +12,11 @@ import com.ecom.domain.enumeration.CartStatus;
 import com.ecom.domain.enumeration.RoleCode;
 import com.ecom.repository.CartItemRepository;
 import com.ecom.repository.CartRepository;
+import com.ecom.repository.ProductMediaRepository;
 import com.ecom.repository.search.CartSearchRepository;
 import com.ecom.service.dto.AddCartItemRequest;
 import com.ecom.service.dto.CartDTO;
+import com.ecom.service.dto.CartItemDTO;
 import com.ecom.service.dto.UpdateCartItemRequest;
 import com.ecom.service.mapper.CartItemMapper;
 import com.ecom.service.mapper.CartMapper;
@@ -21,7 +24,9 @@ import com.ecom.util.AppDataUtil;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,6 +51,7 @@ public class CartService {
     private final CartSearchRepository cartSearchRepository;
     private final CartItemRepository cartItemRepository;
     private final CartItemMapper cartItemMapper;
+    private final ProductMediaRepository productMediaRepository;
 
     @Autowired
     private AppDataUtil appDataUtil;
@@ -55,13 +61,15 @@ public class CartService {
         CartMapper cartMapper,
         CartSearchRepository cartSearchRepository,
         CartItemRepository cartItemRepository,
-        CartItemMapper cartItemMapper
+        CartItemMapper cartItemMapper,
+        ProductMediaRepository productMediaRepository
     ) {
         this.cartRepository = cartRepository;
         this.cartMapper = cartMapper;
         this.cartSearchRepository = cartSearchRepository;
         this.cartItemRepository = cartItemRepository;
         this.cartItemMapper = cartItemMapper;
+        this.productMediaRepository = productMediaRepository;
     }
 
     /**
@@ -70,7 +78,8 @@ public class CartService {
      */
     private void computeTotals(Cart cart) {
         List<CartItem> items = cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId());
-        int totalItems = items.stream().mapToInt(CartItem::getQuantity).sum();
+        // totalItems should represent number of distinct products (items), not the sum of quantities
+        int totalItems = items == null ? 0 : items.size();
         java.math.BigDecimal totalAmount = items
             .stream()
             .map(CartItem::getTotalPrice)
@@ -98,7 +107,9 @@ public class CartService {
         cart = cartRepository.save(cart);
         CartDTO result = cartMapper.toDto(cart);
         // Populate items explicitly
-        result.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId())));
+        List<CartItemDTO> items = cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId()));
+        setImageUrlsForCartItems(items);
+        result.setItems(items);
         cartSearchRepository.index(cart);
         return result;
     }
@@ -119,7 +130,9 @@ public class CartService {
         }
         cart = cartRepository.save(cart);
         CartDTO result = cartMapper.toDto(cart);
-        result.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId())));
+        List<CartItemDTO> items = cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId()));
+        setImageUrlsForCartItems(items);
+        result.setItems(items);
         cartSearchRepository.index(cart);
         return result;
     }
@@ -148,7 +161,9 @@ public class CartService {
             })
             .map(savedCart -> {
                 CartDTO dto = cartMapper.toDto(savedCart);
-                dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(savedCart.getId())));
+                List<CartItemDTO> items = cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(savedCart.getId()));
+                setImageUrlsForCartItems(items);
+                dto.setItems(items);
                 return dto;
             });
     }
@@ -211,6 +226,48 @@ public class CartService {
     }
 
     /**
+     * Set image URLs for cart items by fetching main ProductMedia.
+     */
+    private void setImageUrlsForCartItems(List<CartItemDTO> cartItemDTOs) {
+        if (cartItemDTOs.isEmpty()) {
+            return;
+        }
+
+        // Get all product IDs from cart items
+        List<Long> productIds = cartItemDTOs
+            .stream()
+            .filter(item -> item.getProduct() != null && item.getProduct().getId() != null)
+            .map(item -> item.getProduct().getId())
+            .distinct()
+            .collect(Collectors.toList());
+
+        if (productIds.isEmpty()) {
+            return;
+        }
+
+        // Fetch all main media for these products in a single query
+        List<ProductMedia> mediaList = productMediaRepository.findMainByProductIds(productIds);
+
+        // Create a map of productId -> main media URL
+        Map<Long, String> productMediaMap = new java.util.HashMap<>();
+        for (ProductMedia media : mediaList) {
+            if (media.getProduct() != null && media.getIsMain() != null && media.getIsMain()) {
+                productMediaMap.putIfAbsent(media.getProduct().getId(), media.getMediaUrl());
+            }
+        }
+
+        // Set image URLs on cart items
+        for (CartItemDTO item : cartItemDTOs) {
+            if (item.getProduct() != null && item.getProduct().getId() != null) {
+                String imageUrl = productMediaMap.get(item.getProduct().getId());
+                if (imageUrl != null) {
+                    item.setImageUrl(imageUrl);
+                }
+            }
+        }
+    }
+
+    /**
      * Get or create cart for current user.
      *
      * @return the cart DTO.
@@ -226,7 +283,9 @@ public class CartService {
         if (existingCart.isPresent()) {
             Cart cart = existingCart.get();
             CartDTO dto = cartMapper.toDto(cart);
-            dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId())));
+            List<CartItemDTO> items = cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId()));
+            setImageUrlsForCartItems(items);
+            dto.setItems(items);
             return dto;
         }
 
@@ -241,7 +300,9 @@ public class CartService {
         cart = cartRepository.save(cart);
         cartSearchRepository.index(cart);
         CartDTO dto = cartMapper.toDto(cart);
-        dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId())));
+        List<CartItemDTO> items = cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId()));
+        setImageUrlsForCartItems(items);
+        dto.setItems(items);
         return dto;
     }
 
@@ -332,7 +393,9 @@ public class CartService {
         // Reload cart to ensure items collection is fresh and map items explicitly
         Cart freshCart = cartRepository.findById(cart.getId()).orElse(cart);
         CartDTO dto = cartMapper.toDto(freshCart);
-        dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(freshCart.getId())));
+        List<CartItemDTO> items = cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(freshCart.getId()));
+        setImageUrlsForCartItems(items);
+        dto.setItems(items);
         return dto;
     }
 
@@ -375,7 +438,9 @@ public class CartService {
 
         Cart freshCart = cartRepository.findById(cart.getId()).orElse(cart);
         CartDTO dto = cartMapper.toDto(freshCart);
-        dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(freshCart.getId())));
+        List<CartItemDTO> items = cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(freshCart.getId()));
+        setImageUrlsForCartItems(items);
+        dto.setItems(items);
         return dto;
     }
 
@@ -414,7 +479,9 @@ public class CartService {
 
         Cart freshCart = cartRepository.findById(cart.getId()).orElse(cart);
         CartDTO dto = cartMapper.toDto(freshCart);
-        dto.setItems(cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(freshCart.getId())));
+        List<CartItemDTO> items = cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(freshCart.getId()));
+        setImageUrlsForCartItems(items);
+        dto.setItems(items);
         return dto;
     }
 }

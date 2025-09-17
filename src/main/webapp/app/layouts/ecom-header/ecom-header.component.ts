@@ -59,6 +59,21 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(account => {
         this.account = account;
+        // When a user logs in (account becomes non-null), refresh cart summary so header shows correct count
+        if (this.account) {
+          this.userCartService
+            .getCartSummary()
+            .pipe(takeUntil(this.destroy$))
+            .subscribe(
+              (summary: CartDTO) => {
+                const count = summary?.totalItems || 0;
+                this.ecomLayoutService.updateCartItemsCount(count);
+              },
+              (err: any) => {
+                console.error('Failed to refresh cart after login:', err);
+              }
+            );
+        }
       });
 
     // Subscribe to cart and wishlist counts
@@ -77,19 +92,22 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
       });
 
     // Hydrate cart count from backend on header init so it persists across refresh
-    this.userCartService
-      .getCartSummary()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(
-        (summary: CartDTO) => {
-          const count = summary?.totalItems || 0;
-          this.ecomLayoutService.updateCartItemsCount(count);
-        },
-        (err: any) => {
-          // non-fatal: log and continue
-          console.error('Failed to load cart summary:', err);
-        }
-      );
+    // Only fetch cart summary if user is already authenticated
+    if (this.accountService.isAuthenticated()) {
+      this.userCartService
+        .getCartSummary()
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(
+          (summary: CartDTO) => {
+            const count = summary?.totalItems || 0;
+            this.ecomLayoutService.updateCartItemsCount(count);
+          },
+          (err: any) => {
+            // non-fatal: log and continue
+            console.error('Failed to load cart summary:', err);
+          }
+        );
+    }
 
     // Keep header in sync with cart changes
     this.userCartService.cart$.pipe(takeUntil(this.destroy$)).subscribe((cart: CartDTO | null) => {
@@ -143,7 +161,7 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   }
 
   goToCart(): void {
-    this.router.navigate([this.ROUTES.CART]);
+    this.router.navigate([this.ROUTES.VIEWCART]);
   }
 
   goToWishlist(): void {

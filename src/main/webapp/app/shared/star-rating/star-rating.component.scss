@@ -1,0 +1,77 @@
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+
+  .star {
+    color: #ffc107;
+    margin-right: 2px;
+    transition: all 0.2s ease;
+
+    &.clickable {
+      cursor: pointer;
+
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+
+    &.readonly {
+      cursor: default;
+    }
+
+    .star-icon {
+      // Font Awesome icons will be styled by the icon library
+      display: inline-block;
+    }
+  }
+
+  .rating-value {
+    font-size: 0.875rem;
+    color: #6c757d;
+    font-weight: 500;
+  }
+
+  // Size variants
+  &.star-sm {
+    .star {
+      font-size: 0.875rem;
+    }
+
+    .rating-value {
+      font-size: 0.75rem;
+    }
+  }
+
+  &.star-md {
+    .star {
+      font-size: 1rem;
+    }
+
+    .rating-value {
+      font-size: 0.875rem;
+    }
+  }
+
+  &.star-lg {
+    .star {
+      font-size: 1.25rem;
+    }
+
+    .rating-value {
+      font-size: 1rem;
+    }
+  }
+}
+
+// Hover effects for interactive ratings
+.star-rating:not(.readonly) {
+  .star {
+    &:hover ~ .star {
+      color: #e0e0e0;
+    }
+
+    &:hover {
+      color: #ffc107;
+    }
+  }
+}
