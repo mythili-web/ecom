@@ -66,29 +66,30 @@
           </button>
 
           <!-- User account -->
-          <div class="dropdown me-2" *ngIf="account; else loginButton">
-            <button
-              class="btn btn-link text-dark p-2 dropdown-toggle-no-caret"
-              type="button"
+          <div ngbDropdown class="nav-item dropdown me-2" *ngIf="account; else loginButton">
+            <a
+              class="nav-link dropdown-toggle d-flex align-items-center p-2 text-dark"
+              ngbDropdownToggle
+              href="javascript:void(0);"
               id="userDropdown"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
             >
-              <fa-icon icon="user" size="lg"></fa-icon>
-              <span class="d-none d-lg-inline ms-1">{{ account.login }}</span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+              <span *ngIf="!account?.imageUrl">
+                <fa-icon icon="user"></fa-icon>
+                <span class="d-none d-lg-inline ms-1">{{ account.login }}</span>
+              </span>
+              <span *ngIf="account?.imageUrl">
+                <img [src]="account!.imageUrl" class="profile-image rounded-circle" alt="Avatar" />
+              </span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" ngbDropdownMenu aria-labelledby="userDropdown">
               <li *ngFor="let item of userMenuItems">
-                <a class="dropdown-item" [routerLink]="item.route">
+                <a *ngIf="item.label !== 'SignOut'" class="dropdown-item" [routerLink]="item.route" (click)="closeMobileMenu()">
                   <fa-icon [icon]="item.icon" class="me-2"></fa-icon>
                   {{ item.label }}
                 </a>
-              </li>
-              <li><hr class="dropdown-divider" /></li>
-              <li>
-                <a class="dropdown-item" href="javascript:void(0);" (click)="logout()">
-                  <fa-icon icon="sign-out-alt" class="me-2"></fa-icon>
-                  Logout
+                <a *ngIf="item.label === 'SignOut'" class="dropdown-item" href="javascript:void(0);" (click)="logout()">
+                  <fa-icon [icon]="item.icon" class="me-2"></fa-icon>
+                  {{ item.label }}
                 </a>
               </li>
             </ul>
@@ -132,7 +133,7 @@
   </div>
 
   <!-- Navigation bar -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-light border-top">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light border-top" *ngIf="!isPaymentRoute">
     <div class="container">
       <!-- Desktop navigation -->
       <div class="navbar-collapse d-none d-lg-flex" id="mainNavigation">
@@ -177,7 +178,7 @@
           </div>
 
           <!-- Mobile menu items -->
-          <div class="mobile-nav-items">
+          <div class="mobile-nav-items" *ngIf="!isPaymentRoute">
             <div *ngFor="let item of mainNavigationItems" class="mobile-nav-item">
               <div *ngIf="item.children && item.children.length">
                 <button

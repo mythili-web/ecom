@@ -1,6 +1,7 @@
 import { Component, OnInit, HostListener, OnDestroy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { Router, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
 import { AUTH_ROUTES } from 'app/config/ecom.constants';
 import { TranslateService } from '@ngx-translate/core';
 import { Subject } from 'rxjs';
@@ -26,6 +27,7 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   isMobileMenuOpen = false;
   cartItemsCount = 0;
   wishlistItemsCount = 0;
+  isPaymentRoute = false; // Track if current route is payment
   private destroy$ = new Subject<void>();
 
   // Constants
@@ -37,10 +39,12 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   categories: any[] = [];
 
   userMenuItems = [
-    { label: 'My Profile', route: this.ROUTES.USER_PROFILE, icon: 'user' as IconProp },
+    // Use the registered PROFILE route first (app-routing registers 'profile' path).
+    { label: 'Profile', route: this.ROUTES.PROFILE || this.ROUTES.MYPROFILE || this.ROUTES.USER_PROFILE, icon: 'user' as IconProp },
+    { label: 'Manage Addresses', route: this.ROUTES.USER_ADDRESSES, icon: 'map-pin' as IconProp },
     { label: 'My Orders', route: this.ROUTES.USER_ORDERS, icon: 'box' as IconProp },
-    { label: 'Addresses', route: this.ROUTES.USER_ADDRESSES, icon: 'map-pin' as IconProp },
-    { label: 'Settings', route: this.ROUTES.USER_SETTINGS, icon: 'cog' as IconProp },
+    { label: 'My WishList', route: this.ROUTES.WISHLIST, icon: 'heart' as IconProp },
+    { label: 'SignOut', route: '', icon: 'sign-out-alt' as IconProp },
   ];
 
   constructor(
@@ -130,6 +134,19 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
         }));
       }
     });
+
+    // Monitor route changes to hide categories on payment page
+    this.router.events
+      .pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        takeUntil(this.destroy$)
+      )
+      .subscribe((event: NavigationEnd) => {
+        this.isPaymentRoute = event.url.includes('/checkout/payment');
+      });
+
+    // Check initial route
+    this.isPaymentRoute = this.router.url.includes('/checkout/payment');
   }
 
   ngOnDestroy(): void {
@@ -156,7 +173,14 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   }
 
   logout(): void {
+    // Perform logout
     this.loginService.logout();
+
+    // Reset header counts immediately on client side so UI reflects signed-out state
+    this.ecomLayoutService.updateCartItemsCount(0);
+    this.ecomLayoutService.updateWishlistItemsCount(0);
+
+    // Navigate back to home
     this.router.navigate(['']);
   }
 

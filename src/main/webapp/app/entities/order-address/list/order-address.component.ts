@@ -16,16 +16,7 @@ import { OrderAddressDeleteDialogComponent } from '../delete/order-address-delet
   templateUrl: './order-address.component.html',
 })
 export class OrderAddressComponent implements OnInit {
-  private static readonly NOT_SORTABLE_FIELDS_AFTER_SEARCH = [
-    'type',
-    'firstName',
-    'lastName',
-    'email',
-    'phone',
-    'addressLine1',
-    'addressLine2',
-    'landmark',
-  ];
+  private static readonly NOT_SORTABLE_FIELDS_AFTER_SEARCH = ['type', 'name', 'email', 'phone', 'addressLine1', 'addressLine2', 'landmark'];
 
   orderAddresses?: IOrderAddress[];
   isLoading = false;

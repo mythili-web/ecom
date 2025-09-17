@@ -14,11 +14,11 @@ public class UserAddressDTO implements Serializable {
 
     private Long id;
 
-    @NotNull
+    @NotNull(message = "{NotNull.UserAddressDTO.addressType}")
     private AddressType addressType;
 
-    @NotNull
-    @Size(max = 255)
+    @NotNull(message = "{NotNull.UserAddressDTO.addressLine1}")
+    @Size(max = 255, message = "{Size.UserAddressDTO.addressLine1}")
     private String addressLine1;
 
     @Size(max = 255)
@@ -31,11 +31,35 @@ public class UserAddressDTO implements Serializable {
 
     private Double longitude;
 
+    @NotNull(message = "{NotNull.UserAddressDTO.isDefault}")
     private Boolean isDefault;
 
     private Boolean isActive;
 
-    @NotNull
+    @NotNull(message = "{NotNull.UserAddressDTO.cityStr}")
+    @Size(max = 255, message = "{Size.UserAddressDTO.cityStr}")
+    private String cityStr;
+
+    @NotNull(message = "{NotNull.UserAddressDTO.stateStr}")
+    @Size(max = 255, message = "{Size.UserAddressDTO.stateStr}")
+    private String stateStr;
+
+    @NotNull(message = "{NotNull.UserAddressDTO.pincodeStr}")
+    @Size(max = 20, message = "{Size.UserAddressDTO.pincodeStr}")
+    private String pincodeStr;
+
+    @NotNull(message = "{NotNull.UserAddressDTO.CountryStr}")
+    @Size(max = 255, message = "{Size.UserAddressDTO.CountryStr}")
+    private String CountryStr;
+
+    @NotNull(message = "{NotNull.UserAddressDTO.phoneNumberStr}")
+    @Size(max = 20, message = "{Size.UserAddressDTO.phoneNumberStr}")
+    private String phoneNumberStr;
+
+    @NotNull(message = "{NotNull.UserAddressDTO.name}")
+    @Size(max = 255, message = "{Size.UserAddressDTO.name}")
+    private String name;
+
     private Instant createdDate;
 
     private Instant modifiedDate;
@@ -124,6 +148,54 @@ public class UserAddressDTO implements Serializable {
 
     public void setIsActive(Boolean isActive) {
         this.isActive = isActive;
+    }
+
+    public String getCityStr() {
+        return cityStr;
+    }
+
+    public void setCityStr(String cityStr) {
+        this.cityStr = cityStr;
+    }
+
+    public String getStateStr() {
+        return stateStr;
+    }
+
+    public void setStateStr(String stateStr) {
+        this.stateStr = stateStr;
+    }
+
+    public String getPincodeStr() {
+        return pincodeStr;
+    }
+
+    public void setPincodeStr(String pincodeStr) {
+        this.pincodeStr = pincodeStr;
+    }
+
+    public String getCountryStr() {
+        return CountryStr;
+    }
+
+    public void setCountryStr(String CountryStr) {
+        this.CountryStr = CountryStr;
+    }
+
+    public String getPhoneNumberStr() {
+        return phoneNumberStr;
+    }
+
+    public void setPhoneNumberStr(String phoneNumberStr) {
+        this.phoneNumberStr = phoneNumberStr;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public Instant getCreatedDate() {
@@ -232,6 +304,12 @@ public class UserAddressDTO implements Serializable {
             ", longitude=" + getLongitude() +
             ", isDefault='" + getIsDefault() + "'" +
             ", isActive='" + getIsActive() + "'" +
+            ", cityStr='" + getCityStr() + "'" +
+            ", stateStr='" + getStateStr() + "'" +
+            ", pincodeStr='" + getPincodeStr() + "'" +
+            ", CountryStr='" + getCountryStr() + "'" +
+            ", phoneNumberStr='" + getPhoneNumberStr() + "'" +
+            ", name='" + getName() + "'" +
             ", createdDate='" + getCreatedDate() + "'" +
             ", modifiedDate='" + getModifiedDate() + "'" +
             ", city=" + getCity() +

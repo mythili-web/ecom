@@ -58,9 +58,21 @@ public final class Constants {
     public static final String FAILURE_MSG = "Failure";
     public static final String ACCOUNT_CREATED_SUCCESS_MSG = "Account created successfully";
     public static final String NO_DATA_FOUND_MSG = "No data found";
+    public static final String REQUIRED_FIELDS_MISSING = "Required fields missing";
+    // DTO validation messages
+    public static final String MSG_NAME_REQUIRED = "Name is required";
+    public static final String MSG_PHONE_REQUIRED = "Phone number is required";
+    public static final String MSG_ADDRESSLINE1_REQUIRED = "Address line1 is required";
+    public static final String MSG_CITY_REQUIRED = "City is required";
+    public static final String MSG_STATE_REQUIRED = "State is required";
+    public static final String MSG_PINCODE_REQUIRED = "Pincode is required";
+    public static final String MSG_COUNTRY_REQUIRED = "Country is required";
+    public static final String MSG_ADDRESSTYPE_REQUIRED = "Address type is required";
+    public static final String MSG_ISDEFAULT_REQUIRED = "isDefault is required";
 
     // HTTP Status Codes
     public static final int HTTP_OK = 200;
+    public static final int HTTP_CREATED = 201;
     public static final int HTTP_BAD_REQUEST = 400;
     public static final int HTTP_UNAUTHORIZED = 401;
     public static final int HTTP_FORBIDDEN = 403;

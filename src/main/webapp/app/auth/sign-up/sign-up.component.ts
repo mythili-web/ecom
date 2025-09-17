@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
+import { Router } from '@angular/router';
+import { AccountService } from 'app/core/auth/account.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ERROR_MESSAGES } from '../error-messages.constants';
 import { SIGN_UP_FORM, SIGN_UP_MESSAGES, SIGN_UP_ROUTES } from './sign-up.constants';
@@ -9,7 +11,7 @@ import { SIGN_UP_FORM, SIGN_UP_MESSAGES, SIGN_UP_ROUTES } from './sign-up.consta
   templateUrl: './sign-up.component.html',
   styleUrls: ['./sign-up.component.scss'],
 })
-export class SignUpComponent {
+export class SignUpComponent implements OnInit {
   sendOtpBtnDisabled = false;
   signUpForm: FormGroup;
   otpSent: boolean = false; // ensures hidden by default
@@ -27,7 +29,7 @@ export class SignUpComponent {
   otpFieldsFrozen = false; // Add this flag to freeze fields
   showChangeEmailBtn = false; // Add this flag to show Change Email button
 
-  constructor(private fb: FormBuilder, private authService: AuthService) {
+  constructor(private fb: FormBuilder, private authService: AuthService, private router: Router, private accountService: AccountService) {
     this.signUpForm = this.fb.group(
       {
         [SIGN_UP_FORM.FIRST_NAME]: ['', [Validators.required, Validators.maxLength(30)]],
@@ -46,6 +48,15 @@ export class SignUpComponent {
       } else {
         this.emailAvailable = null;
         this.errorMessages[SIGN_UP_FORM.EMAIL] = '';
+      }
+    });
+  }
+
+  ngOnInit(): void {
+    // If already authenticated, redirect to home
+    this.accountService.identity().subscribe(() => {
+      if (this.accountService.isAuthenticated()) {
+        this.router.navigate(['']);
       }
     });
   }

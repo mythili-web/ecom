@@ -4,7 +4,13 @@ import { takeUntil } from 'rxjs/operators';
 import { UserCartService, CartItemDTO, CartDTO } from 'app/shared/cart/user-cart.service';
 import { faMinus, faPlus, faTrashAlt } from '@fortawesome/free-solid-svg-icons';
 import { Router } from '@angular/router';
+import { AlertService } from 'app/core/util/alert.service';
 import { ECOMMERCE_ROUTES, UI_CONFIG } from 'app/config/ecom.constants';
+
+// Component-level constants (avoid hard-coded literals in the code)
+const QTY_UPDATED_MESSAGE = 'Quantity updated';
+const ITEM_REMOVED_MESSAGE = 'Item removed from cart successfully.';
+const QTY_MESSAGE_TIMEOUT_MS = 2500;
 
 @Component({
   selector: 'sys-viewcart',
@@ -26,7 +32,16 @@ export class ViewcartComponent implements OnInit, OnDestroy {
   readonly faPlus = faPlus;
   readonly faTrashAlt = faTrashAlt;
 
-  constructor(private userCartService: UserCartService, private router: Router, private cdr: ChangeDetectorRef) {}
+  // Per-item transient messages (e.g., 'Quantity updated')
+  quantityMessages: { [itemId: number]: string } = {};
+  private quantityMessageTimers: { [itemId: number]: any } = {};
+
+  constructor(
+    private userCartService: UserCartService,
+    private router: Router,
+    private cdr: ChangeDetectorRef,
+    private alertService: AlertService
+  ) {}
 
   ngOnInit(): void {
     this.loadCartData();
@@ -91,12 +106,29 @@ export class ViewcartComponent implements OnInit, OnDestroy {
           // Update cart and items with the response
           this.cart = updatedCart;
           this.cartItems = updatedCart.items || [];
+          // Show inline success message below the quantity control for this item
+          this.showQuantitySuccess(itemId, QTY_UPDATED_MESSAGE);
           this.cdr.detectChanges(); // Force change detection
         },
         error: (error: any) => {
+          // Log the error (global ErrorHandlerInterceptor will broadcast an event that shows the friendly alert)
           console.error('Failed to update quantity:', error);
         },
       });
+  }
+
+  private showQuantitySuccess(itemId: number, message: string): void {
+    // Clear any existing timer for this item
+    if (this.quantityMessageTimers[itemId]) {
+      clearTimeout(this.quantityMessageTimers[itemId]);
+    }
+    this.quantityMessages[itemId] = message;
+    // Auto-hide after configured timeout
+    this.quantityMessageTimers[itemId] = setTimeout(() => {
+      delete this.quantityMessages[itemId];
+      delete this.quantityMessageTimers[itemId];
+      this.cdr.detectChanges();
+    }, QTY_MESSAGE_TIMEOUT_MS);
   }
 
   // Template-friendly change handler that extracts value safely from input events
@@ -126,9 +158,12 @@ export class ViewcartComponent implements OnInit, OnDestroy {
           // Update cart and items with the response
           this.cart = updatedCart;
           this.cartItems = updatedCart.items || [];
+          // Show friendly success alert to the user
+          this.alertService.addAlert({ type: 'success', message: ITEM_REMOVED_MESSAGE });
           this.cdr.detectChanges(); // Force change detection
         },
         error: (error: any) => {
+          // Log the error (global ErrorHandlerInterceptor will broadcast an event that shows the friendly alert)
           console.error('Failed to remove item:', error);
         },
       });
@@ -146,13 +181,16 @@ export class ViewcartComponent implements OnInit, OnDestroy {
           this.cdr.detectChanges(); // Force change detection
         },
         error: (error: any) => {
+          // Log the error (global ErrorHandlerInterceptor will broadcast an event that shows the friendly alert)
           console.error('Failed to clear cart:', error);
         },
       });
   }
 
   proceedToCheckout(): void {
-    this.router.navigate([this.ROUTES.CHECKOUT]);
+    this.router.navigate([this.ROUTES.CHECKOUT_ADDRESS], {
+      queryParams: { context: 'checkout' },
+    });
   }
 
   continueShopping(): void {

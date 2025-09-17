@@ -1,0 +1,149 @@
+<div class="container myprofile-page">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h4 class="mb-0">My Profile</h4>
+          <button *ngIf="!isEditMode" type="button" class="btn btn-outline-primary btn-sm" (click)="toggleEditMode()">
+            <fa-icon icon="pencil-alt" class="me-1"></fa-icon>
+            Edit
+          </button>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" *ngIf="!loadingUser; else loadingTemplate">
+            <!-- Profile Image + Greeting -->
+            <div class="d-flex align-items-center mb-4">
+              <ng-container *ngIf="imageUrl; else defaultAvatar">
+                <img
+                  [src]="imageUrl"
+                  alt="avatar"
+                  class="rounded-circle profile-avatar me-3"
+                  style="width: 120px; height: 120px; object-fit: cover"
+                />
+              </ng-container>
+              <ng-template #defaultAvatar>
+                <div
+                  class="me-3 avatar-lg d-flex align-items-center justify-content-center rounded-circle bg-light text-muted"
+                  style="width: 72px; height: 72px"
+                >
+                  <fa-icon icon="user"></fa-icon>
+                </div>
+              </ng-template>
+
+              <div class="flex-grow-1">
+                <h5 class="mb-1">Hi {{ firstName || 'User' }}</h5>
+                <div class="text-muted">{{ emailId || '' }}</div>
+                <!-- Image is display-only; not editable from this form -->
+              </div>
+            </div>
+
+            <!-- Form Fields -->
+            <div class="row">
+              <!-- First Name -->
+              <div class="col-md-6 mb-3">
+                <label class="form-label">First Name *</label>
+                <ng-container *ngIf="!isEditMode; else editFirstName">
+                  <p class="form-control-plaintext">{{ firstName || 'Not provided' }}</p>
+                </ng-container>
+                <ng-template #editFirstName>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="firstName"
+                    [class.is-invalid]="profileForm.get('firstName')?.invalid && profileForm.get('firstName')?.touched"
+                  />
+                  <div class="invalid-feedback" *ngIf="profileForm.get('firstName')?.invalid && profileForm.get('firstName')?.touched">
+                    First name is required
+                  </div>
+                </ng-template>
+              </div>
+
+              <!-- Last Name -->
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Last Name *</label>
+                <ng-container *ngIf="!isEditMode; else editLastName">
+                  <p class="form-control-plaintext">{{ lastName || 'Not provided' }}</p>
+                </ng-container>
+                <ng-template #editLastName>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="lastName"
+                    [class.is-invalid]="profileForm.get('lastName')?.invalid && profileForm.get('lastName')?.touched"
+                  />
+                  <div class="invalid-feedback" *ngIf="profileForm.get('lastName')?.invalid && profileForm.get('lastName')?.touched">
+                    Last name is required
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+
+            <!-- Email address is shown beside avatar; hidden from the main form -->
+
+            <!-- Phone Number -->
+            <div class="mb-3">
+              <label class="form-label">Phone Number</label>
+              <ng-container *ngIf="!isEditMode; else editPhone">
+                <p class="form-control-plaintext">{{ phoneNumber || 'Not provided' }}</p>
+              </ng-container>
+              <ng-template #editPhone>
+                <input type="tel" class="form-control" formControlName="phoneNumber" placeholder="Enter phone number" />
+              </ng-template>
+            </div>
+
+            <div class="row">
+              <!-- Date of Birth -->
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Date of Birth</label>
+                <ng-container *ngIf="!isEditMode; else editDob">
+                  <p class="form-control-plaintext">{{ dateOfBirth || 'Not provided' }}</p>
+                </ng-container>
+                <ng-template #editDob>
+                  <input type="date" class="form-control" formControlName="dateOfBirth" />
+                </ng-template>
+              </div>
+
+              <!-- Gender -->
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Gender</label>
+                <ng-container *ngIf="!isEditMode; else editGender">
+                  <p class="form-control-plaintext">{{ gender || 'Not provided' }}</p>
+                </ng-container>
+                <ng-template #editGender>
+                  <select class="form-control" formControlName="gender">
+                    <option value="">Select Gender</option>
+                    <option *ngFor="let option of getGenderOptions()" [value]="option.value">
+                      {{ option.label }}
+                    </option>
+                  </select>
+                </ng-template>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-end gap-2" *ngIf="isEditMode">
+              <button type="button" class="btn btn-secondary" (click)="toggleEditMode()">
+                <fa-icon icon="times" class="me-1"></fa-icon>
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary" [disabled]="profileForm.invalid">
+                <fa-icon icon="save" class="me-1"></fa-icon>
+                Save Changes
+              </button>
+            </div>
+          </form>
+
+          <!-- Loading Template -->
+          <ng-template #loadingTemplate>
+            <div class="text-center py-5">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+              <p class="mt-2">Loading profile...</p>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import javax.persistence.EntityManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,6 +56,9 @@ public class CartService {
 
     @Autowired
     private AppDataUtil appDataUtil;
+
+    @Autowired
+    private EntityManager entityManager;
 
     public CartService(
         CartRepository cartRepository,
@@ -461,6 +465,7 @@ public class CartService {
         }
 
         CartItem cartItem = cartItemOpt.get();
+        log.debug("Found cart item to delete: {}", cartItem.getId());
 
         // Check if item belongs to current user's cart
         UserProfile userProfile = appDataUtil.getCurrentUserProfile();
@@ -469,19 +474,45 @@ public class CartService {
         }
 
         Cart cart = cartItem.getCart();
+        Long cartId = cart.getId();
+        log.debug("Cart ID: {}, deleting cart item: {}", cartId, itemId);
+
+        // Delete the cart item
         cartItemRepository.delete(cartItem);
+        log.debug("Cart item deleted from repository");
 
-        // Recompute totals after removal and persist once
-        computeTotals(cart);
-        cart.setUpdatedAt(Instant.now());
-        cartRepository.save(cart);
-        cartSearchRepository.index(cart);
+        // Verify the item was actually deleted
+        Optional<CartItem> verifyDeletion = cartItemRepository.findById(itemId);
+        if (verifyDeletion.isPresent()) {
+            log.error("Cart item {} was not actually deleted from database!", itemId);
+            throw new RuntimeException("Failed to delete cart item from database");
+        }
+        log.debug("Cart item deletion verified");
 
-        Cart freshCart = cartRepository.findById(cart.getId()).orElse(cart);
+        // Get a fresh cart instance from database to avoid any cached references
+        Cart freshCart = cartRepository.findById(cartId).orElseThrow(() -> new RuntimeException("Cart not found after item removal"));
+
+        // Recompute totals after removal and persist
+        computeTotals(freshCart);
+        freshCart.setUpdatedAt(Instant.now());
+        cartRepository.save(freshCart);
+        log.debug("Cart updated with new totals");
+
+        // Index in search repository (don't let this fail the main transaction)
+        try {
+            cartSearchRepository.index(freshCart);
+            log.debug("Cart indexed in search repository");
+        } catch (Exception e) {
+            log.warn("Failed to index cart in search repository, but database transaction will continue: {}", e.getMessage());
+        }
+
+        // Get fresh cart items from database
         CartDTO dto = cartMapper.toDto(freshCart);
         List<CartItemDTO> items = cartItemMapper.toDto(cartItemRepository.findByCartIdOrderByItemSeqId(freshCart.getId()));
         setImageUrlsForCartItems(items);
         dto.setItems(items);
+
+        log.debug("Returning updated cart with {} items", items.size());
         return dto;
     }
 }

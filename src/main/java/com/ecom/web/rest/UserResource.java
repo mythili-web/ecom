@@ -9,6 +9,8 @@ import com.ecom.security.AuthoritiesConstants;
 import com.ecom.service.MailService;
 import com.ecom.service.UserService;
 import com.ecom.service.dto.AdminUserDTO;
+import com.ecom.service.dto.UserDetailsDTO;
+import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
 import com.ecom.web.rest.errors.EmailAlreadyUsedException;
 import com.ecom.web.rest.errors.LoginAlreadyUsedException;
@@ -165,7 +167,7 @@ public class UserResource {
      * @param pageable the pagination information.
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body all users.
      */
-    @GetMapping("/users")
+    @GetMapping("/admin/users")
     @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<List<AdminUserDTO>> getAllUsers(@org.springdoc.api.annotations.ParameterObject Pageable pageable) {
         log.debug("REST request to get all User for an admin");

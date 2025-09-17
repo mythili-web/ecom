@@ -37,8 +37,28 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
           loadChildren: () => import('./pdp/pdp.module').then(m => m.PdpModule),
         },
         {
+          path: 'profile',
+          loadChildren: () => import('./myprofile/myprofile.module').then(m => m.MyprofileModule),
+        },
+        {
           path: 'viewcart',
           loadChildren: () => import('./viewcart/viewcart.module').then(m => m.ViewcartModule),
+        },
+        {
+          path: 'checkout',
+          loadChildren: () => import('./checkout/checkout.module').then(m => m.CheckoutModule),
+        },
+        {
+          path: 'checkout/address',
+          loadChildren: () => import('./checkout/address/checkout-address.module').then(m => m.CheckoutAddressModule),
+        },
+        {
+          path: 'checkout/payment',
+          loadChildren: () => import('./checkout/payment/checkout-payment.module').then(m => m.CheckoutPaymentModule),
+        },
+        {
+          path: 'user/addresses',
+          loadChildren: () => import('./account/addresses/user-addresses.module').then(m => m.UserAddressesModule),
         },
         {
           path: 'shop/category/:categoryId',

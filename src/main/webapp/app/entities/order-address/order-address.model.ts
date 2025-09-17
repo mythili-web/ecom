@@ -8,8 +8,7 @@ import { AddressType } from 'app/entities/enumerations/address-type.model';
 export interface IOrderAddress {
   id: number;
   type?: AddressType | null;
-  firstName?: string | null;
-  lastName?: string | null;
+  name?: string | null;
   email?: string | null;
   phone?: string | null;
   addressLine1?: string | null;

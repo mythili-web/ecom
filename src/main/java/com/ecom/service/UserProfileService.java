@@ -1,15 +1,17 @@
 package com.ecom.service;
 
-import static org.elasticsearch.index.query.QueryBuilders.*;
-
+import com.ecom.domain.User;
 import com.ecom.domain.UserProfile;
 import com.ecom.repository.UserProfileRepository;
 import com.ecom.repository.search.UserProfileSearchRepository;
+import com.ecom.service.dto.UserDetailsDTO;
 import com.ecom.service.dto.UserProfileDTO;
 import com.ecom.service.mapper.UserProfileMapper;
+import com.ecom.util.AppDataUtil;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -30,6 +32,9 @@ public class UserProfileService {
 
     private final UserProfileSearchRepository userProfileSearchRepository;
 
+    @Autowired
+    private AppDataUtil appDataUtil;
+
     public UserProfileService(
         UserProfileRepository userProfileRepository,
         UserProfileMapper userProfileMapper,
@@ -38,6 +43,29 @@ public class UserProfileService {
         this.userProfileRepository = userProfileRepository;
         this.userProfileMapper = userProfileMapper;
         this.userProfileSearchRepository = userProfileSearchRepository;
+    }
+
+    /**
+     * Get current authenticated user's details combining User and UserProfile information.
+     *
+     * @return UserDetailsDTO with user information
+     */
+    @Transactional(readOnly = true)
+    public UserDetailsDTO getCurrentUserDetails() {
+        log.debug("Request to get current user details");
+
+        User user = appDataUtil.getCurrentUser();
+        UserProfile userProfile = appDataUtil.getCurrentUserProfile();
+
+        return new UserDetailsDTO(
+            user.getFirstName(),
+            user.getLastName(),
+            user.getEmail(),
+            user.getImageUrl(),
+            userProfile.getPhoneNumber(),
+            userProfile.getDateOfBirth(),
+            userProfile.getGender()
+        );
     }
 
     /**

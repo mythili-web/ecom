@@ -7,6 +7,7 @@ export const passwordRoute: Route = {
   path: 'password',
   component: PasswordComponent,
   data: {
+    authorities: ['ROLE_ADMIN'],
     pageTitle: 'global.menu.account.password',
   },
   canActivate: [UserRouteAccessService],

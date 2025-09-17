@@ -155,10 +155,16 @@ entity UserAddress {
   addressLine1 String required maxlength(255)
   addressLine2 String maxlength(255)
   landmark String maxlength(100)
+  name String required maxlength(255)
   latitude Double
   longitude Double
   isDefault Boolean
   isActive Boolean
+  cityStr String maxlength(255)
+  stateStr String maxlength(255)
+  pincodeStr String maxlength(20)
+  CountryStr String maxlength(255)
+  phoneNumberStr String maxlength(20)
 
   // Audit columns
   createdDate Instant required
@@ -672,6 +678,14 @@ entity ReturnOrderItem {
   images String // JSON array of image URLs
 }
 
+
+// Make city/state/country relationships optional for UserAddress
+// These declarations ensure JHipster JDL generation treats the relations as optional
+relationship ManyToOne {
+  UserAddress{city} to City
+  UserAddress{state} to State
+  UserAddress{country} to Country
+}
 
 
 // Reviews and Ratings
@@ -1440,7 +1454,7 @@ enum AuthStatus {
 }
 
 enum AddressType {
-  HOME, OFFICE, BILLING, SHIPPING, WAREHOUSE
+  HOME, OFFICE, BILLING, SHIPPING, WAREHOUSE, SHIPPINGADDRESS, BILLINGADDRESS
 }
 
 // =====================================================

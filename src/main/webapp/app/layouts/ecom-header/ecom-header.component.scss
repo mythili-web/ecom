@@ -88,6 +88,7 @@
 
 // Navigation
 .navbar {
+  position: relative; /* ensure navbar positioning context for dropdowns */
   .navbar-nav {
     display: flex;
     flex-wrap: wrap;
@@ -106,11 +107,19 @@
       color: var(--bs-primary);
     }
   }
+}
+
+// Dropdown styles
+.dropdown {
+  position: relative; /* ensure dropdown positioning context */
+
   .dropdown-menu {
     border: 0;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     border-radius: 0.5rem;
     padding: 0.5rem 0;
+    z-index: 9999; /* ensure dropdowns overlay all page content including sticky elements */
+    position: absolute; /* ensure absolute positioning for overlay */
     .dropdown-item {
       padding: 0.5rem 1rem;
       transition: all 0.3s ease;
@@ -224,8 +233,10 @@
     margin-top: 0;
   }
 
-  .navbar .dropdown-menu {
+  .dropdown-menu {
     margin-top: 0.5rem;
+    z-index: 9999; /* ensure dropdowns overlay all content on desktop hover */
+    position: absolute; /* ensure absolute positioning */
   }
 }
 

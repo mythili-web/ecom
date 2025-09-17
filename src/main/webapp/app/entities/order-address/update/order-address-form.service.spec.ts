@@ -21,8 +21,7 @@ describe('OrderAddress Form Service', () => {
           expect.objectContaining({
             id: expect.any(Object),
             type: expect.any(Object),
-            firstName: expect.any(Object),
-            lastName: expect.any(Object),
+            name: expect.any(Object),
             email: expect.any(Object),
             phone: expect.any(Object),
             addressLine1: expect.any(Object),
@@ -44,8 +43,7 @@ describe('OrderAddress Form Service', () => {
           expect.objectContaining({
             id: expect.any(Object),
             type: expect.any(Object),
-            firstName: expect.any(Object),
-            lastName: expect.any(Object),
+            name: expect.any(Object),
             email: expect.any(Object),
             phone: expect.any(Object),
             addressLine1: expect.any(Object),

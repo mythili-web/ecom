@@ -6,32 +6,43 @@
     <!--
         Added the constraints for entity SupportAgent.
     -->
-    <changeSet id="20250910190501-2" author="jhipster">
-
+    <changeSet id="20250910190501-2-1" author="jhipster">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">SELECT count(*) FROM information_schema.table_constraints WHERE constraint_name = 'fk_support_agent__user_id' AND table_name = 'support_agent'</sqlCheck>
+        </preConditions>
         <addForeignKeyConstraint baseColumnNames="user_id"
                                  baseTableName="support_agent"
                                  constraintName="fk_support_agent__user_id"
                                  referencedColumnNames="id"
                                  referencedTableName="sys_user"/>
+    </changeSet>
 
+    <changeSet id="20250910190501-2-2" author="jhipster">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">SELECT count(*) FROM information_schema.table_constraints WHERE constraint_name = 'fk_support_agent__created_by_id' AND table_name = 'support_agent'</sqlCheck>
+        </preConditions>
         <addForeignKeyConstraint baseColumnNames="created_by_id"
                                  baseTableName="support_agent"
                                  constraintName="fk_support_agent__created_by_id"
                                  referencedColumnNames="id"
                                  referencedTableName="sys_user"/>
+    </changeSet>
 
+    <changeSet id="20250910190501-2-3" author="jhipster">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">SELECT count(*) FROM information_schema.table_constraints WHERE constraint_name = 'fk_support_agent__modified_by_id' AND table_name = 'support_agent'</sqlCheck>
+        </preConditions>
         <addForeignKeyConstraint baseColumnNames="modified_by_id"
                                  baseTableName="support_agent"
                                  constraintName="fk_support_agent__modified_by_id"
                                  referencedColumnNames="id"
                                  referencedTableName="sys_user"/>
+    </changeSet>
 
-        <addForeignKeyConstraint baseColumnNames="team_id"
-                                 baseTableName="support_agent"
-                                 constraintName="fk_support_agent__team_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="support_team"/>
-
+    <changeSet id="20250910190501-2-4" author="jhipster">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">SELECT count(*) FROM information_schema.table_constraints WHERE constraint_name = 'fk_support_agent__team_id' AND table_name = 'support_agent'</sqlCheck>
+        </preConditions>
         <addForeignKeyConstraint baseColumnNames="team_id"
                                  baseTableName="support_agent"
                                  constraintName="fk_support_agent__team_id"
