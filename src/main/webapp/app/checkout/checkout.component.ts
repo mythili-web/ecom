@@ -86,10 +86,8 @@ export class CheckoutComponent implements OnInit, OnDestroy {
   }
 
   proceedToPayment(): void {
-    // Navigate to address step first
-    this.router.navigate([this.ROUTES.CHECKOUT_ADDRESS], {
-      queryParams: { context: 'checkout' },
-    });
+    // Navigate to payment step
+    this.router.navigate([this.ROUTES.CHECKOUT_PAYMENT]);
   }
 
   backToCart(): void {

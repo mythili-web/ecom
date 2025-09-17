@@ -19,8 +19,7 @@ type OrderAddressFormDefaults = Pick<NewOrderAddress, 'id'>;
 type OrderAddressFormGroupContent = {
   id: FormControl<IOrderAddress['id'] | NewOrderAddress['id']>;
   type: FormControl<IOrderAddress['type']>;
-  firstName: FormControl<IOrderAddress['firstName']>;
-  lastName: FormControl<IOrderAddress['lastName']>;
+  name: FormControl<IOrderAddress['name']>;
   email: FormControl<IOrderAddress['email']>;
   phone: FormControl<IOrderAddress['phone']>;
   addressLine1: FormControl<IOrderAddress['addressLine1']>;
@@ -53,11 +52,8 @@ export class OrderAddressFormService {
       type: new FormControl(orderAddressRawValue.type, {
         validators: [Validators.required],
       }),
-      firstName: new FormControl(orderAddressRawValue.firstName, {
-        validators: [Validators.required, Validators.maxLength(100)],
-      }),
-      lastName: new FormControl(orderAddressRawValue.lastName, {
-        validators: [Validators.required, Validators.maxLength(100)],
+      name: new FormControl(orderAddressRawValue.name, {
+        validators: [Validators.required, Validators.maxLength(200)],
       }),
       email: new FormControl(orderAddressRawValue.email, {
         validators: [Validators.maxLength(255)],

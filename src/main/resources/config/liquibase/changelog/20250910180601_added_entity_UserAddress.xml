@@ -73,6 +73,26 @@
 
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
 
+    <changeSet id="20250917000001-1" author="jhipster">
+        <addColumn tableName="user_address">
+            <column name="city_str" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="state_str" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="pincode_str" type="varchar(20)">
+                <constraints nullable="true" />
+            </column>
+            <column name="country_str" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="phone_number_str" type="varchar(20)">
+                <constraints nullable="true" />
+            </column>
+        </addColumn>
+    </changeSet>
+
     <!--
         Load sample data generated with Faker.js
         - This data can be easily edited using a CSV editor (or even MS Excel) and

@@ -5,16 +5,14 @@ import { IOrderAddress, NewOrderAddress } from './order-address.model';
 export const sampleWithRequiredData: IOrderAddress = {
   id: 36714,
   type: AddressType['BILLING'],
-  firstName: 'Wilfrid',
-  lastName: 'Purdy',
+  name: 'Wilfrid Purdy',
   addressLine1: 'Rhode',
 };
 
 export const sampleWithPartialData: IOrderAddress = {
   id: 93730,
   type: AddressType['BILLING'],
-  firstName: 'Ada',
-  lastName: 'Mohr',
+  name: 'Ada Mohr',
   email: 'Meagan_Boehm@gmail.com',
   phone: '1-472-834-5807 x1884',
   addressLine1: 'ADP Branding',
@@ -24,8 +22,7 @@ export const sampleWithPartialData: IOrderAddress = {
 export const sampleWithFullData: IOrderAddress = {
   id: 42081,
   type: AddressType['SHIPPING'],
-  firstName: 'Mariela',
-  lastName: 'Deckow',
+  name: 'Mariela Deckow',
   email: 'Zack_MacGyver@gmail.com',
   phone: '722-828-4679 x788',
   addressLine1: 'Metal channels Accounts',
@@ -35,8 +32,7 @@ export const sampleWithFullData: IOrderAddress = {
 
 export const sampleWithNewData: NewOrderAddress = {
   type: AddressType['SHIPPING'],
-  firstName: 'Gregg',
-  lastName: 'Collier',
+  name: 'Gregg Collier',
   addressLine1: 'payment',
   id: null,
 };

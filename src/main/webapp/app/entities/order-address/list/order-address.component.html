@@ -68,15 +68,9 @@
               <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
             </div>
           </th>
-          <th scope="col" sysSortBy="firstName">
+          <th scope="col" sysSortBy="name">
             <div class="d-flex">
-              <span sysTranslate="ecomApp.orderAddress.firstName">First Name</span>
-              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
-            </div>
-          </th>
-          <th scope="col" sysSortBy="lastName">
-            <div class="d-flex">
-              <span sysTranslate="ecomApp.orderAddress.lastName">Last Name</span>
+              <span sysTranslate="ecomApp.orderAddress.name">Name</span>
               <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
             </div>
           </th>
@@ -149,8 +143,7 @@
             <a [routerLink]="['/order-address', orderAddress.id, 'view']">{{ orderAddress.id }}</a>
           </td>
           <td sysTranslate="{{ 'ecomApp.AddressType.' + orderAddress.type }}">{{ orderAddress.type }}</td>
-          <td>{{ orderAddress.firstName }}</td>
-          <td>{{ orderAddress.lastName }}</td>
+          <td>{{ orderAddress.name }}</td>
           <td>{{ orderAddress.email }}</td>
           <td>{{ orderAddress.phone }}</td>
           <td>{{ orderAddress.addressLine1 }}</td>

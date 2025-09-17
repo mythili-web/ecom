@@ -9,4 +9,6 @@ public enum AddressType {
     BILLING,
     SHIPPING,
     WAREHOUSE,
+    SHIPPINGADDRESS,
+    BILLINGADDRESS,
 }

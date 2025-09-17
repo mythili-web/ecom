@@ -177,7 +177,7 @@ export const CHECKOUT_CONFIG = {
   SHIPPING_INFO_TEXT: 'Free standard shipping on all orders. Express delivery available at checkout.',
   SECURITY_INFO_TITLE: 'Secure Checkout',
   SECURITY_INFO_TEXT: 'Your payment information is encrypted and secure. We use industry-standard SSL encryption.',
-  PROCEED_TO_ADDRESS_TEXT: 'Proceed to Shipping',
+  PROCEED_TO_ADDRESS_TEXT: 'Proceed to Payment',
   BACK_TO_CART_TEXT: 'Back to Cart',
   CONTINUE_SHOPPING_TEXT: 'Continue Shopping',
   EMPTY_CART_TITLE: 'No items to checkout',
@@ -195,11 +195,12 @@ export const CHECKOUT_CONFIG = {
 export const ADDRESS_CONFIG = {
   PAGE_TITLE: 'Shipping Address',
   FORM_TITLE: 'Shipping Information',
-  SAVE_BUTTON_TEXT: 'Save & Continue',
+  SAVE_BUTTON_TEXT: 'Save',
   BACK_BUTTON_TEXT: 'Back',
   LOADING_TEXT: 'Saving address...',
   FIRST_NAME_LABEL: 'First Name',
   LAST_NAME_LABEL: 'Last Name',
+  NAME_LABEL: 'Name',
   EMAIL_LABEL: 'Email Address',
   PHONE_LABEL: 'Phone Number',
   ADDRESS_LINE_1_LABEL: 'Address Line 1',
@@ -214,6 +215,31 @@ export const ADDRESS_CONFIG = {
   INVALID_EMAIL_TEXT: 'Please enter a valid email address',
   INVALID_PHONE_TEXT: 'Please enter a valid phone number',
   INVALID_ZIP_TEXT: 'Please enter a valid ZIP code',
+};
+
+// Payment Configuration
+export const PAYMENT_CONFIG = {
+  PAGE_TITLE: 'Secure Payment',
+  PAYMENT_METHOD_TITLE: 'Payment Information',
+  CARD_NUMBER_LABEL: 'Card Number',
+  EXPIRY_DATE_LABEL: 'Expiry Date (MM/YY)',
+  CVV_LABEL: 'CVV',
+  CARDHOLDER_NAME_LABEL: 'Cardholder Name',
+  SAVE_CARD_LABEL: 'Save this card for future purchases',
+  PAY_NOW_TEXT: 'Pay Now',
+  BACK_BUTTON_TEXT: 'Back to Address',
+  PROCESSING_TEXT: 'Processing Payment...',
+  DELIVERY_ADDRESS_TITLE: 'Delivery Address',
+  ORDER_SUMMARY_TITLE: 'Order Summary',
+  SUBTOTAL_LABEL: 'Subtotal',
+  SHIPPING_LABEL: 'Shipping',
+  TAX_LABEL: 'Tax',
+  TOTAL_LABEL: 'Total',
+  FREE_SHIPPING_TEXT: 'Free',
+  INVALID_CARD_NUMBER: 'Please enter a valid card number',
+  INVALID_EXPIRY_DATE: 'Please enter a valid expiry date (MM/YY)',
+  INVALID_CVV: 'Please enter a valid CVV',
+  INVALID_CARDHOLDER_NAME: 'Please enter the cardholder name',
 };
 
 // API Endpoints (if using microservices)

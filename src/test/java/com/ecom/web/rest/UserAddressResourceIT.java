@@ -61,6 +61,9 @@ class UserAddressResourceIT {
     private static final String DEFAULT_LANDMARK = "AAAAAAAAAA";
     private static final String UPDATED_LANDMARK = "BBBBBBBBBB";
 
+    private static final String DEFAULT_NAME = "John Doe";
+    private static final String UPDATED_NAME = "Jane Smith";
+
     private static final Double DEFAULT_LATITUDE = 1D;
     private static final Double UPDATED_LATITUDE = 2D;
 
@@ -115,6 +118,7 @@ class UserAddressResourceIT {
             .addressLine1(DEFAULT_ADDRESS_LINE_1)
             .addressLine2(DEFAULT_ADDRESS_LINE_2)
             .landmark(DEFAULT_LANDMARK)
+            .name(DEFAULT_NAME)
             .latitude(DEFAULT_LATITUDE)
             .longitude(DEFAULT_LONGITUDE)
             .isDefault(DEFAULT_IS_DEFAULT)
@@ -171,6 +175,7 @@ class UserAddressResourceIT {
             .addressLine1(UPDATED_ADDRESS_LINE_1)
             .addressLine2(UPDATED_ADDRESS_LINE_2)
             .landmark(UPDATED_LANDMARK)
+            .name(UPDATED_NAME)
             .latitude(UPDATED_LATITUDE)
             .longitude(UPDATED_LONGITUDE)
             .isDefault(UPDATED_IS_DEFAULT)
@@ -259,6 +264,7 @@ class UserAddressResourceIT {
         assertThat(testUserAddress.getIsActive()).isEqualTo(DEFAULT_IS_ACTIVE);
         assertThat(testUserAddress.getCreatedDate()).isEqualTo(DEFAULT_CREATED_DATE);
         assertThat(testUserAddress.getModifiedDate()).isEqualTo(DEFAULT_MODIFIED_DATE);
+        assertThat(testUserAddress.getName()).isEqualTo(DEFAULT_NAME);
     }
 
     @Test
@@ -375,7 +381,8 @@ class UserAddressResourceIT {
             .andExpect(jsonPath("$.[*].isDefault").value(hasItem(DEFAULT_IS_DEFAULT.booleanValue())))
             .andExpect(jsonPath("$.[*].isActive").value(hasItem(DEFAULT_IS_ACTIVE.booleanValue())))
             .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
-            .andExpect(jsonPath("$.[*].modifiedDate").value(hasItem(DEFAULT_MODIFIED_DATE.toString())));
+            .andExpect(jsonPath("$.[*].modifiedDate").value(hasItem(DEFAULT_MODIFIED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].name").value(hasItem(DEFAULT_NAME)));
     }
 
     @Test
@@ -399,7 +406,8 @@ class UserAddressResourceIT {
             .andExpect(jsonPath("$.isDefault").value(DEFAULT_IS_DEFAULT.booleanValue()))
             .andExpect(jsonPath("$.isActive").value(DEFAULT_IS_ACTIVE.booleanValue()))
             .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
-            .andExpect(jsonPath("$.modifiedDate").value(DEFAULT_MODIFIED_DATE.toString()));
+            .andExpect(jsonPath("$.modifiedDate").value(DEFAULT_MODIFIED_DATE.toString()))
+            .andExpect(jsonPath("$.name").value(DEFAULT_NAME));
     }
 
     @Test
@@ -767,6 +775,7 @@ class UserAddressResourceIT {
             .andExpect(jsonPath("$.[*].isDefault").value(hasItem(DEFAULT_IS_DEFAULT.booleanValue())))
             .andExpect(jsonPath("$.[*].isActive").value(hasItem(DEFAULT_IS_ACTIVE.booleanValue())))
             .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
-            .andExpect(jsonPath("$.[*].modifiedDate").value(hasItem(DEFAULT_MODIFIED_DATE.toString())));
+            .andExpect(jsonPath("$.[*].modifiedDate").value(hasItem(DEFAULT_MODIFIED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].name").value(hasItem(DEFAULT_NAME)));
     }
 }

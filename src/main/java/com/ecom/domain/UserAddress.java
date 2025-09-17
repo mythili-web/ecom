@@ -57,6 +57,26 @@ public class UserAddress implements Serializable {
     @Column(name = "is_active")
     private Boolean isActive;
 
+    @Size(max = 255)
+    @Column(name = "city_str", length = 255)
+    private String cityStr;
+
+    @Size(max = 255)
+    @Column(name = "state_str", length = 255)
+    private String stateStr;
+
+    @Size(max = 20)
+    @Column(name = "pincode_str", length = 20)
+    private String pincodeStr;
+
+    @Size(max = 255)
+    @Column(name = "country_str", length = 255)
+    private String CountryStr;
+
+    @Size(max = 20)
+    @Column(name = "phone_number_str", length = 20)
+    private String phoneNumberStr;
+
     @NotNull
     @Column(name = "created_date", nullable = false)
     private Instant createdDate;
@@ -64,8 +84,7 @@ public class UserAddress implements Serializable {
     @Column(name = "modified_date")
     private Instant modifiedDate;
 
-    @ManyToOne(optional = false)
-    @NotNull
+    @ManyToOne(optional = true)
     @JsonIgnoreProperties(
         value = {
             "regionalPaymentMethods", "productAvailabilities", "regionalInventories", "pincodes", "createdBy", "modifiedBy", "state",
@@ -74,8 +93,7 @@ public class UserAddress implements Serializable {
     )
     private City city;
 
-    @ManyToOne(optional = false)
-    @NotNull
+    @ManyToOne(optional = true)
     @JsonIgnoreProperties(
         value = {
             "cities",
@@ -91,8 +109,7 @@ public class UserAddress implements Serializable {
     )
     private State state;
 
-    @ManyToOne(optional = false)
-    @NotNull
+    @ManyToOne(optional = true)
     @JsonIgnoreProperties(
         value = {
             "states",
@@ -147,6 +164,11 @@ public class UserAddress implements Serializable {
         allowSetters = true
     )
     private UserProfile user;
+
+    @NotNull
+    @Size(max = 255)
+    @Column(name = "name", length = 255, nullable = false)
+    private String name;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -384,6 +406,84 @@ public class UserAddress implements Serializable {
         return this;
     }
 
+    public String getName() {
+        return this.name;
+    }
+
+    public UserAddress name(String name) {
+        this.setName(name);
+        return this;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getCityStr() {
+        return this.cityStr;
+    }
+
+    public UserAddress cityStr(String cityStr) {
+        this.setCityStr(cityStr);
+        return this;
+    }
+
+    public void setCityStr(String cityStr) {
+        this.cityStr = cityStr;
+    }
+
+    public String getStateStr() {
+        return this.stateStr;
+    }
+
+    public UserAddress stateStr(String stateStr) {
+        this.setStateStr(stateStr);
+        return this;
+    }
+
+    public void setStateStr(String stateStr) {
+        this.stateStr = stateStr;
+    }
+
+    public String getPincodeStr() {
+        return this.pincodeStr;
+    }
+
+    public UserAddress pincodeStr(String pincodeStr) {
+        this.setPincodeStr(pincodeStr);
+        return this;
+    }
+
+    public void setPincodeStr(String pincodeStr) {
+        this.pincodeStr = pincodeStr;
+    }
+
+    public String getCountryStr() {
+        return this.CountryStr;
+    }
+
+    public UserAddress CountryStr(String CountryStr) {
+        this.setCountryStr(CountryStr);
+        return this;
+    }
+
+    public void setCountryStr(String CountryStr) {
+        this.CountryStr = CountryStr;
+    }
+
+    public String getPhoneNumberStr() {
+        return this.phoneNumberStr;
+    }
+
+    public UserAddress phoneNumberStr(String phoneNumberStr) {
+        this.setPhoneNumberStr(phoneNumberStr);
+        return this;
+    }
+
+    public void setPhoneNumberStr(String phoneNumberStr) {
+        this.phoneNumberStr = phoneNumberStr;
+    }
+
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
 
     @Override
@@ -416,6 +516,11 @@ public class UserAddress implements Serializable {
             ", longitude=" + getLongitude() +
             ", isDefault='" + getIsDefault() + "'" +
             ", isActive='" + getIsActive() + "'" +
+            ", cityStr='" + getCityStr() + "'" +
+            ", stateStr='" + getStateStr() + "'" +
+            ", pincodeStr='" + getPincodeStr() + "'" +
+            ", CountryStr='" + getCountryStr() + "'" +
+            ", phoneNumberStr='" + getPhoneNumberStr() + "'" +
             ", createdDate='" + getCreatedDate() + "'" +
             ", modifiedDate='" + getModifiedDate() + "'" +
             "}";

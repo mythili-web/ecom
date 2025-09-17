@@ -49,6 +49,10 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
           loadChildren: () => import('./checkout/address/checkout-address.module').then(m => m.CheckoutAddressModule),
         },
         {
+          path: 'checkout/payment',
+          loadChildren: () => import('./checkout/payment/checkout-payment.module').then(m => m.CheckoutPaymentModule),
+        },
+        {
           path: 'user/addresses',
           loadChildren: () => import('./account/addresses/user-addresses.module').then(m => m.UserAddressesModule),
         },
