@@ -3,7 +3,6 @@ package com.ecom.service;
 import com.ecom.config.Constants;
 import com.ecom.domain.Authority;
 import com.ecom.domain.User;
-import com.ecom.domain.UserProfile;
 import com.ecom.repository.AuthorityRepository;
 import com.ecom.repository.UserRepository;
 import com.ecom.repository.search.UserSearchRepository;
@@ -11,11 +10,13 @@ import com.ecom.security.AuthoritiesConstants;
 import com.ecom.security.SecurityUtils;
 import com.ecom.service.dto.AdminUserDTO;
 import com.ecom.service.dto.UserDTO;
-import com.ecom.service.dto.UserDetailsDTO;
-import com.ecom.util.AppDataUtil;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -47,22 +48,18 @@ public class UserService {
 
     private final CacheManager cacheManager;
 
-    private final AppDataUtil appDataUtil;
-
     public UserService(
         UserRepository userRepository,
         PasswordEncoder passwordEncoder,
         UserSearchRepository userSearchRepository,
         AuthorityRepository authorityRepository,
-        CacheManager cacheManager,
-        AppDataUtil appDataUtil
+        CacheManager cacheManager
     ) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.userSearchRepository = userSearchRepository;
         this.authorityRepository = authorityRepository;
         this.cacheManager = cacheManager;
-        this.appDataUtil = appDataUtil;
     }
 
     public Optional<User> activateRegistration(String key) {
@@ -246,7 +243,8 @@ public class UserService {
     }
 
     /**
-     * Update basic information (first name, last name, email, language) for the current user.
+     * Update basic information (first name, last name, email, language) for the
+     * current user.
      *
      * @param firstName first name of user.
      * @param lastName  last name of user.
@@ -327,30 +325,8 @@ public class UserService {
     }
 
     /**
-     * Get current authenticated user's details combining User and UserProfile information.
-     *
-     * @return UserDetailsDTO with user information
-     */
-    @Transactional(readOnly = true)
-    public UserDetailsDTO getCurrentUserDetails() {
-        log.debug("Request to get current user details");
-
-        User user = appDataUtil.getCurrentUser();
-        UserProfile userProfile = appDataUtil.getCurrentUserProfile();
-
-        return new UserDetailsDTO(
-            user.getFirstName(),
-            user.getLastName(),
-            user.getEmail(),
-            user.getImageUrl(),
-            userProfile.getPhoneNumber(),
-            userProfile.getDateOfBirth(),
-            userProfile.getGender()
-        );
-    }
-
-    /**
      * Gets a list of all the authorities.
+     *
      * @return a list of all the authorities.
      */
     @Transactional(readOnly = true)
