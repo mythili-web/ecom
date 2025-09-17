@@ -71,6 +71,25 @@
       margin-bottom: 1rem;
       padding: 1.5rem;
 
+      /* Ensure product name link appears black for contrast */
+      .product-details {
+        .product-name {
+          a {
+            color: #000 !important;
+            font-weight: 600;
+            /* Force black in all link states */
+            &:link,
+            &:visited,
+            &:hover,
+            &:active,
+            &:focus {
+              color: #000 !important;
+              text-decoration: none;
+            }
+          }
+        }
+      }
+
       .btn {
         padding: 0.25rem 0.5rem;
         border-radius: 0.25rem;

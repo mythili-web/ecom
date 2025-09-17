@@ -97,6 +97,10 @@
                       </button>
                     </div>
                   </div>
+                  <!-- Inline per-item messages (e.g., quantity updated) -->
+                  <div *ngIf="quantityMessages[item.id]" class="text-success small mt-1" aria-live="polite">
+                    {{ quantityMessages[item.id] }}
+                  </div>
                 </div>
 
                 <!-- Price -->
