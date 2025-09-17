@@ -290,7 +290,9 @@ export class AddressComponent implements OnInit, OnDestroy {
     if (this.context === 'checkout') {
       this.router.navigate([this.ROUTES.CHECKOUT_ADDRESS], { queryParams: { context: 'checkout' } });
     } else {
-      this.router.navigate([this.ROUTES.PROFILE]);
+      // When managing addresses from profile, navigate back to the user's addresses list
+      // instead of the PROFILE route which caused an error for the /user/addresses flow.
+      this.router.navigate([this.ROUTES.USER_ADDRESSES]);
     }
   }
 
