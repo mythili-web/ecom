@@ -4,6 +4,7 @@ import { takeUntil } from 'rxjs/operators';
 import { UserCartService, CartItemDTO, CartDTO } from 'app/shared/cart/user-cart.service';
 import { faMinus, faPlus, faTrashAlt } from '@fortawesome/free-solid-svg-icons';
 import { Router } from '@angular/router';
+import { AlertService } from 'app/core/util/alert.service';
 import { ECOMMERCE_ROUTES, UI_CONFIG } from 'app/config/ecom.constants';
 
 @Component({
@@ -26,7 +27,12 @@ export class ViewcartComponent implements OnInit, OnDestroy {
   readonly faPlus = faPlus;
   readonly faTrashAlt = faTrashAlt;
 
-  constructor(private userCartService: UserCartService, private router: Router, private cdr: ChangeDetectorRef) {}
+  constructor(
+    private userCartService: UserCartService,
+    private router: Router,
+    private cdr: ChangeDetectorRef,
+    private alertService: AlertService
+  ) {}
 
   ngOnInit(): void {
     this.loadCartData();
@@ -94,6 +100,7 @@ export class ViewcartComponent implements OnInit, OnDestroy {
           this.cdr.detectChanges(); // Force change detection
         },
         error: (error: any) => {
+          // Log the error (global ErrorHandlerInterceptor will broadcast an event that shows the friendly alert)
           console.error('Failed to update quantity:', error);
         },
       });
@@ -126,9 +133,12 @@ export class ViewcartComponent implements OnInit, OnDestroy {
           // Update cart and items with the response
           this.cart = updatedCart;
           this.cartItems = updatedCart.items || [];
+          // Show friendly success alert to the user
+          this.alertService.addAlert({ type: 'success', message: 'Item removed from cart successfully.' });
           this.cdr.detectChanges(); // Force change detection
         },
         error: (error: any) => {
+          // Log the error (global ErrorHandlerInterceptor will broadcast an event that shows the friendly alert)
           console.error('Failed to remove item:', error);
         },
       });
@@ -146,6 +156,7 @@ export class ViewcartComponent implements OnInit, OnDestroy {
           this.cdr.detectChanges(); // Force change detection
         },
         error: (error: any) => {
+          // Log the error (global ErrorHandlerInterceptor will broadcast an event that shows the friendly alert)
           console.error('Failed to clear cart:', error);
         },
       });

@@ -11,7 +11,13 @@ import org.mapstruct.*;
  */
 @Mapper(componentModel = "spring", uses = { CartItemMapper.class })
 public interface CartMapper extends EntityMapper<CartDTO, Cart> {
-    @Mapping(target = "items", source = "items")
+    // Avoid mapping the `items` collection here because many service methods
+    // explicitly set items after mapping using a repository query. Mapping
+    // the collection can trigger Hibernate to initialize a lazy collection
+    // (which may reference just-deleted entities) and cause
+    // EntityNotFoundException. Services set items explicitly via
+    // cartItemRepository.findByCartIdOrderByItemSeqId(...).
+    @Mapping(target = "items", ignore = true)
     CartDTO toDto(Cart s);
 
     @Named("userProfileId")
