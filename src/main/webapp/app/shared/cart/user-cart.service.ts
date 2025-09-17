@@ -185,7 +185,8 @@ export class UserCartService {
    * Update cart item quantity
    */
   updateCartItem(request: UpdateCartItemRequest): Observable<CartDTO> {
-    return this.http.put<ApiResponseDTO>(`${this.API_BASE}/cart/update`, request).pipe(
+    // Use user-specific item endpoint: PUT /api/user/cart/items/{itemId}
+    return this.http.put<ApiResponseDTO>(`${this.API_BASE}/user/cart/items/${request.itemId}`, { quantity: request.quantity }).pipe(
       map(response => {
         if (response.statusCode === 200) {
           const updatedCart = response.output as CartDTO;
