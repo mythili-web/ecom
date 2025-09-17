@@ -1,0 +1,189 @@
+<div class="checkout-container">
+  <div class="container-fluid py-4">
+    <!-- Page Header -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a [routerLink]="ROUTES.HOME" class="text-decoration-none">Home</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a [routerLink]="ROUTES.VIEWCART" class="text-decoration-none">Cart</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">Checkout</li>
+          </ol>
+        </nav>
+        <h1 class="page-title">{{ CHECKOUT_CONFIG.PAGE_TITLE }}</h1>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="mt-2">{{ CHECKOUT_CONFIG.LOADING_TEXT }}</p>
+    </div>
+
+    <!-- Empty Cart Redirect -->
+    <div *ngIf="!isLoading && cartItems.length === 0" class="empty-checkout text-center py-5">
+      <fa-icon icon="shopping-cart" size="4x" class="text-muted mb-3"></fa-icon>
+      <h3 class="mb-3">{{ CHECKOUT_CONFIG.EMPTY_CART_TITLE }}</h3>
+      <p class="text-muted mb-4">{{ CHECKOUT_CONFIG.EMPTY_CART_TEXT }}</p>
+      <button class="btn btn-primary btn-lg" (click)="continueShopping()">
+        <fa-icon icon="shopping-bag" class="me-2"></fa-icon>
+        {{ CHECKOUT_CONFIG.CONTINUE_SHOPPING_TEXT }}
+      </button>
+    </div>
+
+    <!-- Checkout Content -->
+    <div *ngIf="!isLoading && cartItems.length > 0" class="row">
+      <!-- Order Summary -->
+      <div class="col-lg-8 mb-4">
+        <div class="checkout-summary">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light">
+              <h4 class="mb-0">
+                <fa-icon icon="list" class="me-2"></fa-icon>
+                {{ CHECKOUT_CONFIG.ORDER_SUMMARY_TITLE }} ({{ getTotalItems() }} items)
+              </h4>
+            </div>
+            <div class="card-body">
+              <ng-container *ngFor="let item of cartItems; let last = last; trackBy: trackByItemId">
+                <div class="checkout-item">
+                  <div class="row align-items-center">
+                    <!-- Product Image -->
+                    <div class="col-md-2 col-3">
+                      <div class="product-image">
+                        <img
+                          [src]="item.imageUrl || item.product?.imageUrl || UI_CONFIG.PLACEHOLDER_IMAGE"
+                          [alt]="item.product?.name || 'Product'"
+                          class="img-fluid rounded"
+                        />
+                      </div>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="col-md-6 col-9">
+                      <div class="product-details">
+                        <h6 class="product-name mb-1">
+                          <a [routerLink]="['/product', item.product?.id]" class="text-decoration-none">
+                            {{ item.product?.name }}
+                          </a>
+                        </h6>
+                        <div class="product-rating mb-1" *ngIf="item.product?.averageRating">
+                          <ng-container *ngFor="let star of [].constructor(5); let i = index">
+                            <fa-icon
+                              [icon]="
+                                i < getRatingStars(item.product.averageRating).filled
+                                  ? faStar
+                                  : i === getRatingStars(item.product.averageRating).filled &&
+                                    getRatingStars(item.product.averageRating).half
+                                  ? faStarHalfAlt
+                                  : faStar
+                              "
+                              class="star-rating"
+                              [class.filled]="i < getRatingStars(item.product.averageRating).filled"
+                              [class.half]="
+                                i === getRatingStars(item.product.averageRating).filled && getRatingStars(item.product.averageRating).half
+                              "
+                            ></fa-icon>
+                          </ng-container>
+                          <span class="rating-text ms-1">{{ item.product.averageRating.toFixed(1) }}</span>
+                        </div>
+                        <small class="text-muted">{{ CHECKOUT_CONFIG.QUANTITY_LABEL }} {{ item.quantity || 1 }}</small>
+                      </div>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="col-md-4 col-12 text-end">
+                      <div class="price-section">
+                        <div class="total-price fw-bold">${{ item.totalPrice.toFixed(2) }}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <hr *ngIf="!last" class="checkout-divider" />
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checkout Sidebar -->
+      <div class="col-lg-4">
+        <div class="checkout-sidebar sticky-top">
+          <!-- Order Totals -->
+          <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+              <h5 class="mb-0">
+                <fa-icon icon="calculator" class="me-2"></fa-icon>
+                {{ CHECKOUT_CONFIG.ORDER_TOTAL_TITLE }}
+              </h5>
+            </div>
+            <div class="card-body">
+              <div class="summary-row d-flex justify-content-between mb-2">
+                <span>{{ CHECKOUT_CONFIG.SUBTOTAL_LABEL }} ({{ getTotalItems() }} items)</span>
+                <span class="fw-bold">${{ getSubtotal().toFixed(2) }}</span>
+              </div>
+
+              <div class="summary-row d-flex justify-content-between mb-2">
+                <span>{{ CHECKOUT_CONFIG.SHIPPING_LABEL }}</span>
+                <span class="text-success">{{ CHECKOUT_CONFIG.FREE_SHIPPING_TEXT }}</span>
+              </div>
+
+              <div class="summary-row d-flex justify-content-between mb-2">
+                <span>{{ CHECKOUT_CONFIG.TAX_LABEL }}</span>
+                <span>${{ getTax().toFixed(2) }}</span>
+              </div>
+
+              <hr />
+
+              <div class="summary-row d-flex justify-content-between mb-3">
+                <span class="fw-bold fs-5">{{ CHECKOUT_CONFIG.TOTAL_LABEL }}</span>
+                <span class="fw-bold text-primary fs-4">${{ getTotal().toFixed(2) }}</span>
+              </div>
+
+              <button class="btn btn-success btn-lg w-100 mb-3" (click)="proceedToPayment()">
+                <fa-icon [icon]="faCreditCard" class="me-2"></fa-icon>
+                {{ CHECKOUT_CONFIG.PROCEED_TO_ADDRESS_TEXT }}
+              </button>
+
+              <button class="btn btn-outline-primary w-100 mb-2" (click)="backToCart()">
+                <fa-icon icon="arrow-left" class="me-2"></fa-icon>
+                {{ CHECKOUT_CONFIG.BACK_TO_CART_TEXT }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Shipping Info -->
+          <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+              <h6 class="mb-3">
+                <fa-icon [icon]="faTruck" class="me-2 text-primary"></fa-icon>
+                {{ CHECKOUT_CONFIG.SHIPPING_INFO_TITLE }}
+              </h6>
+              <p class="small text-muted mb-0">
+                {{ CHECKOUT_CONFIG.SHIPPING_INFO_TEXT }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Security Info -->
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="mb-3">
+                <fa-icon [icon]="faShieldAlt" class="me-2 text-success"></fa-icon>
+                {{ CHECKOUT_CONFIG.SECURITY_INFO_TITLE }}
+              </h6>
+              <p class="small text-muted mb-0">
+                {{ CHECKOUT_CONFIG.SECURITY_INFO_TEXT }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

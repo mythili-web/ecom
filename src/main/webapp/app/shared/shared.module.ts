@@ -14,6 +14,7 @@ import { SortDirective } from './sort/sort.directive';
 import { ItemCountComponent } from './pagination/item-count.component';
 import { FilterComponent } from './filter/filter.component';
 import { StarRatingComponent } from './star-rating/star-rating.component';
+import { AddressComponent } from './address/address.component';
 
 @NgModule({
   imports: [SharedLibsModule],
@@ -31,6 +32,7 @@ import { StarRatingComponent } from './star-rating/star-rating.component';
     ItemCountComponent,
     FilterComponent,
     StarRatingComponent,
+    AddressComponent,
   ],
   exports: [
     SharedLibsModule,
@@ -47,6 +49,7 @@ import { StarRatingComponent } from './star-rating/star-rating.component';
     ItemCountComponent,
     FilterComponent,
     StarRatingComponent,
+    AddressComponent,
   ],
 })
 export class SharedModule {}

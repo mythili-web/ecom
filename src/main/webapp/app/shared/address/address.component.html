@@ -1,0 +1,338 @@
+<div class="address-container">
+  <div class="container-fluid py-4">
+    <!-- Page Header -->
+    <div class="row mb-n1">
+      <div class="col-12">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a [routerLink]="ROUTES.HOME" class="text-decoration-none">Home</a>
+            </li>
+            <li *ngIf="context === 'checkout'" class="breadcrumb-item">
+              <a [routerLink]="ROUTES.VIEWCART" class="text-decoration-none">Cart</a>
+            </li>
+            <li *ngIf="context === 'checkout'" class="breadcrumb-item">
+              <a [routerLink]="ROUTES.CHECKOUT" class="text-decoration-none">Checkout</a>
+            </li>
+            <li *ngIf="context === 'profile'" class="breadcrumb-item">
+              <a [routerLink]="ROUTES.PROFILE" class="text-decoration-none">Profile</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">{{ ADDRESS_CONFIG.PAGE_TITLE }}</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Address Form -->
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+              <fa-icon [icon]="faMapMarkerAlt" class="me-2"></fa-icon>
+              {{ ADDRESS_CONFIG.FORM_TITLE }}
+            </h4>
+          </div>
+          <div class="card-body p-3">
+            <form [formGroup]="addressForm" (ngSubmit)="onSubmit()">
+              <!-- Personal Information -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">{{ ADDRESS_CONFIG.FIRST_NAME_LABEL }}</label>
+                  <input
+                    id="firstName"
+                    formControlName="firstName"
+                    type="text"
+                    class="form-control"
+                    [ngClass]="{
+                      invalid:
+                        addressForm.get('firstName')?.invalid &&
+                        (addressForm.get('firstName')?.dirty || addressForm.get('firstName')?.touched)
+                    }"
+                  />
+                  <div
+                    *ngIf="
+                      addressForm.get('firstName')?.invalid &&
+                      (addressForm.get('firstName')?.dirty || addressForm.get('firstName')?.touched)
+                    "
+                    class="error-message animated shake"
+                  >
+                    <span *ngIf="addressForm.get('firstName')?.errors?.required">{{ ADDRESS_CONFIG.FIRST_NAME_LABEL }} is required.</span>
+                    <span *ngIf="addressForm.get('firstName')?.errors?.minlength"
+                      >{{ ADDRESS_CONFIG.FIRST_NAME_LABEL }} must be at least 2 characters.</span
+                    >
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="lastName">{{ ADDRESS_CONFIG.LAST_NAME_LABEL }}</label>
+                  <input
+                    id="lastName"
+                    formControlName="lastName"
+                    type="text"
+                    class="form-control"
+                    [ngClass]="{
+                      invalid:
+                        addressForm.get('lastName')?.invalid && (addressForm.get('lastName')?.dirty || addressForm.get('lastName')?.touched)
+                    }"
+                  />
+                  <div
+                    *ngIf="
+                      addressForm.get('lastName')?.invalid && (addressForm.get('lastName')?.dirty || addressForm.get('lastName')?.touched)
+                    "
+                    class="error-message animated shake"
+                  >
+                    <span *ngIf="addressForm.get('lastName')?.errors?.required">{{ ADDRESS_CONFIG.LAST_NAME_LABEL }} is required.</span>
+                    <span *ngIf="addressForm.get('lastName')?.errors?.minlength"
+                      >{{ ADDRESS_CONFIG.LAST_NAME_LABEL }} must be at least 2 characters.</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Contact Information -->
+              <div class="form-group">
+                <label for="phone">{{ ADDRESS_CONFIG.PHONE_LABEL }}</label>
+                <input
+                  id="phone"
+                  formControlName="phone"
+                  type="tel"
+                  class="form-control"
+                  [ngClass]="{
+                    invalid: addressForm.get('phone')?.invalid && (addressForm.get('phone')?.dirty || addressForm.get('phone')?.touched)
+                  }"
+                />
+                <div
+                  *ngIf="addressForm.get('phone')?.invalid && (addressForm.get('phone')?.dirty || addressForm.get('phone')?.touched)"
+                  class="error-message animated shake"
+                >
+                  <span *ngIf="addressForm.get('phone')?.errors?.required">{{ ADDRESS_CONFIG.PHONE_LABEL }} is required.</span>
+                  <span *ngIf="addressForm.get('phone')?.errors?.pattern">Please enter a valid phone number.</span>
+                </div>
+              </div>
+
+              <!-- Address Information -->
+              <div class="form-group">
+                <label for="addressLine1">{{ ADDRESS_CONFIG.ADDRESS_LINE_1_LABEL }}</label>
+                <input
+                  id="addressLine1"
+                  formControlName="addressLine1"
+                  type="text"
+                  class="form-control"
+                  [ngClass]="{
+                    invalid:
+                      addressForm.get('addressLine1')?.invalid &&
+                      (addressForm.get('addressLine1')?.dirty || addressForm.get('addressLine1')?.touched)
+                  }"
+                />
+                <div
+                  *ngIf="
+                    addressForm.get('addressLine1')?.invalid &&
+                    (addressForm.get('addressLine1')?.dirty || addressForm.get('addressLine1')?.touched)
+                  "
+                  class="error-message animated shake"
+                >
+                  <span *ngIf="addressForm.get('addressLine1')?.errors?.required"
+                    >{{ ADDRESS_CONFIG.ADDRESS_LINE_1_LABEL }} is required.</span
+                  >
+                  <span *ngIf="addressForm.get('addressLine1')?.errors?.minlength"
+                    >{{ ADDRESS_CONFIG.ADDRESS_LINE_1_LABEL }} must be at least 5 characters.</span
+                  >
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="addressLine2">{{ ADDRESS_CONFIG.ADDRESS_LINE_2_LABEL }}</label>
+                <input id="addressLine2" formControlName="addressLine2" type="text" class="form-control" />
+              </div>
+
+              <!-- Location Information -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="city">{{ ADDRESS_CONFIG.CITY_LABEL }}</label>
+                  <input
+                    id="city"
+                    formControlName="city"
+                    type="text"
+                    class="form-control"
+                    [ngClass]="{
+                      invalid: addressForm.get('city')?.invalid && (addressForm.get('city')?.dirty || addressForm.get('city')?.touched)
+                    }"
+                  />
+                  <div
+                    *ngIf="addressForm.get('city')?.invalid && (addressForm.get('city')?.dirty || addressForm.get('city')?.touched)"
+                    class="error-message animated shake"
+                  >
+                    <span *ngIf="addressForm.get('city')?.errors?.required">{{ ADDRESS_CONFIG.CITY_LABEL }} is required.</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="state">{{ ADDRESS_CONFIG.STATE_LABEL }}</label>
+                  <select
+                    class="form-select"
+                    id="state"
+                    formControlName="state"
+                    [ngClass]="{
+                      invalid: addressForm.get('state')?.invalid && (addressForm.get('state')?.dirty || addressForm.get('state')?.touched)
+                    }"
+                  >
+                    <option value="">Select State</option>
+                    <option value="AL">Alabama</option>
+                    <option value="AK">Alaska</option>
+                    <option value="AZ">Arizona</option>
+                    <option value="AR">Arkansas</option>
+                    <option value="CA">California</option>
+                    <option value="CO">Colorado</option>
+                    <option value="CT">Connecticut</option>
+                    <option value="DE">Delaware</option>
+                    <option value="FL">Florida</option>
+                    <option value="GA">Georgia</option>
+                    <option value="HI">Hawaii</option>
+                    <option value="ID">Idaho</option>
+                    <option value="IL">Illinois</option>
+                    <option value="IN">Indiana</option>
+                    <option value="IA">Iowa</option>
+                    <option value="KS">Kansas</option>
+                    <option value="KY">Kentucky</option>
+                    <option value="LA">Louisiana</option>
+                    <option value="ME">Maine</option>
+                    <option value="MD">Maryland</option>
+                    <option value="MA">Massachusetts</option>
+                    <option value="MI">Michigan</option>
+                    <option value="MN">Minnesota</option>
+                    <option value="MS">Mississippi</option>
+                    <option value="MO">Missouri</option>
+                    <option value="MT">Montana</option>
+                    <option value="NE">Nebraska</option>
+                    <option value="NV">Nevada</option>
+                    <option value="NH">New Hampshire</option>
+                    <option value="NJ">New Jersey</option>
+                    <option value="NM">New Mexico</option>
+                    <option value="NY">New York</option>
+                    <option value="NC">North Carolina</option>
+                    <option value="ND">North Dakota</option>
+                    <option value="OH">Ohio</option>
+                    <option value="OK">Oklahoma</option>
+                    <option value="OR">Oregon</option>
+                    <option value="PA">Pennsylvania</option>
+                    <option value="RI">Rhode Island</option>
+                    <option value="SC">South Carolina</option>
+                    <option value="SD">South Dakota</option>
+                    <option value="TN">Tennessee</option>
+                    <option value="TX">Texas</option>
+                    <option value="UT">Utah</option>
+                    <option value="VT">Vermont</option>
+                    <option value="VA">Virginia</option>
+                    <option value="WA">Washington</option>
+                    <option value="WV">West Virginia</option>
+                    <option value="WI">Wisconsin</option>
+                    <option value="WY">Wyoming</option>
+                  </select>
+                  <div
+                    *ngIf="addressForm.get('state')?.invalid && (addressForm.get('state')?.dirty || addressForm.get('state')?.touched)"
+                    class="error-message animated shake"
+                  >
+                    <span *ngIf="addressForm.get('state')?.errors?.required">{{ ADDRESS_CONFIG.STATE_LABEL }} is required.</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="zipCode">{{ ADDRESS_CONFIG.ZIP_CODE_LABEL }}</label>
+                  <input
+                    id="zipCode"
+                    formControlName="zipCode"
+                    type="text"
+                    class="form-control"
+                    placeholder="12345"
+                    [ngClass]="{
+                      invalid:
+                        addressForm.get('zipCode')?.invalid && (addressForm.get('zipCode')?.dirty || addressForm.get('zipCode')?.touched)
+                    }"
+                  />
+                  <div
+                    *ngIf="
+                      addressForm.get('zipCode')?.invalid && (addressForm.get('zipCode')?.dirty || addressForm.get('zipCode')?.touched)
+                    "
+                    class="error-message animated shake"
+                  >
+                    <span *ngIf="addressForm.get('zipCode')?.errors?.required">{{ ADDRESS_CONFIG.ZIP_CODE_LABEL }} is required.</span>
+                    <span *ngIf="addressForm.get('zipCode')?.errors?.pattern"
+                      >Please enter a valid ZIP code (e.g., 12345 or 12345-6789).</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Country -->
+              <div class="form-group">
+                <label for="country">{{ ADDRESS_CONFIG.COUNTRY_LABEL }}</label>
+                <select
+                  class="form-select"
+                  id="country"
+                  formControlName="country"
+                  [ngClass]="{
+                    invalid:
+                      addressForm.get('country')?.invalid && (addressForm.get('country')?.dirty || addressForm.get('country')?.touched)
+                  }"
+                >
+                  <option value="United States">United States</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Mexico">Mexico</option>
+                </select>
+                <div
+                  *ngIf="addressForm.get('country')?.invalid && (addressForm.get('country')?.dirty || addressForm.get('country')?.touched)"
+                  class="error-message animated shake"
+                >
+                  <span *ngIf="addressForm.get('country')?.errors?.required">{{ ADDRESS_CONFIG.COUNTRY_LABEL }} is required.</span>
+                </div>
+              </div>
+
+              <!-- Address Type -->
+              <div class="form-group">
+                <label>{{ ADDRESS_CONFIG.ADDRESS_TYPE_LABEL }}</label>
+                <div class="address-type-radios">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" id="home" formControlName="addressType" value="HOME" />
+                    <label class="form-check-label" for="home"> HOME </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" id="office" formControlName="addressType" value="OFFICE" />
+                    <label class="form-check-label" for="office"> OFFICE </label>
+                  </div>
+                </div>
+                <div
+                  *ngIf="
+                    addressForm.get('addressType')?.invalid &&
+                    (addressForm.get('addressType')?.dirty || addressForm.get('addressType')?.touched)
+                  "
+                  class="error-message animated shake"
+                >
+                  <span *ngIf="addressForm.get('addressType')?.errors?.required">{{ ADDRESS_CONFIG.ADDRESS_TYPE_LABEL }} is required.</span>
+                </div>
+              </div>
+
+              <!-- Default Address Checkbox -->
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="isDefault" formControlName="isDefault" />
+                <label class="form-check-label" for="isDefault">
+                  {{ ADDRESS_CONFIG.DEFAULT_ADDRESS_LABEL }}
+                </label>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="d-flex justify-content-between">
+                <button type="button" class="btn btn-outline-secondary" (click)="navigateBack()">
+                  <fa-icon [icon]="faArrowLeft" class="me-2"></fa-icon>
+                  {{ ADDRESS_CONFIG.BACK_BUTTON_TEXT }}
+                </button>
+                <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+                  <fa-icon [icon]="faSave" class="me-2" *ngIf="!isLoading"></fa-icon>
+                  <span class="spinner-border spinner-border-sm me-2" *ngIf="isLoading" role="status"></span>
+                  {{ isLoading ? ADDRESS_CONFIG.LOADING_TEXT : ADDRESS_CONFIG.SAVE_BUTTON_TEXT }}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

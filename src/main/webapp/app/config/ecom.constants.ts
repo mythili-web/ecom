@@ -26,6 +26,8 @@ export const ECOMMERCE_ROUTES = {
   CART: '/cart',
   VIEWCART: '/viewcart',
   CHECKOUT: '/checkout',
+  CHECKOUT_ADDRESS: '/checkout/address',
+  CHECKOUT_PAYMENT: '/checkout/payment',
   ORDERS: '/orders',
   PROFILE: '/profile',
   USER_PROFILE: '/user/profile',
@@ -164,6 +166,54 @@ export const UI_CONFIG = {
   PLACEHOLDER_IMAGE: '/content/images/placeholder-product.png',
   TAX_RATE: 0.08,
   FREE_SHIPPING_THRESHOLD: 50,
+};
+
+// Checkout Configuration
+export const CHECKOUT_CONFIG = {
+  PAGE_TITLE: 'Checkout',
+  ORDER_SUMMARY_TITLE: 'Order Summary',
+  ORDER_TOTAL_TITLE: 'Order Total',
+  SHIPPING_INFO_TITLE: 'Shipping Information',
+  SHIPPING_INFO_TEXT: 'Free standard shipping on all orders. Express delivery available at checkout.',
+  SECURITY_INFO_TITLE: 'Secure Checkout',
+  SECURITY_INFO_TEXT: 'Your payment information is encrypted and secure. We use industry-standard SSL encryption.',
+  PROCEED_TO_ADDRESS_TEXT: 'Proceed to Shipping',
+  BACK_TO_CART_TEXT: 'Back to Cart',
+  CONTINUE_SHOPPING_TEXT: 'Continue Shopping',
+  EMPTY_CART_TITLE: 'No items to checkout',
+  EMPTY_CART_TEXT: 'Your cart is empty. Add some items before proceeding to checkout.',
+  LOADING_TEXT: 'Preparing your checkout...',
+  QUANTITY_LABEL: 'Quantity:',
+  SUBTOTAL_LABEL: 'Subtotal',
+  SHIPPING_LABEL: 'Shipping',
+  TAX_LABEL: 'Tax',
+  TOTAL_LABEL: 'Total',
+  FREE_SHIPPING_TEXT: 'Free',
+};
+
+// Address Configuration
+export const ADDRESS_CONFIG = {
+  PAGE_TITLE: 'Shipping Address',
+  FORM_TITLE: 'Shipping Information',
+  SAVE_BUTTON_TEXT: 'Save & Continue',
+  BACK_BUTTON_TEXT: 'Back',
+  LOADING_TEXT: 'Saving address...',
+  FIRST_NAME_LABEL: 'First Name',
+  LAST_NAME_LABEL: 'Last Name',
+  EMAIL_LABEL: 'Email Address',
+  PHONE_LABEL: 'Phone Number',
+  ADDRESS_LINE_1_LABEL: 'Address Line 1',
+  ADDRESS_LINE_2_LABEL: 'Address Line 2 (Optional)',
+  CITY_LABEL: 'City',
+  STATE_LABEL: 'State',
+  ZIP_CODE_LABEL: 'ZIP Code',
+  COUNTRY_LABEL: 'Country',
+  ADDRESS_TYPE_LABEL: 'Address Type',
+  DEFAULT_ADDRESS_LABEL: 'Set as default address',
+  REQUIRED_FIELD_TEXT: 'This field is required',
+  INVALID_EMAIL_TEXT: 'Please enter a valid email address',
+  INVALID_PHONE_TEXT: 'Please enter a valid phone number',
+  INVALID_ZIP_TEXT: 'Please enter a valid ZIP code',
 };
 
 // API Endpoints (if using microservices)
