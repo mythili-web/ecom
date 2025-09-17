@@ -37,10 +37,11 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   categories: any[] = [];
 
   userMenuItems = [
-    { label: 'My Profile', route: this.ROUTES.USER_PROFILE, icon: 'user' as IconProp },
+    { label: 'Profile', route: this.ROUTES.USER_PROFILE, icon: 'user' as IconProp },
+    { label: 'Manage Addresses', route: this.ROUTES.USER_ADDRESSES, icon: 'map-pin' as IconProp },
     { label: 'My Orders', route: this.ROUTES.USER_ORDERS, icon: 'box' as IconProp },
-    { label: 'Addresses', route: this.ROUTES.USER_ADDRESSES, icon: 'map-pin' as IconProp },
-    { label: 'Settings', route: this.ROUTES.USER_SETTINGS, icon: 'cog' as IconProp },
+    { label: 'My WishList', route: this.ROUTES.WISHLIST, icon: 'heart' as IconProp },
+    { label: 'SignOut', route: '', icon: 'sign-out-alt' as IconProp },
   ];
 
   constructor(
