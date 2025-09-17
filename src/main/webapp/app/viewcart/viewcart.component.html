@@ -3,10 +3,6 @@
     <!-- Page Header -->
     <div class="row mb-4">
       <div class="col-12">
-        <h1 class="page-title">
-          <fa-icon icon="shopping-cart" class="me-2"></fa-icon>
-          Shopping Cart
-        </h1>
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
             <li class="breadcrumb-item">
@@ -44,93 +40,85 @@
         <div class="cart-items">
           <div class="cart-header d-flex justify-content-between align-items-center mb-3">
             <h4 class="mb-0">Cart Items ({{ getTotalItems() }})</h4>
-            <button class="btn btn-outline-danger btn-sm" (click)="clearCart()">
-              <fa-icon icon="trash-alt" class="me-1"></fa-icon>
-              Clear Cart
-            </button>
           </div>
 
-          <div class="cart-item-card" *ngFor="let item of cartItems; trackBy: trackByItemId">
-            <div class="row align-items-center">
-              <!-- Product Image -->
-              <div class="col-md-2 col-4">
-                <div class="product-image">
-                  <img
-                    [src]="item.imageUrl || item.product?.imageUrl || UI_CONFIG.PLACEHOLDER_IMAGE"
-                    [alt]="item.product?.name || 'Product'"
-                    class="img-fluid rounded"
-                  />
-                </div>
-              </div>
-
-              <!-- Product Details -->
-              <div class="col-md-4 col-8">
-                <div class="product-details">
-                  <h6 class="product-name mb-1">
-                    <a [routerLink]="['/product', item.product?.id]" class="text-decoration-none">
-                      {{ item.product?.name }}
-                    </a>
-                  </h6>
-                  <div class="product-rating mb-2" *ngIf="item.product?.averageRating">
-                    <sys-star-rating [rating]="item.product.averageRating" [readonly]="true" [size]="'sm'"></sys-star-rating>
-                    <small class="text-muted ms-2"> ({{ item.product.totalReviews || 0 }} reviews) </small>
-                  </div>
-                  <p class="product-variant text-muted small mb-0" *ngIf="item.variantInfo">
-                    {{ item.variantInfo }}
-                  </p>
-                </div>
-              </div>
-
-              <!-- Quantity Controls -->
-              <div class="col-md-2 col-6">
-                <div class="quantity-controls">
-                  <div class="input-group input-group-sm">
-                    <button
-                      class="btn btn-outline-secondary btn-sm"
-                      type="button"
-                      (click)="updateQuantity(item.id, (item.quantity || 1) - 1)"
-                      [disabled]="(item.quantity || 1) <= (item.product?.minimumQuantity || 1)"
-                      title="Decrease quantity"
-                    >
-                      <span class="qty-symbol">−</span>
-                    </button>
-                    <!-- show a simple quantity display to avoid timing issues with input binding -->
-                    <div class="form-control text-center quantity-display" role="status">{{ item.quantity || 1 }}</div>
-                    <button
-                      class="btn btn-outline-secondary btn-sm"
-                      type="button"
-                      (click)="updateQuantity(item.id, (item.quantity || 1) + 1)"
-                      [disabled]="(item.quantity || 1) >= (item.product?.maximumQuantity || 99)"
-                      title="Increase quantity"
-                    >
-                      <span class="qty-symbol">+</span>
-                    </button>
+          <ng-container *ngFor="let item of cartItems; let last = last; trackBy: trackByItemId">
+            <div class="cart-item-card">
+              <div class="row align-items-center">
+                <!-- Product Image -->
+                <div class="col-md-2 col-4">
+                  <div class="product-image">
+                    <img
+                      [src]="item.imageUrl || item.product?.imageUrl || UI_CONFIG.PLACEHOLDER_IMAGE"
+                      [alt]="item.product?.name || 'Product'"
+                      class="img-fluid rounded"
+                    />
                   </div>
                 </div>
-              </div>
 
-              <!-- Price -->
-              <div class="col-md-2 col-3">
-                <div class="price-section">
-                  <div class="unit-price text-muted small">${{ item.unitPrice.toFixed(2) }}</div>
-                  <div class="total-price fw-bold">${{ item.totalPrice.toFixed(2) }}</div>
+                <!-- Product Details -->
+                <div class="col-md-4 col-8">
+                  <div class="product-details">
+                    <h6 class="product-name mb-1">
+                      <a [routerLink]="['/product', item.product?.id]" class="text-decoration-none">
+                        {{ item.product?.name }}
+                      </a>
+                    </h6>
+                  </div>
                 </div>
-              </div>
 
-              <!-- Remove Button -->
-              <div class="col-md-2 col-3 remove-button">
-                <button
-                  class="btn btn-outline-danger btn-sm w-100 d-flex align-items-center justify-content-center"
-                  (click)="removeItem(item.id)"
-                  title="Remove item from cart"
-                  type="button"
-                >
-                  <fa-icon [icon]="faTrashAlt" size="sm" class="me-1"></fa-icon>
-                  <span class="d-none d-md-inline">Remove</span>
-                </button>
+                <!-- Quantity Controls -->
+                <div class="col-md-2 col-6">
+                  <div class="quantity-controls">
+                    <div class="input-group input-group-sm">
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        type="button"
+                        (click)="updateQuantity(item.id, (item.quantity || 1) - 1)"
+                        [disabled]="(item.quantity || 1) <= (item.product?.minimumQuantity || 1)"
+                        title="Decrease quantity"
+                      >
+                        <span class="qty-symbol">−</span>
+                      </button>
+                      <!-- show a simple quantity display to avoid timing issues with input binding -->
+                      <div class="form-control text-center quantity-display" role="status">{{ item.quantity || 1 }}</div>
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        type="button"
+                        (click)="updateQuantity(item.id, (item.quantity || 1) + 1)"
+                        [disabled]="(item.quantity || 1) >= (item.product?.maximumQuantity || 99)"
+                        title="Increase quantity"
+                      >
+                        <span class="qty-symbol">+</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Price -->
+                <div class="col-md-2 col-3">
+                  <div class="price-section">
+                    <!-- <div class="unit-price text-muted small">${{ item.unitPrice.toFixed(2) }}</div> -->
+                    <div class="total-price fw-bold">${{ item.totalPrice.toFixed(2) }}</div>
+                  </div>
+                </div>
+
+                <!-- Remove Button -->
+                <div class="col-md-2 col-3 remove-button">
+                  <button
+                    class="btn btn-outline-danger btn-sm w-100 d-flex align-items-center justify-content-center"
+                    (click)="removeItem(item.id)"
+                    title="Remove item from cart"
+                    type="button"
+                  >
+                    <fa-icon [icon]="faTrashAlt" size="sm" class="me-1"></fa-icon>
+                    <span class="d-none d-md-inline">Remove</span>
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
+            <hr *ngIf="!last" class="cart-divider" />
+          </ng-container>
         </div>
       </div>
 

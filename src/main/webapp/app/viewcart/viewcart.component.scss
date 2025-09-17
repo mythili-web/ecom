@@ -187,6 +187,14 @@
     }
   }
 
+  /* Divider shown between cart items */
+  .cart-divider {
+    border: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    margin: 0.75rem 0 1rem 0;
+    width: 100%;
+  }
+
   .cart-summary {
     top: 2rem;
 
