@@ -1,0 +1,14 @@
+.myprofile-page {
+  padding: 2.5rem 0;
+
+  .avatar-lg {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+  }
+
+  .card {
+    border: none;
+    border-radius: 0.6rem;
+  }
+}

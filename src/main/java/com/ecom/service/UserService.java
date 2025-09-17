@@ -3,6 +3,7 @@ package com.ecom.service;
 import com.ecom.config.Constants;
 import com.ecom.domain.Authority;
 import com.ecom.domain.User;
+import com.ecom.domain.UserProfile;
 import com.ecom.repository.AuthorityRepository;
 import com.ecom.repository.UserRepository;
 import com.ecom.repository.search.UserSearchRepository;
@@ -10,6 +11,8 @@ import com.ecom.security.AuthoritiesConstants;
 import com.ecom.security.SecurityUtils;
 import com.ecom.service.dto.AdminUserDTO;
 import com.ecom.service.dto.UserDTO;
+import com.ecom.service.dto.UserDetailsDTO;
+import com.ecom.util.AppDataUtil;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
@@ -44,18 +47,22 @@ public class UserService {
 
     private final CacheManager cacheManager;
 
+    private final AppDataUtil appDataUtil;
+
     public UserService(
         UserRepository userRepository,
         PasswordEncoder passwordEncoder,
         UserSearchRepository userSearchRepository,
         AuthorityRepository authorityRepository,
-        CacheManager cacheManager
+        CacheManager cacheManager,
+        AppDataUtil appDataUtil
     ) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.userSearchRepository = userSearchRepository;
         this.authorityRepository = authorityRepository;
         this.cacheManager = cacheManager;
+        this.appDataUtil = appDataUtil;
     }
 
     public Optional<User> activateRegistration(String key) {
@@ -317,6 +324,29 @@ public class UserService {
                 userSearchRepository.delete(user);
                 this.clearUserCaches(user);
             });
+    }
+
+    /**
+     * Get current authenticated user's details combining User and UserProfile information.
+     *
+     * @return UserDetailsDTO with user information
+     */
+    @Transactional(readOnly = true)
+    public UserDetailsDTO getCurrentUserDetails() {
+        log.debug("Request to get current user details");
+
+        User user = appDataUtil.getCurrentUser();
+        UserProfile userProfile = appDataUtil.getCurrentUserProfile();
+
+        return new UserDetailsDTO(
+            user.getFirstName(),
+            user.getLastName(),
+            user.getEmail(),
+            user.getImageUrl(),
+            userProfile.getPhoneNumber(),
+            userProfile.getDateOfBirth(),
+            userProfile.getGender()
+        );
     }
 
     /**

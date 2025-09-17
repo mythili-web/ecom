@@ -1,0 +1,34 @@
+<div class="container myprofile-page">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <img [src]="imageUrl || '/content/images/default-avatar.png'" alt="avatar" class="rounded-circle me-3 avatar-lg" />
+            <div>
+              <h3 class="mb-0">
+                <ng-container *ngIf="!loadingUser; else loadingName">
+                  <ng-container *ngIf="firstName || lastName; else noDataName">{{
+                    (firstName || '') + ' ' + (lastName || '')
+                  }}</ng-container>
+                </ng-container>
+                <ng-template #loadingName>Loading...</ng-template>
+                <ng-template #noDataName>No profile data</ng-template>
+              </h3>
+              <p class="text-muted mb-1">{{ !loadingUser ? emailId || 'No email' : 'Loading...' }}</p>
+              <div class="d-flex align-items-center">
+                <ng-container *ngFor="let star of getStarsArray(averageRating)">
+                  <fa-icon icon="star" class="text-warning me-1" *ngIf="star === 1"></fa-icon>
+                </ng-container>
+                <ng-container *ngFor="let empty of getStarsArray(5 - averageRating)">
+                  <fa-icon icon="star" class="text-muted me-1" *ngIf="empty === 1"></fa-icon>
+                </ng-container>
+                <span class="ms-2 text-muted">{{ averageRating | number: '1.1-1' }} ({{ totalReviews }} Reviews)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

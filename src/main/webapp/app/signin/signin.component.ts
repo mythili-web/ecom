@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AccountService } from 'app/core/auth/account.service';
 import { SIGNIN_FORM, SIGNIN_MESSAGES, SIGNIN_ROUTES } from './signin.constants';
 import { LoginService } from 'app/login/login.service';
 import { UserCartService } from 'app/shared/cart/user-cart.service';
@@ -11,7 +12,7 @@ import { Login } from 'app/login/login.model';
   templateUrl: './signin.component.html',
   styleUrls: ['./signin.component.scss'],
 })
-export class SignInComponent {
+export class SignInComponent implements OnInit {
   signinForm: FormGroup;
   errorMessage: string = '';
   loading: boolean = false;
@@ -22,11 +23,21 @@ export class SignInComponent {
     private fb: FormBuilder,
     private loginService: LoginService,
     private router: Router,
-    private userCartService: UserCartService
+    private userCartService: UserCartService,
+    private accountService: AccountService
   ) {
     this.signinForm = this.fb.group({
       [SIGNIN_FORM.EMAIL]: ['', [Validators.required, Validators.email]],
       [SIGNIN_FORM.PASSWORD]: ['', [Validators.required]],
+    });
+  }
+
+  ngOnInit(): void {
+    // If already authenticated, redirect to home
+    this.accountService.identity().subscribe(() => {
+      if (this.accountService.isAuthenticated()) {
+        this.router.navigate(['']);
+      }
     });
   }
 

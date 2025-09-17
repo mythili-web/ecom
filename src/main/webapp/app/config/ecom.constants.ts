@@ -47,6 +47,7 @@ export const ECOMMERCE_ROUTES = {
   NEW_ARRIVALS: '/new-arrivals',
   BEST_SELLERS: '/best-sellers',
   SALE: '/sale',
+  MYPROFILE: '/myprofile',
 };
 
 // Authentication Routes

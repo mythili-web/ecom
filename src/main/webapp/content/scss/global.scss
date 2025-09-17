@@ -288,9 +288,20 @@ sys-ecom-header {
 }
 
 // Reduce body margin/padding for tighter layout
+html,
 body {
   margin: 0;
   padding: 0;
+  height: 100%;
+  background-color: #ffffff; /* enforce consistent white background across app */
+  color: #212529; /* ensure readable text color */
+}
+
+/* Ensure main app shell covers full viewport and inherits background */
+sys-main,
+.main-content {
+  min-height: 100%;
+  background-color: transparent; /* keep layout components transparent so body controls background */
 }
 
 // Override any router-outlet container spacing
