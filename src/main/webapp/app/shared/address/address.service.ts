@@ -22,9 +22,19 @@ export interface AddressDTO {
 }
 
 export interface ApiResponseDTO {
-  message: string;
-  statusCode: number;
-  output: any;
+  // Direct response structure (used by address API)
+  message?: string;
+  statusCode?: number;
+  output?: any;
+
+  // Wrapped response structure (used by orders API)
+  headers?: any;
+  body?: {
+    message: string;
+    statusCode: number;
+    output: any;
+  };
+  statusCodeValue?: number;
 }
 
 @Injectable({

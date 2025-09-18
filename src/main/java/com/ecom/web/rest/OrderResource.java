@@ -1,6 +1,9 @@
 package com.ecom.web.rest;
 
 import com.ecom.config.Constants;
+import com.ecom.domain.UserProfile;
+import com.ecom.domain.enumeration.OrderStatus;
+import com.ecom.domain.enumeration.PaymentStatus;
 import com.ecom.repository.OrderRepository;
 import com.ecom.service.OrderQueryService;
 import com.ecom.service.OrderService;
@@ -12,6 +15,8 @@ import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.time.Instant;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -36,6 +41,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import tech.jhipster.service.filter.LongFilter;
 import tech.jhipster.web.util.HeaderUtil;
 import tech.jhipster.web.util.PaginationUtil;
 import tech.jhipster.web.util.ResponseUtil;
@@ -264,5 +270,53 @@ public class OrderResource {
                 return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_CREATED, dto);
             })
             .orElseGet(() -> AppHelperUtil.prepareErrorResponse(Constants.HTTP_INTERNAL_ERROR, "Failed to create order"));
+    }
+
+    /**
+     * {@code GET  /user/orders} : Get all orders for the current authenticated user.
+     * Authentication required. Uses current user's profile from AppDataUtil.
+     * Supports pagination and filtering by status, payment status, order date, etc.
+     *
+     * @param criteria the criteria which the requested entities should match (status, paymentStatus, orderDate, etc.)
+     * @param pageable the pagination information
+     * @return success response with paginated list of user's OrderDTOs
+     */
+    @GetMapping("/user/orders")
+    public ResponseEntity<Object> getUserOrders(OrderCriteria criteria, @org.springdoc.api.annotations.ParameterObject Pageable pageable) {
+        log.debug("REST request to get orders for current user with criteria: {}", criteria);
+
+        // Get current user profile using AppDataUtil
+        Optional<UserProfile> userProfileOpt = Optional.ofNullable(appDataUtil.getCurrentUserProfile());
+
+        if (userProfileOpt.isEmpty()) {
+            log.warn("No user profile found for current user");
+            return AppHelperUtil.prepareErrorResponse(Constants.HTTP_UNAUTHORIZED, "User profile not found");
+        }
+
+        UserProfile userProfile = userProfileOpt.get();
+        log.debug("Fetching orders for user profile ID: {}", userProfile.getId());
+
+        // Set customer ID filter to current user's profile ID
+        if (criteria.getCustomerId() == null) {
+            criteria.setCustomerId(new LongFilter());
+        }
+        criteria.getCustomerId().setEquals(userProfile.getId());
+
+        // Fetch orders using OrderQueryService with criteria and pagination
+        Page<OrderDTO> ordersPage = orderQueryService.findByCriteria(criteria, pageable);
+
+        // Generate pagination headers
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), ordersPage);
+
+        // Remove sensitive information for security reasons
+        ordersPage
+            .getContent()
+            .forEach(order -> {
+                order.setCustomer(null);
+                order.setIpAddress(null);
+                order.setDeviceType(null);
+            });
+
+        return ResponseEntity.ok().headers(headers).body(AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, ordersPage.getContent()));
     }
 }

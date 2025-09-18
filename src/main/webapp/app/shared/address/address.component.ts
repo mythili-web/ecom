@@ -41,6 +41,33 @@ export class AddressComponent implements OnInit, OnDestroy {
     this.addressForm = this.createForm();
   }
 
+  /**
+   * Extract data from API response, handling both direct and wrapped response structures
+   */
+  private extractResponseData(response: any): { message: string; statusCode: number; output: any } | null {
+    if (!response) return null;
+
+    // Check if it's a wrapped response (like orders API)
+    if (response.body) {
+      return {
+        message: response.body.message,
+        statusCode: response.body.statusCode,
+        output: response.body.output,
+      };
+    }
+
+    // Check if it's a direct response (like address API)
+    if (response.message !== undefined && response.statusCode !== undefined && response.output !== undefined) {
+      return {
+        message: response.message,
+        statusCode: response.statusCode,
+        output: response.output,
+      };
+    }
+
+    return null;
+  }
+
   ngOnInit(): void {
     // Check if we're in edit mode or from checkout
     this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe(params => {
@@ -68,9 +95,10 @@ export class AddressComponent implements OnInit, OnDestroy {
     this.addressService.getUserAddresses().subscribe({
       next: response => {
         this.isLoading = false;
-        if (response && (response.statusCode === 200 || response.statusCode === 0)) {
+        const data = this.extractResponseData(response);
+        if (data && (data.statusCode === 200 || data.statusCode === 0)) {
           // backend may return output as array
-          this.addresses = Array.isArray(response.output) ? response.output : response.output || [];
+          this.addresses = Array.isArray(data.output) ? data.output : data.output || [];
           // pick default address if present
           const def = this.addresses.find(a => (a as any).isDefault === true || (a as any).isDefault === 'true');
           if (def && (def as any).id) {
@@ -148,8 +176,9 @@ export class AddressComponent implements OnInit, OnDestroy {
   private loadExistingAddress(addressId: number): void {
     this.addressService.getUserAddress(addressId).subscribe({
       next: response => {
-        if (response.statusCode === 200 && response.output) {
-          this.addressForm.patchValue(response.output);
+        const data = this.extractResponseData(response);
+        if (data && data.statusCode === 200 && data.output) {
+          this.addressForm.patchValue(data.output);
         }
       },
       error: error => {
@@ -187,10 +216,12 @@ export class AddressComponent implements OnInit, OnDestroy {
         next: response => {
           console.log('API response:', response);
           this.isLoading = false;
-          if (response.statusCode === 200 || response.statusCode === 201) {
+          const data = this.extractResponseData(response);
+          if (data && (data.statusCode === 200 || data.statusCode === 201)) {
             this.navigateNext();
           } else {
-            console.error('Error saving address:', response.message);
+            const errorMessage = data ? data.message : 'Unknown error';
+            console.error('Error saving address:', errorMessage);
             // Handle error - maybe show a message
           }
         },

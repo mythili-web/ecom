@@ -1,0 +1,219 @@
+<div class="user-orders-container">
+  <div class="container-fluid py-4">
+    <!-- Page Header -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h1 class="h3 mb-1">My Orders</h1>
+            <p class="text-muted mb-0">View and manage your order history</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-primary" (click)="clearFilters()" [disabled]="loading">
+              <fa-icon icon="filter" class="me-1"></fa-icon>
+              Clear Filters
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-header">
+            <h5 class="mb-0">
+              <fa-icon icon="filter" class="me-2"></fa-icon>
+              Filter Orders
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-3">
+                <label for="statusFilter" class="form-label">Order Status</label>
+                <select id="statusFilter" class="form-select" [(ngModel)]="filters.status" (change)="applyFilters()">
+                  <option *ngFor="let status of orderStatuses" [value]="status.value">
+                    {{ status.label }}
+                  </option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label for="paymentStatusFilter" class="form-label">Payment Status</label>
+                <select id="paymentStatusFilter" class="form-select" [(ngModel)]="filters.paymentStatus" (change)="applyFilters()">
+                  <option *ngFor="let status of paymentStatuses" [value]="status.value">
+                    {{ status.label }}
+                  </option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label for="dateFromFilter" class="form-label">Order Date From</label>
+                <input type="date" id="dateFromFilter" class="form-control" [(ngModel)]="filters.orderDateFrom" (change)="applyFilters()" />
+              </div>
+              <div class="col-md-3">
+                <label for="dateToFilter" class="form-label">Order Date To</label>
+                <input type="date" id="dateToFilter" class="form-control" [(ngModel)]="filters.orderDateTo" (change)="applyFilters()" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="row">
+      <div class="col-12">
+        <div class="text-center py-5">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <p class="mt-2 text-muted">Loading your orders...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="row">
+      <div class="col-12">
+        <div class="alert alert-danger" role="alert">
+          <fa-icon icon="exclamation-triangle" class="me-2"></fa-icon>
+          {{ error }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders List -->
+    <div *ngIf="!loading && !error" class="row">
+      <div class="col-12">
+        <!-- Empty State -->
+        <div *ngIf="orders.length === 0" class="text-center py-5">
+          <fa-icon icon="shopping-bag" size="3x" class="text-muted mb-3"></fa-icon>
+          <h4 class="text-muted">No orders found</h4>
+          <p class="text-muted">You haven't placed any orders yet.</p>
+          <a [routerLink]="ROUTES.HOME" class="btn btn-primary">
+            <fa-icon icon="shopping-bag" class="me-2"></fa-icon>
+            Start Shopping
+          </a>
+        </div>
+
+        <!-- Orders Grid -->
+        <div *ngIf="orders.length > 0" class="orders-grid">
+          <div class="row g-4">
+            <div class="col-12" *ngFor="let order of orders; trackBy: trackByOrderId">
+              <div class="card shadow-sm order-card h-100">
+                <div class="card-body d-flex flex-column">
+                  <!-- Order Information in specified order -->
+                  <div class="order-info-section mb-4">
+                    <div class="row">
+                      <div class="col-12">
+                        <!-- Order ID with View Details button -->
+                        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                          <div class="order-id-section">
+                            <strong class="text-primary fs-5">Order Id: {{ order.orderNumber }}</strong>
+                          </div>
+                          <button type="button" class="btn btn-outline-primary btn-sm" (click)="viewOrderDetails(order)">
+                            <fa-icon icon="eye" class="me-1"></fa-icon>
+                            View Details
+                          </button>
+                        </div>
+
+                        <!-- Order Information in Vertical Text Layout -->
+                        <div class="order-details-text">
+                          <div class="detail-row">
+                            <strong class="detail-label">Order Date:</strong>
+                            <span class="detail-value">{{ formatDate(order.orderDate) }}</span>
+                          </div>
+                          <div class="detail-row">
+                            <strong class="detail-label">Order Status:</strong>
+                            <span class="detail-value">
+                              <span class="badge fs-6" [ngClass]="getStatusBadgeClass(order.status || '')">
+                                {{ order.status }}
+                              </span>
+                            </span>
+                          </div>
+                          <div class="detail-row">
+                            <strong class="detail-label">Payment Status:</strong>
+                            <span class="detail-value">
+                              <span class="badge fs-6" [ngClass]="getPaymentStatusBadgeClass(order.paymentStatus || '')">
+                                {{ order.paymentStatus }}
+                              </span>
+                            </span>
+                          </div>
+                          <div class="detail-row">
+                            <strong class="detail-label">Number of Items:</strong>
+                            <span class="detail-value">{{ order.items?.length || 0 }}</span>
+                          </div>
+                          <div class="detail-row">
+                            <strong class="detail-label">Total Amount:</strong>
+                            <span class="detail-value text-success fw-bold">{{ formatCurrency(order.finalAmount, order.currency) }}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Additional Information -->
+                  <div class="additional-info-section">
+                    <div class="row g-3" *ngIf="order.trackingNumber || order.estimatedDelivery || order.notes">
+                      <div class="col-md-6" *ngIf="order.trackingNumber">
+                        <div class="border rounded p-3 bg-light">
+                          <small class="text-muted d-block fw-bold">Tracking Number</small>
+                          <span class="fw-semibold">{{ order.trackingNumber }}</span>
+                        </div>
+                      </div>
+                      <div class="col-md-6" *ngIf="order.estimatedDelivery">
+                        <div class="border rounded p-3 bg-light">
+                          <small class="text-muted d-block fw-bold">Estimated Delivery</small>
+                          <span class="fw-semibold">{{ formatDate(order.estimatedDelivery) }}</span>
+                        </div>
+                      </div>
+                      <div class="col-12" *ngIf="order.notes">
+                        <div class="border rounded p-3 bg-light">
+                          <small class="text-muted d-block fw-bold">Notes</small>
+                          <span class="fw-semibold">{{ order.notes }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Track Order Button (only if tracking number exists) -->
+                  <div class="mt-auto pt-3" *ngIf="order.trackingNumber">
+                    <div class="text-end">
+                      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="trackOrder(order)">
+                        <fa-icon icon="truck" class="me-1"></fa-icon>
+                        Track Order
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div *ngIf="orders.length > 0" class="d-flex justify-content-center mt-4">
+          <nav aria-label="Order pagination">
+            <ul class="pagination">
+              <li class="page-item" [class.disabled]="currentPage === 0">
+                <a class="page-link" href="javascript:void(0)" (click)="onPageChange(currentPage - 1, pageSize)" aria-label="Previous">
+                  <fa-icon icon="chevron-left"></fa-icon>
+                </a>
+              </li>
+              <li class="page-item" *ngFor="let page of getPageNumbers(); let i = index" [class.active]="i === currentPage">
+                <a class="page-link" href="javascript:void(0)" (click)="onPageChange(i, pageSize)">
+                  {{ i + 1 }}
+                </a>
+              </li>
+              <li class="page-item" [class.disabled]="currentPage >= getTotalPages() - 1">
+                <a class="page-link" href="javascript:void(0)" (click)="onPageChange(currentPage + 1, pageSize)" aria-label="Next">
+                  <fa-icon icon="chevron-right"></fa-icon>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

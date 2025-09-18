@@ -72,6 +72,11 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
           canActivate: [UserRouteAccessService],
         },
         {
+          path: 'user/orders',
+          loadChildren: () => import('./user-orders/user-orders.module').then(m => m.UserOrdersModule),
+          canActivate: [UserRouteAccessService],
+        },
+        {
           path: 'shop/category/:categoryId',
           loadChildren: () => import('./category/plp/plp.module').then(m => m.PlpModule),
         },
