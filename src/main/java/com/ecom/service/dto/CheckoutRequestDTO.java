@@ -14,6 +14,9 @@ public class CheckoutRequestDTO implements Serializable {
     @NotNull(message = "{NotNull.CheckoutRequestDTO.paymentMethodTypeId}")
     private Long paymentMethodTypeId;
 
+    @NotNull(message = "{NotNull.CheckoutRequestDTO.countryId}")
+    private Long countryId;
+
     public Long getAddressId() {
         return addressId;
     }
@@ -28,5 +31,13 @@ public class CheckoutRequestDTO implements Serializable {
 
     public void setPaymentMethodTypeId(Long paymentMethodTypeId) {
         this.paymentMethodTypeId = paymentMethodTypeId;
+    }
+
+    public Long getCountryId() {
+        return countryId;
+    }
+
+    public void setCountryId(Long countryId) {
+        this.countryId = countryId;
     }
 }

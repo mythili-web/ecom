@@ -127,6 +127,15 @@ export class UserCartService {
       map(response => {
         if (response.statusCode === 200) {
           const cart = response.output as CartDTO;
+
+          // Ensure consistency between totalItems and items array
+          if (cart.items && Array.isArray(cart.items)) {
+            cart.totalItems = cart.items.length;
+          } else {
+            cart.totalItems = 0;
+            cart.items = [];
+          }
+
           this.cartSubject.next(cart);
           return cart;
         }
@@ -190,6 +199,15 @@ export class UserCartService {
       map(response => {
         if (response.statusCode === 200) {
           const updatedCart = response.output as CartDTO;
+
+          // Ensure consistency between totalItems and items array
+          if (updatedCart.items && Array.isArray(updatedCart.items)) {
+            updatedCart.totalItems = updatedCart.items.length;
+          } else {
+            updatedCart.totalItems = 0;
+            updatedCart.items = [];
+          }
+
           this.cartSubject.next(updatedCart);
           if (updatedCart.items) {
             this.cartItemsSubject.next(updatedCart.items);
@@ -211,13 +229,19 @@ export class UserCartService {
         if (response.statusCode === 200) {
           const cart = response.output as CartDTO;
 
+          // Ensure consistency between totalItems and items array
+          if (cart.items && Array.isArray(cart.items)) {
+            cart.totalItems = cart.items.length;
+          } else {
+            cart.totalItems = 0;
+            cart.items = [];
+          }
+
           // Update cart subject
           this.cartSubject.next(cart);
 
           // Update cart items subject if items are present
-          if (cart.items && Array.isArray(cart.items)) {
-            this.cartItemsSubject.next(cart.items);
-          }
+          this.cartItemsSubject.next(cart.items);
 
           return cart;
         }
@@ -235,6 +259,15 @@ export class UserCartService {
       map(response => {
         if (response.statusCode === 200) {
           const summary = response.output as CartDTO;
+
+          // Ensure consistency between totalItems and items array
+          if (summary.items && Array.isArray(summary.items)) {
+            summary.totalItems = summary.items.length;
+          } else {
+            summary.totalItems = 0;
+            summary.items = [];
+          }
+
           this.cartSubject.next(summary);
           return summary;
         }
@@ -251,6 +284,15 @@ export class UserCartService {
       map(response => {
         if (response.statusCode === 200) {
           const updatedCart = response.output as CartDTO;
+
+          // Ensure consistency between totalItems and items array
+          if (updatedCart.items && Array.isArray(updatedCart.items)) {
+            updatedCart.totalItems = updatedCart.items.length;
+          } else {
+            updatedCart.totalItems = 0;
+            updatedCart.items = [];
+          }
+
           this.cartSubject.next(updatedCart);
           if (updatedCart.items) {
             this.cartItemsSubject.next(updatedCart.items);
