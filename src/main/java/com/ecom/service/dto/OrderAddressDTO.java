@@ -16,29 +16,7 @@ public class OrderAddressDTO implements Serializable {
     @NotNull
     private AddressType type;
 
-    @NotNull
-    @Size(max = 100)
-    private String firstName;
-
-    @NotNull
-    @Size(max = 100)
-    private String lastName;
-
-    @Size(max = 255)
-    private String email;
-
-    @Size(max = 20)
-    private String phone;
-
-    @NotNull
-    @Size(max = 255)
-    private String addressLine1;
-
-    @Size(max = 255)
-    private String addressLine2;
-
-    @Size(max = 100)
-    private String landmark;
+    // contact/address snapshot fields removed; reference UserAddress instead
 
     private CityDTO city;
 
@@ -49,6 +27,8 @@ public class OrderAddressDTO implements Serializable {
     private PincodeDTO pincode;
 
     private OrderDTO order;
+
+    private UserAddressDTO userAddress;
 
     public Long getId() {
         return id;
@@ -162,6 +142,14 @@ public class OrderAddressDTO implements Serializable {
         this.order = order;
     }
 
+    public UserAddressDTO getUserAddress() {
+        return userAddress;
+    }
+
+    public void setUserAddress(UserAddressDTO userAddress) {
+        this.userAddress = userAddress;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -189,13 +177,7 @@ public class OrderAddressDTO implements Serializable {
         return "OrderAddressDTO{" +
             "id=" + getId() +
             ", type='" + getType() + "'" +
-            ", firstName='" + getFirstName() + "'" +
-            ", lastName='" + getLastName() + "'" +
-            ", email='" + getEmail() + "'" +
-            ", phone='" + getPhone() + "'" +
-            ", addressLine1='" + getAddressLine1() + "'" +
-            ", addressLine2='" + getAddressLine2() + "'" +
-            ", landmark='" + getLandmark() + "'" +
+            ", userAddress=" + getUserAddress() +
             ", city=" + getCity() +
             ", state=" + getState() +
             ", country=" + getCountry() +

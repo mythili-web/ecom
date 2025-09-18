@@ -8,12 +8,7 @@ import { AddressType } from 'app/entities/enumerations/address-type.model';
 export interface IOrderAddress {
   id: number;
   type?: AddressType | null;
-  name?: string | null;
-  email?: string | null;
-  phone?: string | null;
-  addressLine1?: string | null;
-  addressLine2?: string | null;
-  landmark?: string | null;
+  userAddress?: Pick<import('app/entities/user-address/user-address.model').IUserAddress, 'id'> | null;
   city?: Pick<ICity, 'id'> | null;
   state?: Pick<IState, 'id'> | null;
   country?: Pick<ICountry, 'id'> | null;

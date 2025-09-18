@@ -72,13 +72,7 @@ class OrderAddressGatlingTest extends Simulation {
             .headers(headers_http_authenticated)
             .body(StringBody("""{
                 "type":"HOME"
-                , "firstName":"SAMPLE_TEXT"
-                , "lastName":"SAMPLE_TEXT"
-                , "email":"SAMPLE_TEXT"
-                , "phone":"SAMPLE_TEXT"
-                , "addressLine1":"SAMPLE_TEXT"
-                , "addressLine2":"SAMPLE_TEXT"
-                , "landmark":"SAMPLE_TEXT"
+                }""")).asJson
                 }""")).asJson
             .check(status.is(201))
             .check(headerRegex("Location", "(.*)").saveAs("new_orderAddress_url"))).exitHereIfFailed

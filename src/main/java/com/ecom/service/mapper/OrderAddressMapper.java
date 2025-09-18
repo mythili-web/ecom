@@ -24,6 +24,7 @@ public interface OrderAddressMapper extends EntityMapper<OrderAddressDTO, OrderA
     @Mapping(target = "country", source = "country", qualifiedByName = "countryId")
     @Mapping(target = "pincode", source = "pincode", qualifiedByName = "pincodeId")
     @Mapping(target = "order", source = "order", qualifiedByName = "orderId")
+    @Mapping(target = "userAddress", source = "userAddress", qualifiedByName = "userAddressId")
     OrderAddressDTO toDto(OrderAddress s);
 
     @Named("cityId")
@@ -50,4 +51,9 @@ public interface OrderAddressMapper extends EntityMapper<OrderAddressDTO, OrderA
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
     OrderDTO toDtoOrderId(Order order);
+
+    @Named("userAddressId")
+    @BeanMapping(ignoreByDefault = true)
+    @Mapping(target = "id", source = "id")
+    com.ecom.service.dto.UserAddressDTO toDtoUserAddressId(com.ecom.domain.UserAddress userAddress);
 }
