@@ -68,42 +68,6 @@
               <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
             </div>
           </th>
-          <th scope="col" sysSortBy="name">
-            <div class="d-flex">
-              <span sysTranslate="ecomApp.orderAddress.name">Name</span>
-              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
-            </div>
-          </th>
-          <th scope="col" sysSortBy="email">
-            <div class="d-flex">
-              <span sysTranslate="ecomApp.orderAddress.email">Email</span>
-              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
-            </div>
-          </th>
-          <th scope="col" sysSortBy="phone">
-            <div class="d-flex">
-              <span sysTranslate="ecomApp.orderAddress.phone">Phone</span>
-              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
-            </div>
-          </th>
-          <th scope="col" sysSortBy="addressLine1">
-            <div class="d-flex">
-              <span sysTranslate="ecomApp.orderAddress.addressLine1">Address Line 1</span>
-              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
-            </div>
-          </th>
-          <th scope="col" sysSortBy="addressLine2">
-            <div class="d-flex">
-              <span sysTranslate="ecomApp.orderAddress.addressLine2">Address Line 2</span>
-              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
-            </div>
-          </th>
-          <th scope="col" sysSortBy="landmark">
-            <div class="d-flex">
-              <span sysTranslate="ecomApp.orderAddress.landmark">Landmark</span>
-              <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
-            </div>
-          </th>
           <th scope="col" sysSortBy="city.id">
             <div class="d-flex">
               <span sysTranslate="ecomApp.orderAddress.city">City</span>
@@ -143,12 +107,6 @@
             <a [routerLink]="['/order-address', orderAddress.id, 'view']">{{ orderAddress.id }}</a>
           </td>
           <td sysTranslate="{{ 'ecomApp.AddressType.' + orderAddress.type }}">{{ orderAddress.type }}</td>
-          <td>{{ orderAddress.name }}</td>
-          <td>{{ orderAddress.email }}</td>
-          <td>{{ orderAddress.phone }}</td>
-          <td>{{ orderAddress.addressLine1 }}</td>
-          <td>{{ orderAddress.addressLine2 }}</td>
-          <td>{{ orderAddress.landmark }}</td>
           <td>
             <div *ngIf="orderAddress.city">
               <a [routerLink]="['/city', orderAddress.city.id, 'view']">{{ orderAddress.city.id }}</a>

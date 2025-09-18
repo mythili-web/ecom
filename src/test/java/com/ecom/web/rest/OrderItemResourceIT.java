@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.ecom.IntegrationTest;
 import com.ecom.domain.OrderItem;
+import com.ecom.domain.enumeration.OrderItemStatus;
 import com.ecom.repository.OrderItemRepository;
 import com.ecom.repository.search.OrderItemSearchRepository;
 import com.ecom.service.dto.OrderItemDTO;
@@ -73,6 +74,8 @@ class OrderItemResourceIT {
 
     private static final String DEFAULT_VARIANT_INFO = "AAAAAAAAAA";
     private static final String UPDATED_VARIANT_INFO = "BBBBBBBBBB";
+    private static final OrderItemStatus DEFAULT_STATUS = OrderItemStatus.PENDING;
+    private static final OrderItemStatus UPDATED_STATUS = OrderItemStatus.CONFIRMED;
 
     private static final String ENTITY_API_URL = "/api/order-items";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -115,7 +118,8 @@ class OrderItemResourceIT {
             .productSku(DEFAULT_PRODUCT_SKU)
             .productMainImage(DEFAULT_PRODUCT_MAIN_IMAGE)
             .productThumbnail(DEFAULT_PRODUCT_THUMBNAIL)
-            .variantInfo(DEFAULT_VARIANT_INFO);
+            .variantInfo(DEFAULT_VARIANT_INFO)
+            .status(DEFAULT_STATUS);
         return orderItem;
     }
 
@@ -136,7 +140,8 @@ class OrderItemResourceIT {
             .productSku(UPDATED_PRODUCT_SKU)
             .productMainImage(UPDATED_PRODUCT_MAIN_IMAGE)
             .productThumbnail(UPDATED_PRODUCT_THUMBNAIL)
-            .variantInfo(UPDATED_VARIANT_INFO);
+            .variantInfo(UPDATED_VARIANT_INFO)
+            .status(UPDATED_STATUS);
         return orderItem;
     }
 
@@ -182,6 +187,7 @@ class OrderItemResourceIT {
         assertThat(testOrderItem.getProductMainImage()).isEqualTo(DEFAULT_PRODUCT_MAIN_IMAGE);
         assertThat(testOrderItem.getProductThumbnail()).isEqualTo(DEFAULT_PRODUCT_THUMBNAIL);
         assertThat(testOrderItem.getVariantInfo()).isEqualTo(DEFAULT_VARIANT_INFO);
+        assertThat(testOrderItem.getStatus()).isEqualTo(DEFAULT_STATUS);
     }
 
     @Test

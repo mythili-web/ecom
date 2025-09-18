@@ -3,6 +3,7 @@ package com.ecom.domain;
 import com.ecom.domain.enumeration.AddressType;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
+import java.time.Instant;
 import javax.persistence.*;
 import javax.validation.constraints.*;
 import org.hibernate.annotations.Cache;
@@ -33,53 +34,7 @@ public class OrderAddress implements Serializable {
 
     // personal/contact/address snapshot fields removed — OrderAddress now references UserAddress for those details
 
-    @ManyToOne(optional = false)
-    @NotNull
-    @JsonIgnoreProperties(
-        value = {
-            "regionalPaymentMethods", "productAvailabilities", "regionalInventories", "pincodes", "createdBy", "modifiedBy", "state",
-        },
-        allowSetters = true
-    )
-    private City city;
-
-    @ManyToOne(optional = false)
-    @NotNull
-    @JsonIgnoreProperties(
-        value = {
-            "cities",
-            "regionalPaymentMethods",
-            "productPrices",
-            "productAvailabilities",
-            "regionalInventories",
-            "createdBy",
-            "modifiedBy",
-            "country",
-        },
-        allowSetters = true
-    )
-    private State state;
-
-    @ManyToOne(optional = false)
-    @NotNull
-    @JsonIgnoreProperties(
-        value = {
-            "states",
-            "paymentGateways",
-            "regionalPaymentMethods",
-            "productPrices",
-            "productAvailabilities",
-            "shippingMethods",
-            "createdBy",
-            "modifiedBy",
-        },
-        allowSetters = true
-    )
-    private Country country;
-
-    @ManyToOne
-    @JsonIgnoreProperties(value = { "createdBy", "modifiedBy", "city" }, allowSetters = true)
-    private Pincode pincode;
+    // Geographic relations removed from OrderAddress - referenced via UserAddress when needed
 
     @ManyToOne
     @JsonIgnoreProperties(value = { "city", "state", "country", "pincode", "createdBy", "modifiedBy" }, allowSetters = true)
@@ -102,6 +57,12 @@ public class OrderAddress implements Serializable {
         allowSetters = true
     )
     private Order order;
+
+    @Column(name = "created_date")
+    private Instant createdDate;
+
+    @Column(name = "modified_date")
+    private Instant modifiedDate;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -144,58 +105,6 @@ public class OrderAddress implements Serializable {
         return this;
     }
 
-    public City getCity() {
-        return this.city;
-    }
-
-    public void setCity(City city) {
-        this.city = city;
-    }
-
-    public OrderAddress city(City city) {
-        this.setCity(city);
-        return this;
-    }
-
-    public State getState() {
-        return this.state;
-    }
-
-    public void setState(State state) {
-        this.state = state;
-    }
-
-    public OrderAddress state(State state) {
-        this.setState(state);
-        return this;
-    }
-
-    public Country getCountry() {
-        return this.country;
-    }
-
-    public void setCountry(Country country) {
-        this.country = country;
-    }
-
-    public OrderAddress country(Country country) {
-        this.setCountry(country);
-        return this;
-    }
-
-    public Pincode getPincode() {
-        return this.pincode;
-    }
-
-    public void setPincode(Pincode pincode) {
-        this.pincode = pincode;
-    }
-
-    public OrderAddress pincode(Pincode pincode) {
-        this.setPincode(pincode);
-        return this;
-    }
-
     public Order getOrder() {
         return this.order;
     }
@@ -207,6 +116,32 @@ public class OrderAddress implements Serializable {
     public OrderAddress order(Order order) {
         this.setOrder(order);
         return this;
+    }
+
+    public java.time.Instant getCreatedDate() {
+        return this.createdDate;
+    }
+
+    public OrderAddress createdDate(java.time.Instant createdDate) {
+        this.setCreatedDate(createdDate);
+        return this;
+    }
+
+    public void setCreatedDate(java.time.Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public java.time.Instant getModifiedDate() {
+        return this.modifiedDate;
+    }
+
+    public OrderAddress modifiedDate(java.time.Instant modifiedDate) {
+        this.setModifiedDate(modifiedDate);
+        return this;
+    }
+
+    public void setModifiedDate(java.time.Instant modifiedDate) {
+        this.modifiedDate = modifiedDate;
     }
 
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
@@ -234,13 +169,7 @@ public class OrderAddress implements Serializable {
         return "OrderAddress{" +
             "id=" + getId() +
             ", type='" + getType() + "'" +
-            ", firstName='" + getFirstName() + "'" +
-            ", lastName='" + getLastName() + "'" +
-            ", email='" + getEmail() + "'" +
-            ", phone='" + getPhone() + "'" +
-            ", addressLine1='" + getAddressLine1() + "'" +
-            ", addressLine2='" + getAddressLine2() + "'" +
-            ", landmark='" + getLandmark() + "'" +
+            ", userAddress='" + (getUserAddress() != null ? getUserAddress().getId() : null) + "'" +
             "}";
     }
 }

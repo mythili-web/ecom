@@ -75,9 +75,13 @@ export class SignInComponent implements OnInit {
 
         this.router.navigate(['']); // navigate to home on success
       },
-      error: () => {
+      error: error => {
         this.loading = false;
-        this.errorMessage = SIGNIN_MESSAGES.LOGIN_FAILED;
+        if (error.error && error.error.detail) {
+          this.errorMessage = error.error.detail;
+        } else {
+          this.errorMessage = SIGNIN_MESSAGES.LOGIN_FAILED;
+        }
       },
     });
   }

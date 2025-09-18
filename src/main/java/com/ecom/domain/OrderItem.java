@@ -1,8 +1,10 @@
 package com.ecom.domain;
 
+import com.ecom.domain.enumeration.OrderItemStatus;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import javax.persistence.*;
 import javax.validation.constraints.*;
 import org.hibernate.annotations.Cache;
@@ -67,6 +69,17 @@ public class OrderItem implements Serializable {
 
     @Column(name = "variant_info")
     private String variantInfo;
+
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false)
+    private OrderItemStatus status;
+
+    @Column(name = "created_date")
+    private Instant createdDate;
+
+    @Column(name = "modified_date")
+    private Instant modifiedDate;
 
     @ManyToOne
     @JsonIgnoreProperties(
@@ -258,6 +271,45 @@ public class OrderItem implements Serializable {
         this.variantInfo = variantInfo;
     }
 
+    public OrderItemStatus getStatus() {
+        return this.status;
+    }
+
+    public OrderItem status(OrderItemStatus status) {
+        this.setStatus(status);
+        return this;
+    }
+
+    public void setStatus(OrderItemStatus status) {
+        this.status = status;
+    }
+
+    public Instant getCreatedDate() {
+        return this.createdDate;
+    }
+
+    public OrderItem createdDate(Instant createdDate) {
+        this.setCreatedDate(createdDate);
+        return this;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public Instant getModifiedDate() {
+        return this.modifiedDate;
+    }
+
+    public OrderItem modifiedDate(Instant modifiedDate) {
+        this.setModifiedDate(modifiedDate);
+        return this;
+    }
+
+    public void setModifiedDate(Instant modifiedDate) {
+        this.modifiedDate = modifiedDate;
+    }
+
     public Product getProduct() {
         return this.product;
     }
@@ -331,6 +383,9 @@ public class OrderItem implements Serializable {
             ", productMainImage='" + getProductMainImage() + "'" +
             ", productThumbnail='" + getProductThumbnail() + "'" +
             ", variantInfo='" + getVariantInfo() + "'" +
+            ", status='" + getStatus() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", modifiedDate='" + getModifiedDate() + "'" +
             "}";
     }
 }

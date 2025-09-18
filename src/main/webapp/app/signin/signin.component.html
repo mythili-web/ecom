@@ -21,6 +21,9 @@
         <span *ngIf="password?.errors?.['required']">{{ SIGNIN_MESSAGES.REQUIRED_PASSWORD }}</span>
       </div>
     </div>
+    <div class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
     <button type="submit" [disabled]="loading">{{ loading ? 'Logging in...' : 'Login' }}</button>
     <div class="links">
       <a [routerLink]="SIGNIN_ROUTES.FORGOT_PASSWORD">Forgot Password?</a>

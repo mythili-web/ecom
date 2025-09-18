@@ -159,4 +159,9 @@
     <include file="config/liquibase/changelog/20250915100000_remove_cart_columns.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250916_add_cart_totals.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20250918101000_add_audit_to_order_address.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250918101500_add_audit_to_return_order_item.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250918102000_add_audit_to_order_history.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250918090000_add_orderitem_status_and_column.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250918090500_add_order_created_modified_dates.xml" relativeToChangelogFile="false"/>
 </databaseChangeLog>

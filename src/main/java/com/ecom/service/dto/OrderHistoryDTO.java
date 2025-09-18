@@ -90,6 +90,8 @@ public class OrderHistoryDTO implements Serializable {
     private UserDTO reversedBy;
 
     private OrderDTO order;
+    private Instant createdDate;
+    private Instant modifiedDate;
 
     public Long getId() {
         return id;
@@ -321,6 +323,22 @@ public class OrderHistoryDTO implements Serializable {
 
     public void setOrder(OrderDTO order) {
         this.order = order;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public Instant getModifiedDate() {
+        return modifiedDate;
+    }
+
+    public void setModifiedDate(Instant modifiedDate) {
+        this.modifiedDate = modifiedDate;
     }
 
     @Override

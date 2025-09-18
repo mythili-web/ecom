@@ -88,6 +88,10 @@ public class OrderDTO implements Serializable {
 
     private UserProfileDTO customer;
 
+    private Instant createdDate;
+
+    private Instant modifiedDate;
+
     public Long getId() {
         return id;
     }
@@ -278,6 +282,22 @@ public class OrderDTO implements Serializable {
 
     public void setCustomer(UserProfileDTO customer) {
         this.customer = customer;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public Instant getModifiedDate() {
+        return modifiedDate;
+    }
+
+    public void setModifiedDate(Instant modifiedDate) {
+        this.modifiedDate = modifiedDate;
     }
 
     @Override
