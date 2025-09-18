@@ -124,6 +124,65 @@
     }
   }
 
+  .order-items {
+    .order-item-card {
+      padding: 1rem 0;
+
+      .product-image {
+        text-align: center;
+
+        img {
+          max-width: 100px;
+          max-height: 100px;
+          object-fit: cover;
+          border: 1px solid #e9ecef;
+        }
+      }
+
+      .product-details {
+        .product-name {
+          font-weight: 600;
+          color: #212529;
+          margin-bottom: 0.5rem;
+          font-size: 1rem;
+        }
+
+        .product-info {
+          .sku-info,
+          .description,
+          .quantity-info {
+            margin-bottom: 0.25rem;
+          }
+
+          .product-total {
+            margin-bottom: 0.25rem;
+
+            strong {
+              color: #000000 !important; // Ensure black color
+              font-weight: 600;
+            }
+          }
+        }
+      }
+
+      .price-section {
+        .total-price {
+          font-size: 1.1rem;
+          color: #28a745;
+        }
+
+        .discount-info {
+          font-size: 0.8rem;
+        }
+      }
+    }
+
+    .order-divider {
+      margin: 1rem 0;
+      border-color: #e9ecef;
+    }
+  }
+
   .product-item {
     border: 1px solid #e9ecef;
     border-radius: 0.5rem;

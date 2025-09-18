@@ -37,7 +37,10 @@ export class EcomOrderConfirmationComponent implements OnInit {
     // TODO: Get order details from route params or service
     this.orderNumber = this.generateOrderNumber();
     this.orderDate = new Date().toLocaleDateString();
-    this.estimatedDelivery = this.calculateEstimatedDelivery();
+
+    // TODO: Replace with actual API call - for now using sample data
+    const apiResponse = this.getSampleApiResponse();
+    this.estimatedDelivery = apiResponse.estimatedDelivery || null;
 
     // Sample data based on provided JSON
     this.status = 'CONFIRMED';
@@ -58,7 +61,7 @@ export class EcomOrderConfirmationComponent implements OnInit {
         taxAmount: 0,
         productName: 'Alienware x16 R2',
         productSku: 'ALX16-R2-I9-32',
-        productMainImage: 'content/images/logo-jhipster.png',
+        productMainImage: 'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&h=600&fit=crop',
         productThumbnail: null,
         variantInfo: null,
         status: 'CONFIRMED',
@@ -138,11 +141,23 @@ export class EcomOrderConfirmationComponent implements OnInit {
     return deliveryDate.toLocaleDateString();
   }
 
+  private getSampleApiResponse(): any {
+    // Sample API response with null estimatedDelivery
+    return {
+      estimatedDelivery: null,
+      // other properties...
+    };
+  }
+
   goToMyOrders(): void {
     this.router.navigate([this.ROUTES.USER_ORDERS]);
   }
 
   continueShopping(): void {
     this.router.navigate([this.ROUTES.HOME]);
+  }
+
+  trackByItemId(index: number, item: any): any {
+    return item.id;
   }
 }

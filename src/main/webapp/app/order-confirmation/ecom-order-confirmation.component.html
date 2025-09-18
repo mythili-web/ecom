@@ -49,7 +49,7 @@
                     <span class="badge bg-warning">{{ paymentStatus }}</span>
                   </div>
                 </div>
-                <div class="detail-row">
+                <div class="detail-row" *ngIf="estimatedDelivery">
                   <div class="detail-label">Estimated Delivery:</div>
                   <div class="detail-value">{{ estimatedDelivery }}</div>
                 </div>
@@ -62,36 +62,47 @@
                 <h5 class="mb-0">Product Items</h5>
               </div>
               <div class="section-body">
-                <div class="product-item" *ngFor="let item of items; let i = index">
-                  <div class="product-header">
-                    <span class="product-number">Item {{ i + 1 }}</span>
-                  </div>
-                  <div class="product-details">
-                    <div class="detail-row">
-                      <div class="detail-label">Product Name:</div>
-                      <div class="detail-value">{{ item.productName }}</div>
+                <div class="order-items">
+                  <ng-container *ngFor="let item of items; let last = last; trackBy: trackByItemId">
+                    <div class="order-item-card">
+                      <div class="row align-items-center">
+                        <!-- Product Image -->
+                        <div class="col-md-3 col-4">
+                          <div class="product-image">
+                            <img
+                              [src]="item.productMainImage || item.product?.imageUrl || UI_CONFIG.PLACEHOLDER_IMAGE"
+                              [alt]="item.productName || item.product?.name || 'Product'"
+                              class="img-fluid rounded"
+                            />
+                          </div>
+                        </div>
+
+                        <!-- Product Details -->
+                        <div class="col-md-9 col-8">
+                          <div class="product-details">
+                            <h6 class="product-name mb-2">
+                              {{ item.productName || item.product?.name }}
+                            </h6>
+                            <div class="product-info">
+                              <div class="description mb-2">
+                                <small class="text-muted">{{ item.product?.shortDescription }}</small>
+                              </div>
+                              <div class="quantity-info mb-2">
+                                <small class="text-muted">Quantity: {{ item.quantity }}</small>
+                              </div>
+                              <div class="product-total">
+                                <strong class="text-dark">Total: {{ item.totalPrice }} {{ currency }}</strong>
+                              </div>
+                              <div *ngIf="item.discountAmount > 0" class="discount-info text-success small">
+                                Discount: {{ item.discountAmount }} {{ currency }}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    <div class="detail-row">
-                      <div class="detail-label">SKU:</div>
-                      <div class="detail-value">{{ item.productSku }}</div>
-                    </div>
-                    <div class="detail-row">
-                      <div class="detail-label">Description:</div>
-                      <div class="detail-value">{{ item.product?.shortDescription }}</div>
-                    </div>
-                    <div class="detail-row">
-                      <div class="detail-label">Quantity:</div>
-                      <div class="detail-value">{{ item.quantity }}</div>
-                    </div>
-                    <div class="detail-row">
-                      <div class="detail-label">Unit Price:</div>
-                      <div class="detail-value">{{ item.unitPrice }} {{ currency }}</div>
-                    </div>
-                    <div class="detail-row total-row">
-                      <div class="detail-label">Total Price:</div>
-                      <div class="detail-value fw-bold">{{ item.totalPrice }} {{ currency }}</div>
-                    </div>
-                  </div>
+                    <hr *ngIf="!last" class="order-divider" />
+                  </ng-container>
                 </div>
               </div>
             </div>
