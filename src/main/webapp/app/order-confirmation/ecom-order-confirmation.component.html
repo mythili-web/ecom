@@ -1,0 +1,88 @@
+<div class="order-confirmation-container">
+  <div class="container-fluid py-5">
+    <!-- Success Header -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 col-xl-6">
+        <div class="text-center">
+          <div class="success-icon mb-4">
+            <fa-icon [icon]="faCheckCircle" size="4x" class="text-success"></fa-icon>
+          </div>
+          <h1 class="display-4 mb-3">{{ ORDER_CONFIG.TITLE }}</h1>
+          <p class="lead text-muted mb-4">
+            {{ ORDER_CONFIG.SUBTITLE }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Details Card -->
+    <div class="row justify-content-center mb-4">
+      <div class="col-lg-8 col-xl-6">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+              <fa-icon [icon]="faCheckCircle" class="me-2"></fa-icon>
+              {{ ORDER_CONFIG.ORDER_DETAILS_TITLE }}
+            </h4>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label fw-bold">{{ ORDER_CONFIG.ORDER_NUMBER_LABEL }}</label>
+                  <p class="mb-0">{{ orderNumber }}</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label fw-bold">{{ ORDER_CONFIG.ORDER_DATE_LABEL }}</label>
+                  <p class="mb-0">{{ orderDate }}</p>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-12">
+                <div class="mb-3">
+                  <label class="form-label fw-bold">{{ ORDER_CONFIG.ESTIMATED_DELIVERY_LABEL }}</label>
+                  <p class="mb-0">{{ estimatedDelivery }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-xl-6">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body text-center">
+            <h5 class="mb-4">{{ ORDER_CONFIG.NEXT_STEPS_TITLE }}</h5>
+            <div class="d-grid gap-3 d-md-flex justify-content-md-center">
+              <button type="button" class="btn btn-primary btn-lg me-md-3" (click)="goToMyOrders()">
+                <fa-icon [icon]="faArrowRight" class="me-2"></fa-icon>
+                {{ ORDER_CONFIG.GO_TO_ORDERS_BUTTON }}
+              </button>
+              <button type="button" class="btn btn-outline-primary btn-lg" (click)="continueShopping()">
+                {{ ORDER_CONFIG.CONTINUE_SHOPPING_BUTTON }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Information -->
+    <div class="row justify-content-center mt-4">
+      <div class="col-lg-8 col-xl-6">
+        <div class="alert alert-info border-0">
+          <h6 class="alert-heading">{{ ORDER_CONFIG.ADDITIONAL_INFO_TITLE }}</h6>
+          <ul class="mb-0">
+            <li *ngFor="let item of ORDER_CONFIG.ADDITIONAL_INFO_ITEMS">{{ item }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

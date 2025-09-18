@@ -1,7 +1,9 @@
 package com.ecom.service.dto;
 
+import com.ecom.domain.enumeration.OrderItemStatus;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.Objects;
 import javax.validation.constraints.*;
 
@@ -44,6 +46,12 @@ public class OrderItemDTO implements Serializable {
     private String productThumbnail;
 
     private String variantInfo;
+
+    private OrderItemStatus status;
+
+    private Instant createdDate;
+
+    private Instant modifiedDate;
 
     private ProductDTO product;
 
@@ -139,6 +147,30 @@ public class OrderItemDTO implements Serializable {
         this.variantInfo = variantInfo;
     }
 
+    public OrderItemStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(OrderItemStatus status) {
+        this.status = status;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public Instant getModifiedDate() {
+        return modifiedDate;
+    }
+
+    public void setModifiedDate(Instant modifiedDate) {
+        this.modifiedDate = modifiedDate;
+    }
+
     public ProductDTO getProduct() {
         return product;
     }
@@ -199,6 +231,9 @@ public class OrderItemDTO implements Serializable {
             ", productMainImage='" + getProductMainImage() + "'" +
             ", productThumbnail='" + getProductThumbnail() + "'" +
             ", variantInfo='" + getVariantInfo() + "'" +
+            ", status='" + getStatus() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", modifiedDate='" + getModifiedDate() + "'" +
             ", product=" + getProduct() +
             ", variant=" + getVariant() +
             ", order=" + getOrder() +

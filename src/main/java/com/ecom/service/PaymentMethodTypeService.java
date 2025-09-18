@@ -6,6 +6,7 @@ import com.ecom.domain.PaymentMethodType;
 import com.ecom.repository.PaymentMethodTypeRepository;
 import com.ecom.repository.search.PaymentMethodTypeSearchRepository;
 import com.ecom.service.dto.PaymentMethodTypeDTO;
+import com.ecom.service.dto.PaymentMethodTypeSimpleDTO;
 import com.ecom.service.mapper.PaymentMethodTypeMapper;
 import java.util.List;
 import java.util.Optional;
@@ -155,5 +156,21 @@ public class PaymentMethodTypeService {
         log.debug("Request to get active PaymentMethodTypes for country : {}", countryId);
         List<PaymentMethodType> methods = paymentMethodTypeRepository.findActiveByCountryId(countryId);
         return paymentMethodTypeMapper.toDto(methods);
+    }
+
+    /**
+     * Get active payment method types available for a given country (simplified response).
+     *
+     * @param countryId the country id to filter by.
+     * @return list of active PaymentMethodTypeSimpleDTO with id, name, logoUrl, and iconUrl
+     */
+    @Transactional(readOnly = true)
+    public List<PaymentMethodTypeSimpleDTO> findActiveByCountryIdSimple(Long countryId) {
+        log.debug("Request to get active PaymentMethodTypes (simple) for country : {}", countryId);
+        List<PaymentMethodType> methods = paymentMethodTypeRepository.findActiveByCountryId(countryId);
+        return methods
+            .stream()
+            .map(method -> new PaymentMethodTypeSimpleDTO(method.getId(), method.getName(), method.getLogoUrl(), method.getIconUrl()))
+            .collect(java.util.stream.Collectors.toList());
     }
 }

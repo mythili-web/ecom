@@ -129,9 +129,8 @@ public class Order implements Serializable {
     @Column(name = "ip_address", length = 45)
     private String ipAddress;
 
-    @OneToMany(mappedBy = "order")
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @org.springframework.data.annotation.Transient
     @JsonIgnoreProperties(value = { "product", "variant", "order" }, allowSetters = true)
     private Set<OrderItem> items = new HashSet<>();
 
@@ -214,6 +213,12 @@ public class Order implements Serializable {
         allowSetters = true
     )
     private UserProfile customer;
+
+    @Column(name = "created_date")
+    private Instant createdDate;
+
+    @Column(name = "modified_date")
+    private Instant modifiedDate;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -801,6 +806,32 @@ public class Order implements Serializable {
 
     public void setCustomer(UserProfile userProfile) {
         this.customer = userProfile;
+    }
+
+    public Instant getCreatedDate() {
+        return this.createdDate;
+    }
+
+    public Order createdDate(Instant createdDate) {
+        this.setCreatedDate(createdDate);
+        return this;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public Instant getModifiedDate() {
+        return this.modifiedDate;
+    }
+
+    public Order modifiedDate(Instant modifiedDate) {
+        this.setModifiedDate(modifiedDate);
+        return this;
+    }
+
+    public void setModifiedDate(Instant modifiedDate) {
+        this.modifiedDate = modifiedDate;
     }
 
     public Order customer(UserProfile userProfile) {

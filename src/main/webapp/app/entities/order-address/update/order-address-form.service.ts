@@ -19,12 +19,7 @@ type OrderAddressFormDefaults = Pick<NewOrderAddress, 'id'>;
 type OrderAddressFormGroupContent = {
   id: FormControl<IOrderAddress['id'] | NewOrderAddress['id']>;
   type: FormControl<IOrderAddress['type']>;
-  name: FormControl<IOrderAddress['name']>;
-  email: FormControl<IOrderAddress['email']>;
-  phone: FormControl<IOrderAddress['phone']>;
-  addressLine1: FormControl<IOrderAddress['addressLine1']>;
-  addressLine2: FormControl<IOrderAddress['addressLine2']>;
-  landmark: FormControl<IOrderAddress['landmark']>;
+  userAddress: FormControl<IOrderAddress['userAddress']>;
   city: FormControl<IOrderAddress['city']>;
   state: FormControl<IOrderAddress['state']>;
   country: FormControl<IOrderAddress['country']>;
@@ -52,24 +47,7 @@ export class OrderAddressFormService {
       type: new FormControl(orderAddressRawValue.type, {
         validators: [Validators.required],
       }),
-      name: new FormControl(orderAddressRawValue.name, {
-        validators: [Validators.required, Validators.maxLength(200)],
-      }),
-      email: new FormControl(orderAddressRawValue.email, {
-        validators: [Validators.maxLength(255)],
-      }),
-      phone: new FormControl(orderAddressRawValue.phone, {
-        validators: [Validators.maxLength(20)],
-      }),
-      addressLine1: new FormControl(orderAddressRawValue.addressLine1, {
-        validators: [Validators.required, Validators.maxLength(255)],
-      }),
-      addressLine2: new FormControl(orderAddressRawValue.addressLine2, {
-        validators: [Validators.maxLength(255)],
-      }),
-      landmark: new FormControl(orderAddressRawValue.landmark, {
-        validators: [Validators.maxLength(100)],
-      }),
+      userAddress: new FormControl(orderAddressRawValue.userAddress),
       city: new FormControl(orderAddressRawValue.city, {
         validators: [Validators.required],
       }),

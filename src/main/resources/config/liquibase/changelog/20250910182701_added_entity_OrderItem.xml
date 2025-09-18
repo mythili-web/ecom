@@ -57,6 +57,23 @@
         </createTable>
     </changeSet>
 
+    <!-- Add missing status column and audit columns -->
+    <changeSet id="20250910182701-2" author="jhipster">
+        <addColumn tableName="order_item">
+            <column name="status" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="created_date" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="modified_date" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+        </addColumn>
+        <dropDefaultValue tableName="order_item" columnName="created_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="order_item" columnName="modified_date" columnDataType="${datetimeType}"/>
+    </changeSet>
+
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
 
     <!--

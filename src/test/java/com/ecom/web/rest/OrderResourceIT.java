@@ -114,6 +114,12 @@ class OrderResourceIT {
     private static final LocalDate UPDATED_ACTUAL_DELIVERY = LocalDate.now(ZoneId.systemDefault());
     private static final LocalDate SMALLER_ACTUAL_DELIVERY = LocalDate.ofEpochDay(-1L);
 
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.now().truncatedTo(ChronoUnit.MILLIS);
+
+    private static final Instant DEFAULT_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_MODIFIED_DATE = Instant.now().truncatedTo(ChronoUnit.MILLIS);
+
     private static final String DEFAULT_NOTES = "AAAAAAAAAA";
     private static final String UPDATED_NOTES = "BBBBBBBBBB";
 
@@ -192,6 +198,8 @@ class OrderResourceIT {
             .source(DEFAULT_SOURCE)
             .deviceType(DEFAULT_DEVICE_TYPE)
             .ipAddress(DEFAULT_IP_ADDRESS);
+        order.setCreatedDate(DEFAULT_CREATED_DATE);
+        order.setModifiedDate(DEFAULT_MODIFIED_DATE);
         return order;
     }
 
@@ -225,6 +233,8 @@ class OrderResourceIT {
             .source(UPDATED_SOURCE)
             .deviceType(UPDATED_DEVICE_TYPE)
             .ipAddress(UPDATED_IP_ADDRESS);
+        order.setCreatedDate(UPDATED_CREATED_DATE);
+        order.setModifiedDate(UPDATED_MODIFIED_DATE);
         return order;
     }
 

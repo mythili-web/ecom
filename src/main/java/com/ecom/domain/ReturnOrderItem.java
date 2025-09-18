@@ -4,6 +4,7 @@ import com.ecom.domain.enumeration.ItemCondition;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import javax.persistence.*;
 import javax.validation.constraints.*;
 import org.hibernate.annotations.Cache;
@@ -61,6 +62,12 @@ public class ReturnOrderItem implements Serializable {
     @ManyToOne
     @JsonIgnoreProperties(value = { "items", "createdBy", "modifiedBy", "order", "processedByUser" }, allowSetters = true)
     private ReturnOrder returnOrder;
+
+    @Column(name = "created_date")
+    private Instant createdDate;
+
+    @Column(name = "modified_date")
+    private Instant modifiedDate;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -179,6 +186,32 @@ public class ReturnOrderItem implements Serializable {
     public ReturnOrderItem returnOrder(ReturnOrder returnOrder) {
         this.setReturnOrder(returnOrder);
         return this;
+    }
+
+    public Instant getCreatedDate() {
+        return this.createdDate;
+    }
+
+    public ReturnOrderItem createdDate(Instant createdDate) {
+        this.setCreatedDate(createdDate);
+        return this;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public Instant getModifiedDate() {
+        return this.modifiedDate;
+    }
+
+    public ReturnOrderItem modifiedDate(Instant modifiedDate) {
+        this.setModifiedDate(modifiedDate);
+        return this;
+    }
+
+    public void setModifiedDate(Instant modifiedDate) {
+        this.modifiedDate = modifiedDate;
     }
 
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here

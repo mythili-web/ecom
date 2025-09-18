@@ -92,7 +92,7 @@ class OrderAddressResourceIT {
         } else {
             city = TestUtil.findAll(em, City.class).get(0);
         }
-        orderAddress.setCity(city);
+        // geographic relations removed; userAddress will reference location if needed
         // Add required entity
         State state;
         if (TestUtil.findAll(em, State.class).isEmpty()) {
@@ -102,7 +102,7 @@ class OrderAddressResourceIT {
         } else {
             state = TestUtil.findAll(em, State.class).get(0);
         }
-        orderAddress.setState(state);
+        // geographic relations removed; userAddress will reference location if needed
         // Add required entity
         Country country;
         if (TestUtil.findAll(em, Country.class).isEmpty()) {
@@ -112,7 +112,7 @@ class OrderAddressResourceIT {
         } else {
             country = TestUtil.findAll(em, Country.class).get(0);
         }
-        orderAddress.setCountry(country);
+        // geographic relations removed; userAddress will reference location if needed
         return orderAddress;
     }
 
@@ -133,7 +133,7 @@ class OrderAddressResourceIT {
         } else {
             city = TestUtil.findAll(em, City.class).get(0);
         }
-        orderAddress.setCity(city);
+        // geographic relations removed; userAddress will reference location if needed
         // Add required entity
         State state;
         if (TestUtil.findAll(em, State.class).isEmpty()) {
@@ -143,7 +143,7 @@ class OrderAddressResourceIT {
         } else {
             state = TestUtil.findAll(em, State.class).get(0);
         }
-        orderAddress.setState(state);
+        // geographic relations removed; userAddress will reference location if needed
         // Add required entity
         Country country;
         if (TestUtil.findAll(em, Country.class).isEmpty()) {
@@ -153,7 +153,7 @@ class OrderAddressResourceIT {
         } else {
             country = TestUtil.findAll(em, Country.class).get(0);
         }
-        orderAddress.setCountry(country);
+        // geographic relations removed; userAddress will reference location if needed
         return orderAddress;
     }
 
@@ -246,9 +246,6 @@ class OrderAddressResourceIT {
     void checkFirstNameIsRequired() throws Exception {
         int databaseSizeBeforeTest = orderAddressRepository.findAll().size();
         int searchDatabaseSizeBefore = IterableUtil.sizeOf(orderAddressSearchRepository.findAll());
-        // set the field null
-        orderAddress.setFirstName(null);
-
         // Create the OrderAddress, which fails.
         OrderAddressDTO orderAddressDTO = orderAddressMapper.toDto(orderAddress);
 
@@ -269,8 +266,6 @@ class OrderAddressResourceIT {
     void checkLastNameIsRequired() throws Exception {
         int databaseSizeBeforeTest = orderAddressRepository.findAll().size();
         int searchDatabaseSizeBefore = IterableUtil.sizeOf(orderAddressSearchRepository.findAll());
-        // set the field null
-        orderAddress.setLastName(null);
 
         // Create the OrderAddress, which fails.
         OrderAddressDTO orderAddressDTO = orderAddressMapper.toDto(orderAddress);
@@ -292,8 +287,6 @@ class OrderAddressResourceIT {
     void checkAddressLine1IsRequired() throws Exception {
         int databaseSizeBeforeTest = orderAddressRepository.findAll().size();
         int searchDatabaseSizeBefore = IterableUtil.sizeOf(orderAddressSearchRepository.findAll());
-        // set the field null
-        orderAddress.setAddressLine1(null);
 
         // Create the OrderAddress, which fails.
         OrderAddressDTO orderAddressDTO = orderAddressMapper.toDto(orderAddress);

@@ -62,6 +62,10 @@ class OrderHistoryResourceIT {
 
     private static final Instant DEFAULT_EVENT_DATE = Instant.ofEpochMilli(0L);
     private static final Instant UPDATED_EVENT_DATE = Instant.now().truncatedTo(ChronoUnit.MILLIS);
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.now().truncatedTo(ChronoUnit.MILLIS);
+    private static final Instant DEFAULT_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_MODIFIED_DATE = Instant.now().truncatedTo(ChronoUnit.MILLIS);
 
     private static final EventSource DEFAULT_EVENT_SOURCE = EventSource.CUSTOMER;
     private static final EventSource UPDATED_EVENT_SOURCE = EventSource.ADMIN;
@@ -183,6 +187,8 @@ class OrderHistoryResourceIT {
             .isReversible(DEFAULT_IS_REVERSIBLE)
             .reversedAt(DEFAULT_REVERSED_AT)
             .reversalReason(DEFAULT_REVERSAL_REASON);
+        orderHistory.setCreatedDate(DEFAULT_CREATED_DATE);
+        orderHistory.setModifiedDate(DEFAULT_MODIFIED_DATE);
         return orderHistory;
     }
 
@@ -219,6 +225,8 @@ class OrderHistoryResourceIT {
             .isReversible(UPDATED_IS_REVERSIBLE)
             .reversedAt(UPDATED_REVERSED_AT)
             .reversalReason(UPDATED_REVERSAL_REASON);
+        orderHistory.setCreatedDate(UPDATED_CREATED_DATE);
+        orderHistory.setModifiedDate(UPDATED_MODIFIED_DATE);
         return orderHistory;
     }
 
@@ -281,6 +289,8 @@ class OrderHistoryResourceIT {
         assertThat(testOrderHistory.getIsReversible()).isEqualTo(DEFAULT_IS_REVERSIBLE);
         assertThat(testOrderHistory.getReversedAt()).isEqualTo(DEFAULT_REVERSED_AT);
         assertThat(testOrderHistory.getReversalReason()).isEqualTo(DEFAULT_REVERSAL_REASON);
+        assertThat(testOrderHistory.getCreatedDate()).isEqualTo(DEFAULT_CREATED_DATE);
+        assertThat(testOrderHistory.getModifiedDate()).isEqualTo(DEFAULT_MODIFIED_DATE);
     }
 
     @Test

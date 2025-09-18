@@ -3,6 +3,7 @@ package com.ecom.service.dto;
 import com.ecom.domain.enumeration.ItemCondition;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.Objects;
 import javax.validation.constraints.*;
 
@@ -37,6 +38,8 @@ public class ReturnOrderItemDTO implements Serializable {
     private OrderItemDTO orderItem;
 
     private ReturnOrderDTO returnOrder;
+    private Instant createdDate;
+    private Instant modifiedDate;
 
     public Long getId() {
         return id;
@@ -108,6 +111,22 @@ public class ReturnOrderItemDTO implements Serializable {
 
     public void setReturnOrder(ReturnOrderDTO returnOrder) {
         this.returnOrder = returnOrder;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public Instant getModifiedDate() {
+        return modifiedDate;
+    }
+
+    public void setModifiedDate(Instant modifiedDate) {
+        this.modifiedDate = modifiedDate;
     }
 
     @Override

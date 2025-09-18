@@ -619,6 +619,9 @@ entity Order {
   source OrderSource
   deviceType DeviceType
   ipAddress String maxlength(45)
+  // Audit columns
+  createdDate Instant
+  modifiedDate Instant
 }
 
 entity OrderItem {
@@ -632,11 +635,18 @@ entity OrderItem {
   productMainImage String // Main product image URL snapshot
   productThumbnail String // Product thumbnail URL snapshot
   variantInfo String // JSON for variant details
+  status OrderItemStatus required
+  // Audit columns
+  createdDate Instant
+  modifiedDate Instant
 }
 
 entity OrderAddress {
   type AddressType required
   // Removed personal/contact/address snapshot fields — these are now referenced via UserAddress relationship
+  // Audit columns
+  createdDate Instant
+  modifiedDate Instant
 }
 
 // Return Order Management
@@ -663,6 +673,20 @@ entity ReturnOrder {
 
 }
 
+// Order item status enumeration
+enum OrderItemStatus {
+  PENDING,
+  CONFIRMED,
+  PROCESSING,
+  SHIPPED,
+  DELIVERED,
+  CANCELLED,
+  RETURNED,
+  REFUNDED,
+}
+
+// Add audit dates to existing Order entity (merged into the earlier definition)
+
 entity ReturnOrderItem {
   quantity Integer required min(1)
   unitPrice BigDecimal required min(0)
@@ -670,6 +694,9 @@ entity ReturnOrderItem {
   condition ItemCondition required
   reason String maxlength(500)
   images String // JSON array of image URLs
+  // Audit columns
+  createdDate Instant
+  modifiedDate Instant
 }
 
 
@@ -1039,6 +1066,9 @@ entity OrderHistory {
   isReversible Boolean                         // Can this event be reversed?
   reversedAt Instant                           // When event was reversed
   reversalReason String maxlength(500)         // Reason for reversal
+  // Audit columns
+  createdDate Instant
+  modifiedDate Instant
 }
 
 // Status Management (Generic for all entities)
@@ -1963,10 +1993,6 @@ relationship ManyToOne {
   VendorAddress{state required} to State
   VendorAddress{country required} to Country
   VendorAddress{pincode} to Pincode
-  OrderAddress{city required} to City
-  OrderAddress{state required} to State
-  OrderAddress{country required} to Country
-  OrderAddress{pincode} to Pincode
   OrderAddress{userAddress} to UserAddress
   ShipmentTracking{city} to City
   ShipmentTracking{state} to State

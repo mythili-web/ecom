@@ -2,8 +2,9 @@ package com.ecom.service.dto;
 
 import com.ecom.domain.enumeration.AddressType;
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.Objects;
-import javax.validation.constraints.*;
+import javax.validation.constraints.NotNull;
 
 /**
  * A DTO for the {@link com.ecom.domain.OrderAddress} entity.
@@ -29,6 +30,8 @@ public class OrderAddressDTO implements Serializable {
     private OrderDTO order;
 
     private UserAddressDTO userAddress;
+    private Instant createdDate;
+    private Instant modifiedDate;
 
     public Long getId() {
         return id;
@@ -44,62 +47,6 @@ public class OrderAddressDTO implements Serializable {
 
     public void setType(AddressType type) {
         this.type = type;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    public String getAddressLine1() {
-        return addressLine1;
-    }
-
-    public void setAddressLine1(String addressLine1) {
-        this.addressLine1 = addressLine1;
-    }
-
-    public String getAddressLine2() {
-        return addressLine2;
-    }
-
-    public void setAddressLine2(String addressLine2) {
-        this.addressLine2 = addressLine2;
-    }
-
-    public String getLandmark() {
-        return landmark;
-    }
-
-    public void setLandmark(String landmark) {
-        this.landmark = landmark;
     }
 
     public CityDTO getCity() {
@@ -148,6 +95,22 @@ public class OrderAddressDTO implements Serializable {
 
     public void setUserAddress(UserAddressDTO userAddress) {
         this.userAddress = userAddress;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public Instant getModifiedDate() {
+        return modifiedDate;
+    }
+
+    public void setModifiedDate(Instant modifiedDate) {
+        this.modifiedDate = modifiedDate;
     }
 
     @Override
