@@ -19,7 +19,7 @@
     </div>
 
     <!-- Filters Section -->
-    <div class="row mb-4">
+    <div class="row mb-2">
       <div class="col-12">
         <div class="card shadow-sm">
           <div class="card-header">
@@ -125,19 +125,11 @@
                           </div>
                           <div class="detail-row">
                             <strong class="detail-label">Order Status:</strong>
-                            <span class="detail-value">
-                              <span class="badge fs-6" [ngClass]="getStatusBadgeClass(order.status || '')">
-                                {{ order.status }}
-                              </span>
-                            </span>
+                            <span class="detail-value">{{ order.status }}</span>
                           </div>
                           <div class="detail-row">
                             <strong class="detail-label">Payment Status:</strong>
-                            <span class="detail-value">
-                              <span class="badge fs-6" [ngClass]="getPaymentStatusBadgeClass(order.paymentStatus || '')">
-                                {{ order.paymentStatus }}
-                              </span>
-                            </span>
+                            <span class="detail-value">{{ order.paymentStatus }}</span>
                           </div>
                           <div class="detail-row">
                             <strong class="detail-label">Number of Items:</strong>

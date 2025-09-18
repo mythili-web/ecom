@@ -24,11 +24,11 @@ import { IOrder, IOrderItem } from 'app/entities/order/order.model';
             </div>
             <div class="col-sm-6">
               <small class="text-muted d-block">Status</small>
-              <span class="badge" [ngClass]="getStatusBadgeClass(order.status || '')">{{ order.status }}</span>
+              <strong>{{ order.status }}</strong>
             </div>
             <div class="col-sm-6">
               <small class="text-muted d-block">Payment Status</small>
-              <span class="badge" [ngClass]="getPaymentStatusBadgeClass(order.paymentStatus || '')">{{ order.paymentStatus }}</span>
+              <strong>{{ order.paymentStatus }}</strong>
             </div>
           </div>
         </div>
