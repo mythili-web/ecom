@@ -25,7 +25,7 @@
     }
 
     .card-body {
-      padding: 1.5rem;
+      padding: 0.75rem;
 
       .row {
         margin-bottom: 0;
@@ -42,11 +42,11 @@
     }
 
     .order-details-text {
-      padding-left: 1rem;
+      padding-left: 0.25rem;
 
       .detail-row {
-        margin-bottom: 0.75rem;
-        line-height: 1.6;
+        margin-bottom: 0.25rem;
+        line-height: 1.4;
         display: flex;
         align-items: center;
         flex-wrap: wrap;
@@ -58,9 +58,9 @@
         .detail-label {
           color: #495057;
           font-weight: 600;
-          min-width: 140px;
+          min-width: 120px;
           display: inline-block;
-          margin-right: 1rem;
+          margin-right: 0.75rem;
           flex-shrink: 0;
         }
 
@@ -212,10 +212,10 @@
 
   .orders-grid {
     .row {
-      margin-bottom: -1rem;
+      margin-bottom: -0.25rem;
 
       .col-12 {
-        margin-bottom: 1rem;
+        margin-bottom: 0.25rem;
       }
     }
   }
@@ -227,22 +227,22 @@
     }
 
     .card-body {
-      padding: 1rem;
+      padding: 0.5rem;
     }
 
     .order-card {
       .card-body {
-        padding: 1rem;
+        padding: 0.5rem;
       }
     }
 
     .order-info-section {
       .order-details-text {
-        padding-left: 0.5rem;
+        padding-left: 0.125rem;
 
         .detail-row {
           .detail-label {
-            min-width: 120px;
+            min-width: 100px;
             font-size: 0.9rem;
             margin-right: 0.5rem;
           }
@@ -304,7 +304,7 @@
           .detail-label {
             display: block;
             min-width: auto;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.125rem;
             margin-right: 0;
           }
 
