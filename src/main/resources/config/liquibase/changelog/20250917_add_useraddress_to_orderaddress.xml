@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20250917-1" author="dev">
+        <!-- Drop snapshot/contact columns no longer used -->
+        <dropColumn tableName="order_address" columnName="first_name" />
+        <dropColumn tableName="order_address" columnName="last_name" />
+        <dropColumn tableName="order_address" columnName="email" />
+        <dropColumn tableName="order_address" columnName="phone" />
+        <dropColumn tableName="order_address" columnName="address_line_1" />
+        <dropColumn tableName="order_address" columnName="address_line_2" />
+        <dropColumn tableName="order_address" columnName="landmark" />
+
+        <!-- Add reference to user_address (optional) -->
+        <addColumn tableName="order_address">
+            <column name="user_address_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+        </addColumn>
+
+        <addForeignKeyConstraint baseColumnNames="user_address_id"
+                                 baseTableName="order_address"
+                                 constraintName="fk_order_address__user_address_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="user_address"/>
+    </changeSet>
+
+</databaseChangeLog>

@@ -636,13 +636,7 @@ entity OrderItem {
 
 entity OrderAddress {
   type AddressType required
-  firstName String required maxlength(100)
-  lastName String required maxlength(100)
-  email String maxlength(255)
-  phone String maxlength(20)
-  addressLine1 String required maxlength(255)
-  addressLine2 String maxlength(255)
-  landmark String maxlength(100)
+  // Removed personal/contact/address snapshot fields — these are now referenced via UserAddress relationship
 }
 
 // Return Order Management
@@ -1973,6 +1967,7 @@ relationship ManyToOne {
   OrderAddress{state required} to State
   OrderAddress{country required} to Country
   OrderAddress{pincode} to Pincode
+  OrderAddress{userAddress} to UserAddress
   ShipmentTracking{city} to City
   ShipmentTracking{state} to State
   ShipmentTracking{country} to Country

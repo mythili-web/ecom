@@ -2,10 +2,14 @@ package com.ecom.web.rest;
 
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
+import com.ecom.config.Constants;
 import com.ecom.repository.PaymentMethodTypeRepository;
 import com.ecom.service.PaymentMethodTypeService;
 import com.ecom.service.dto.PaymentMethodTypeDTO;
+import com.ecom.util.AppDataUtil;
+import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
+import com.sm.service.dto.ApiResponseDTO;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
@@ -16,6 +20,7 @@ import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -46,12 +51,35 @@ public class PaymentMethodTypeResource {
 
     private final PaymentMethodTypeRepository paymentMethodTypeRepository;
 
+    @Autowired
+    private AppDataUtil appDataUtil;
+
     public PaymentMethodTypeResource(
         PaymentMethodTypeService paymentMethodTypeService,
         PaymentMethodTypeRepository paymentMethodTypeRepository
     ) {
         this.paymentMethodTypeService = paymentMethodTypeService;
         this.paymentMethodTypeRepository = paymentMethodTypeRepository;
+    }
+
+    /**
+     * GET /countries/{countryId}/payment-method-types : Get active payment method types for a country.
+     *
+     * Conditions:
+     * 1. Get the UserProfile by calling AppDataUtil.getCurrentUserProfile() to ensure authentication.
+     * 2. Return active payment method types available in the given country.
+     */
+    @GetMapping("/countries/{countryId}/payment-method-types")
+    public ResponseEntity<Object> getPaymentMethodTypesByCountry(@PathVariable Long countryId) {
+        log.debug("REST request to get active PaymentMethodTypes for country : {}", countryId);
+
+        // 1. Ensure authenticated and fetch profile (will throw if not authenticated)
+        appDataUtil.getCurrentUserProfile();
+
+        // 2. Fetch active payment method types for country via service
+        List<PaymentMethodTypeDTO> methods = paymentMethodTypeService.findActiveByCountryId(countryId);
+
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, methods);
     }
 
     /**

@@ -1,29 +1,39 @@
 package com.ecom.web.rest;
 
-import static org.elasticsearch.index.query.QueryBuilders.*;
-
+import com.ecom.config.Constants;
 import com.ecom.repository.OrderRepository;
 import com.ecom.service.OrderQueryService;
 import com.ecom.service.OrderService;
 import com.ecom.service.criteria.OrderCriteria;
 import com.ecom.service.dto.OrderDTO;
+import com.ecom.util.AppDataUtil;
+import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.stream.StreamSupport;
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
 import tech.jhipster.web.util.PaginationUtil;
@@ -48,6 +58,9 @@ public class OrderResource {
     private final OrderRepository orderRepository;
 
     private final OrderQueryService orderQueryService;
+
+    @Autowired
+    private AppDataUtil appDataUtil;
 
     public OrderResource(OrderService orderService, OrderRepository orderRepository, OrderQueryService orderQueryService) {
         this.orderService = orderService;
@@ -221,5 +234,23 @@ public class OrderResource {
         Page<OrderDTO> page = orderService.search(query, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    /**
+     * {@code POST  /user/cart/checkout?addressId=:addressId} : Create an order from current user's cart.
+     * Authentication required. Uses current user's profile and user from AppDataUtil.
+     *
+     * @param addressId the id of the user address to use for the order (required)
+     * @return success response with created OrderDTO
+     */
+    @PostMapping("/user/cart/checkout")
+    public ResponseEntity<Object> checkoutCart(@RequestParam Long addressId, @RequestParam Long paymentMethodTypeId) {
+        log.debug("REST request to create order from cart using addressId: {} and paymentMethodTypeId: {}", addressId, paymentMethodTypeId);
+        // Delegate business logic to service layer (paymentMethodTypeId is mandatory)
+        Optional<OrderDTO> orderDTO = Optional.ofNullable(orderService.createOrderFromCart(addressId, paymentMethodTypeId));
+
+        return orderDTO
+            .map(dto -> AppHelperUtil.prepareSuccessResponse(Constants.HTTP_CREATED, dto))
+            .orElseGet(() -> AppHelperUtil.prepareErrorResponse(Constants.HTTP_INTERNAL_ERROR, "Failed to create order"));
     }
 }

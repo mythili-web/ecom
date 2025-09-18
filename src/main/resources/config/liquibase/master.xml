@@ -39,6 +39,7 @@
     <include file="config/liquibase/changelog/20250910182601_added_entity_Order.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182701_added_entity_OrderItem.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182801_added_entity_OrderAddress.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250917_add_useraddress_to_orderaddress.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182901_added_entity_ReturnOrder.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910183001_added_entity_ReturnOrderItem.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910183101_added_entity_Review.xml" relativeToChangelogFile="false"/>

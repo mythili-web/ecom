@@ -31,36 +31,7 @@ public class OrderAddress implements Serializable {
     @Column(name = "type", nullable = false)
     private AddressType type;
 
-    @NotNull
-    @Size(max = 100)
-    @Column(name = "first_name", length = 100, nullable = false)
-    private String firstName;
-
-    @NotNull
-    @Size(max = 100)
-    @Column(name = "last_name", length = 100, nullable = false)
-    private String lastName;
-
-    @Size(max = 255)
-    @Column(name = "email", length = 255)
-    private String email;
-
-    @Size(max = 20)
-    @Column(name = "phone", length = 20)
-    private String phone;
-
-    @NotNull
-    @Size(max = 255)
-    @Column(name = "address_line_1", length = 255, nullable = false)
-    private String addressLine1;
-
-    @Size(max = 255)
-    @Column(name = "address_line_2", length = 255)
-    private String addressLine2;
-
-    @Size(max = 100)
-    @Column(name = "landmark", length = 100)
-    private String landmark;
+    // personal/contact/address snapshot fields removed — OrderAddress now references UserAddress for those details
 
     @ManyToOne(optional = false)
     @NotNull
@@ -111,6 +82,10 @@ public class OrderAddress implements Serializable {
     private Pincode pincode;
 
     @ManyToOne
+    @JsonIgnoreProperties(value = { "city", "state", "country", "pincode", "createdBy", "modifiedBy" }, allowSetters = true)
+    private UserAddress userAddress;
+
+    @ManyToOne
     @JsonIgnoreProperties(
         value = {
             "items",
@@ -156,95 +131,17 @@ public class OrderAddress implements Serializable {
         this.type = type;
     }
 
-    public String getFirstName() {
-        return this.firstName;
+    public UserAddress getUserAddress() {
+        return this.userAddress;
     }
 
-    public OrderAddress firstName(String firstName) {
-        this.setFirstName(firstName);
+    public void setUserAddress(UserAddress userAddress) {
+        this.userAddress = userAddress;
+    }
+
+    public OrderAddress userAddress(UserAddress userAddress) {
+        this.setUserAddress(userAddress);
         return this;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return this.lastName;
-    }
-
-    public OrderAddress lastName(String lastName) {
-        this.setLastName(lastName);
-        return this;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public String getEmail() {
-        return this.email;
-    }
-
-    public OrderAddress email(String email) {
-        this.setEmail(email);
-        return this;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getPhone() {
-        return this.phone;
-    }
-
-    public OrderAddress phone(String phone) {
-        this.setPhone(phone);
-        return this;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    public String getAddressLine1() {
-        return this.addressLine1;
-    }
-
-    public OrderAddress addressLine1(String addressLine1) {
-        this.setAddressLine1(addressLine1);
-        return this;
-    }
-
-    public void setAddressLine1(String addressLine1) {
-        this.addressLine1 = addressLine1;
-    }
-
-    public String getAddressLine2() {
-        return this.addressLine2;
-    }
-
-    public OrderAddress addressLine2(String addressLine2) {
-        this.setAddressLine2(addressLine2);
-        return this;
-    }
-
-    public void setAddressLine2(String addressLine2) {
-        this.addressLine2 = addressLine2;
-    }
-
-    public String getLandmark() {
-        return this.landmark;
-    }
-
-    public OrderAddress landmark(String landmark) {
-        this.setLandmark(landmark);
-        return this;
-    }
-
-    public void setLandmark(String landmark) {
-        this.landmark = landmark;
     }
 
     public City getCity() {

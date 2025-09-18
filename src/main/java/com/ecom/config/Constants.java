@@ -111,5 +111,11 @@ public final class Constants {
     public static final String CART_ACCESS_DENIED_MSG = "Access denied";
     public static final String CART_CLEARED_SUCCESS_MSG = "Cart cleared successfully";
 
+    // Payment method codes
+    public static final String PAYMENT_METHOD_CODE_COD = "COD";
+
+    // Checkout / Order related constants
+    public static final String CART_EMPTY_MSG = "Cart is empty";
+
     private Constants() {}
 }
