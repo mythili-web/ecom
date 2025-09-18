@@ -36,8 +36,8 @@
           <div class="card-body">
             <form [formGroup]="paymentForm" (ngSubmit)="onSubmit()">
               <!-- Payment Method Selection -->
-              <div class="mb-4" *ngIf="paymentMethods.length > 0; else noMethods">
-                <label class="form-label">Select Payment Method</label>
+              <div class="mb-4" *ngIf="paymentMethods.length > 0; else loadingOrError">
+                <label class="form-label" *ngIf="paymentMethods.length > 0">Select Payment Method</label>
                 <div class="row g-3">
                   <div class="col-md-6 col-lg-4" *ngFor="let method of paymentMethods">
                     <div
@@ -89,9 +89,23 @@
                   Please select a payment method.
                 </div>
               </div>
-              <ng-template #noMethods>
-                <div class="alert alert-info">
-                  <strong>Loading payment methods...</strong> If this message persists, please check the console for errors.
+              <ng-template #loadingOrError>
+                <div class="mb-4">
+                  <div class="alert" [ngClass]="paymentMethodsError ? 'alert-danger' : 'alert-info'">
+                    <div class="d-flex align-items-center" *ngIf="!paymentMethodsError">
+                      <div class="spinner-border spinner-border-sm me-2" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                      </div>
+                      <span>Loading available payment options...</span>
+                    </div>
+                    <div *ngIf="paymentMethodsError">
+                      <fa-icon [icon]="faCreditCard" class="me-2"></fa-icon>
+                      <span>Unable to load payment options. </span>
+                      <button type="button" class="btn btn-sm btn-outline-danger ms-2" (click)="retryLoadPaymentMethods()">
+                        Try Again
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </ng-template>
 

@@ -9,7 +9,9 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 import javax.persistence.Lob;
 import javax.validation.constraints.*;
 
@@ -87,6 +89,8 @@ public class OrderDTO implements Serializable {
     private String ipAddress;
 
     private UserProfileDTO customer;
+
+    private Set<OrderItemDTO> items = new HashSet<>();
 
     private Instant createdDate;
 
@@ -284,6 +288,14 @@ public class OrderDTO implements Serializable {
         this.customer = customer;
     }
 
+    public Set<OrderItemDTO> getItems() {
+        return items;
+    }
+
+    public void setItems(Set<OrderItemDTO> items) {
+        this.items = items;
+    }
+
     public Instant getCreatedDate() {
         return createdDate;
     }
@@ -349,6 +361,9 @@ public class OrderDTO implements Serializable {
             ", deviceType='" + getDeviceType() + "'" +
             ", ipAddress='" + getIpAddress() + "'" +
             ", customer=" + getCustomer() +
+            ", items=" + getItems() +
             "}";
+
+
     }
 }

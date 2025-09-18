@@ -5,6 +5,7 @@ import com.ecom.repository.OrderRepository;
 import com.ecom.service.OrderQueryService;
 import com.ecom.service.OrderService;
 import com.ecom.service.criteria.OrderCriteria;
+import com.ecom.service.dto.CheckoutRequestDTO;
 import com.ecom.service.dto.OrderDTO;
 import com.ecom.util.AppDataUtil;
 import com.ecom.util.AppHelperUtil;
@@ -237,17 +238,23 @@ public class OrderResource {
     }
 
     /**
-     * {@code POST  /user/cart/checkout?addressId=:addressId} : Create an order from current user's cart.
+     * {@code POST  /user/cart/checkout} : Create an order from current user's cart.
      * Authentication required. Uses current user's profile and user from AppDataUtil.
      *
-     * @param addressId the id of the user address to use for the order (required)
+     * @param request the checkout request containing addressId and paymentMethodTypeId (both required)
      * @return success response with created OrderDTO
      */
     @PostMapping("/user/cart/checkout")
-    public ResponseEntity<Object> checkoutCart(@RequestParam Long addressId, @RequestParam Long paymentMethodTypeId) {
-        log.debug("REST request to create order from cart using addressId: {} and paymentMethodTypeId: {}", addressId, paymentMethodTypeId);
+    public ResponseEntity<Object> checkoutCart(@Valid @RequestBody CheckoutRequestDTO request) {
+        log.debug(
+            "REST request to create order from cart using addressId: {} and paymentMethodTypeId: {}",
+            request.getAddressId(),
+            request.getPaymentMethodTypeId()
+        );
         // Delegate business logic to service layer (paymentMethodTypeId is mandatory)
-        Optional<OrderDTO> orderDTO = Optional.ofNullable(orderService.createOrderFromCart(addressId, paymentMethodTypeId));
+        Optional<OrderDTO> orderDTO = Optional.ofNullable(
+            orderService.createOrderFromCart(request.getAddressId(), request.getPaymentMethodTypeId())
+        );
 
         return orderDTO
             .map(dto -> AppHelperUtil.prepareSuccessResponse(Constants.HTTP_CREATED, dto))

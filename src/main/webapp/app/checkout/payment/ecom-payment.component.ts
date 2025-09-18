@@ -4,7 +4,7 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { Router, ActivatedRoute } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { ECOMMERCE_ROUTES, PAYMENT_CONFIG, UI_CONFIG } from 'app/config/ecom.constants';
+import { ECOMMERCE_ROUTES, PAYMENT_CONFIG, UI_CONFIG, API_ENDPOINTS } from 'app/config/ecom.constants';
 import { faCreditCard, faLock, faArrowLeft, faCheck } from '@fortawesome/free-solid-svg-icons';
 import { UserCartService, CartDTO } from 'app/shared/cart/user-cart.service';
 
@@ -19,12 +19,15 @@ export class EcomPaymentComponent implements OnInit, OnDestroy {
   cart: CartDTO | null = null;
   selectedAddress: any = null;
   paymentMethods: any[] = [];
+  isLoadingPaymentMethods = false;
+  paymentMethodsError = false;
   private destroy$ = new Subject<void>();
 
   // Constants
   readonly ROUTES = ECOMMERCE_ROUTES;
   readonly PAYMENT_CONFIG = PAYMENT_CONFIG;
   readonly UI_CONFIG = UI_CONFIG;
+  readonly API_ENDPOINTS = API_ENDPOINTS;
 
   // FontAwesome icons
   readonly faCreditCard = faCreditCard;
@@ -80,6 +83,8 @@ export class EcomPaymentComponent implements OnInit, OnDestroy {
   }
 
   private loadPaymentMethods(): void {
+    this.isLoadingPaymentMethods = true;
+    this.paymentMethodsError = false;
     const countryId = localStorage.getItem('selectedCountryId') || localStorage.getItem('countryId') || '1'; // Default to 1 if not found
     console.log('Using countryId:', countryId);
     this.http
@@ -89,10 +94,13 @@ export class EcomPaymentComponent implements OnInit, OnDestroy {
         next: response => {
           console.log('Payment methods API response:', response);
           this.paymentMethods = response.output || [];
+          this.isLoadingPaymentMethods = false;
           console.log('Payment methods array:', this.paymentMethods);
         },
         error: err => {
           console.error('Error loading payment methods', err);
+          this.isLoadingPaymentMethods = false;
+          this.paymentMethodsError = true;
         },
       });
   }
@@ -100,12 +108,39 @@ export class EcomPaymentComponent implements OnInit, OnDestroy {
   onSubmit(): void {
     if (this.paymentForm.valid && this.selectedAddress) {
       this.isLoading = true;
-      // Simulate payment processing
-      setTimeout(() => {
-        this.isLoading = false;
-        // Navigate to order confirmation or success page
-        this.router.navigate([this.ROUTES.ORDERS]);
-      }, 2000);
+      const checkoutData = {
+        paymentMethodTypeId: this.paymentForm.get('paymentMethod')?.value,
+        addressId: this.selectedAddress.id,
+      };
+
+      this.http
+        .post(this.API_ENDPOINTS.CHECKOUT, checkoutData)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: (response: any) => {
+            this.isLoading = false;
+            console.log('Checkout API response:', response);
+
+            if (response.statusCode === 201 || response.message === 'Success') {
+              if (this.isCashOnDeliverySelected()) {
+                // Route to order confirmation page
+                this.router.navigate([this.ROUTES.ORDER_CONFIRMATION]);
+              } else {
+                // Redirect to payment gateway
+                this.redirectToPaymentGateway(response);
+              }
+            } else {
+              // Handle API error
+              console.error('Checkout failed:', response.message);
+              // TODO: Show error message to user
+            }
+          },
+          error: error => {
+            this.isLoading = false;
+            console.error('Checkout API error:', error);
+            // TODO: Show error message to user
+          },
+        });
     }
   }
 
@@ -148,5 +183,23 @@ export class EcomPaymentComponent implements OnInit, OnDestroy {
       return this.PAYMENT_CONFIG.PROCESSING_TEXT;
     }
     return this.isCashOnDeliverySelected() ? 'Place Order' : this.PAYMENT_CONFIG.PAY_NOW_TEXT;
+  }
+
+  private redirectToPaymentGateway(response: any): void {
+    // TODO: Implement payment gateway redirection logic
+    // This should redirect to the specific payment gateway URL provided in the response
+    console.log('Redirecting to payment gateway with response:', response);
+
+    // Example implementation - replace with actual gateway URL from response
+    if (response.paymentGatewayUrl) {
+      window.location.href = response.paymentGatewayUrl;
+    } else {
+      console.error('Payment gateway URL not provided in response');
+      // TODO: Handle error case
+    }
+  }
+
+  retryLoadPaymentMethods(): void {
+    this.loadPaymentMethods();
   }
 }

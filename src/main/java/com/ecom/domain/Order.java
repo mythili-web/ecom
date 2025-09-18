@@ -129,9 +129,8 @@ public class Order implements Serializable {
     @Column(name = "ip_address", length = 45)
     private String ipAddress;
 
-    @OneToMany(mappedBy = "order")
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @org.springframework.data.annotation.Transient
     @JsonIgnoreProperties(value = { "product", "variant", "order" }, allowSetters = true)
     private Set<OrderItem> items = new HashSet<>();
 

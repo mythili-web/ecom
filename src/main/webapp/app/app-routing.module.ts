@@ -39,26 +39,37 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
         {
           path: 'profile',
           loadChildren: () => import('./myprofile/myprofile.module').then(m => m.MyprofileModule),
+          canActivate: [UserRouteAccessService],
         },
         {
           path: 'viewcart',
           loadChildren: () => import('./viewcart/viewcart.module').then(m => m.ViewcartModule),
+          canActivate: [UserRouteAccessService],
         },
         {
           path: 'checkout',
           loadChildren: () => import('./checkout/checkout.module').then(m => m.CheckoutModule),
+          canActivate: [UserRouteAccessService],
         },
         {
           path: 'checkout/address',
           loadChildren: () => import('./checkout/address/checkout-address.module').then(m => m.CheckoutAddressModule),
+          canActivate: [UserRouteAccessService],
         },
         {
           path: 'checkout/payment',
           loadChildren: () => import('./checkout/payment/checkout-payment.module').then(m => m.CheckoutPaymentModule),
+          canActivate: [UserRouteAccessService],
+        },
+        {
+          path: 'order-confirmation',
+          loadChildren: () => import('./order-confirmation/ecom-order-confirmation.module').then(m => m.EcomOrderConfirmationModule),
+          canActivate: [UserRouteAccessService],
         },
         {
           path: 'user/addresses',
           loadChildren: () => import('./account/addresses/user-addresses.module').then(m => m.UserAddressesModule),
+          canActivate: [UserRouteAccessService],
         },
         {
           path: 'shop/category/:categoryId',

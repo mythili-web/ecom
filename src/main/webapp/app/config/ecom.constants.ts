@@ -29,6 +29,7 @@ export const ECOMMERCE_ROUTES = {
   CHECKOUT_ADDRESS: '/checkout/address',
   CHECKOUT_PAYMENT: '/checkout/payment',
   ORDERS: '/orders',
+  ORDER_CONFIRMATION: '/order-confirmation',
   PROFILE: '/profile',
   USER_PROFILE: '/user/profile',
   USER_ORDERS: '/user/orders',
@@ -218,6 +219,27 @@ export const ADDRESS_CONFIG = {
   INVALID_ZIP_TEXT: 'Please enter a valid ZIP code',
 };
 
+// Order Confirmation Configuration
+export const ORDER_CONFIRMATION_CONFIG = {
+  TITLE: 'Order Confirmed!',
+  SUBTITLE: 'Thank you for your purchase. Your order has been successfully placed.',
+  ORDER_DETAILS_TITLE: 'Order Details',
+  ORDER_NUMBER_LABEL: 'Order Number',
+  ORDER_DATE_LABEL: 'Order Date',
+  ESTIMATED_DELIVERY_LABEL: 'Estimated Delivery',
+  NEXT_STEPS_TITLE: 'What would you like to do next?',
+  GO_TO_ORDERS_BUTTON: 'Go to My Orders',
+  CONTINUE_SHOPPING_BUTTON: 'Continue Shopping',
+  ADDITIONAL_INFO_TITLE: "What's Next?",
+  ADDITIONAL_INFO_ITEMS: [
+    'You will receive an email confirmation shortly',
+    'Track your order status in "My Orders"',
+    'Contact customer support if you have any questions',
+  ],
+  DELIVERY_DAYS: 3,
+  ORDER_PREFIX: 'ORD-',
+};
+
 // Payment Configuration
 export const PAYMENT_CONFIG = {
   PAGE_TITLE: 'Secure Payment',
@@ -247,6 +269,7 @@ export const PAYMENT_CONFIG = {
 export const API_ENDPOINTS = {
   PRODUCTS: '/api/products',
   CART: '/api/user/cart',
+  CHECKOUT: '/api/user/cart/checkout',
   ORDERS: '/api/orders',
   USERS: '/api/users',
   REVIEWS: '/api/reviews',
