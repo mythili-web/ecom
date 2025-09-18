@@ -7,6 +7,7 @@ import { HttpClient } from '@angular/common/http';
 import { ECOMMERCE_ROUTES, PAYMENT_CONFIG, UI_CONFIG, API_ENDPOINTS } from 'app/config/ecom.constants';
 import { faCreditCard, faLock, faArrowLeft, faCheck } from '@fortawesome/free-solid-svg-icons';
 import { UserCartService, CartDTO } from 'app/shared/cart/user-cart.service';
+import { EcomLayoutService } from 'app/layouts/ecom-layout.service';
 
 @Component({
   selector: 'sys-ecom-payment',
@@ -40,6 +41,7 @@ export class EcomPaymentComponent implements OnInit, OnDestroy {
     private router: Router,
     private route: ActivatedRoute,
     private userCartService: UserCartService,
+    private ecomLayoutService: EcomLayoutService,
     private http: HttpClient
   ) {
     this.paymentForm = this.createForm();
@@ -124,6 +126,9 @@ export class EcomPaymentComponent implements OnInit, OnDestroy {
             console.log('Checkout API response:', response);
 
             if (response.statusCode === 201 || response.message === 'Success') {
+              // Clear cart after successful order
+              this.clearCartAfterOrder();
+
               if (this.isCashOnDeliverySelected()) {
                 // Route to order confirmation page
                 this.router.navigate([this.ROUTES.ORDER_CONFIRMATION]);
@@ -203,5 +208,21 @@ export class EcomPaymentComponent implements OnInit, OnDestroy {
 
   retryLoadPaymentMethods(): void {
     this.loadPaymentMethods();
+  }
+
+  private clearCartAfterOrder(): void {
+    // Clear cart from backend
+    this.userCartService.clearCart().subscribe({
+      next: (message: string) => {
+        console.log('Cart cleared successfully:', message);
+        // Update cart count to 0 in layout service
+        this.ecomLayoutService.updateCartItemsCount(0);
+      },
+      error: (error: any) => {
+        console.error('Failed to clear cart:', error);
+        // Even if backend clear fails, update UI count to 0
+        this.ecomLayoutService.updateCartItemsCount(0);
+      },
+    });
   }
 }

@@ -78,6 +78,8 @@ public class OrderService {
     private final CountryRepository countryRepository;
     private final ProductMediaRepository productMediaRepository;
 
+    private final CartService cartService;
+
     @Autowired
     private AppDataUtil appDataUtil;
 
@@ -92,7 +94,8 @@ public class OrderService {
         OrderHistoryRepository orderHistoryRepository,
         UserAddressRepository userAddressRepository,
         CountryRepository countryRepository,
-        ProductMediaRepository productMediaRepository
+        ProductMediaRepository productMediaRepository,
+        CartService cartService
     ) {
         this.orderRepository = orderRepository;
         this.orderMapper = orderMapper;
@@ -105,6 +108,7 @@ public class OrderService {
         this.userAddressRepository = userAddressRepository;
         this.countryRepository = countryRepository;
         this.productMediaRepository = productMediaRepository;
+        this.cartService = cartService;
     }
 
     /**
@@ -220,6 +224,9 @@ public class OrderService {
 
         // Create order history
         createOrderHistory(order, null, OrderStatus.PENDING, historyMessage);
+
+        // Clear the user's cart after successful order creation
+        cartService.clearUserCart();
 
         return orderMapper.toDto(order);
     }
