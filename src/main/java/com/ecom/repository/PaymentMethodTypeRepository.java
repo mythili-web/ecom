@@ -23,7 +23,7 @@ public interface PaymentMethodTypeRepository extends JpaRepository<PaymentMethod
     List<PaymentMethodType> findByModifiedByIsCurrentUser();
 
     @Query(
-        "select distinct p from PaymentMethodType p join RegionalPaymentMethod r on r.paymentMethodType = p where r.country.id = :countryId and p.isActive = true and r.isActive = true order by r.displayOrder asc"
+        "select p from PaymentMethodType p join RegionalPaymentMethod r on r.paymentMethodType = p where r.country.id = :countryId and p.isActive = true and r.isActive = true order by r.displayOrder asc"
     )
     List<PaymentMethodType> findActiveByCountryId(@Param("countryId") Long countryId);
 }

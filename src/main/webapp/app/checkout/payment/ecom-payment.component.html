@@ -35,70 +35,65 @@
           </div>
           <div class="card-body">
             <form [formGroup]="paymentForm" (ngSubmit)="onSubmit()">
-              <!-- Card Number -->
-              <div class="mb-3">
-                <label for="cardNumber" class="form-label">{{ PAYMENT_CONFIG.CARD_NUMBER_LABEL }}</label>
-                <input
-                  type="text"
-                  class="form-control"
-                  id="cardNumber"
-                  formControlName="cardNumber"
-                  placeholder="1234 5678 9012 3456"
-                  maxlength="19"
-                  (input)="formatCardNumber($event)"
-                />
-                <div class="invalid-feedback" *ngIf="paymentForm.get('cardNumber')?.invalid && paymentForm.get('cardNumber')?.touched">
-                  {{ PAYMENT_CONFIG.INVALID_CARD_NUMBER }}
-                </div>
-              </div>
-
-              <!-- Expiry Date and CVV -->
-              <div class="row">
-                <div class="col-md-6 mb-3">
-                  <label for="expiryDate" class="form-label">{{ PAYMENT_CONFIG.EXPIRY_DATE_LABEL }}</label>
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="expiryDate"
-                    formControlName="expiryDate"
-                    placeholder="MM/YY"
-                    maxlength="5"
-                    (input)="formatExpiryDate($event)"
-                  />
-                  <div class="invalid-feedback" *ngIf="paymentForm.get('expiryDate')?.invalid && paymentForm.get('expiryDate')?.touched">
-                    {{ PAYMENT_CONFIG.INVALID_EXPIRY_DATE }}
+              <!-- Payment Method Selection -->
+              <div class="mb-4" *ngIf="paymentMethods.length > 0; else noMethods">
+                <label class="form-label">Select Payment Method</label>
+                <div class="row g-3">
+                  <div class="col-md-6 col-lg-4" *ngFor="let method of paymentMethods">
+                    <div
+                      class="payment-method-card"
+                      [class.selected]="paymentForm.get('paymentMethod')?.value == method.id"
+                      (click)="selectPaymentMethod(method.id)"
+                    >
+                      <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-3">
+                          <div class="payment-image-container mb-2">
+                            <img
+                              *ngIf="method.logoUrl"
+                              [src]="method.logoUrl"
+                              [alt]="method.name"
+                              class="payment-logo img-fluid"
+                              onerror="this.style.display='none'"
+                            />
+                            <img
+                              *ngIf="!method.logoUrl && method.iconUrl"
+                              [src]="method.iconUrl"
+                              [alt]="method.name"
+                              class="payment-icon"
+                              onerror="this.style.display='none'"
+                            />
+                            <div *ngIf="!method.logoUrl && !method.iconUrl" class="payment-placeholder">
+                              <fa-icon [icon]="faCreditCard" size="2x" class="text-muted"></fa-icon>
+                            </div>
+                            <div class="radio-overlay">
+                              <input
+                                class="form-check-input"
+                                type="radio"
+                                [id]="'method-' + method.id"
+                                formControlName="paymentMethod"
+                                [value]="method.id"
+                                (change)="onPaymentMethodChange($event)"
+                              />
+                            </div>
+                          </div>
+                          <h6 class="card-title mb-0">{{ method.name }}</h6>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div class="col-md-6 mb-3">
-                  <label for="cvv" class="form-label">{{ PAYMENT_CONFIG.CVV_LABEL }}</label>
-                  <input type="text" class="form-control" id="cvv" formControlName="cvv" placeholder="123" maxlength="4" />
-                  <div class="invalid-feedback" *ngIf="paymentForm.get('cvv')?.invalid && paymentForm.get('cvv')?.touched">
-                    {{ PAYMENT_CONFIG.INVALID_CVV }}
-                  </div>
-                </div>
-              </div>
-
-              <!-- Cardholder Name -->
-              <div class="mb-3">
-                <label for="cardholderName" class="form-label">{{ PAYMENT_CONFIG.CARDHOLDER_NAME_LABEL }}</label>
-                <input type="text" class="form-control" id="cardholderName" formControlName="cardholderName" placeholder="John Doe" />
                 <div
-                  class="invalid-feedback"
-                  *ngIf="paymentForm.get('cardholderName')?.invalid && paymentForm.get('cardholderName')?.touched"
+                  class="invalid-feedback d-block"
+                  *ngIf="paymentForm.get('paymentMethod')?.invalid && paymentForm.get('paymentMethod')?.touched"
                 >
-                  {{ PAYMENT_CONFIG.INVALID_CARDHOLDER_NAME }}
+                  Please select a payment method.
                 </div>
               </div>
-
-              <!-- Save Card -->
-              <div class="mb-4">
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="saveCard" formControlName="saveCard" />
-                  <label class="form-check-label" for="saveCard">
-                    {{ PAYMENT_CONFIG.SAVE_CARD_LABEL }}
-                  </label>
+              <ng-template #noMethods>
+                <div class="alert alert-info">
+                  <strong>Loading payment methods...</strong> If this message persists, please check the console for errors.
                 </div>
-              </div>
+              </ng-template>
 
               <!-- Action Buttons -->
               <div class="d-flex justify-content-between">
@@ -109,7 +104,7 @@
                 <button type="submit" class="btn btn-success" [disabled]="paymentForm.invalid || isLoading">
                   <fa-icon [icon]="faCheck" class="me-2" *ngIf="!isLoading"></fa-icon>
                   <span class="spinner-border spinner-border-sm me-2" *ngIf="isLoading" role="status"></span>
-                  {{ isLoading ? PAYMENT_CONFIG.PROCESSING_TEXT : PAYMENT_CONFIG.PAY_NOW_TEXT }}
+                  {{ getSubmitButtonText() }}
                 </button>
               </div>
             </form>

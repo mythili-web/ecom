@@ -6,6 +6,7 @@ import com.ecom.config.Constants;
 import com.ecom.repository.PaymentMethodTypeRepository;
 import com.ecom.service.PaymentMethodTypeService;
 import com.ecom.service.dto.PaymentMethodTypeDTO;
+import com.ecom.service.dto.PaymentMethodTypeSimpleDTO;
 import com.ecom.util.AppDataUtil;
 import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
@@ -77,7 +78,7 @@ public class PaymentMethodTypeResource {
         appDataUtil.getCurrentUserProfile();
 
         // 2. Fetch active payment method types for country via service
-        List<PaymentMethodTypeDTO> methods = paymentMethodTypeService.findActiveByCountryId(countryId);
+        List<PaymentMethodTypeSimpleDTO> methods = paymentMethodTypeService.findActiveByCountryIdSimple(countryId);
 
         return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, methods);
     }

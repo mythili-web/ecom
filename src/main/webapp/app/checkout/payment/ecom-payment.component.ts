@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { Router, ActivatedRoute } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 import { ECOMMERCE_ROUTES, PAYMENT_CONFIG, UI_CONFIG } from 'app/config/ecom.constants';
 import { faCreditCard, faLock, faArrowLeft, faCheck } from '@fortawesome/free-solid-svg-icons';
 import { UserCartService, CartDTO } from 'app/shared/cart/user-cart.service';
@@ -17,6 +18,7 @@ export class EcomPaymentComponent implements OnInit, OnDestroy {
   isLoading = false;
   cart: CartDTO | null = null;
   selectedAddress: any = null;
+  paymentMethods: any[] = [];
   private destroy$ = new Subject<void>();
 
   // Constants
@@ -30,13 +32,20 @@ export class EcomPaymentComponent implements OnInit, OnDestroy {
   readonly faArrowLeft = faArrowLeft;
   readonly faCheck = faCheck;
 
-  constructor(private fb: FormBuilder, private router: Router, private route: ActivatedRoute, private userCartService: UserCartService) {
+  constructor(
+    private fb: FormBuilder,
+    private router: Router,
+    private route: ActivatedRoute,
+    private userCartService: UserCartService,
+    private http: HttpClient
+  ) {
     this.paymentForm = this.createForm();
   }
 
   ngOnInit(): void {
     this.loadCartData();
     this.loadSelectedAddress();
+    this.loadPaymentMethods();
   }
 
   ngOnDestroy(): void {
@@ -46,11 +55,7 @@ export class EcomPaymentComponent implements OnInit, OnDestroy {
 
   private createForm(): FormGroup {
     return this.fb.group({
-      cardNumber: ['', [Validators.required, Validators.pattern(/^\d{4}\s\d{4}\s\d{4}\s\d{4}$/)]],
-      expiryDate: ['', [Validators.required, Validators.pattern(/^(0[1-9]|1[0-2])\/\d{2}$/)]],
-      cvv: ['', [Validators.required, Validators.pattern(/^\d{3,4}$/)]],
-      cardholderName: ['', [Validators.required, Validators.minLength(2)]],
-      saveCard: [false],
+      paymentMethod: ['', Validators.required],
     });
   }
 
@@ -72,6 +77,24 @@ export class EcomPaymentComponent implements OnInit, OnDestroy {
     if (addressData) {
       this.selectedAddress = JSON.parse(addressData);
     }
+  }
+
+  private loadPaymentMethods(): void {
+    const countryId = localStorage.getItem('selectedCountryId') || localStorage.getItem('countryId') || '1'; // Default to 1 if not found
+    console.log('Using countryId:', countryId);
+    this.http
+      .get<any>(`/api/countries/${countryId}/payment-method-types`)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: response => {
+          console.log('Payment methods API response:', response);
+          this.paymentMethods = response.output || [];
+          console.log('Payment methods array:', this.paymentMethods);
+        },
+        error: err => {
+          console.error('Error loading payment methods', err);
+        },
+      });
   }
 
   onSubmit(): void {
@@ -102,26 +125,28 @@ export class EcomPaymentComponent implements OnInit, OnDestroy {
     return this.getSubtotal() * this.UI_CONFIG.TAX_RATE;
   }
 
-  getRatingStars(rating: number): { filled: number; half: boolean; empty: number } {
-    const filled = Math.floor(rating);
-    const half = rating % 1 >= 0.5;
-    const empty = 5 - filled - (half ? 1 : 0);
-    return { filled, half, empty };
+  selectPaymentMethod(methodId: number): void {
+    this.paymentForm.get('paymentMethod')?.setValue(methodId);
   }
 
-  formatCardNumber(event: any): void {
-    let value = event.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
-    let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
-    event.target.value = formattedValue;
-    this.paymentForm.get('cardNumber')?.setValue(formattedValue);
+  onPaymentMethodChange(event: any): void {
+    // Optional: Add any additional logic when payment method changes
+    console.log('Selected payment method:', event.target.value);
   }
 
-  formatExpiryDate(event: any): void {
-    let value = event.target.value.replace(/\D/g, '');
-    if (value.length >= 2) {
-      value = value.substring(0, 2) + '/' + value.substring(2, 4);
+  isCashOnDeliverySelected(): boolean {
+    const selectedMethodId = this.paymentForm.get('paymentMethod')?.value;
+    if (!selectedMethodId || !this.paymentMethods) {
+      return false;
     }
-    event.target.value = value;
-    this.paymentForm.get('expiryDate')?.setValue(value);
+    const selectedMethod = this.paymentMethods.find(method => method.id === selectedMethodId);
+    return selectedMethod ? selectedMethod.name.toLowerCase().includes('cash on delivery') : false;
+  }
+
+  getSubmitButtonText(): string {
+    if (this.isLoading) {
+      return this.PAYMENT_CONFIG.PROCESSING_TEXT;
+    }
+    return this.isCashOnDeliverySelected() ? 'Place Order' : this.PAYMENT_CONFIG.PAY_NOW_TEXT;
   }
 }
