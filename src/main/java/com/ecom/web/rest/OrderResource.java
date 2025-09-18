@@ -241,23 +241,28 @@ public class OrderResource {
      * {@code POST  /user/cart/checkout} : Create an order from current user's cart.
      * Authentication required. Uses current user's profile and user from AppDataUtil.
      *
-     * @param request the checkout request containing addressId and paymentMethodTypeId (both required)
+     * @param request the checkout request containing addressId, paymentMethodTypeId and countryId (all required)
      * @return success response with created OrderDTO
      */
     @PostMapping("/user/cart/checkout")
     public ResponseEntity<Object> checkoutCart(@Valid @RequestBody CheckoutRequestDTO request) {
         log.debug(
-            "REST request to create order from cart using addressId: {} and paymentMethodTypeId: {}",
+            "REST request to create order from cart using addressId: {}, paymentMethodTypeId: {} and countryId: {}",
             request.getAddressId(),
-            request.getPaymentMethodTypeId()
+            request.getPaymentMethodTypeId(),
+            request.getCountryId()
         );
-        // Delegate business logic to service layer (paymentMethodTypeId is mandatory)
-        Optional<OrderDTO> orderDTO = Optional.ofNullable(
-            orderService.createOrderFromCart(request.getAddressId(), request.getPaymentMethodTypeId())
-        );
+        // Delegate business logic to service layer (paymentMethodTypeId and countryId are mandatory)
+        Optional<OrderDTO> orderDTO = Optional.ofNullable(orderService.createOrderFromCart(request));
 
         return orderDTO
-            .map(dto -> AppHelperUtil.prepareSuccessResponse(Constants.HTTP_CREATED, dto))
+            .map(dto -> {
+                // Remove sensitive information for security reasons
+                dto.setCustomer(null);
+                dto.setIpAddress(null);
+                dto.setDeviceType(null);
+                return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_CREATED, dto);
+            })
             .orElseGet(() -> AppHelperUtil.prepareErrorResponse(Constants.HTTP_INTERNAL_ERROR, "Failed to create order"));
     }
 }

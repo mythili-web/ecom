@@ -108,9 +108,11 @@ export class EcomPaymentComponent implements OnInit, OnDestroy {
   onSubmit(): void {
     if (this.paymentForm.valid && this.selectedAddress) {
       this.isLoading = true;
+      const countryId = localStorage.getItem('selectedCountryId') || localStorage.getItem('countryId') || '1'; // Default to 1 if not found
       const checkoutData = {
         paymentMethodTypeId: this.paymentForm.get('paymentMethod')?.value,
         addressId: this.selectedAddress.id,
+        countryId: parseInt(countryId, 10),
       };
 
       this.http

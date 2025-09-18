@@ -1,50 +1,129 @@
 <div class="order-confirmation-container">
-  <div class="container-fluid py-5">
+  <div class="container">
     <!-- Success Header -->
-    <div class="row justify-content-center mb-5">
-      <div class="col-lg-8 col-xl-6">
-        <div class="text-center">
-          <div class="success-icon mb-4">
-            <fa-icon [icon]="faCheckCircle" size="4x" class="text-success"></fa-icon>
-          </div>
-          <h1 class="display-4 mb-3">{{ ORDER_CONFIG.TITLE }}</h1>
-          <p class="lead text-muted mb-4">
-            {{ ORDER_CONFIG.SUBTITLE }}
-          </p>
+    <div class="row justify-content-center mb-3 mt-4">
+      <div class="col-lg-10">
+        <div class="text-center bg-white p-3 rounded shadow-sm">
+          <fa-icon [icon]="faCheckCircle" size="3x" class="text-success mb-2"></fa-icon>
+          <h2 class="text-dark mb-2">{{ ORDER_CONFIG.TITLE }}</h2>
+          <p class="text-muted mb-2">{{ ORDER_CONFIG.SUBTITLE }}</p>
+          <h4 class="text-primary mb-0">Order #{{ orderNumber }}</h4>
         </div>
       </div>
     </div>
 
-    <!-- Order Details Card -->
+    <!-- Comprehensive Order Details Box -->
     <div class="row justify-content-center mb-4">
-      <div class="col-lg-8 col-xl-6">
-        <div class="card border-0 shadow-sm">
-          <div class="card-header bg-primary text-white">
+      <div class="col-lg-10">
+        <div class="card shadow-sm">
+          <div class="card-header">
             <h4 class="mb-0">
               <fa-icon [icon]="faCheckCircle" class="me-2"></fa-icon>
-              {{ ORDER_CONFIG.ORDER_DETAILS_TITLE }}
+              Order Details
             </h4>
           </div>
-          <div class="card-body">
-            <div class="row">
-              <div class="col-md-6">
-                <div class="mb-3">
-                  <label class="form-label fw-bold">{{ ORDER_CONFIG.ORDER_NUMBER_LABEL }}</label>
-                  <p class="mb-0">{{ orderNumber }}</p>
-                </div>
+          <div class="card-body p-0">
+            <!-- Order Information Section -->
+            <div class="order-section">
+              <div class="section-header">
+                <h5 class="mb-0">Order Information</h5>
               </div>
-              <div class="col-md-6">
-                <div class="mb-3">
-                  <label class="form-label fw-bold">{{ ORDER_CONFIG.ORDER_DATE_LABEL }}</label>
-                  <p class="mb-0">{{ orderDate }}</p>
+              <div class="section-body">
+                <div class="detail-row">
+                  <div class="detail-label">Order Number:</div>
+                  <div class="detail-value">{{ orderNumber }}</div>
+                </div>
+                <div class="detail-row">
+                  <div class="detail-label">Order Date:</div>
+                  <div class="detail-value">{{ orderDate }}</div>
+                </div>
+                <div class="detail-row">
+                  <div class="detail-label">Status:</div>
+                  <div class="detail-value">
+                    <span class="badge bg-success">{{ status }}</span>
+                  </div>
+                </div>
+                <div class="detail-row">
+                  <div class="detail-label">Payment Status:</div>
+                  <div class="detail-value">
+                    <span class="badge bg-warning">{{ paymentStatus }}</span>
+                  </div>
+                </div>
+                <div class="detail-row">
+                  <div class="detail-label">Estimated Delivery:</div>
+                  <div class="detail-value">{{ estimatedDelivery }}</div>
                 </div>
               </div>
             </div>
-            <div class="row">
-              <div class="col-12">
-                <div class="mb-3">
-                  <label class="form-label fw-bold">{{ ORDER_CONFIG.ESTIMATED_DELIVERY_LABEL }}</label>
-                  <p class="mb-0">{{ estimatedDelivery }}</p>
+
+            <!-- Product Items Section -->
+            <div class="order-section">
+              <div class="section-header">
+                <h5 class="mb-0">Product Items</h5>
+              </div>
+              <div class="section-body">
+                <div class="product-item" *ngFor="let item of items; let i = index">
+                  <div class="product-header">
+                    <span class="product-number">Item {{ i + 1 }}</span>
+                  </div>
+                  <div class="product-details">
+                    <div class="detail-row">
+                      <div class="detail-label">Product Name:</div>
+                      <div class="detail-value">{{ item.productName }}</div>
+                    </div>
+                    <div class="detail-row">
+                      <div class="detail-label">SKU:</div>
+                      <div class="detail-value">{{ item.productSku }}</div>
+                    </div>
+                    <div class="detail-row">
+                      <div class="detail-label">Description:</div>
+                      <div class="detail-value">{{ item.product?.shortDescription }}</div>
+                    </div>
+                    <div class="detail-row">
+                      <div class="detail-label">Quantity:</div>
+                      <div class="detail-value">{{ item.quantity }}</div>
+                    </div>
+                    <div class="detail-row">
+                      <div class="detail-label">Unit Price:</div>
+                      <div class="detail-value">{{ item.unitPrice }} {{ currency }}</div>
+                    </div>
+                    <div class="detail-row total-row">
+                      <div class="detail-label">Total Price:</div>
+                      <div class="detail-value fw-bold">{{ item.totalPrice }} {{ currency }}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order Totals Section -->
+            <div class="order-section">
+              <div class="section-header">
+                <h5 class="mb-0">Order Summary</h5>
+              </div>
+              <div class="section-body">
+                <div class="detail-row">
+                  <div class="detail-label">Subtotal:</div>
+                  <div class="detail-value">{{ totalAmount }} {{ currency }}</div>
+                </div>
+                <div class="detail-row">
+                  <div class="detail-label">Discount:</div>
+                  <div class="detail-value">{{ discountAmount }} {{ currency }}</div>
+                </div>
+                <div class="detail-row">
+                  <div class="detail-label">Tax:</div>
+                  <div class="detail-value">{{ taxAmount }} {{ currency }}</div>
+                </div>
+                <div class="detail-row">
+                  <div class="detail-label">Shipping:</div>
+                  <div class="detail-value">{{ shippingAmount }} {{ currency }}</div>
+                </div>
+                <div class="detail-row final-total">
+                  <div class="detail-label">
+                    <fa-icon [icon]="faCheckCircle" class="me-2 text-white"></fa-icon>
+                    Final Total:
+                  </div>
+                  <div class="detail-value fw-bold fs-5">{{ finalAmount }} {{ currency }}</div>
                 </div>
               </div>
             </div>
@@ -55,32 +134,15 @@
 
     <!-- Action Buttons -->
     <div class="row justify-content-center">
-      <div class="col-lg-8 col-xl-6">
-        <div class="card border-0 shadow-sm">
-          <div class="card-body text-center">
-            <h5 class="mb-4">{{ ORDER_CONFIG.NEXT_STEPS_TITLE }}</h5>
-            <div class="d-grid gap-3 d-md-flex justify-content-md-center">
-              <button type="button" class="btn btn-primary btn-lg me-md-3" (click)="goToMyOrders()">
-                <fa-icon [icon]="faArrowRight" class="me-2"></fa-icon>
-                {{ ORDER_CONFIG.GO_TO_ORDERS_BUTTON }}
-              </button>
-              <button type="button" class="btn btn-outline-primary btn-lg" (click)="continueShopping()">
-                {{ ORDER_CONFIG.CONTINUE_SHOPPING_BUTTON }}
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Additional Information -->
-    <div class="row justify-content-center mt-4">
-      <div class="col-lg-8 col-xl-6">
-        <div class="alert alert-info border-0">
-          <h6 class="alert-heading">{{ ORDER_CONFIG.ADDITIONAL_INFO_TITLE }}</h6>
-          <ul class="mb-0">
-            <li *ngFor="let item of ORDER_CONFIG.ADDITIONAL_INFO_ITEMS">{{ item }}</li>
-          </ul>
+      <div class="col-lg-10">
+        <div class="text-center">
+          <button class="btn btn-primary btn-lg me-3" (click)="goToMyOrders()">
+            <fa-icon [icon]="faArrowRight" class="me-2"></fa-icon>
+            {{ ORDER_CONFIG.GO_TO_ORDERS_BUTTON }}
+          </button>
+          <button class="btn btn-outline-primary btn-lg" (click)="continueShopping()">
+            {{ ORDER_CONFIG.CONTINUE_SHOPPING_BUTTON }}
+          </button>
         </div>
       </div>
     </div>

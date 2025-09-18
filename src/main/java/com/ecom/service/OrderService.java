@@ -3,12 +3,14 @@ package com.ecom.service;
 import com.ecom.config.Constants;
 import com.ecom.domain.Cart;
 import com.ecom.domain.CartItem;
+import com.ecom.domain.Country;
 import com.ecom.domain.Order;
 import com.ecom.domain.OrderAddress;
 import com.ecom.domain.OrderHistory;
 import com.ecom.domain.OrderItem;
 import com.ecom.domain.Payment;
 import com.ecom.domain.PaymentMethodType;
+import com.ecom.domain.ProductMedia;
 import com.ecom.domain.UserAddress;
 import com.ecom.domain.UserProfile;
 import com.ecom.domain.enumeration.AddressType;
@@ -21,23 +23,29 @@ import com.ecom.domain.enumeration.OrderStatus;
 import com.ecom.domain.enumeration.PaymentStatus;
 import com.ecom.repository.CartItemRepository;
 import com.ecom.repository.CartRepository;
+import com.ecom.repository.CountryRepository;
 import com.ecom.repository.OrderHistoryRepository;
 import com.ecom.repository.OrderRepository;
 import com.ecom.repository.PaymentMethodTypeRepository;
 import com.ecom.repository.PaymentRepository;
+import com.ecom.repository.ProductMediaRepository;
 import com.ecom.repository.UserAddressRepository;
 import com.ecom.repository.search.OrderSearchRepository;
+import com.ecom.service.dto.CheckoutRequestDTO;
 import com.ecom.service.dto.OrderDTO;
 import com.ecom.service.mapper.OrderMapper;
 import com.ecom.util.AppDataUtil;
 import com.ecom.web.rest.errors.BaseException;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -67,6 +75,8 @@ public class OrderService {
     private final PaymentMethodTypeRepository paymentMethodTypeRepository;
     private final OrderHistoryRepository orderHistoryRepository;
     private final UserAddressRepository userAddressRepository;
+    private final CountryRepository countryRepository;
+    private final ProductMediaRepository productMediaRepository;
 
     @Autowired
     private AppDataUtil appDataUtil;
@@ -80,7 +90,9 @@ public class OrderService {
         PaymentRepository paymentRepository,
         PaymentMethodTypeRepository paymentMethodTypeRepository,
         OrderHistoryRepository orderHistoryRepository,
-        UserAddressRepository userAddressRepository
+        UserAddressRepository userAddressRepository,
+        CountryRepository countryRepository,
+        ProductMediaRepository productMediaRepository
     ) {
         this.orderRepository = orderRepository;
         this.orderMapper = orderMapper;
@@ -91,44 +103,62 @@ public class OrderService {
         this.paymentMethodTypeRepository = paymentMethodTypeRepository;
         this.orderHistoryRepository = orderHistoryRepository;
         this.userAddressRepository = userAddressRepository;
+        this.countryRepository = countryRepository;
+        this.productMediaRepository = productMediaRepository;
     }
 
     /**
      * Create Order from current user's active cart. This method delegates business
      * logic to service layer and uses AppDataUtil for auth/context.
      *
-     * @param addressId address id to use for order
+     * @param request the checkout request containing addressId, paymentMethodTypeId and countryId
      * @return persisted OrderDTO
      */
     @Transactional
-    public OrderDTO createOrderFromCart(Long addressId, Long paymentMethodTypeId) {
-        log.debug("Request to create Order from cart for addressId: {} and paymentMethodTypeId: {}", addressId, paymentMethodTypeId);
+    public OrderDTO createOrderFromCart(CheckoutRequestDTO request) {
+        log.debug(
+            "Request to create Order from cart for addressId: {}, paymentMethodTypeId: {} and countryId: {}",
+            request.getAddressId(),
+            request.getPaymentMethodTypeId(),
+            request.getCountryId()
+        );
 
         // Ensure user is authenticated
         UserProfile userProfile = appDataUtil.getCurrentUserProfile();
 
         // Fetch and validate UserAddress
         UserAddress userAddress = userAddressRepository
-            .findById(addressId)
+            .findById(request.getAddressId())
             .filter(address -> Boolean.TRUE.equals(address.getIsActive()))
             .orElseThrow(() -> new BaseException(org.springframework.http.HttpStatus.BAD_REQUEST, "Invalid or inactive address"));
 
         // Validate payment method type exists
         PaymentMethodType paymentMethodType = paymentMethodTypeRepository
-            .findById(paymentMethodTypeId)
+            .findById(request.getPaymentMethodTypeId())
             .orElseThrow(() -> new BaseException(org.springframework.http.HttpStatus.BAD_REQUEST, "Invalid paymentMethodTypeId"));
+
+        // Fetch and validate Country for currency
+        Country country = countryRepository
+            .findById(request.getCountryId())
+            .filter(c -> Boolean.TRUE.equals(c.getIsActive()))
+            .orElseThrow(() -> new BaseException(org.springframework.http.HttpStatus.BAD_REQUEST, "Invalid or inactive country"));
 
         // dispatch according to payment method code
         if (Constants.PAYMENT_METHOD_CODE_COD.equalsIgnoreCase(paymentMethodType.getCode())) {
-            return createCODOrder(userAddress, paymentMethodType, userProfile);
+            return createCODOrder(userAddress, paymentMethodType, userProfile, country);
         }
-        return createOnlineOrder(userAddress, paymentMethodType, userProfile);
+        return createOnlineOrder(userAddress, paymentMethodType, userProfile, country);
     }
 
     // create order for COD payment method
-    private OrderDTO createCODOrder(UserAddress userAddress, PaymentMethodType paymentMethodType, UserProfile userProfile) {
+    private OrderDTO createCODOrder(
+        UserAddress userAddress,
+        PaymentMethodType paymentMethodType,
+        UserProfile userProfile,
+        Country country
+    ) {
         // Use common order creation logic
-        OrderDTO orderDTO = createOrderBase(userAddress, paymentMethodType, userProfile, "COD-", "Order created with COD");
+        OrderDTO orderDTO = createOrderBase(userAddress, paymentMethodType, userProfile, country, "COD-", "Order created with COD");
 
         // Get the order entity for COD-specific processing
         Order order = orderRepository.findById(orderDTO.getId()).orElseThrow();
@@ -140,9 +170,14 @@ public class OrderService {
     }
 
     // create order for Online payment methods
-    private OrderDTO createOnlineOrder(UserAddress userAddress, PaymentMethodType paymentMethodType, UserProfile userProfile) {
+    private OrderDTO createOnlineOrder(
+        UserAddress userAddress,
+        PaymentMethodType paymentMethodType,
+        UserProfile userProfile,
+        Country country
+    ) {
         // Use common order creation logic
-        return createOrderBase(userAddress, paymentMethodType, userProfile, "GATE-", "Order created for online payment");
+        return createOrderBase(userAddress, paymentMethodType, userProfile, country, "GATE-", "Order created for online payment");
     }
 
     // common method for order creation logic shared between COD and online orders
@@ -150,6 +185,7 @@ public class OrderService {
         UserAddress userAddress,
         PaymentMethodType paymentMethodType,
         UserProfile userProfile,
+        Country country,
         String transactionIdPrefix,
         String historyMessage
     ) {
@@ -166,7 +202,7 @@ public class OrderService {
         }
 
         // Build and persist order
-        Order order = buildOrderFromCart(userProfile, cartItems, userAddress);
+        Order order = buildOrderFromCart(userProfile, cartItems, userAddress, country);
         order = orderRepository.save(order);
 
         // Create payment record
@@ -189,14 +225,14 @@ public class OrderService {
     }
 
     // helper to build Order entity from cart
-    private Order buildOrderFromCart(UserProfile userProfile, List<CartItem> cartItems, UserAddress userAddress) {
+    private Order buildOrderFromCart(UserProfile userProfile, List<CartItem> cartItems, UserAddress userAddress, Country country) {
         Order order = new Order();
         order.setCustomer(userProfile);
         order.setOrderDate(Instant.now());
         order.setOrderNumber("ORD-" + UUID.randomUUID().toString());
         order.setStatus(OrderStatus.PENDING);
         order.setCustomerType(CustomerType.B2C);
-        order.setCurrency(Constants.DEFAULT_CURRENCY);
+        order.setCurrency(country.getCurrency());
         order.setPaymentStatus(PaymentStatus.PENDING);
 
         // Initialize amounts
@@ -204,6 +240,25 @@ public class OrderService {
         BigDecimal discountAmount = BigDecimal.ZERO;
         BigDecimal taxAmount = BigDecimal.ZERO;
         BigDecimal shippingAmount = BigDecimal.ZERO;
+
+        // Get all product IDs from cart items
+        List<Long> productIds = cartItems
+            .stream()
+            .filter(item -> item.getProduct() != null && item.getProduct().getId() != null)
+            .map(item -> item.getProduct().getId())
+            .distinct()
+            .collect(Collectors.toList());
+
+        // Fetch all main media for these products in a single query
+        Map<Long, String> productMediaMap = new java.util.HashMap<>();
+        if (!productIds.isEmpty()) {
+            List<ProductMedia> mediaList = productMediaRepository.findMainByProductIds(productIds);
+            for (ProductMedia media : mediaList) {
+                if (media.getProduct() != null && media.getIsMain() != null && media.getIsMain()) {
+                    productMediaMap.putIfAbsent(media.getProduct().getId(), media.getMediaUrl());
+                }
+            }
+        }
 
         Set<OrderItem> orderItems = new HashSet<>();
         for (CartItem ci : cartItems) {
@@ -217,8 +272,17 @@ public class OrderService {
             oi.setTaxAmount(BigDecimal.ZERO);
             oi.setProductName(ci.getProduct() != null ? ci.getProduct().getName() : "Unknown Product");
             oi.setProductSku(ci.getProduct() != null ? ci.getProduct().getSku() : "UNKNOWN-SKU");
-            oi.setProductMainImage(null); // Could be set from product's media if available
-            oi.setProductThumbnail(null); // Could be set from product's media if available
+
+            // Set product images from media map
+            if (ci.getProduct() != null && ci.getProduct().getId() != null) {
+                String imageUrl = productMediaMap.get(ci.getProduct().getId());
+                oi.setProductMainImage(imageUrl);
+                oi.setProductThumbnail(imageUrl); // Using same image for both main and thumbnail
+            } else {
+                oi.setProductMainImage(null);
+                oi.setProductThumbnail(null);
+            }
+
             oi.setVariantInfo(ci.getVariantInfo());
             oi.setStatus(OrderItemStatus.PENDING);
             oi.setCreatedDate(Instant.now());
