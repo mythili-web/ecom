@@ -64,9 +64,15 @@
                 <div class="col-md-4 col-8">
                   <div class="product-details">
                     <h6 class="product-name mb-1">
-                      <a [routerLink]="['/product', item.product?.id]" class="text-decoration-none">
-                        {{ item.product?.name }}
-                      </a>
+                      <!-- Show link only when product object is present to avoid broken link/rendering -->
+                      <ng-container *ngIf="item.product; else noProduct">
+                        <a [routerLink]="['/product', item.product?.id]" class="text-decoration-none">
+                          {{ item.product?.name }}
+                        </a>
+                      </ng-container>
+                      <ng-template #noProduct>
+                        <span class="text-muted">Product</span>
+                      </ng-template>
                     </h6>
                   </div>
                 </div>
