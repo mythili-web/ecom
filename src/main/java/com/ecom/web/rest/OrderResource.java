@@ -10,6 +10,8 @@ import com.ecom.service.OrderService;
 import com.ecom.service.criteria.OrderCriteria;
 import com.ecom.service.dto.CheckoutRequestDTO;
 import com.ecom.service.dto.OrderDTO;
+import com.ecom.service.dto.OrderSummaryDTO;
+import com.ecom.service.mapper.OrderSummaryMapper;
 import com.ecom.util.AppDataUtil;
 import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
@@ -20,6 +22,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import org.slf4j.Logger;
@@ -66,13 +69,21 @@ public class OrderResource {
 
     private final OrderQueryService orderQueryService;
 
+    private final OrderSummaryMapper orderSummaryMapper;
+
     @Autowired
     private AppDataUtil appDataUtil;
 
-    public OrderResource(OrderService orderService, OrderRepository orderRepository, OrderQueryService orderQueryService) {
+    public OrderResource(
+        OrderService orderService,
+        OrderRepository orderRepository,
+        OrderQueryService orderQueryService,
+        OrderSummaryMapper orderSummaryMapper
+    ) {
         this.orderService = orderService;
         this.orderRepository = orderRepository;
         this.orderQueryService = orderQueryService;
+        this.orderSummaryMapper = orderSummaryMapper;
     }
 
     /**
@@ -173,12 +184,12 @@ public class OrderResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of orders in body.
      */
     @GetMapping("/orders")
-    public ResponseEntity<List<OrderDTO>> getAllOrders(
+    public ResponseEntity<List<OrderSummaryDTO>> getAllOrders(
         OrderCriteria criteria,
         @org.springdoc.api.annotations.ParameterObject Pageable pageable
     ) {
         log.debug("REST request to get Orders by criteria: {}", criteria);
-        Page<OrderDTO> page = orderQueryService.findByCriteria(criteria, pageable);
+        Page<OrderSummaryDTO> page = orderQueryService.findByCriteria(criteria, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
     }
@@ -303,20 +314,14 @@ public class OrderResource {
         criteria.getCustomerId().setEquals(userProfile.getId());
 
         // Fetch orders using OrderQueryService with criteria and pagination
-        Page<OrderDTO> ordersPage = orderQueryService.findByCriteria(criteria, pageable);
+        Page<OrderSummaryDTO> ordersPage = orderQueryService.findByCriteria(criteria, pageable);
+
+        // Get the content as list
+        List<OrderSummaryDTO> orderSummaries = ordersPage.getContent();
 
         // Generate pagination headers
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), ordersPage);
 
-        // Remove sensitive information for security reasons
-        ordersPage
-            .getContent()
-            .forEach(order -> {
-                order.setCustomer(null);
-                order.setIpAddress(null);
-                order.setDeviceType(null);
-            });
-
-        return ResponseEntity.ok().headers(headers).body(AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, ordersPage.getContent()));
+        return ResponseEntity.ok().headers(headers).body(AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, orderSummaries));
     }
 }

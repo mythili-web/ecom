@@ -2,10 +2,12 @@ import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { UserCartService, CartItemDTO, CartDTO } from 'app/shared/cart/user-cart.service';
+import { AccountService } from 'app/core/auth/account.service';
 import { faMinus, faPlus, faTrashAlt } from '@fortawesome/free-solid-svg-icons';
 import { Router } from '@angular/router';
 import { AlertService } from 'app/core/util/alert.service';
 import { ECOMMERCE_ROUTES, UI_CONFIG } from 'app/config/ecom.constants';
+import { EcomLayoutService } from 'app/layouts/ecom-layout.service';
 
 // Component-level constants (avoid hard-coded literals in the code)
 const QTY_UPDATED_MESSAGE = 'Quantity updated';
@@ -40,7 +42,9 @@ export class ViewcartComponent implements OnInit, OnDestroy {
     private userCartService: UserCartService,
     private router: Router,
     private cdr: ChangeDetectorRef,
-    private alertService: AlertService
+    private alertService: AlertService,
+    private accountService: AccountService,
+    private ecomLayoutService: EcomLayoutService
   ) {}
 
   ngOnInit(): void {
@@ -56,26 +60,65 @@ export class ViewcartComponent implements OnInit, OnDestroy {
     this.isLoading = true;
     console.log('Loading cart data...');
 
-    // Load cart summary (this will also populate cart items via the service)
-    this.userCartService
-      .getCurrentCart()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (cart: CartDTO) => {
-          console.log('Cart data received:', cart);
-          console.log('Cart items:', cart?.items);
-          this.cart = cart;
-          // Use items from the cart response directly
-          this.cartItems = cart?.items || [];
-          console.log('Cart items set to component:', this.cartItems);
-          this.isLoading = false;
-          this.cdr.detectChanges(); // Force change detection
-        },
-        error: (error: any) => {
-          console.error('Failed to load cart:', error);
-          this.isLoading = false;
-        },
-      });
+    // If the user is authenticated, load the cart from backend
+    if (this.accountService.isAuthenticated()) {
+      this.userCartService
+        .getCurrentCart()
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: (cart: CartDTO) => {
+            console.log('Cart data received:', cart);
+            this.cart = cart;
+            this.cartItems = cart?.items || [];
+            this.isLoading = false;
+            this.cdr.detectChanges(); // Force change detection
+          },
+          error: (error: any) => {
+            console.error('Failed to load cart:', error);
+            this.isLoading = false;
+          },
+        });
+    } else {
+      // Guest user: load cart items from localStorage key 'guestCart'
+      try {
+        const cartData = localStorage.getItem('guestCart');
+        if (cartData) {
+          const guestCart = JSON.parse(cartData) as any[];
+          // Map guestCart entries to CartItemDTO-like objects for template compatibility
+          this.cartItems = guestCart.map((g, idx) => {
+            // try product image -> product.media (main) -> placeholder
+            let imageUrl: string | undefined = undefined;
+            if (g.product) {
+              imageUrl = g.product.imageUrl || undefined;
+              if (!imageUrl && Array.isArray(g.product.media)) {
+                const mainMedia = g.product.media.find((m: any) => m.isMain && m.mediaType === 'IMAGE');
+                if (mainMedia) imageUrl = mainMedia.mediaUrl;
+                else if (g.product.media.length > 0) imageUrl = g.product.media[0].mediaUrl;
+              }
+            }
+
+            return {
+              id: idx + 1,
+              itemSeqId: idx + 1,
+              quantity: g.quantity || 1,
+              unitPrice: g.product?.basePrice || 0,
+              totalPrice: (g.product?.basePrice || 0) * (g.quantity || 1),
+              addedAt: g.addedAt || new Date().toISOString(),
+              product: g.product || null,
+              imageUrl: imageUrl, // used by template fallback
+            } as CartItemDTO;
+          });
+        } else {
+          this.cartItems = [];
+        }
+      } catch (err) {
+        console.error('Failed to parse guestCart from localStorage:', err);
+        this.cartItems = [];
+      }
+      this.cart = null;
+      this.isLoading = false;
+      this.cdr.detectChanges();
+    }
   }
 
   updateQuantity(itemId: number, newQuantity: number): void {
@@ -98,23 +141,52 @@ export class ViewcartComponent implements OnInit, OnDestroy {
       return;
     }
 
-    this.userCartService
-      .updateCartItem({ itemId, quantity: newQuantity })
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (updatedCart: CartDTO) => {
-          // Update cart and items with the response
-          this.cart = updatedCart;
-          this.cartItems = updatedCart.items || [];
-          // Show inline success message below the quantity control for this item
+    if (this.accountService.isAuthenticated()) {
+      this.userCartService
+        .updateCartItem({ itemId, quantity: newQuantity })
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: (updatedCart: CartDTO) => {
+            // Update cart and items with the response
+            this.cart = updatedCart;
+            this.cartItems = updatedCart.items || [];
+            // Show inline success message below the quantity control for this item
+            this.showQuantitySuccess(itemId, QTY_UPDATED_MESSAGE);
+            this.cdr.detectChanges(); // Force change detection
+          },
+          error: (error: any) => {
+            // Log the error (global ErrorHandlerInterceptor will broadcast an event that shows the friendly alert)
+            console.error('Failed to update quantity:', error);
+          },
+        });
+    } else {
+      // Guest user: update localStorage guestCart and local UI
+      try {
+        const cartData = localStorage.getItem('guestCart');
+        const guestCart = cartData ? JSON.parse(cartData) : [];
+
+        // Try to find matching entry by productId, fallback to index
+        const idx = guestCart.findIndex((g: any) => g.productId === cartItem.product?.id);
+        const entryIndex = idx >= 0 ? idx : cartItem.itemSeqId ? cartItem.itemSeqId - 1 : -1;
+
+        if (entryIndex >= 0 && guestCart[entryIndex]) {
+          guestCart[entryIndex].quantity = newQuantity;
+          // persist
+          localStorage.setItem('guestCart', JSON.stringify(guestCart));
+
+          // update local viewcart items
+          cartItem.quantity = newQuantity;
+          cartItem.totalPrice = (cartItem.unitPrice || 0) * newQuantity;
           this.showQuantitySuccess(itemId, QTY_UPDATED_MESSAGE);
-          this.cdr.detectChanges(); // Force change detection
-        },
-        error: (error: any) => {
-          // Log the error (global ErrorHandlerInterceptor will broadcast an event that shows the friendly alert)
-          console.error('Failed to update quantity:', error);
-        },
-      });
+          this.cdr.detectChanges();
+
+          // update header count if needed (array length won't change on quantity update, but keep consistent)
+          this.ecomLayoutService.updateCartItemsCount(Array.isArray(guestCart) ? guestCart.length : 0);
+        }
+      } catch (err) {
+        console.error('Failed to update guestCart in localStorage:', err);
+      }
+    }
   }
 
   private showQuantitySuccess(itemId: number, message: string): void {
@@ -150,41 +222,82 @@ export class ViewcartComponent implements OnInit, OnDestroy {
   }
 
   removeItem(itemId: number): void {
-    this.userCartService
-      .deleteCartItem(itemId)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (updatedCart: CartDTO) => {
-          // Update cart and items with the response
-          this.cart = updatedCart;
-          this.cartItems = updatedCart.items || [];
-          // Show friendly success alert to the user
+    if (this.accountService.isAuthenticated()) {
+      this.userCartService
+        .deleteCartItem(itemId)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: (updatedCart: CartDTO) => {
+            // Update cart and items with the response
+            this.cart = updatedCart;
+            this.cartItems = updatedCart.items || [];
+            // Show friendly success alert to the user
+            this.alertService.addAlert({ type: 'success', message: ITEM_REMOVED_MESSAGE });
+            this.cdr.detectChanges(); // Force change detection
+          },
+          error: (error: any) => {
+            // Log the error (global ErrorHandlerInterceptor will broadcast an event that shows the friendly alert)
+            console.error('Failed to remove item:', error);
+          },
+        });
+    } else {
+      // Guest user: remove from localStorage guestCart and update local UI
+      try {
+        const cartData = localStorage.getItem('guestCart');
+        const guestCart = cartData ? JSON.parse(cartData) : [];
+
+        // Find by productId or itemSeqId fallback
+        const cartItem = this.cartItems.find(i => i.id === itemId);
+        const idx = guestCart.findIndex((g: any) => g.productId === cartItem?.product?.id);
+        const entryIndex = idx >= 0 ? idx : cartItem ? cartItem.itemSeqId - 1 : -1;
+
+        if (entryIndex >= 0 && guestCart[entryIndex]) {
+          guestCart.splice(entryIndex, 1);
+          localStorage.setItem('guestCart', JSON.stringify(guestCart));
+
+          // update local cartItems
+          this.cartItems = this.cartItems.filter(i => i.id !== itemId);
           this.alertService.addAlert({ type: 'success', message: ITEM_REMOVED_MESSAGE });
-          this.cdr.detectChanges(); // Force change detection
-        },
-        error: (error: any) => {
-          // Log the error (global ErrorHandlerInterceptor will broadcast an event that shows the friendly alert)
-          console.error('Failed to remove item:', error);
-        },
-      });
+          this.cdr.detectChanges();
+
+          // update header count
+          this.ecomLayoutService.updateCartItemsCount(Array.isArray(guestCart) ? guestCart.length : 0);
+        }
+      } catch (err) {
+        console.error('Failed to remove guestCart item from localStorage:', err);
+      }
+    }
   }
 
   clearCart(): void {
-    this.userCartService
-      .clearCart()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (message: string) => {
-          // Cart has been cleared
-          this.cart = null;
-          this.cartItems = [];
-          this.cdr.detectChanges(); // Force change detection
-        },
-        error: (error: any) => {
-          // Log the error (global ErrorHandlerInterceptor will broadcast an event that shows the friendly alert)
-          console.error('Failed to clear cart:', error);
-        },
-      });
+    if (this.accountService.isAuthenticated()) {
+      this.userCartService
+        .clearCart()
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: (message: string) => {
+            // Cart has been cleared
+            this.cart = null;
+            this.cartItems = [];
+            this.cdr.detectChanges(); // Force change detection
+          },
+          error: (error: any) => {
+            // Log the error (global ErrorHandlerInterceptor will broadcast an event that shows the friendly alert)
+            console.error('Failed to clear cart:', error);
+          },
+        });
+    } else {
+      // Guest user: clear guestCart in localStorage
+      try {
+        localStorage.setItem('guestCart', JSON.stringify([]));
+        this.cart = null;
+        this.cartItems = [];
+        this.cdr.detectChanges();
+        this.ecomLayoutService.updateCartItemsCount(0);
+      } catch (err) {
+        console.error('Failed to clear guestCart in localStorage:', err);
+      }
+    }
   }
 
   proceedToCheckout(): void {
