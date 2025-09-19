@@ -5,6 +5,7 @@ import com.ecom.domain.enumeration.DeviceType;
 import com.ecom.domain.enumeration.OrderSource;
 import com.ecom.domain.enumeration.OrderStatus;
 import com.ecom.domain.enumeration.PaymentStatus;
+import com.ecom.service.dto.OrderItemSummaryDTO;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -90,7 +91,7 @@ public class OrderDTO implements Serializable {
 
     private UserProfileDTO customer;
 
-    private Set<OrderItemDTO> items = new HashSet<>();
+    private Set<OrderItemSummaryDTO> items = new HashSet<>();
 
     private Set<OrderAddressSummaryDTO> addresses = new HashSet<>();
 
@@ -292,11 +293,11 @@ public class OrderDTO implements Serializable {
         this.customer = customer;
     }
 
-    public Set<OrderItemDTO> getItems() {
+    public Set<OrderItemSummaryDTO> getItems() {
         return items;
     }
 
-    public void setItems(Set<OrderItemDTO> items) {
+    public void setItems(Set<OrderItemSummaryDTO> items) {
         this.items = items;
     }
 

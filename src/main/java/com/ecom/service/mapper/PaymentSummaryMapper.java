@@ -10,5 +10,8 @@ import org.mapstruct.*;
  */
 @Mapper(componentModel = "spring")
 public interface PaymentSummaryMapper extends EntityMapper<PaymentSummaryDTO, Payment> {
+    @Mapping(target = "paymentType", source = "paymentMethodType.name")
     PaymentSummaryDTO toDto(Payment s);
+
+    Payment toEntity(PaymentSummaryDTO paymentSummaryDTO);
 }
