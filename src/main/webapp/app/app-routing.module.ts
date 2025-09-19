@@ -44,7 +44,6 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
         {
           path: 'viewcart',
           loadChildren: () => import('./viewcart/viewcart.module').then(m => m.ViewcartModule),
-          canActivate: [UserRouteAccessService],
         },
         {
           path: 'checkout',

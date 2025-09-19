@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { UserCartService, CartItemDTO, CartDTO } from 'app/shared/cart/user-cart.service';
+import { AccountService } from 'app/core/auth/account.service';
 import { faMinus, faPlus, faTrashAlt } from '@fortawesome/free-solid-svg-icons';
 import { Router } from '@angular/router';
 import { AlertService } from 'app/core/util/alert.service';
@@ -40,7 +41,8 @@ export class ViewcartComponent implements OnInit, OnDestroy {
     private userCartService: UserCartService,
     private router: Router,
     private cdr: ChangeDetectorRef,
-    private alertService: AlertService
+    private alertService: AlertService,
+    private accountService: AccountService
   ) {}
 
   ngOnInit(): void {
@@ -56,26 +58,65 @@ export class ViewcartComponent implements OnInit, OnDestroy {
     this.isLoading = true;
     console.log('Loading cart data...');
 
-    // Load cart summary (this will also populate cart items via the service)
-    this.userCartService
-      .getCurrentCart()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (cart: CartDTO) => {
-          console.log('Cart data received:', cart);
-          console.log('Cart items:', cart?.items);
-          this.cart = cart;
-          // Use items from the cart response directly
-          this.cartItems = cart?.items || [];
-          console.log('Cart items set to component:', this.cartItems);
-          this.isLoading = false;
-          this.cdr.detectChanges(); // Force change detection
-        },
-        error: (error: any) => {
-          console.error('Failed to load cart:', error);
-          this.isLoading = false;
-        },
-      });
+    // If the user is authenticated, load the cart from backend
+    if (this.accountService.isAuthenticated()) {
+      this.userCartService
+        .getCurrentCart()
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: (cart: CartDTO) => {
+            console.log('Cart data received:', cart);
+            this.cart = cart;
+            this.cartItems = cart?.items || [];
+            this.isLoading = false;
+            this.cdr.detectChanges(); // Force change detection
+          },
+          error: (error: any) => {
+            console.error('Failed to load cart:', error);
+            this.isLoading = false;
+          },
+        });
+    } else {
+      // Guest user: load cart items from localStorage key 'guestCart'
+      try {
+        const cartData = localStorage.getItem('guestCart');
+        if (cartData) {
+          const guestCart = JSON.parse(cartData) as any[];
+          // Map guestCart entries to CartItemDTO-like objects for template compatibility
+          this.cartItems = guestCart.map((g, idx) => {
+            // try product image -> product.media (main) -> placeholder
+            let imageUrl: string | undefined = undefined;
+            if (g.product) {
+              imageUrl = g.product.imageUrl || undefined;
+              if (!imageUrl && Array.isArray(g.product.media)) {
+                const mainMedia = g.product.media.find((m: any) => m.isMain && m.mediaType === 'IMAGE');
+                if (mainMedia) imageUrl = mainMedia.mediaUrl;
+                else if (g.product.media.length > 0) imageUrl = g.product.media[0].mediaUrl;
+              }
+            }
+
+            return {
+              id: idx + 1,
+              itemSeqId: idx + 1,
+              quantity: g.quantity || 1,
+              unitPrice: g.product?.basePrice || 0,
+              totalPrice: (g.product?.basePrice || 0) * (g.quantity || 1),
+              addedAt: g.addedAt || new Date().toISOString(),
+              product: g.product || null,
+              imageUrl: imageUrl, // used by template fallback
+            } as CartItemDTO;
+          });
+        } else {
+          this.cartItems = [];
+        }
+      } catch (err) {
+        console.error('Failed to parse guestCart from localStorage:', err);
+        this.cartItems = [];
+      }
+      this.cart = null;
+      this.isLoading = false;
+      this.cdr.detectChanges();
+    }
   }
 
   updateQuantity(itemId: number, newQuantity: number): void {
