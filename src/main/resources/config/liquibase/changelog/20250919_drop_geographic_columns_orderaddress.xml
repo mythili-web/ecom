@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20250919-drop-geographic-columns-orderaddress" author="dev">
+        <!-- Drop geographic columns that are no longer needed since OrderAddress now references UserAddress -->
+        <dropColumn tableName="order_address" columnName="city_id" />
+        <dropColumn tableName="order_address" columnName="state_id" />
+        <dropColumn tableName="order_address" columnName="country_id" />
+        <dropColumn tableName="order_address" columnName="pincode_id" />
+    </changeSet>
+
+</databaseChangeLog>

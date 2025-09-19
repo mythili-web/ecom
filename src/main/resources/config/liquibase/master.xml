@@ -37,9 +37,13 @@
     <include file="config/liquibase/changelog/20250910182401_added_entity_Vendor.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182501_added_entity_VendorAddress.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182601_added_entity_Order.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250919_add_audit_columns_order.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182701_added_entity_OrderItem.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182801_added_entity_OrderAddress.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250910182801_added_entity_constraints_OrderAddress.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250917_add_useraddress_to_orderaddress.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250919_drop_geographic_columns_orderaddress.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250919_add_audit_columns_orderaddress.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182901_added_entity_ReturnOrder.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910183001_added_entity_ReturnOrderItem.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910183101_added_entity_Review.xml" relativeToChangelogFile="false"/>
@@ -63,6 +67,7 @@
     <include file="config/liquibase/changelog/20250910184901_added_entity_FAQ.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910185001_added_entity_SearchQuery.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910185101_added_entity_OrderHistory.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250919_add_audit_columns_orderhistory.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910185201_added_entity_StatusHistory.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910185301_added_entity_OrderAdjustment.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910185401_added_entity_OrderAdjustmentHistory.xml" relativeToChangelogFile="false"/>
@@ -110,7 +115,6 @@
     <include file="config/liquibase/changelog/20250910182501_added_entity_constraints_VendorAddress.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182601_added_entity_constraints_Order.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182701_added_entity_constraints_OrderItem.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20250910182801_added_entity_constraints_OrderAddress.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182901_added_entity_constraints_ReturnOrder.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910183001_added_entity_constraints_ReturnOrderItem.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910183101_added_entity_constraints_Review.xml" relativeToChangelogFile="false"/>
