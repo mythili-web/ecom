@@ -1,13 +1,21 @@
 package com.ecom.service;
 
 import com.ecom.domain.*; // for static metamodels
-import com.ecom.domain.Order;
+import com.ecom.domain.OrderAddress;
+import com.ecom.repository.OrderAddressRepository;
 import com.ecom.repository.OrderRepository;
+import com.ecom.repository.PaymentRepository;
 import com.ecom.repository.search.OrderSearchRepository;
 import com.ecom.service.criteria.OrderCriteria;
+import com.ecom.service.dto.OrderAddressSummaryDTO;
 import com.ecom.service.dto.OrderDTO;
+import com.ecom.service.dto.PaymentSummaryDTO;
+import com.ecom.service.mapper.OrderAddressSummaryMapper;
 import com.ecom.service.mapper.OrderMapper;
+import com.ecom.service.mapper.PaymentSummaryMapper;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import javax.persistence.criteria.JoinType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -36,10 +44,30 @@ public class OrderQueryService extends QueryService<Order> {
 
     private final OrderSearchRepository orderSearchRepository;
 
-    public OrderQueryService(OrderRepository orderRepository, OrderMapper orderMapper, OrderSearchRepository orderSearchRepository) {
+    private final PaymentRepository paymentRepository;
+
+    private final PaymentSummaryMapper paymentMapper;
+
+    private final OrderAddressRepository orderAddressRepository;
+
+    private final OrderAddressSummaryMapper orderAddressMapper;
+
+    public OrderQueryService(
+        OrderRepository orderRepository,
+        OrderMapper orderMapper,
+        OrderSearchRepository orderSearchRepository,
+        PaymentRepository paymentRepository,
+        PaymentSummaryMapper paymentMapper,
+        OrderAddressRepository orderAddressRepository,
+        OrderAddressSummaryMapper orderAddressMapper
+    ) {
         this.orderRepository = orderRepository;
         this.orderMapper = orderMapper;
         this.orderSearchRepository = orderSearchRepository;
+        this.paymentRepository = paymentRepository;
+        this.paymentMapper = paymentMapper;
+        this.orderAddressRepository = orderAddressRepository;
+        this.orderAddressMapper = orderAddressMapper;
     }
 
     /**
@@ -51,7 +79,10 @@ public class OrderQueryService extends QueryService<Order> {
     public List<OrderDTO> findByCriteria(OrderCriteria criteria) {
         log.debug("find by criteria : {}", criteria);
         final Specification<Order> specification = createSpecification(criteria);
-        return orderMapper.toDto(orderRepository.findAll(specification));
+        List<OrderDTO> orderDTOs = orderMapper.toDto(orderRepository.findAll(specification));
+        populatePayments(orderDTOs);
+        populateAddresses(orderDTOs);
+        return orderDTOs;
     }
 
     /**
@@ -64,7 +95,10 @@ public class OrderQueryService extends QueryService<Order> {
     public Page<OrderDTO> findByCriteria(OrderCriteria criteria, Pageable page) {
         log.debug("find by criteria : {}, page: {}", criteria, page);
         final Specification<Order> specification = createSpecification(criteria);
-        return orderRepository.findAll(specification, page).map(orderMapper::toDto);
+        Page<OrderDTO> orderDTOs = orderRepository.findAll(specification, page).map(orderMapper::toDto);
+        populatePayments(orderDTOs.getContent());
+        populateAddresses(orderDTOs.getContent());
+        return orderDTOs;
     }
 
     /**
@@ -237,5 +271,19 @@ public class OrderQueryService extends QueryService<Order> {
             }
         }
         return specification;
+    }
+
+    private void populatePayments(List<OrderDTO> orderDTOs) {
+        for (OrderDTO orderDTO : orderDTOs) {
+            List<Payment> payments = paymentRepository.findByOrderId(orderDTO.getId());
+            orderDTO.setPayments(new HashSet<>(paymentMapper.toDto(payments)));
+        }
+    }
+
+    private void populateAddresses(List<OrderDTO> orderDTOs) {
+        for (OrderDTO orderDTO : orderDTOs) {
+            List<OrderAddress> addresses = orderAddressRepository.findByOrderId(orderDTO.getId());
+            orderDTO.setAddresses(new HashSet<>(orderAddressMapper.toDto(addresses)));
+        }
     }
 }

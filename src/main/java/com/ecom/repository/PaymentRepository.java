@@ -16,4 +16,6 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
 
     @Query("select payment from Payment payment where payment.modifiedBy.login = ?#{principal.username}")
     List<Payment> findByModifiedByIsCurrentUser();
+
+    List<Payment> findByOrderId(Long orderId);
 }

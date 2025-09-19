@@ -92,6 +92,10 @@ public class OrderDTO implements Serializable {
 
     private Set<OrderItemDTO> items = new HashSet<>();
 
+    private Set<OrderAddressSummaryDTO> addresses = new HashSet<>();
+
+    private Set<PaymentSummaryDTO> payments = new HashSet<>();
+
     private Instant createdDate;
 
     private Instant modifiedDate;
@@ -296,6 +300,22 @@ public class OrderDTO implements Serializable {
         this.items = items;
     }
 
+    public Set<OrderAddressSummaryDTO> getAddresses() {
+        return addresses;
+    }
+
+    public void setAddresses(Set<OrderAddressSummaryDTO> addresses) {
+        this.addresses = addresses;
+    }
+
+    public Set<PaymentSummaryDTO> getPayments() {
+        return payments;
+    }
+
+    public void setPayments(Set<PaymentSummaryDTO> payments) {
+        this.payments = payments;
+    }
+
     public Instant getCreatedDate() {
         return createdDate;
     }
@@ -362,6 +382,8 @@ public class OrderDTO implements Serializable {
             ", ipAddress='" + getIpAddress() + "'" +
             ", customer=" + getCustomer() +
             ", items=" + getItems() +
+            ", addresses=" + getAddresses() +
+            ", payments=" + getPayments() +
             "}";
 
 

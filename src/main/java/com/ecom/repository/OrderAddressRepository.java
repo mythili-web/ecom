@@ -1,6 +1,7 @@
 package com.ecom.repository;
 
 import com.ecom.domain.OrderAddress;
+import java.util.List;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.stereotype.Repository;
 
@@ -9,4 +10,6 @@ import org.springframework.stereotype.Repository;
  */
 @SuppressWarnings("unused")
 @Repository
-public interface OrderAddressRepository extends JpaRepository<OrderAddress, Long> {}
+public interface OrderAddressRepository extends JpaRepository<OrderAddress, Long> {
+    List<OrderAddress> findByOrderId(Long orderId);
+}
