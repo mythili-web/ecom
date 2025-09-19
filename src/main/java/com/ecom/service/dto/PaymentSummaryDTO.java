@@ -5,7 +5,6 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Objects;
-import javax.persistence.Lob;
 import javax.validation.constraints.*;
 
 /**
@@ -35,55 +34,7 @@ public class PaymentSummaryDTO implements Serializable {
     @NotNull
     private Instant paymentDate;
 
-    @Lob
-    private String gatewayResponse;
-
-    @Size(max = 500)
-    private String failureReason;
-
-    @DecimalMin(value = "0")
-    private BigDecimal refundAmount;
-
-    private Instant refundDate;
-
-    @DecimalMin(value = "0")
-    private BigDecimal processingFee;
-
-    @DecimalMin(value = "0")
-    private BigDecimal netAmount;
-
-    @Size(max = 10)
-    private String regionCode;
-
-    @Size(max = 45)
-    private String customerIpAddress;
-
-    @Size(max = 50)
-    private String deviceType;
-
-    private String paymentMetadata;
-
-    @DecimalMin(value = "0")
-    @DecimalMax(value = "100")
-    private Double riskScore;
-
-    private String fraudFlags;
-
-    @Size(max = 50)
-    private String verificationLevel;
-
-    @NotNull
-    private Instant createdDate;
-
-    private Instant modifiedDate;
-
-    private UserDTO createdBy;
-
-    private UserDTO modifiedBy;
-
-    private PaymentGatewayDTO gateway;
-
-    private PaymentMethodTypeDTO paymentMethodType;
+    private String paymentType;
 
     public Long getId() {
         return id;
@@ -133,156 +84,12 @@ public class PaymentSummaryDTO implements Serializable {
         this.paymentDate = paymentDate;
     }
 
-    public String getGatewayResponse() {
-        return gatewayResponse;
+    public String getPaymentType() {
+        return paymentType;
     }
 
-    public void setGatewayResponse(String gatewayResponse) {
-        this.gatewayResponse = gatewayResponse;
-    }
-
-    public String getFailureReason() {
-        return failureReason;
-    }
-
-    public void setFailureReason(String failureReason) {
-        this.failureReason = failureReason;
-    }
-
-    public BigDecimal getRefundAmount() {
-        return refundAmount;
-    }
-
-    public void setRefundAmount(BigDecimal refundAmount) {
-        this.refundAmount = refundAmount;
-    }
-
-    public Instant getRefundDate() {
-        return refundDate;
-    }
-
-    public void setRefundDate(Instant refundDate) {
-        this.refundDate = refundDate;
-    }
-
-    public BigDecimal getProcessingFee() {
-        return processingFee;
-    }
-
-    public void setProcessingFee(BigDecimal processingFee) {
-        this.processingFee = processingFee;
-    }
-
-    public BigDecimal getNetAmount() {
-        return netAmount;
-    }
-
-    public void setNetAmount(BigDecimal netAmount) {
-        this.netAmount = netAmount;
-    }
-
-    public String getRegionCode() {
-        return regionCode;
-    }
-
-    public void setRegionCode(String regionCode) {
-        this.regionCode = regionCode;
-    }
-
-    public String getCustomerIpAddress() {
-        return customerIpAddress;
-    }
-
-    public void setCustomerIpAddress(String customerIpAddress) {
-        this.customerIpAddress = customerIpAddress;
-    }
-
-    public String getDeviceType() {
-        return deviceType;
-    }
-
-    public void setDeviceType(String deviceType) {
-        this.deviceType = deviceType;
-    }
-
-    public String getPaymentMetadata() {
-        return paymentMetadata;
-    }
-
-    public void setPaymentMetadata(String paymentMetadata) {
-        this.paymentMetadata = paymentMetadata;
-    }
-
-    public Double getRiskScore() {
-        return riskScore;
-    }
-
-    public void setRiskScore(Double riskScore) {
-        this.riskScore = riskScore;
-    }
-
-    public String getFraudFlags() {
-        return fraudFlags;
-    }
-
-    public void setFraudFlags(String fraudFlags) {
-        this.fraudFlags = fraudFlags;
-    }
-
-    public String getVerificationLevel() {
-        return verificationLevel;
-    }
-
-    public void setVerificationLevel(String verificationLevel) {
-        this.verificationLevel = verificationLevel;
-    }
-
-    public Instant getCreatedDate() {
-        return createdDate;
-    }
-
-    public void setCreatedDate(Instant createdDate) {
-        this.createdDate = createdDate;
-    }
-
-    public Instant getModifiedDate() {
-        return modifiedDate;
-    }
-
-    public void setModifiedDate(Instant modifiedDate) {
-        this.modifiedDate = modifiedDate;
-    }
-
-    public UserDTO getCreatedBy() {
-        return createdBy;
-    }
-
-    public void setCreatedBy(UserDTO createdBy) {
-        this.createdBy = createdBy;
-    }
-
-    public UserDTO getModifiedBy() {
-        return modifiedBy;
-    }
-
-    public void setModifiedBy(UserDTO modifiedBy) {
-        this.modifiedBy = modifiedBy;
-    }
-
-    public PaymentGatewayDTO getGateway() {
-        return gateway;
-    }
-
-    public void setGateway(PaymentGatewayDTO gateway) {
-        this.gateway = gateway;
-    }
-
-    public PaymentMethodTypeDTO getPaymentMethodType() {
-        return paymentMethodType;
-    }
-
-    public void setPaymentMethodType(PaymentMethodTypeDTO paymentMethodType) {
-        this.paymentMethodType = paymentMethodType;
+    public void setPaymentType(String paymentType) {
+        this.paymentType = paymentType;
     }
 
     @Override
@@ -316,25 +123,7 @@ public class PaymentSummaryDTO implements Serializable {
             ", currency='" + getCurrency() + "'" +
             ", status='" + getStatus() + "'" +
             ", paymentDate='" + getPaymentDate() + "'" +
-            ", gatewayResponse='" + getGatewayResponse() + "'" +
-            ", failureReason='" + getFailureReason() + "'" +
-            ", refundAmount=" + getRefundAmount() +
-            ", refundDate='" + getRefundDate() + "'" +
-            ", processingFee=" + getProcessingFee() +
-            ", netAmount=" + getNetAmount() +
-            ", regionCode='" + getRegionCode() + "'" +
-            ", customerIpAddress='" + getCustomerIpAddress() + "'" +
-            ", deviceType='" + getDeviceType() + "'" +
-            ", paymentMetadata='" + getPaymentMetadata() + "'" +
-            ", riskScore=" + getRiskScore() +
-            ", fraudFlags='" + getFraudFlags() + "'" +
-            ", verificationLevel='" + getVerificationLevel() + "'" +
-            ", createdDate='" + getCreatedDate() + "'" +
-            ", modifiedDate='" + getModifiedDate() + "'" +
-            ", createdBy=" + getCreatedBy() +
-            ", modifiedBy=" + getModifiedBy() +
-            ", gateway=" + getGateway() +
-            ", paymentMethodType=" + getPaymentMethodType() +
+            ", paymentType='" + getPaymentType() + "'" +
             "}";
     }
 }

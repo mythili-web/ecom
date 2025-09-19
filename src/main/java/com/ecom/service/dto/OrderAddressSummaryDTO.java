@@ -18,14 +18,6 @@ public class OrderAddressSummaryDTO implements Serializable {
     @NotNull
     private AddressType type;
 
-    private CityDTO city;
-
-    private StateDTO state;
-
-    private CountryDTO country;
-
-    private PincodeDTO pincode;
-
     private UserAddressDTO userAddress;
 
     private Instant createdDate;
@@ -46,38 +38,6 @@ public class OrderAddressSummaryDTO implements Serializable {
 
     public void setType(AddressType type) {
         this.type = type;
-    }
-
-    public CityDTO getCity() {
-        return city;
-    }
-
-    public void setCity(CityDTO city) {
-        this.city = city;
-    }
-
-    public StateDTO getState() {
-        return state;
-    }
-
-    public void setState(StateDTO state) {
-        this.state = state;
-    }
-
-    public CountryDTO getCountry() {
-        return country;
-    }
-
-    public void setCountry(CountryDTO country) {
-        this.country = country;
-    }
-
-    public PincodeDTO getPincode() {
-        return pincode;
-    }
-
-    public void setPincode(PincodeDTO pincode) {
-        this.pincode = pincode;
     }
 
     public UserAddressDTO getUserAddress() {
@@ -131,10 +91,6 @@ public class OrderAddressSummaryDTO implements Serializable {
         return "OrderAddressSummaryDTO{" +
             "id=" + getId() +
             ", type='" + getType() + "'" +
-            ", city=" + getCity() +
-            ", state=" + getState() +
-            ", country=" + getCountry() +
-            ", pincode=" + getPincode() +
             ", userAddress=" + getUserAddress() +
             ", createdDate='" + getCreatedDate() + "'" +
             ", modifiedDate='" + getModifiedDate() + "'" +
