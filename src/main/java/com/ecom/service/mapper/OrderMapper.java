@@ -9,7 +9,7 @@ import org.mapstruct.*;
 /**
  * Mapper for the entity {@link Order} and its DTO {@link OrderDTO}.
  */
-@Mapper(componentModel = "spring", uses = { OrderItemMapper.class, OrderAddressSummaryMapper.class, PaymentSummaryMapper.class })
+@Mapper(componentModel = "spring", uses = { OrderItemSummaryMapper.class, OrderAddressSummaryMapper.class, PaymentSummaryMapper.class })
 public interface OrderMapper extends EntityMapper<OrderDTO, Order> {
     @Mapping(target = "customer", source = "customer", qualifiedByName = "userProfileId")
     @Mapping(target = "items", source = "items")
