@@ -134,9 +134,8 @@ public class Order implements Serializable {
     @JsonIgnoreProperties(value = { "product", "variant", "order" }, allowSetters = true)
     private Set<OrderItem> items = new HashSet<>();
 
-    @OneToMany(mappedBy = "order")
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @org.springframework.data.annotation.Transient
     @JsonIgnoreProperties(value = { "city", "state", "country", "pincode", "order" }, allowSetters = true)
     private Set<OrderAddress> addresses = new HashSet<>();
 
