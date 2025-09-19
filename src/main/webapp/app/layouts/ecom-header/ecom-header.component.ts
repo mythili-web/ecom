@@ -90,8 +90,9 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
             const cartData = localStorage.getItem('guestCart');
             if (cartData) {
               const guestCart = JSON.parse(cartData);
-              const count = Array.isArray(guestCart) ? guestCart.length : 0;
-              this.ecomLayoutService.updateCartItemsCount(count);
+              // For guest users show product count (number of distinct products) not sum of quantities
+              const productCount = Array.isArray(guestCart) ? guestCart.length : 0;
+              this.ecomLayoutService.updateCartItemsCount(productCount);
             } else {
               this.ecomLayoutService.updateCartItemsCount(0);
             }
@@ -106,8 +107,9 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
                 try {
                   const newVal = event.newValue;
                   const guestCart = newVal ? JSON.parse(newVal) : [];
-                  const count = Array.isArray(guestCart) ? guestCart.length : 0;
-                  this.ecomLayoutService.updateCartItemsCount(count);
+                  // Always use product count (array length) for guest cart
+                  const productCount = Array.isArray(guestCart) ? guestCart.length : 0;
+                  this.ecomLayoutService.updateCartItemsCount(productCount);
                 } catch (err) {
                   console.error('Failed to parse guestCart from storage event:', err);
                 }

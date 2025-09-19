@@ -174,9 +174,9 @@ export class PdpComponent implements OnInit {
     }
 
     this.saveGuestCart(guestCart);
-    // Update cart count with total quantity of all items
-    const totalQuantity = guestCart.reduce((sum: number, item: any) => sum + item.quantity, 0);
-    this.ecomLayoutService.updateCartItemsCount(totalQuantity);
+    // Update cart count using product count (array length) for guest users
+    const productCount = Array.isArray(guestCart) ? guestCart.length : 0;
+    this.ecomLayoutService.updateCartItemsCount(productCount);
     // Show same success message as authenticated flow
     this.showSuccessMessage('Product added to cart successfully!');
     console.log('Product added to guest cart');
