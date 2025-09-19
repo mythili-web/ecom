@@ -29,6 +29,8 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   wishlistItemsCount = 0;
   isPaymentRoute = false; // Track if current route is payment
   private destroy$ = new Subject<void>();
+  // Listener reference so we can remove it on destroy
+  private storageListener: ((e: StorageEvent) => void) | null = null;
 
   // Constants
   readonly ROUTES = { ...ECOMMERCE_ROUTES, ...SIGN_UP_ROUTES };
@@ -63,8 +65,13 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(account => {
         this.account = account;
-        // When a user logs in (account becomes non-null), refresh cart summary so header shows correct count
+        // If user logged in, remove guest storage listener (if any) and refresh cart summary
         if (this.account) {
+          if (this.storageListener) {
+            window.removeEventListener('storage', this.storageListener);
+            this.storageListener = null;
+          }
+
           this.userCartService
             .getCartSummary()
             .pipe(takeUntil(this.destroy$))
@@ -77,6 +84,37 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
                 console.error('Failed to refresh cart after login:', err);
               }
             );
+        } else {
+          // When user logs out or is unauthenticated, hydrate guest cart from localStorage and listen for changes
+          try {
+            const cartData = localStorage.getItem('guestCart');
+            if (cartData) {
+              const guestCart = JSON.parse(cartData);
+              const count = Array.isArray(guestCart) ? guestCart.length : 0;
+              this.ecomLayoutService.updateCartItemsCount(count);
+            } else {
+              this.ecomLayoutService.updateCartItemsCount(0);
+            }
+          } catch (err) {
+            console.error('Failed to parse guestCart from localStorage on auth change:', err);
+          }
+
+          // Attach storage listener if not already attached
+          if (!this.storageListener) {
+            this.storageListener = (event: StorageEvent) => {
+              if (event.key === 'guestCart') {
+                try {
+                  const newVal = event.newValue;
+                  const guestCart = newVal ? JSON.parse(newVal) : [];
+                  const count = Array.isArray(guestCart) ? guestCart.length : 0;
+                  this.ecomLayoutService.updateCartItemsCount(count);
+                } catch (err) {
+                  console.error('Failed to parse guestCart from storage event:', err);
+                }
+              }
+            };
+            window.addEventListener('storage', this.storageListener);
+          }
         }
       });
 
@@ -113,10 +151,46 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
         );
     }
 
-    // Keep header in sync with cart changes
+    // If user is not authenticated, hydrate cart count from localStorage (guest cart)
+    if (!this.accountService.isAuthenticated()) {
+      try {
+        const cartData = localStorage.getItem('guestCart');
+        if (cartData) {
+          const guestCart = JSON.parse(cartData);
+          // Use array length to represent number of distinct items in guest cart
+          const count = Array.isArray(guestCart) ? guestCart.length : 0;
+          this.ecomLayoutService.updateCartItemsCount(count);
+        } else {
+          // Ensure header shows zero when no guest cart
+          this.ecomLayoutService.updateCartItemsCount(0);
+        }
+      } catch (err) {
+        console.error('Failed to parse guestCart from localStorage:', err);
+      }
+
+      // Listen for storage events from other tabs/windows to keep count in sync
+      this.storageListener = (event: StorageEvent) => {
+        if (event.key === 'guestCart') {
+          try {
+            const newVal = event.newValue;
+            const guestCart = newVal ? JSON.parse(newVal) : [];
+            const count = Array.isArray(guestCart) ? guestCart.length : 0;
+            this.ecomLayoutService.updateCartItemsCount(count);
+          } catch (err) {
+            console.error('Failed to parse guestCart from storage event:', err);
+          }
+        }
+      };
+
+      window.addEventListener('storage', this.storageListener);
+    }
+
+    // Keep header in sync with cart changes (only when user is authenticated)
     this.userCartService.cart$.pipe(takeUntil(this.destroy$)).subscribe((cart: CartDTO | null) => {
-      const count = cart?.totalItems || 0;
-      this.ecomLayoutService.updateCartItemsCount(count);
+      if (this.accountService.isAuthenticated()) {
+        const count = cart?.totalItems || 0;
+        this.ecomLayoutService.updateCartItemsCount(count);
+      }
     });
 
     // Fetch categories for Shop menu
@@ -152,6 +226,11 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+    // Clean up storage event listener if attached
+    if (this.storageListener) {
+      window.removeEventListener('storage', this.storageListener);
+      this.storageListener = null;
+    }
   }
 
   @HostListener('window:scroll', ['$event'])
