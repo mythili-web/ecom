@@ -163,7 +163,11 @@
 
       <div
         *ngIf="actionMessage"
-        [ngClass]="{ 'text-success': actionMessageType === 'success', 'text-danger': actionMessageType === 'error' }"
+        [ngClass]="{
+          'text-success': actionMessageType === 'success',
+          'text-danger': actionMessageType === 'error',
+          'text-info': actionMessageType === 'info'
+        }"
         style="margin-top: 8px; font-weight: 600"
       >
         {{ actionMessage }}

@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { take } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { PDP_CONSTANTS } from './pdp.constants';
@@ -31,7 +32,7 @@ export class PdpComponent implements OnInit {
   error = '';
   selectedQuantity: number = PDP_CONSTANTS.DEFAULT_QUANTITY;
   actionMessage: string | null = null;
-  actionMessageType: 'success' | 'error' | null = null;
+  actionMessageType: 'success' | 'error' | 'info' | null = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -139,39 +140,76 @@ export class PdpComponent implements OnInit {
   }
 
   private addToCartAuthenticated(): void {
-    const request: AddCartItemRequest = {
-      productId: this.product.id,
-      quantity: this.selectedQuantity,
-      countryId: parseInt(this.countryId!, 10),
-    };
+    // Ensure product isn't already in the user's cart before calling addToCart
+    this.userCartService
+      .getCartItems()
+      .pipe(take(1))
+      .subscribe({
+        next: (items: any[]) => {
+          const exists = Array.isArray(items)
+            ? items.some(it => (it.product && it.product.id === this.product.id) || (it.productId && it.productId === this.product.id))
+            : false;
 
-    this.userCartService.addToCart(request).subscribe({
-      next: (cart: CartDTO) => {
-        // Cart count will be updated automatically through the cart subject subscription in header
-        this.showSuccessMessage('Product added to cart successfully!');
-        console.log('Product added to cart successfully:', cart);
-      },
-      error: (error: any) => {
-        this.showErrorMessage(error.message || 'Failed to add product to cart');
-        console.error('Error adding product to cart:', error);
-      },
-    });
+          if (exists) {
+            this.showInfoMessage('Product already added to the cart');
+            return;
+          }
+
+          const request: AddCartItemRequest = {
+            productId: this.product.id,
+            quantity: this.selectedQuantity,
+            countryId: parseInt(this.countryId!, 10),
+          };
+
+          this.userCartService.addToCart(request).subscribe({
+            next: (cart: CartDTO) => {
+              // Cart count will be updated automatically through the cart subject subscription in header
+              this.showSuccessMessage('Product added to cart successfully!');
+              console.log('Product added to cart successfully:', cart);
+            },
+            error: (error: any) => {
+              this.showErrorMessage(error.message || 'Failed to add product to cart');
+              console.error('Error adding product to cart:', error);
+            },
+          });
+        },
+        error: (err: any) => {
+          // If we can't read the cart for some reason, fall back to attempting to add (best-effort)
+          console.error('Failed to read cart items before adding:', err);
+          const request: AddCartItemRequest = {
+            productId: this.product.id,
+            quantity: this.selectedQuantity,
+            countryId: parseInt(this.countryId!, 10),
+          };
+          this.userCartService.addToCart(request).subscribe({
+            next: (cart: CartDTO) => {
+              this.showSuccessMessage('Product added to cart successfully!');
+              console.log('Product added to cart successfully:', cart);
+            },
+            error: (error: any) => {
+              this.showErrorMessage(error.message || 'Failed to add product to cart');
+              console.error('Error adding product to cart:', error);
+            },
+          });
+        },
+      });
   }
 
   private addToCartGuest(): void {
     const guestCart = this.getGuestCart();
     const existingItemIndex = guestCart.findIndex((item: any) => item.productId === this.product.id);
-
     if (existingItemIndex >= 0) {
-      guestCart[existingItemIndex].quantity += this.selectedQuantity;
-    } else {
-      guestCart.push({
-        productId: this.product.id,
-        quantity: this.selectedQuantity,
-        product: this.product,
-        addedAt: new Date().toISOString(),
-      });
+      // Product already present in guest cart; show informational message and do not add again
+      this.showInfoMessage('Product already added to the cart');
+      return;
     }
+
+    guestCart.push({
+      productId: this.product.id,
+      quantity: this.selectedQuantity,
+      product: this.product,
+      addedAt: new Date().toISOString(),
+    });
 
     this.saveGuestCart(guestCart);
     // Update cart count using product count (array length) for guest users
@@ -217,6 +255,15 @@ export class PdpComponent implements OnInit {
     this.actionMessage = message;
     this.actionMessageType = 'success';
     // auto-hide after 4s
+    setTimeout(() => {
+      this.clearActionMessage();
+    }, 4000);
+  }
+
+  private showInfoMessage(message: string): void {
+    // Use dedicated 'info' message type so templates can style it differently
+    this.actionMessage = message;
+    this.actionMessageType = 'info';
     setTimeout(() => {
       this.clearActionMessage();
     }, 4000);
