@@ -8,10 +8,11 @@ import com.ecom.repository.PaymentRepository;
 import com.ecom.repository.search.OrderSearchRepository;
 import com.ecom.service.criteria.OrderCriteria;
 import com.ecom.service.dto.OrderAddressSummaryDTO;
-import com.ecom.service.dto.OrderDTO;
+import com.ecom.service.dto.OrderSummaryDTO;
 import com.ecom.service.dto.PaymentSummaryDTO;
 import com.ecom.service.mapper.OrderAddressSummaryMapper;
 import com.ecom.service.mapper.OrderMapper;
+import com.ecom.service.mapper.OrderSummaryMapper;
 import com.ecom.service.mapper.PaymentSummaryMapper;
 import java.util.HashSet;
 import java.util.List;
@@ -40,7 +41,7 @@ public class OrderQueryService extends QueryService<Order> {
 
     private final OrderRepository orderRepository;
 
-    private final OrderMapper orderMapper;
+    private final OrderSummaryMapper orderMapper;
 
     private final OrderSearchRepository orderSearchRepository;
 
@@ -54,7 +55,7 @@ public class OrderQueryService extends QueryService<Order> {
 
     public OrderQueryService(
         OrderRepository orderRepository,
-        OrderMapper orderMapper,
+        OrderSummaryMapper orderMapper,
         OrderSearchRepository orderSearchRepository,
         PaymentRepository paymentRepository,
         PaymentSummaryMapper paymentMapper,
@@ -76,10 +77,10 @@ public class OrderQueryService extends QueryService<Order> {
      * @return the matching entities.
      */
     @Transactional(readOnly = true)
-    public List<OrderDTO> findByCriteria(OrderCriteria criteria) {
+    public List<OrderSummaryDTO> findByCriteria(OrderCriteria criteria) {
         log.debug("find by criteria : {}", criteria);
         final Specification<Order> specification = createSpecification(criteria);
-        List<OrderDTO> orderDTOs = orderMapper.toDto(orderRepository.findAll(specification));
+        List<OrderSummaryDTO> orderDTOs = orderMapper.toDto(orderRepository.findAll(specification));
         populatePayments(orderDTOs);
         populateAddresses(orderDTOs);
         return orderDTOs;
@@ -92,10 +93,10 @@ public class OrderQueryService extends QueryService<Order> {
      * @return the matching entities.
      */
     @Transactional(readOnly = true)
-    public Page<OrderDTO> findByCriteria(OrderCriteria criteria, Pageable page) {
+    public Page<OrderSummaryDTO> findByCriteria(OrderCriteria criteria, Pageable page) {
         log.debug("find by criteria : {}, page: {}", criteria, page);
         final Specification<Order> specification = createSpecification(criteria);
-        Page<OrderDTO> orderDTOs = orderRepository.findAll(specification, page).map(orderMapper::toDto);
+        Page<OrderSummaryDTO> orderDTOs = orderRepository.findAll(specification, page).map(orderMapper::toDto);
         populatePayments(orderDTOs.getContent());
         populateAddresses(orderDTOs.getContent());
         return orderDTOs;
@@ -273,15 +274,15 @@ public class OrderQueryService extends QueryService<Order> {
         return specification;
     }
 
-    private void populatePayments(List<OrderDTO> orderDTOs) {
-        for (OrderDTO orderDTO : orderDTOs) {
+    private void populatePayments(List<OrderSummaryDTO> orderDTOs) {
+        for (OrderSummaryDTO orderDTO : orderDTOs) {
             List<Payment> payments = paymentRepository.findByOrderId(orderDTO.getId());
             orderDTO.setPayments(new HashSet<>(paymentMapper.toDto(payments)));
         }
     }
 
-    private void populateAddresses(List<OrderDTO> orderDTOs) {
-        for (OrderDTO orderDTO : orderDTOs) {
+    private void populateAddresses(List<OrderSummaryDTO> orderDTOs) {
+        for (OrderSummaryDTO orderDTO : orderDTOs) {
             List<OrderAddress> addresses = orderAddressRepository.findByOrderId(orderDTO.getId());
             orderDTO.setAddresses(new HashSet<>(orderAddressMapper.toDto(addresses)));
         }

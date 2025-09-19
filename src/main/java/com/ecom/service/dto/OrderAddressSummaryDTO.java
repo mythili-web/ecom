@@ -2,7 +2,6 @@ package com.ecom.service.dto;
 
 import com.ecom.domain.enumeration.AddressType;
 import java.io.Serializable;
-import java.time.Instant;
 import java.util.Objects;
 import javax.validation.constraints.NotNull;
 
@@ -18,11 +17,7 @@ public class OrderAddressSummaryDTO implements Serializable {
     @NotNull
     private AddressType type;
 
-    private UserAddressDTO userAddress;
-
-    private Instant createdDate;
-
-    private Instant modifiedDate;
+    private UserAddressSummaryDTO userAddress;
 
     public Long getId() {
         return id;
@@ -40,28 +35,12 @@ public class OrderAddressSummaryDTO implements Serializable {
         this.type = type;
     }
 
-    public UserAddressDTO getUserAddress() {
+    public UserAddressSummaryDTO getUserAddress() {
         return userAddress;
     }
 
-    public void setUserAddress(UserAddressDTO userAddress) {
+    public void setUserAddress(UserAddressSummaryDTO userAddress) {
         this.userAddress = userAddress;
-    }
-
-    public Instant getCreatedDate() {
-        return createdDate;
-    }
-
-    public void setCreatedDate(Instant createdDate) {
-        this.createdDate = createdDate;
-    }
-
-    public Instant getModifiedDate() {
-        return modifiedDate;
-    }
-
-    public void setModifiedDate(Instant modifiedDate) {
-        this.modifiedDate = modifiedDate;
     }
 
     @Override
@@ -92,8 +71,6 @@ public class OrderAddressSummaryDTO implements Serializable {
             "id=" + getId() +
             ", type='" + getType() + "'" +
             ", userAddress=" + getUserAddress() +
-            ", createdDate='" + getCreatedDate() + "'" +
-            ", modifiedDate='" + getModifiedDate() + "'" +
             "}";
     }
 }
