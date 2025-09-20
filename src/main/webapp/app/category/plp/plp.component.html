@@ -56,11 +56,17 @@
     </div>
 
     <!-- Centered loading state -->
-    <div class="loading-center" *ngIf="loading">
-      <div class="loading-inner">
-        <div class="spinner" aria-hidden="true"></div>
-        <div class="loading-text">Loading products...</div>
+    <div class="ecom-loading-container" *ngIf="loading">
+      <div class="ecom-loading-cart">
+        <div class="wheel left"></div>
+        <div class="wheel right"></div>
       </div>
+      <div class="ecom-loading-dots">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <div class="ecom-loading-text">Loading products...</div>
     </div>
 
     <!-- Product results (only show when not loading and we have products) -->

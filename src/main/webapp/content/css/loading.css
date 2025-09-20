@@ -95,59 +95,181 @@
   top: 10em;
   background: #ffffff; /* match global white background */
 }
-.app-loading p {
-  display: block;
-  font-size: 1.17em;
-  margin-inline-start: 0px;
-  margin-inline-end: 0px;
-  font-weight: normal;
+
+.app-loading .ecom-loading-container {
+  text-align: center;
 }
 
-.app-loading .lds-pacman {
-  position: relative;
-  margin: auto;
-  width: 200px !important;
-  height: 200px !important;
-  -webkit-transform: translate(-100px, -100px) scale(1) translate(100px, 100px);
-  transform: translate(-100px, -100px) scale(1) translate(100px, 100px);
-}
-.app-loading .lds-pacman > div:nth-child(2) div {
-  position: absolute;
-  top: 40px;
-  left: 40px;
-  width: 120px;
+.app-loading .ecom-loading-spinner {
+  width: 60px;
   height: 60px;
-  border-radius: 120px 120px 0 0;
-  background: #bbcedd;
-  -webkit-animation: lds-pacman-1 1s linear infinite;
-  animation: lds-pacman-1 1s linear infinite;
-  -webkit-transform-origin: 60px 60px;
-  transform-origin: 60px 60px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #007bff;
+  border-radius: 50%;
+  animation: ecom-loading-spin 1s linear infinite;
+  margin-bottom: 20px;
 }
-.app-loading .lds-pacman > div:nth-child(2) div:nth-child(2) {
-  -webkit-animation: lds-pacman-2 1s linear infinite;
-  animation: lds-pacman-2 1s linear infinite;
+
+.app-loading .ecom-loading-cart {
+  position: relative;
+  width: 80px;
+  height: 60px;
+  margin-bottom: 20px;
 }
-.app-loading .lds-pacman > div:nth-child(1) div {
+
+.app-loading .ecom-loading-cart::before {
+  content: '';
   position: absolute;
-  top: 97px;
-  left: -8px;
-  width: 24px;
-  height: 10px;
-  background-image: url('../images/logo-jhipster.png');
-  background-size: contain;
-  -webkit-animation: lds-pacman-3 1s linear infinite;
-  animation: lds-pacman-3 1.5s linear infinite;
+  top: 10px;
+  left: 10px;
+  width: 40px;
+  height: 30px;
+  border: 2px solid #28a745;
+  border-radius: 5px 5px 0 0;
+  background: #fff;
 }
-.app-loading .lds-pacman > div:nth-child(1) div:nth-child(1) {
-  -webkit-animation-delay: -0.67s;
-  animation-delay: -1s;
+
+.app-loading .ecom-loading-cart::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 8px;
+  height: 15px;
+  background: #28a745;
+  border-radius: 2px 2px 0 0;
 }
-.app-loading .lds-pacman > div:nth-child(1) div:nth-child(2) {
-  -webkit-animation-delay: -0.33s;
-  animation-delay: -0.5s;
+
+.app-loading .ecom-loading-cart .wheel {
+  position: absolute;
+  bottom: 5px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #28a745;
+  border-radius: 50%;
+  animation: ecom-loading-spin 0.8s linear infinite;
 }
-.app-loading .lds-pacman > div:nth-child(1) div:nth-child(3) {
-  -webkit-animation-delay: 0s;
+
+.app-loading .ecom-loading-cart .wheel.left {
+  left: 8px;
+}
+
+.app-loading .ecom-loading-cart .wheel.right {
+  right: 8px;
+}
+
+.app-loading .ecom-loading-dots {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.app-loading .ecom-loading-dots div {
+  width: 12px;
+  height: 12px;
+  background: #007bff;
+  border-radius: 50%;
+  animation: ecom-loading-bounce 1.4s ease-in-out infinite both;
+}
+
+.app-loading .ecom-loading-dots div:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.app-loading .ecom-loading-dots div:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+.app-loading .ecom-loading-dots div:nth-child(3) {
   animation-delay: 0s;
+}
+
+.app-loading .ecom-loading-text {
+  font-size: 16px;
+  color: #666;
+  font-weight: 500;
+  animation: ecom-loading-fade 2s ease-in-out infinite;
+}
+
+@keyframes ecom-loading-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ecom-loading-bounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes ecom-loading-fade {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* E-commerce themed spinners for use throughout the application */
+.spinner-border.ecom-spinner {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid var(--ecom-primary-color, #007bff);
+  border-radius: 50%;
+  animation: ecom-loading-spin 1s linear infinite;
+}
+
+.spinner-border.ecom-spinner-sm {
+  width: 1rem;
+  height: 1rem;
+  border-width: 0.2em;
+}
+
+.spinner-border.ecom-spinner-primary {
+  border-top-color: var(--ecom-primary-color, #007bff);
+}
+
+.spinner-border.ecom-spinner-success {
+  border-top-color: var(--ecom-success-color, #28a745);
+}
+
+.spinner-border.ecom-spinner-warning {
+  border-top-color: var(--ecom-warning-color, #ffc107);
+}
+
+/* Custom e-commerce loading component for inline use */
+.ecom-inline-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ecom-inline-loading .spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #007bff;
+  border-radius: 50%;
+  animation: ecom-loading-spin 1s linear infinite;
+}
+
+.ecom-inline-loading .text {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
 }

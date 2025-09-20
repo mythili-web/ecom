@@ -1,0 +1,64 @@
+/* Example: Dark Theme Loading */
+.dark-theme .ecom-loading-cart::before {
+  border-color: #666;
+  background: #333;
+}
+
+.dark-theme .ecom-loading-cart::after {
+  background: #666;
+}
+
+.dark-theme .ecom-loading-cart .wheel {
+  border-color: #666;
+}
+
+.dark-theme .ecom-loading-dots div {
+  background: #fff;
+}
+
+.dark-theme .ecom-loading-text {
+  color: #ccc;
+}
+
+/* Example: Holiday Theme Loading */
+.holiday-theme .ecom-loading-cart::before {
+  border-color: #dc3545;
+  background: #fff;
+}
+
+.holiday-theme .ecom-loading-cart::after {
+  background: #dc3545;
+}
+
+.holiday-theme .ecom-loading-cart .wheel {
+  border-color: #dc3545;
+}
+
+.holiday-theme .ecom-loading-dots div {
+  background: #28a745;
+}
+
+.holiday-theme .ecom-loading-text {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+/* Example: Minimal Loading */
+.minimal-loading .ecom-loading-cart {
+  display: none;
+}
+
+.minimal-loading .ecom-loading-dots {
+  gap: 4px;
+}
+
+.minimal-loading .ecom-loading-dots div {
+  width: 8px;
+  height: 8px;
+  background: #6c757d;
+}
+
+.minimal-loading .ecom-loading-text {
+  font-size: 14px;
+  color: #6c757d;
+}

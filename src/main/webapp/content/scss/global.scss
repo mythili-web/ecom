@@ -2,6 +2,9 @@
 @import '~bootstrap/scss/functions';
 @import '~bootstrap/scss/variables';
 
+/* Import global loading styles for consistent loading animations across the app */
+@import '../css/loading.css';
+
 /* Prevent horizontal overflow and make width calculations predictable
    - Set box-sizing globally so elements use border-box sizing (includes padding/border)
    - Ensure the root doesn't allow overflow-x which can occur when children use width:100% with padding/margin
