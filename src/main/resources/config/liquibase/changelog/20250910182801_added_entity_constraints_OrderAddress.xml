@@ -8,30 +8,6 @@
     -->
     <changeSet id="20250910182801-2" author="jhipster">
 
-        <addForeignKeyConstraint baseColumnNames="city_id"
-                                 baseTableName="order_address"
-                                 constraintName="fk_order_address__city_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="city"/>
-
-        <addForeignKeyConstraint baseColumnNames="state_id"
-                                 baseTableName="order_address"
-                                 constraintName="fk_order_address__state_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="state"/>
-
-        <addForeignKeyConstraint baseColumnNames="country_id"
-                                 baseTableName="order_address"
-                                 constraintName="fk_order_address__country_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="country"/>
-
-        <addForeignKeyConstraint baseColumnNames="pincode_id"
-                                 baseTableName="order_address"
-                                 constraintName="fk_order_address__pincode_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="pincode"/>
-
         <addForeignKeyConstraint baseColumnNames="order_id"
                                  baseTableName="order_address"
                                  constraintName="fk_order_address__order_id"
