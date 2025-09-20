@@ -26,10 +26,6 @@ import { IReturnOrder } from 'app/entities/return-order/return-order.model';
 import { ReturnOrderService } from 'app/entities/return-order/service/return-order.service';
 import { ICategory } from 'app/entities/category/category.model';
 import { CategoryService } from 'app/entities/category/service/category.service';
-import { IInventory } from 'app/entities/inventory/inventory.model';
-import { InventoryService } from 'app/entities/inventory/service/inventory.service';
-import { ICart } from 'app/entities/cart/cart.model';
-import { CartService } from 'app/entities/cart/service/cart.service';
 import { IWishlist } from 'app/entities/wishlist/wishlist.model';
 import { WishlistService } from 'app/entities/wishlist/service/wishlist.service';
 import { EntityType } from 'app/entities/enumerations/entity-type.model';
@@ -51,8 +47,6 @@ export class StatusHistoryUpdateComponent implements OnInit {
   paymentsSharedCollection: IPayment[] = [];
   returnOrdersSharedCollection: IReturnOrder[] = [];
   categoriesSharedCollection: ICategory[] = [];
-  inventoriesSharedCollection: IInventory[] = [];
-  cartsSharedCollection: ICart[] = [];
   wishlistsSharedCollection: IWishlist[] = [];
 
   editForm: StatusHistoryFormGroup = this.statusHistoryFormService.createStatusHistoryFormGroup();
@@ -70,8 +64,6 @@ export class StatusHistoryUpdateComponent implements OnInit {
     protected paymentService: PaymentService,
     protected returnOrderService: ReturnOrderService,
     protected categoryService: CategoryService,
-    protected inventoryService: InventoryService,
-    protected cartService: CartService,
     protected wishlistService: WishlistService,
     protected activatedRoute: ActivatedRoute
   ) {}
@@ -91,10 +83,6 @@ export class StatusHistoryUpdateComponent implements OnInit {
   compareReturnOrder = (o1: IReturnOrder | null, o2: IReturnOrder | null): boolean => this.returnOrderService.compareReturnOrder(o1, o2);
 
   compareCategory = (o1: ICategory | null, o2: ICategory | null): boolean => this.categoryService.compareCategory(o1, o2);
-
-  compareInventory = (o1: IInventory | null, o2: IInventory | null): boolean => this.inventoryService.compareInventory(o1, o2);
-
-  compareCart = (o1: ICart | null, o2: ICart | null): boolean => this.cartService.compareCart(o1, o2);
 
   compareWishlist = (o1: IWishlist | null, o2: IWishlist | null): boolean => this.wishlistService.compareWishlist(o1, o2);
 
@@ -192,11 +180,6 @@ export class StatusHistoryUpdateComponent implements OnInit {
       this.categoriesSharedCollection,
       statusHistory.category
     );
-    this.inventoriesSharedCollection = this.inventoryService.addInventoryToCollectionIfMissing<IInventory>(
-      this.inventoriesSharedCollection,
-      statusHistory.inventory
-    );
-    this.cartsSharedCollection = this.cartService.addCartToCollectionIfMissing<ICart>(this.cartsSharedCollection, statusHistory.cart);
     this.wishlistsSharedCollection = this.wishlistService.addWishlistToCollectionIfMissing<IWishlist>(
       this.wishlistsSharedCollection,
       statusHistory.wishlist
@@ -276,22 +259,6 @@ export class StatusHistoryUpdateComponent implements OnInit {
         )
       )
       .subscribe((categories: ICategory[]) => (this.categoriesSharedCollection = categories));
-
-    this.inventoryService
-      .query()
-      .pipe(map((res: HttpResponse<IInventory[]>) => res.body ?? []))
-      .pipe(
-        map((inventories: IInventory[]) =>
-          this.inventoryService.addInventoryToCollectionIfMissing<IInventory>(inventories, this.statusHistory?.inventory)
-        )
-      )
-      .subscribe((inventories: IInventory[]) => (this.inventoriesSharedCollection = inventories));
-
-    this.cartService
-      .query()
-      .pipe(map((res: HttpResponse<ICart[]>) => res.body ?? []))
-      .pipe(map((carts: ICart[]) => this.cartService.addCartToCollectionIfMissing<ICart>(carts, this.statusHistory?.cart)))
-      .subscribe((carts: ICart[]) => (this.cartsSharedCollection = carts));
 
     this.wishlistService
       .query()

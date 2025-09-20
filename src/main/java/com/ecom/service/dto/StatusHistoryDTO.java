@@ -57,7 +57,7 @@ public class StatusHistoryDTO implements Serializable {
 
     private CategoryDTO category;
 
-    private InventoryDTO inventory;
+    private RegionalInventoryDTO regionalInventory;
 
     private CartDTO cart;
 
@@ -209,12 +209,12 @@ public class StatusHistoryDTO implements Serializable {
         this.category = category;
     }
 
-    public InventoryDTO getInventory() {
-        return inventory;
+    public RegionalInventoryDTO getRegionalInventory() {
+        return regionalInventory;
     }
 
-    public void setInventory(InventoryDTO inventory) {
-        this.inventory = inventory;
+    public void setRegionalInventory(RegionalInventoryDTO regionalInventory) {
+        this.regionalInventory = regionalInventory;
     }
 
     public CartDTO getCart() {
@@ -284,7 +284,7 @@ public class StatusHistoryDTO implements Serializable {
             ", payment=" + getPayment() +
             ", returnOrder=" + getReturnOrder() +
             ", category=" + getCategory() +
-            ", inventory=" + getInventory() +
+            ", regionalInventory=" + getRegionalInventory() +
             ", cart=" + getCart() +
             ", wishlist=" + getWishlist() +
             ", changedBy=" + getChangedBy() +

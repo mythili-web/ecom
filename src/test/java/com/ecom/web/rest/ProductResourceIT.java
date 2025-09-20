@@ -11,7 +11,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.ecom.IntegrationTest;
 import com.ecom.domain.CartItem;
 import com.ecom.domain.Category;
-import com.ecom.domain.Inventory;
 import com.ecom.domain.Product;
 import com.ecom.domain.ProductAttribute;
 import com.ecom.domain.ProductAvailability;
@@ -2316,29 +2315,6 @@ class ProductResourceIT {
 
         // Get all the productList where attributes equals to (attributesId + 1)
         defaultProductShouldNotBeFound("attributesId.equals=" + (attributesId + 1));
-    }
-
-    @Test
-    @Transactional
-    void getAllProductsByInventoriesIsEqualToSomething() throws Exception {
-        Inventory inventories;
-        if (TestUtil.findAll(em, Inventory.class).isEmpty()) {
-            productRepository.saveAndFlush(product);
-            inventories = InventoryResourceIT.createEntity(em);
-        } else {
-            inventories = TestUtil.findAll(em, Inventory.class).get(0);
-        }
-        em.persist(inventories);
-        em.flush();
-        product.addInventories(inventories);
-        productRepository.saveAndFlush(product);
-        Long inventoriesId = inventories.getId();
-
-        // Get all the productList where inventories equals to inventoriesId
-        defaultProductShouldBeFound("inventoriesId.equals=" + inventoriesId);
-
-        // Get all the productList where inventories equals to (inventoriesId + 1)
-        defaultProductShouldNotBeFound("inventoriesId.equals=" + (inventoriesId + 1));
     }
 
     @Test

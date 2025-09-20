@@ -150,6 +150,13 @@ public class ProductAvailability implements Serializable {
     )
     private City city;
 
+    @ManyToOne
+    @JsonIgnoreProperties(
+        value = { "product", "variant", "stockMovements", "state", "city", "createdBy", "modifiedBy" },
+        allowSetters = true
+    )
+    private RegionalInventory regionalInventory;
+
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
     public Long getId() {
@@ -422,6 +429,19 @@ public class ProductAvailability implements Serializable {
 
     public ProductAvailability city(City city) {
         this.setCity(city);
+        return this;
+    }
+
+    public RegionalInventory getRegionalInventory() {
+        return this.regionalInventory;
+    }
+
+    public void setRegionalInventory(RegionalInventory regionalInventory) {
+        this.regionalInventory = regionalInventory;
+    }
+
+    public ProductAvailability regionalInventory(RegionalInventory regionalInventory) {
+        this.setRegionalInventory(regionalInventory);
         return this;
     }
 

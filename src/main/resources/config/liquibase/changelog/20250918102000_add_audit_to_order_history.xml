@@ -5,6 +5,11 @@
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
     <changeSet id="20250918102000-1" author="assistant">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="order_history" columnName="created_date"/>
+            </not>
+        </preConditions>
         <addColumn tableName="order_history">
             <column name="created_date" type="timestamp" />
             <column name="modified_date" type="timestamp" />
@@ -12,6 +17,12 @@
     </changeSet>
 
     <changeSet id="20250918102000-2" author="assistant">
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="order_history" columnName="created_date"/>
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM order_history WHERE created_date IS NULL AND event_date IS NOT NULL
+            </sqlCheck>
+        </preConditions>
         <comment>Backfill created_date for existing rows from event_date</comment>
         <update tableName="order_history">
             <column name="created_date" valueComputed="event_date" />
@@ -20,6 +31,9 @@
     </changeSet>
 
     <changeSet id="20250918102000-3" author="assistant">
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="order_history" columnName="created_date"/>
+        </preConditions>
         <comment>Make created_date NOT NULL (optional)</comment>
         <addNotNullConstraint tableName="order_history" columnName="created_date" columnDataType="timestamp"/>
     </changeSet>

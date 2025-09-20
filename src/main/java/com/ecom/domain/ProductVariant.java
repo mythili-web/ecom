@@ -67,6 +67,15 @@ public class ProductVariant implements Serializable {
     @JsonIgnoreProperties(value = { "createdBy", "modifiedBy", "media", "variant" }, allowSetters = true)
     private Set<ProductMediaVariant> mediaAssociations = new HashSet<>();
 
+    @OneToMany(mappedBy = "variant")
+    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+    @org.springframework.data.annotation.Transient
+    @JsonIgnoreProperties(
+        value = { "product", "variant", "stockMovements", "state", "city", "createdBy", "modifiedBy" },
+        allowSetters = true
+    )
+    private Set<RegionalInventory> regionalInventories = new HashSet<>();
+
     @ManyToOne(optional = false)
     @NotNull
     private User createdBy;
@@ -244,6 +253,37 @@ public class ProductVariant implements Serializable {
     public ProductVariant removeMediaAssociations(ProductMediaVariant productMediaVariant) {
         this.mediaAssociations.remove(productMediaVariant);
         productMediaVariant.setVariant(null);
+        return this;
+    }
+
+    public Set<RegionalInventory> getRegionalInventories() {
+        return this.regionalInventories;
+    }
+
+    public void setRegionalInventories(Set<RegionalInventory> regionalInventories) {
+        if (this.regionalInventories != null) {
+            this.regionalInventories.forEach(i -> i.setVariant(null));
+        }
+        if (regionalInventories != null) {
+            regionalInventories.forEach(i -> i.setVariant(this));
+        }
+        this.regionalInventories = regionalInventories;
+    }
+
+    public ProductVariant regionalInventories(Set<RegionalInventory> regionalInventories) {
+        this.setRegionalInventories(regionalInventories);
+        return this;
+    }
+
+    public ProductVariant addRegionalInventories(RegionalInventory regionalInventory) {
+        this.regionalInventories.add(regionalInventory);
+        regionalInventory.setVariant(this);
+        return this;
+    }
+
+    public ProductVariant removeRegionalInventories(RegionalInventory regionalInventory) {
+        this.regionalInventories.remove(regionalInventory);
+        regionalInventory.setVariant(null);
         return this;
     }
 

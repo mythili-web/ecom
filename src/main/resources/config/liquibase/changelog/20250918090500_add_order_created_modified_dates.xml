@@ -4,6 +4,11 @@
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
     <changeSet id="20250918090500-add-order-dates" author="auto">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="sys_order" columnName="created_date"/>
+            </not>
+        </preConditions>
         <comment>Add created_date and modified_date to sys_order</comment>
         <addColumn tableName="sys_order">
             <column name="created_date" type="timestamp"/>

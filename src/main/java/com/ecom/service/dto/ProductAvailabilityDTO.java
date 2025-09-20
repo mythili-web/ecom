@@ -63,6 +63,8 @@ public class ProductAvailabilityDTO implements Serializable {
 
     private CityDTO city;
 
+    private RegionalInventoryDTO regionalInventory;
+
     public Long getId() {
         return id;
     }
@@ -229,6 +231,14 @@ public class ProductAvailabilityDTO implements Serializable {
 
     public void setCity(CityDTO city) {
         this.city = city;
+    }
+
+    public RegionalInventoryDTO getRegionalInventory() {
+        return regionalInventory;
+    }
+
+    public void setRegionalInventory(RegionalInventoryDTO regionalInventory) {
+        this.regionalInventory = regionalInventory;
     }
 
     @Override

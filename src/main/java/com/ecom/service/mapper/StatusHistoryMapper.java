@@ -2,7 +2,6 @@ package com.ecom.service.mapper;
 
 import com.ecom.domain.Cart;
 import com.ecom.domain.Category;
-import com.ecom.domain.Inventory;
 import com.ecom.domain.Order;
 import com.ecom.domain.Payment;
 import com.ecom.domain.Product;
@@ -14,7 +13,6 @@ import com.ecom.domain.Vendor;
 import com.ecom.domain.Wishlist;
 import com.ecom.service.dto.CartDTO;
 import com.ecom.service.dto.CategoryDTO;
-import com.ecom.service.dto.InventoryDTO;
 import com.ecom.service.dto.OrderDTO;
 import com.ecom.service.dto.PaymentDTO;
 import com.ecom.service.dto.ProductDTO;
@@ -40,7 +38,6 @@ public interface StatusHistoryMapper extends EntityMapper<StatusHistoryDTO, Stat
     @Mapping(target = "payment", source = "payment", qualifiedByName = "paymentId")
     @Mapping(target = "returnOrder", source = "returnOrder", qualifiedByName = "returnOrderId")
     @Mapping(target = "category", source = "category", qualifiedByName = "categoryId")
-    @Mapping(target = "inventory", source = "inventory", qualifiedByName = "inventoryId")
     @Mapping(target = "cart", source = "cart", qualifiedByName = "cartId")
     @Mapping(target = "wishlist", source = "wishlist", qualifiedByName = "wishlistId")
     @Mapping(target = "changedBy", source = "changedBy", qualifiedByName = "userId")
@@ -85,11 +82,6 @@ public interface StatusHistoryMapper extends EntityMapper<StatusHistoryDTO, Stat
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
     CategoryDTO toDtoCategoryId(Category category);
-
-    @Named("inventoryId")
-    @BeanMapping(ignoreByDefault = true)
-    @Mapping(target = "id", source = "id")
-    InventoryDTO toDtoInventoryId(Inventory inventory);
 
     @Named("cartId")
     @BeanMapping(ignoreByDefault = true)

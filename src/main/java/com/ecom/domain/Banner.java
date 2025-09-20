@@ -82,6 +82,9 @@ public class Banner implements Serializable {
     @Column(name = "device_type")
     private String deviceType;
 
+    @ManyToOne
+    private Category category;
+
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
     public Long getId() {
@@ -292,6 +295,19 @@ public class Banner implements Serializable {
         this.deviceType = deviceType;
     }
 
+    public Category getCategory() {
+        return this.category;
+    }
+
+    public Banner category(Category category) {
+        this.setCategory(category);
+        return this;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
+
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
 
     @Override
@@ -331,6 +347,7 @@ public class Banner implements Serializable {
             ", impressionCount=" + getImpressionCount() +
             ", targetAudience='" + getTargetAudience() + "'" +
             ", deviceType='" + getDeviceType() + "'" +
+            ", category='" + getCategory() + "'" +
             "}";
     }
 }

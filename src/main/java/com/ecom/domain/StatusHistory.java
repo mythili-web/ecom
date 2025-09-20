@@ -157,7 +157,7 @@ public class StatusHistory implements Serializable {
 
     @ManyToOne
     @JsonIgnoreProperties(value = { "movements", "createdBy", "modifiedBy", "product" }, allowSetters = true)
-    private Inventory inventory;
+    private RegionalInventory regionalInventory;
 
     @ManyToOne
     @JsonIgnoreProperties(value = { "items", "user" }, allowSetters = true)
@@ -406,16 +406,16 @@ public class StatusHistory implements Serializable {
         return this;
     }
 
-    public Inventory getInventory() {
-        return this.inventory;
+    public RegionalInventory getRegionalInventory() {
+        return this.regionalInventory;
     }
 
-    public void setInventory(Inventory inventory) {
-        this.inventory = inventory;
+    public void setRegionalInventory(RegionalInventory regionalInventory) {
+        this.regionalInventory = regionalInventory;
     }
 
-    public StatusHistory inventory(Inventory inventory) {
-        this.setInventory(inventory);
+    public StatusHistory regionalInventory(RegionalInventory regionalInventory) {
+        this.setRegionalInventory(regionalInventory);
         return this;
     }
 

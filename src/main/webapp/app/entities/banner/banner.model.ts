@@ -1,6 +1,7 @@
 import dayjs from 'dayjs/esm';
 import { LinkType } from 'app/entities/enumerations/link-type.model';
 import { BannerPosition } from 'app/entities/enumerations/banner-position.model';
+import { ICategory } from 'app/entities/category/category.model';
 
 export interface IBanner {
   id: number;
@@ -19,6 +20,7 @@ export interface IBanner {
   impressionCount?: number | null;
   targetAudience?: string | null;
   deviceType?: string | null;
+  category?: ICategory | null;
 }
 
 export type NewBanner = Omit<IBanner, 'id'> & { id: null };

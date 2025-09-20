@@ -13,8 +13,6 @@ export enum EntityType {
 
   CATEGORY = 'CATEGORY',
 
-  INVENTORY = 'INVENTORY',
-
   CART = 'CART',
 
   WISHLIST = 'WISHLIST',

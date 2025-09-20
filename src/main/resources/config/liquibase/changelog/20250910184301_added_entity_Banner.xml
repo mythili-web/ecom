@@ -59,8 +59,17 @@
             <column name="device_type" type="varchar(255)">
                 <constraints nullable="true" />
             </column>
+            <column name="category_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
             <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
         </createTable>
+        <addForeignKeyConstraint
+            baseColumnNames="category_id"
+            baseTableName="banner"
+            constraintName="fk_banner_category_id"
+            referencedColumnNames="id"
+            referencedTableName="category" />
         <dropDefaultValue tableName="banner" columnName="start_date" columnDataType="${datetimeType}"/>
         <dropDefaultValue tableName="banner" columnName="end_date" columnDataType="${datetimeType}"/>
     </changeSet>
@@ -97,6 +106,7 @@
             <column name="impression_count" type="numeric"/>
             <column name="target_audience" type="string"/>
             <column name="device_type" type="string"/>
+            <column name="category_id" type="numeric"/>
             <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
         </loadData>
     </changeSet>

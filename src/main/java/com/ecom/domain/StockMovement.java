@@ -73,8 +73,11 @@ public class StockMovement implements Serializable {
     private User modifiedBy;
 
     @ManyToOne
-    @JsonIgnoreProperties(value = { "movements", "createdBy", "modifiedBy", "product" }, allowSetters = true)
-    private Inventory inventory;
+    @JsonIgnoreProperties(
+        value = { "stockMovements", "createdBy", "modifiedBy", "product", "variant", "state", "city" },
+        allowSetters = true
+    )
+    private RegionalInventory regionalInventory;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -247,16 +250,16 @@ public class StockMovement implements Serializable {
         return this;
     }
 
-    public Inventory getInventory() {
-        return this.inventory;
+    public RegionalInventory getRegionalInventory() {
+        return this.regionalInventory;
     }
 
-    public void setInventory(Inventory inventory) {
-        this.inventory = inventory;
+    public void setRegionalInventory(RegionalInventory regionalInventory) {
+        this.regionalInventory = regionalInventory;
     }
 
-    public StockMovement inventory(Inventory inventory) {
-        this.setInventory(inventory);
+    public StockMovement regionalInventory(RegionalInventory regionalInventory) {
+        this.setRegionalInventory(regionalInventory);
         return this;
     }
 
