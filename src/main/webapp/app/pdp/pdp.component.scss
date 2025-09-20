@@ -1,11 +1,13 @@
 .pdp-container {
   display: flex;
   flex-direction: row;
-  width: 100vw;
-  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
   background: #f8f9fa;
   padding: 40px;
   box-sizing: border-box;
+  overflow-x: hidden; /* ensure internal padding does not trigger horizontal scrolling */
 }
 .pdp-gallery {
   flex: 1;

@@ -126,8 +126,8 @@ export class ViewcartComponent implements OnInit, OnDestroy {
     const cartItem = this.cartItems.find(item => item.id === itemId);
     if (!cartItem) return;
 
-    const minQuantity = cartItem.product?.minimumQuantity || 1;
-    const maxQuantity = cartItem.product?.maximumQuantity || 99;
+    const minQuantity = cartItem.product && cartItem.product.minimumQuantity ? cartItem.product.minimumQuantity : 1;
+    const maxQuantity = cartItem.product && cartItem.product.maximumQuantity ? cartItem.product.maximumQuantity : 99;
 
     // Validate quantity against product constraints
     if (newQuantity < minQuantity) {

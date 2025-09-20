@@ -2,6 +2,33 @@
 @import '~bootstrap/scss/functions';
 @import '~bootstrap/scss/variables';
 
+/* Prevent horizontal overflow and make width calculations predictable
+   - Set box-sizing globally so elements use border-box sizing (includes padding/border)
+   - Ensure the root doesn't allow overflow-x which can occur when children use width:100% with padding/margin
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden; /* hide accidental horizontal overflow caused by wide children */
+}
+
+/* Ensure embedded media don't exceed their containers and cause horizontal scroll */
+img,
+picture,
+video,
+iframe,
+embed,
+object {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* ==============================================================
 Bootstrap tweaks
 ===============================================================*/

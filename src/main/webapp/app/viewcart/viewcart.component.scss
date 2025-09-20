@@ -114,7 +114,12 @@
         }
       }
 
-      display: flex;
+      /* Use the Bootstrap .row inside the card for layout instead of forcing flex on the card.
+      Forcing `display:flex` on the card caused the grid columns to collapse when
+      the component was loaded from the header (guest flow). Removing it lets
+      the column classes behave correctly and keeps vertical alignment handled
+      by the inner .row and responsive rules. */
+      /* display:flex removed intentionally */
       align-items: center;
 
       .quantity-controls {
