@@ -138,4 +138,21 @@ public class BannerService {
         log.debug("Request to search for a page of Banners for query {}", query);
         return bannerSearchRepository.search(query, pageable).map(bannerMapper::toDto);
     }
+
+    /**
+     * Get banners by position and active status.
+     *
+     * @param position the banner position.
+     * @param isActive the active status.
+     * @return the list of entities.
+     */
+    @Transactional(readOnly = true)
+    public java.util.List<BannerDTO> findByPositionAndActive(String position, Boolean isActive) {
+        log.debug("Request to get Banners by position {} and active status {}", position, isActive);
+        return bannerRepository
+            .findByPositionAndIsActive(position, isActive)
+            .stream()
+            .map(bannerMapper::toDto)
+            .collect(java.util.stream.Collectors.toList());
+    }
 }
