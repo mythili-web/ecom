@@ -347,4 +347,65 @@ export class UserCartService {
   getCartTotalAmount(): number {
     return this.cartItemsSubject.value.reduce((total, item) => total + (item.totalPrice || 0), 0);
   }
+
+  /**
+   * Transfer guest cart items to user cart after login
+   */
+  transferGuestCart(): Observable<void> {
+    return new Observable(observer => {
+      try {
+        const guestCartData = localStorage.getItem('guestCart');
+        if (!guestCartData) {
+          observer.next();
+          observer.complete();
+          return;
+        }
+
+        const guestCart = JSON.parse(guestCartData);
+        if (!Array.isArray(guestCart) || guestCart.length === 0) {
+          observer.next();
+          observer.complete();
+          return;
+        }
+
+        let processedCount = 0;
+        const totalItems = guestCart.length;
+
+        guestCart.forEach((item: any) => {
+          const countryId = this.getCountryIdFromStorage();
+          const request: AddCartItemRequest = {
+            productId: item.productId,
+            variantId: item.variantId || undefined,
+            quantity: item.quantity || 1,
+            countryId,
+          };
+
+          this.addToCart(request).subscribe({
+            next: () => {
+              processedCount++;
+              if (processedCount === totalItems) {
+                // All items processed, clear guest cart
+                localStorage.removeItem('guestCart');
+                observer.next();
+                observer.complete();
+              }
+            },
+            error: error => {
+              console.error('Failed to transfer guest cart item:', error);
+              processedCount++;
+              if (processedCount === totalItems) {
+                // All items processed (some may have failed), clear guest cart anyway
+                localStorage.removeItem('guestCart');
+                observer.next();
+                observer.complete();
+              }
+            },
+          });
+        });
+      } catch (error) {
+        console.error('Failed to parse guest cart data:', error);
+        observer.error(error);
+      }
+    });
+  }
 }

@@ -66,7 +66,15 @@ export class SignInComponent implements OnInit {
         // Refresh cart summary so header count updates immediately after login
         this.userCartService.getCartSummary().subscribe({
           next: () => {
-            // ignore - header listens to cart observable
+            // Transfer guest cart items to user cart
+            this.userCartService.transferGuestCart().subscribe({
+              next: () => {
+                console.log('Guest cart items transferred successfully');
+              },
+              error: error => {
+                console.error('Failed to transfer guest cart items:', error);
+              },
+            });
           },
           error: () => {
             // non-fatal
