@@ -112,6 +112,21 @@
         </div>
 
         <div class="row mb-3">
+          <label class="form-label" sysTranslate="ecomApp.banner.category" for="field_category">Category</label>
+          <select
+            class="form-control"
+            id="field_category"
+            data-cy="category"
+            name="category"
+            formControlName="category"
+            [compareWith]="compareCategory"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="categoryOption" *ngFor="let categoryOption of categoriesSharedCollection">{{ categoryOption.name }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
           <label class="form-label" sysTranslate="ecomApp.banner.startDate" for="field_startDate">Start Date</label>
           <div class="d-flex">
             <input

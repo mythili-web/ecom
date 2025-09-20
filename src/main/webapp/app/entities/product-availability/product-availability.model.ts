@@ -5,6 +5,7 @@ import { IProduct } from 'app/entities/product/product.model';
 import { ICountry } from 'app/entities/country/country.model';
 import { IState } from 'app/entities/state/state.model';
 import { ICity } from 'app/entities/city/city.model';
+import { IRegionalInventory } from 'app/entities/regional-inventory/regional-inventory.model';
 
 export interface IProductAvailability {
   id: number;
@@ -28,6 +29,7 @@ export interface IProductAvailability {
   country?: Pick<ICountry, 'id'> | null;
   state?: Pick<IState, 'id'> | null;
   city?: Pick<ICity, 'id'> | null;
+  regionalInventory?: Pick<IRegionalInventory, 'id'> | null;
 }
 
 export type NewProductAvailability = Omit<IProductAvailability, 'id'> & { id: null };

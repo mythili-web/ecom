@@ -316,31 +316,6 @@
         </div>
 
         <div class="row mb-3">
-          <label class="form-label" sysTranslate="ecomApp.statusHistory.inventory" for="field_inventory">Inventory</label>
-          <select
-            class="form-control"
-            id="field_inventory"
-            data-cy="inventory"
-            name="inventory"
-            formControlName="inventory"
-            [compareWith]="compareInventory"
-          >
-            <option [ngValue]="null"></option>
-            <option [ngValue]="inventoryOption" *ngFor="let inventoryOption of inventoriesSharedCollection">
-              {{ inventoryOption.id }}
-            </option>
-          </select>
-        </div>
-
-        <div class="row mb-3">
-          <label class="form-label" sysTranslate="ecomApp.statusHistory.cart" for="field_cart">Cart</label>
-          <select class="form-control" id="field_cart" data-cy="cart" name="cart" formControlName="cart" [compareWith]="compareCart">
-            <option [ngValue]="null"></option>
-            <option [ngValue]="cartOption" *ngFor="let cartOption of cartsSharedCollection">{{ cartOption.id }}</option>
-          </select>
-        </div>
-
-        <div class="row mb-3">
           <label class="form-label" sysTranslate="ecomApp.statusHistory.wishlist" for="field_wishlist">Wishlist</label>
           <select
             class="form-control"

@@ -1,6 +1,6 @@
 import dayjs from 'dayjs/esm';
 import { IUser } from 'app/entities/user/user.model';
-import { IInventory } from 'app/entities/inventory/inventory.model';
+import { IRegionalInventory } from 'app/entities/regional-inventory/regional-inventory.model';
 import { MovementType } from 'app/entities/enumerations/movement-type.model';
 
 export interface IStockMovement {
@@ -17,7 +17,7 @@ export interface IStockMovement {
   modifiedDate?: dayjs.Dayjs | null;
   createdBy?: Pick<IUser, 'id'> | null;
   modifiedBy?: Pick<IUser, 'id'> | null;
-  inventory?: Pick<IInventory, 'id'> | null;
+  regionalInventory?: Pick<IRegionalInventory, 'id'> | null;
 }
 
 export type NewStockMovement = Omit<IStockMovement, 'id'> & { id: null };

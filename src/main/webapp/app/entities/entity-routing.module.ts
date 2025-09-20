@@ -103,12 +103,6 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
         loadChildren: () => import('./product-attribute/product-attribute.module').then(m => m.ProductServiceProductAttributeModule),
       },
       {
-        path: 'inventory',
-        data: { authorities: ['ROLE_ADMIN'], pageTitle: 'ecomApp.inventory.home.title' },
-        canActivate: [UserRouteAccessService],
-        loadChildren: () => import('./inventory/inventory.module').then(m => m.ProductServiceInventoryModule),
-      },
-      {
         path: 'product-price',
         data: { authorities: ['ROLE_ADMIN'], pageTitle: 'ecomApp.productPrice.home.title' },
         canActivate: [UserRouteAccessService],

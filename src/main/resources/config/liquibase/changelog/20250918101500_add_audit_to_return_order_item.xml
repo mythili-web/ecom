@@ -5,6 +5,11 @@
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
     <changeSet id="20250918101500-1" author="assistant">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="return_order_item" columnName="created_date"/>
+            </not>
+        </preConditions>
         <addColumn tableName="return_order_item">
             <column name="created_date" type="timestamp" />
             <column name="modified_date" type="timestamp" />
@@ -12,6 +17,9 @@
     </changeSet>
 
     <changeSet id="20250918101500-2" author="assistant">
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="return_order_item" columnName="created_date"/>
+        </preConditions>
         <comment>Backfill created_date for existing rows</comment>
         <update tableName="return_order_item">
             <column name="created_date" valueDate="${now}" />
@@ -20,6 +28,9 @@
     </changeSet>
 
     <changeSet id="20250918101500-3" author="assistant">
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="return_order_item" columnName="created_date"/>
+        </preConditions>
         <comment>Make created_date NOT NULL (optional)</comment>
         <addNotNullConstraint tableName="return_order_item" columnName="created_date" columnDataType="timestamp"/>
     </changeSet>

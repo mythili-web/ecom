@@ -27,8 +27,8 @@ export class AuthService {
     return this.http.post<void>(`${API_ENDPOINTS.USERS}/auth/reset-password`, data);
   }
 
-  sendOtpToEmail(email: string): Observable<any> {
-    return this.http.post<any>('/api/send-otp-to-email', { email });
+  sendOtpToEmail(email: string, purpose?: string): Observable<any> {
+    return this.http.post<any>('/api/send-otp-to-email', { email, otpPurpose: purpose || 'REGISTRATION' });
   }
 
   verifyEmailOtp(payload: { id: string; email: string; otp: string }): Observable<any> {

@@ -45,7 +45,7 @@ public class StockMovementDTO implements Serializable {
 
     private UserDTO modifiedBy;
 
-    private InventoryDTO inventory;
+    private RegionalInventoryDTO regionalInventory;
 
     public Long getId() {
         return id;
@@ -151,12 +151,12 @@ public class StockMovementDTO implements Serializable {
         this.modifiedBy = modifiedBy;
     }
 
-    public InventoryDTO getInventory() {
-        return inventory;
+    public RegionalInventoryDTO getRegionalInventory() {
+        return regionalInventory;
     }
 
-    public void setInventory(InventoryDTO inventory) {
-        this.inventory = inventory;
+    public void setRegionalInventory(RegionalInventoryDTO regionalInventory) {
+        this.regionalInventory = regionalInventory;
     }
 
     @Override
@@ -197,7 +197,7 @@ public class StockMovementDTO implements Serializable {
             ", modifiedDate='" + getModifiedDate() + "'" +
             ", createdBy=" + getCreatedBy() +
             ", modifiedBy=" + getModifiedBy() +
-            ", inventory=" + getInventory() +
+            ", regionalInventory=" + getRegionalInventory() +
             "}";
     }
 }

@@ -155,8 +155,8 @@ liquibase {
         main {
             driver "org.postgresql.Driver"
             url "jdbc:postgresql://localhost:5432/ecom"
-            username "ecom"
-            password ""
+            username "postgres"
+            password "root"
             changeLogFile "src/main/resources/config/liquibase/master.xml"
             defaultSchemaName ""
             logLevel "debug"
@@ -165,8 +165,8 @@ liquibase {
         diffLog {
             driver "org.postgresql.Driver"
             url "jdbc:postgresql://localhost:5432/ecom"
-            username "ecom"
-            password ""
+            username "postgres"
+            password "root"
             changeLogFile project.ext.diffChangelogFile
             referenceUrl "hibernate:spring:com.ecom.domain?dialect=tech.jhipster.domain.util.FixedPostgreSQL10Dialect&hibernate.physical_naming_strategy=org.springframework.boot.orm.jpa.hibernate.SpringPhysicalNamingStrategy&hibernate.implicit_naming_strategy=org.springframework.boot.orm.jpa.hibernate.SpringImplicitNamingStrategy"
             defaultSchemaName ""
@@ -248,6 +248,7 @@ dependencies {
     implementation "org.springframework.boot:spring-boot-starter-data-jpa"
     testImplementation "org.testcontainers:jdbc"
     testImplementation "org.apache.commons:commons-collections4"
+    runtimeOnly "com.h2database:h2"
     testImplementation "org.awaitility:awaitility:${awaitilityVersion}"
     testImplementation "org.testcontainers:elasticsearch"
     implementation "org.springframework.boot:spring-boot-starter-data-elasticsearch"

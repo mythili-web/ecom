@@ -3,7 +3,9 @@ package com.ecom.service.dto;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 import javax.validation.constraints.*;
 
 /**
@@ -43,6 +45,8 @@ public class ProductVariantDTO implements Serializable {
     private UserDTO modifiedBy;
 
     private ProductDTO product;
+
+    private Set<RegionalInventoryDTO> regionalInventories = new HashSet<>();
 
     public Long getId() {
         return id;
@@ -138,6 +142,14 @@ public class ProductVariantDTO implements Serializable {
 
     public void setProduct(ProductDTO product) {
         this.product = product;
+    }
+
+    public Set<RegionalInventoryDTO> getRegionalInventories() {
+        return regionalInventories;
+    }
+
+    public void setRegionalInventories(Set<RegionalInventoryDTO> regionalInventories) {
+        this.regionalInventories = regionalInventories;
     }
 
     @Override

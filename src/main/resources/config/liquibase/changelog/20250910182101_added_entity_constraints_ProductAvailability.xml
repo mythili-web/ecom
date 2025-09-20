@@ -49,5 +49,11 @@
                                  constraintName="fk_product_availability__city_id"
                                  referencedColumnNames="id"
                                  referencedTableName="city"/>
+
+        <addForeignKeyConstraint baseColumnNames="regional_inventory_id"
+                                 baseTableName="product_availability"
+                                 constraintName="fk_product_availability__regional_inventory_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="regional_inventory"/>
     </changeSet>
 </databaseChangeLog>

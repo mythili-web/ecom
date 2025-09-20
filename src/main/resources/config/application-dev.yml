@@ -45,6 +45,8 @@ spring:
       auto-commit: false
   jpa:
     database-platform: tech.jhipster.domain.util.FixedPostgreSQL10Dialect
+    hibernate:
+      ddl-auto: update
   elasticsearch:
     uris: http://localhost:9200
   liquibase:
