@@ -89,7 +89,7 @@ export class SignUpComponent implements OnInit {
     if (this.signUpForm.get(SIGN_UP_FORM.EMAIL)!.valid && this.emailAvailable === true) {
       this.sendOtpBtnDisabled = true;
       const email = this.signUpForm.get(SIGN_UP_FORM.EMAIL)!.value;
-      this.authService.sendOtp(email, OTP_PURPOSES.REGISTRATION).subscribe(
+      this.authService.sendOtpToEmail(email, OTP_PURPOSES.REGISTRATION).subscribe(
         (res: any) => {
           if (res && res.output && res.output.id != null) {
             this.otpId = res.output.id;
