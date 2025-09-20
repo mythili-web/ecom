@@ -10,6 +10,7 @@ import { IconProp } from '@fortawesome/fontawesome-svg-core';
 
 import { Account } from 'app/core/auth/account.model';
 import { AccountService } from 'app/core/auth/account.service';
+import { StateStorageService } from 'app/core/auth/state-storage.service';
 import { LoginService } from 'app/login/login.service';
 import { ECOMMERCE_ROUTES, COMPANY_INFO } from 'app/config/ecom.constants';
 import { SIGN_UP_ROUTES } from 'app/auth/sign-up/sign-up.constants';
@@ -56,7 +57,8 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
     private translateService: TranslateService,
     private ecomLayoutService: EcomLayoutService,
     private userCartService: UserCartService,
-    private http: HttpClient
+    private http: HttpClient,
+    private stateStorageService: StateStorageService
   ) {}
 
   ngOnInit(): void {
@@ -263,6 +265,12 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
 
     // Navigate back to home
     this.router.navigate(['']);
+  }
+
+  goToSignin(): void {
+    // Store the intended destination (viewcart) before navigating to signin
+    this.stateStorageService.storeUrl(this.ROUTES.VIEWCART);
+    this.router.navigate(['/signin']);
   }
 
   goToCart(): void {

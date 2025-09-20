@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Cancelled - <span th:text="${orderNumber}">ORDER123</span></title>
+    <style>
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #f8f9fa;
+      }
+      .container {
+        background-color: #ffffff;
+        margin: 20px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .header {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+        color: white;
+        padding: 30px 20px;
+        text-align: center;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+      }
+      .content {
+        padding: 30px 20px;
+      }
+      .cancellation-notice {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 8px;
+        padding: 25px;
+        margin: 20px 0;
+        text-align: center;
+      }
+      .cancellation-notice h3 {
+        margin: 0 0 10px 0;
+        font-size: 20px;
+      }
+      .order-info {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        border-left: 4px solid #ff6b6b;
+      }
+      .status-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        background-color: #dc3545;
+        color: white;
+      }
+      .refund-info {
+        background-color: #e8f5e8;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        border-left: 4px solid #28a745;
+      }
+      .refund-amount {
+        font-size: 18px;
+        font-weight: 600;
+        color: #28a745;
+        margin: 10px 0;
+      }
+      .next-steps {
+        background-color: #fff3cd;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        border-left: 4px solid #ffc107;
+      }
+      .next-steps h4 {
+        margin: 0 0 15px 0;
+        color: #856404;
+      }
+      .next-steps ol {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .next-steps li {
+        margin-bottom: 8px;
+        color: #856404;
+      }
+      .button {
+        display: inline-block;
+        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+        color: white;
+        padding: 12px 24px;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        margin: 10px 5px;
+      }
+      .button.secondary {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+      }
+      .button:hover {
+        opacity: 0.9;
+      }
+      .contact-section {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        text-align: center;
+      }
+      .order-details {
+        background-color: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .order-details h3 {
+        margin: 0 0 15px 0;
+        color: #333;
+        font-size: 20px;
+        border-bottom: 2px solid #ff6b6b;
+        padding-bottom: 10px;
+      }
+      .order-details .item {
+        display: flex;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 1px solid #e9ecef;
+      }
+      .order-details .item:last-child {
+        border-bottom: none;
+      }
+      .item-image {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-right: 15px;
+        border: 1px solid #e9ecef;
+      }
+      .order-details .item-info {
+        flex: 1;
+      }
+      .order-details .item-name {
+        font-weight: 600;
+        font-size: 16px;
+        margin-bottom: 5px;
+        color: #333;
+      }
+      .item-sku {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 5px;
+      }
+      .order-details .item-price {
+        text-align: right;
+        font-weight: 600;
+        color: #ff6b6b;
+      }
+      .address-info {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .address-info h4 {
+        margin: 0 0 15px 0;
+        color: #333;
+        font-size: 18px;
+      }
+      .address-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+      .address-card {
+        background-color: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        padding: 15px;
+      }
+      .address-card h5 {
+        margin: 0 0 10px 0;
+        color: #ff6b6b;
+        font-size: 16px;
+      }
+      .address-details p {
+        margin: 5px 0;
+        font-size: 14px;
+        color: #555;
+      }
+      .payment-info {
+        background-color: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .payment-info h4 {
+        margin: 0 0 15px 0;
+        color: #333;
+        font-size: 18px;
+      }
+      .payment-details {
+        background-color: #f8f9fa;
+        border-radius: 6px;
+        padding: 15px;
+      }
+      .payment-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+      .payment-row:last-child {
+        margin-bottom: 0;
+      }
+      .payment-info .status-badge {
+        background-color: #dc3545;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .footer {
+        background-color: #f8f9fa;
+        padding: 20px;
+        text-align: center;
+        color: #666;
+        font-size: 14px;
+      }
+      @media (max-width: 600px) {
+        .container {
+          margin: 10px;
+        }
+        .header {
+          padding: 20px 15px;
+        }
+        .content {
+          padding: 20px 15px;
+        }
+        .cancellation-notice {
+          padding: 20px 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>❌ Order Cancelled</h1>
+        <p>We're sorry for the inconvenience</p>
+      </div>
+
+      <div class="content">
+        <div class="cancellation-notice">
+          <h3>Order Cancellation Notice</h3>
+          <p>Your order has been cancelled as requested. We're sorry for any inconvenience this may have caused.</p>
+        </div>
+
+        <div class="order-info">
+          <h3>Cancellation Details</h3>
+          <p><strong>Order Number:</strong> <span th:text="${orderNumber}">ORDER123</span></p>
+          <p><strong>Order Date:</strong> <span th:text="${#temporals.format(orderDate, 'MMM dd, yyyy')}">Jan 01, 2024</span></p>
+          <p><strong>Status:</strong> <span class="status-badge" th:text="${status}">CANCELLED</span></p>
+          <p>
+            <strong>Cancellation Date:</strong> <span th:text="${#temporals.format(#dates.createNow(), 'MMM dd, yyyy')}">Jan 01, 2024</span>
+          </p>
+        </div>
+
+        <div th:if="${items != null and #lists.size(items) > 0}" class="order-details">
+          <h3>📋 Cancelled Items</h3>
+          <div th:each="item : ${items}" class="item">
+            <img
+              th:if="${item.productMainImage != null}"
+              th:src="${item.productMainImage}"
+              th:alt="${item.productName}"
+              class="item-image"
+            />
+            <div class="item-info">
+              <div class="item-name" th:text="${item.productName}">Product Name</div>
+              <div class="item-sku" th:text="'SKU: ' + ${item.productSku}">SKU: PROD123</div>
+              <div th:if="${item.variantInfo != null}" style="color: #666; font-size: 14px" th:text="${item.variantInfo}">Variant Info</div>
+              <div style="margin-top: 8px">
+                <span style="color: #666" th:text="'Quantity: ' + ${item.quantity}">Quantity: 1</span>
+                <span
+                  th:if="${item.unitPrice != null}"
+                  style="margin-left: 15px; color: #666"
+                  th:text="'Unit Price: ' + ${currency} + ' ' + ${#numbers.formatDecimal(item.unitPrice, 1, 2)}"
+                  >Unit Price: $10.00</span
+                >
+              </div>
+              <div
+                th:if="${item.discountAmount != null and item.discountAmount > 0}"
+                style="color: #28a745; font-size: 14px"
+                th:text="'Discount: -' + ${currency} + ' ' + ${#numbers.formatDecimal(item.discountAmount, 1, 2)}"
+              >
+                Discount: -$5.00
+              </div>
+              <div
+                th:if="${item.taxAmount != null and item.taxAmount > 0}"
+                style="color: #666; font-size: 14px"
+                th:text="'Tax: ' + ${currency} + ' ' + ${#numbers.formatDecimal(item.taxAmount, 1, 2)}"
+              >
+                Tax: $2.00
+              </div>
+            </div>
+            <div class="item-price">
+              <div style="font-weight: 600; color: #ff6b6b" th:text="${currency} + ' ' + ${#numbers.formatDecimal(item.totalPrice, 1, 2)}">
+                $10.00
+              </div>
+              <div th:if="${item.status != null}" style="font-size: 12px; color: #666; text-transform: uppercase" th:text="${item.status}">
+                CANCELLED
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div th:if="${addresses != null and #lists.size(addresses) > 0}" class="address-info">
+          <h4>📍 Order Address</h4>
+          <div class="address-grid">
+            <div th:each="address : ${addresses}" th:if="${address.type != null and address.userAddress != null}" class="address-card">
+              <h5 th:text="${#strings.capitalize(#strings.replace(address.type, '_', ' '))}">Shipping Address</h5>
+              <div class="address-details">
+                <p><strong th:text="${address.userAddress.name}">John Doe</strong></p>
+                <p>${address.userAddress.addressLine1}</p>
+                <p th:text="${address.userAddress.addressLine1}">123 Main St</p>
+                <p th:if="${address.userAddress.addressLine2 != null}" th:text="${address.userAddress.addressLine2}">Apt 4B</p>
+                <p
+                  th:text="${address.userAddress.cityStr} + ', ' + ${address.userAddress.stateStr} + ' ' + ${address.userAddress.pincodeStr}"
+                >
+                  City, State 12345
+                </p>
+                <p th:text="${address.userAddress.countryStr}">Country</p>
+                <p>📞 <span th:text="${address.userAddress.phoneNumberStr}">+1-234-567-8900</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div th:if="${payments != null and #lists.size(payments) > 0}" class="payment-info">
+          <h4>💳 Payment Details</h4>
+          <div th:each="payment : ${payments}" class="payment-details">
+            <div class="payment-row">
+              <span><strong>Payment Method:</strong></span>
+              <span th:text="${payment.paymentType != null ? payment.paymentType : 'N/A'}">Credit Card</span>
+            </div>
+            <div class="payment-row">
+              <span><strong>Transaction ID:</strong></span>
+              <span th:text="${payment.gatewayTransactionId != null ? payment.gatewayTransactionId : 'N/A'}">TXN123456</span>
+            </div>
+            <div class="payment-row">
+              <span><strong>Amount Paid:</strong></span>
+              <span th:text="${currency} + ' ' + ${#numbers.formatDecimal(payment.amount, 1, 2)}">$100.00</span>
+            </div>
+            <div class="payment-row">
+              <span><strong>Payment Date:</strong></span>
+              <span th:text="${#temporals.format(payment.paymentDate, 'MMM dd, yyyy HH:mm')}">Jan 01, 2024 10:30</span>
+            </div>
+            <div class="payment-row">
+              <span><strong>Payment Status:</strong></span>
+              <span class="status-badge" th:text="${payment.status}">COMPLETED</span>
+            </div>
+          </div>
+        </div>
+
+        <div th:if="${paymentStatus == 'COMPLETED' or paymentStatus == 'PARTIALLY_REFUNDED'}" class="refund-info">
+          <h4>💰 Refund Information</h4>
+          <p>Your payment will be refunded according to our refund policy.</p>
+          <div
+            th:if="${finalAmount != null}"
+            class="refund-amount"
+            th:text="'Refund Amount: ' + ${currency} + ' ' + ${#numbers.formatDecimal(finalAmount, 1, 2)}"
+          >
+            Refund Amount: $100.00
+          </div>
+          <p><strong>Refund Status:</strong> <span th:text="${paymentStatus}">REFUNDED</span></p>
+          <p>Please allow 3-5 business days for the refund to appear in your original payment method.</p>
+        </div>
+
+        <div class="next-steps">
+          <h4>📋 What happens next?</h4>
+          <ol>
+            <li>Refund processing will begin within 1-2 business days</li>
+            <li>You will receive a confirmation email once the refund is processed</li>
+            <li>The refund will appear in your original payment method within 3-5 business days</li>
+            <li>If you have any questions, please contact our customer support</li>
+          </ol>
+        </div>
+
+        <div style="text-align: center; margin: 30px 0">
+          <a th:href="@{${baseUrl} + '/orders/' + ${id}}" class="button">View Order Details</a>
+          <a th:href="@{${baseUrl} + '/products'}" class="button secondary">Continue Shopping</a>
+        </div>
+
+        <div class="contact-section">
+          <h4>Need Help?</h4>
+          <p>If you have any questions about this cancellation or need further assistance, please don't hesitate to contact us.</p>
+          <p style="margin: 10px 0">
+            <strong>Email:</strong> support@yourstore.com<br />
+            <strong>Phone:</strong> 1-800-SUPPORT
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>We apologize for any inconvenience and hope to serve you better in the future.</p>
+        <p>© <span th:text="${#dates.year(#dates.createNow())}">2024</span> Your E-commerce Store. All rights reserved.</p>
+      </div>
+    </div>
+  </body>
+</html>

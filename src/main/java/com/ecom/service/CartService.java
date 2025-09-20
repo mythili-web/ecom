@@ -363,32 +363,52 @@ public class CartService {
         // Get product
         Product product = appDataUtil.getProductById(request.getProductId());
 
-        // Get next item sequence
-        List<CartItem> existingItems = cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId());
-        int nextSeqId = existingItems.stream().mapToInt(CartItem::getItemSeqId).max().orElse(0) + 1;
+        // Check if product already exists in cart
+        Optional<CartItem> existingCartItem = cartItemRepository.findByCartIdAndProductId(cart.getId(), request.getProductId());
 
-        // Create cart item
-        CartItem cartItem = new CartItem();
-        cartItem.setCart(cart);
-        cartItem.setProduct(product);
-        cartItem.setQuantity(request.getQuantity());
-        cartItem.setItemSeqId(nextSeqId);
-        cartItem.setAddedAt(Instant.now());
+        if (existingCartItem.isPresent()) {
+            // Update existing item quantity
+            CartItem cartItem = existingCartItem.get();
+            int newQuantity = cartItem.getQuantity() + request.getQuantity();
+            if (newQuantity > product.getMaximumQuantity()) {
+                cartItem.setQuantity(product.getMaximumQuantity());
+            } else {
+                cartItem.setQuantity(newQuantity);
+            }
 
-        // Get product price for the country
-        ProductPrice productPrice = appDataUtil.getProductPriceByProductIdAndCountryId(request.getProductId(), request.getCountryId());
+            // Recalculate total price
+            cartItem.setTotalPrice(cartItem.getUnitPrice().multiply(BigDecimal.valueOf(newQuantity)));
 
-        // Set price from product pricing
-        cartItem.setUnitPrice(productPrice.getDiscountPrice());
-        cartItem.setTotalPrice(cartItem.getUnitPrice().multiply(BigDecimal.valueOf(request.getQuantity())));
+            cartItem = cartItemRepository.save(cartItem);
+        } else {
+            // Create new cart item
+            // Get next item sequence
+            List<CartItem> existingItems = cartItemRepository.findByCartIdOrderByItemSeqId(cart.getId());
+            int nextSeqId = existingItems.stream().mapToInt(CartItem::getItemSeqId).max().orElse(0) + 1;
 
-        if (request.getVariantId() != null) {
-            // TODO: Set variant
+            // Create cart item
+            CartItem cartItem = new CartItem();
+            cartItem.setCart(cart);
+            cartItem.setProduct(product);
+            cartItem.setQuantity(request.getQuantity());
+            cartItem.setItemSeqId(nextSeqId);
+            cartItem.setAddedAt(Instant.now());
+
+            // Get product price for the country
+            ProductPrice productPrice = appDataUtil.getProductPriceByProductIdAndCountryId(request.getProductId(), request.getCountryId());
+
+            // Set price from product pricing
+            cartItem.setUnitPrice(productPrice.getDiscountPrice());
+            cartItem.setTotalPrice(cartItem.getUnitPrice().multiply(BigDecimal.valueOf(request.getQuantity())));
+
+            if (request.getVariantId() != null) {
+                // TODO: Set variant
+            }
+
+            cartItem = cartItemRepository.save(cartItem);
         }
 
-        cartItem = cartItemRepository.save(cartItem);
-
-        // Recompute totals after adding item and persist once
+        // Recompute totals after adding/updating item and persist once
         computeTotals(cart);
         cart.setUpdatedAt(Instant.now());
         cartRepository.save(cart);
