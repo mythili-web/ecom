@@ -22,9 +22,24 @@ export const SIGN_UP_MESSAGES = {
   OTP_SENT_SUCCESS: 'OTP sent successfully.',
   OTP_SEND_FAIL: 'Failed to send OTP.',
   EMAIL_ALREADY_USED: 'Email Already In Use',
+  EMAIL_CHECK_ERROR: 'Error checking email.',
+  OTP_SESSION_EXPIRED: 'OTP session expired. Please resend OTP.',
 };
 
 export const SIGN_UP_ROUTES = {
   SIGN_UP: '/signup',
   SIGN_IN: ECOMMERCE_ROUTES.SIGNIN,
+};
+
+export const OTP_PURPOSES = {
+  REGISTRATION: 'REGISTRATION',
+};
+
+export const LOCAL_STORAGE_KEYS = {
+  OTP_ID: 'otpId',
+};
+
+export const MESSAGE_KEYS = {
+  EMAIL: 'email',
+  OTP: 'otp',
 };

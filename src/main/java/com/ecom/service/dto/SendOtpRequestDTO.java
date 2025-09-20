@@ -9,10 +9,18 @@ public class SendOtpRequestDTO {
     @Email(message = "Email should be valid")
     private String email;
 
+    @NotBlank(message = "OTP purpose must not be blank")
+    private String otpPurpose;
+
     public SendOtpRequestDTO() {}
 
     public SendOtpRequestDTO(String email) {
         this.email = email;
+    }
+
+    public SendOtpRequestDTO(String email, String otpPurpose) {
+        this.email = email;
+        this.otpPurpose = otpPurpose;
     }
 
     public String getEmail() {
@@ -21,5 +29,13 @@ public class SendOtpRequestDTO {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getOtpPurpose() {
+        return otpPurpose;
+    }
+
+    public void setOtpPurpose(String otpPurpose) {
+        this.otpPurpose = otpPurpose;
     }
 }

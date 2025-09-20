@@ -3,6 +3,7 @@ package com.ecom.service;
 import com.ecom.config.Constants;
 import com.ecom.domain.User;
 import com.ecom.domain.UserProfile;
+import com.ecom.domain.enumeration.OtpPurpose;
 import com.ecom.service.dto.OrderDTO;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
@@ -143,7 +144,7 @@ public class MailService {
      * @param verificationUrl the verification URL
      */
     //@Async
-    public void sendUserRegistrationOtpEmail(String email, String otp, String verificationUrl) {
+    public void sendUserRegistrationOtpEmail(String email, String otp, String verificationUrl, OtpPurpose purpose) {
         if (email == null || email.isEmpty()) {
             log.debug("Email is missing");
             return;
@@ -158,7 +159,13 @@ public class MailService {
             context.setVariable(entry.getKey(), entry.getValue());
         }
         String content = templateEngine.process(Constants.MAIL_TEMPLATE_USER_REG_OTP, context);
-        String subject = messageSource.getMessage(Constants.EMAIL_TITLE_OTP, null, locale);
+        String titleMsg = "";
+        if (purpose == OtpPurpose.REGISTRATION) {
+            titleMsg = Constants.EMAIL_TITLE_REGISTRATION;
+        } else if (purpose == OtpPurpose.PASSWORD_RESET) {
+            titleMsg = Constants.EMAIL_TITLE_PASSWORD_RESET;
+        }
+        String subject = messageSource.getMessage(titleMsg, null, locale);
         sendEmail(email, subject, content, false, true);
     }
 
@@ -190,6 +197,37 @@ public class MailService {
     public void sendPasswordResetMail(User user) {
         log.debug("Sending password reset email to '{}'", user.getEmail());
         sendEmailFromTemplate(user, Constants.MAIL_TEMPLATE_PASSWORD_RESET, Constants.EMAIL_TITLE_RESET);
+    }
+
+    /**
+     * Sends the password change confirmation email to the user using the ecom template.
+     * @param user the user to send the password change email to
+     */
+    @Async
+    public void sendPasswordChangeEmail(User user) {
+        log.debug("Sending password change confirmation email to '{}'", user.getEmail());
+        if (user.getEmail() == null) {
+            log.debug("Email doesn't exist for user '{}'", user.getLogin());
+            return;
+        }
+        String langKey = user.getLangKey();
+        if (langKey == null || langKey.isEmpty()) {
+            langKey = Constants.DEFAULT_LANGUAGE;
+        }
+        Locale locale = Locale.forLanguageTag(langKey);
+        Context context = new Context(locale);
+        context.setVariable(Constants.USER, user);
+        context.setVariable(Constants.BASE_URL, jHipsterProperties.getMail().getBaseUrl());
+        context.setVariable(Constants.APP_NAME_VARIABLE, environment.getProperty("APP_NAME", Constants.APP_NAME));
+        context.setVariable("loginUrl", jHipsterProperties.getMail().getBaseUrl());
+        context.setVariable("year", java.time.Year.now().getValue());
+        context.setVariable(
+            "changeDate",
+            java.time.format.DateTimeFormatter.ofPattern("MMMM dd, yyyy 'at' HH:mm").format(java.time.LocalDateTime.now())
+        );
+        String content = templateEngine.process(Constants.MAIL_TEMPLATE_PASSWORD_CHANGE, context);
+        String subject = messageSource.getMessage(Constants.EMAIL_TITLE_PASSWORD_CHANGE, null, locale);
+        sendEmail(user.getEmail(), subject, content, false, true);
     }
 
     /**
