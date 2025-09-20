@@ -166,18 +166,6 @@
               <fa-icon class="p-1" icon="sort"></fa-icon>
             </div>
           </th>
-          <th scope="col" sysSortBy="inventory.id">
-            <div class="d-flex">
-              <span sysTranslate="ecomApp.statusHistory.inventory">Inventory</span>
-              <fa-icon class="p-1" icon="sort"></fa-icon>
-            </div>
-          </th>
-          <th scope="col" sysSortBy="cart.id">
-            <div class="d-flex">
-              <span sysTranslate="ecomApp.statusHistory.cart">Cart</span>
-              <fa-icon class="p-1" icon="sort"></fa-icon>
-            </div>
-          </th>
           <th scope="col" sysSortBy="wishlist.id">
             <div class="d-flex">
               <span sysTranslate="ecomApp.statusHistory.wishlist">Wishlist</span>
@@ -245,16 +233,6 @@
           <td>
             <div *ngIf="statusHistory.category">
               <a [routerLink]="['/category', statusHistory.category.id, 'view']">{{ statusHistory.category.id }}</a>
-            </div>
-          </td>
-          <td>
-            <div *ngIf="statusHistory.inventory">
-              <a [routerLink]="['/inventory', statusHistory.inventory.id, 'view']">{{ statusHistory.inventory.id }}</a>
-            </div>
-          </td>
-          <td>
-            <div *ngIf="statusHistory.cart">
-              <a [routerLink]="['/cart', statusHistory.cart.id, 'view']">{{ statusHistory.cart.id }}</a>
             </div>
           </td>
           <td>

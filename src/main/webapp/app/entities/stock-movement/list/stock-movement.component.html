@@ -167,8 +167,10 @@
             {{ stockMovement.modifiedBy?.id }}
           </td>
           <td>
-            <div *ngIf="stockMovement.inventory">
-              <a [routerLink]="['/inventory', stockMovement.inventory.id, 'view']">{{ stockMovement.inventory.id }}</a>
+            <div *ngIf="stockMovement.regionalInventory">
+              <a [routerLink]="['/regional-inventory', stockMovement.regionalInventory.id, 'view']">{{
+                stockMovement.regionalInventory.id
+              }}</a>
             </div>
           </td>
           <td class="text-end">

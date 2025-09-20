@@ -47,6 +47,7 @@ type BannerFormGroupContent = {
   impressionCount: FormControl<BannerFormRawValue['impressionCount']>;
   targetAudience: FormControl<BannerFormRawValue['targetAudience']>;
   deviceType: FormControl<BannerFormRawValue['deviceType']>;
+  category: FormControl<BannerFormRawValue['category']>;
 };
 
 export type BannerFormGroup = FormGroup<BannerFormGroupContent>;
@@ -95,6 +96,7 @@ export class BannerFormService {
       }),
       targetAudience: new FormControl(bannerRawValue.targetAudience),
       deviceType: new FormControl(bannerRawValue.deviceType),
+      category: new FormControl(bannerRawValue.category),
     });
   }
 

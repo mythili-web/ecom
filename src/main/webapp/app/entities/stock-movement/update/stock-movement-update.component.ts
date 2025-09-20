@@ -9,8 +9,8 @@ import { IStockMovement } from '../stock-movement.model';
 import { StockMovementService } from '../service/stock-movement.service';
 import { IUser } from 'app/entities/user/user.model';
 import { UserService } from 'app/entities/user/user.service';
-import { IInventory } from 'app/entities/inventory/inventory.model';
-import { InventoryService } from 'app/entities/inventory/service/inventory.service';
+import { IRegionalInventory } from 'app/entities/regional-inventory/regional-inventory.model';
+import { RegionalInventoryService } from 'app/entities/regional-inventory/service/regional-inventory.service';
 import { MovementType } from 'app/entities/enumerations/movement-type.model';
 
 @Component({
@@ -23,7 +23,7 @@ export class StockMovementUpdateComponent implements OnInit {
   movementTypeValues = Object.keys(MovementType);
 
   usersSharedCollection: IUser[] = [];
-  inventoriesSharedCollection: IInventory[] = [];
+  regionalInventoriesSharedCollection: IRegionalInventory[] = [];
 
   editForm: StockMovementFormGroup = this.stockMovementFormService.createStockMovementFormGroup();
 
@@ -31,13 +31,14 @@ export class StockMovementUpdateComponent implements OnInit {
     protected stockMovementService: StockMovementService,
     protected stockMovementFormService: StockMovementFormService,
     protected userService: UserService,
-    protected inventoryService: InventoryService,
+    protected regionalInventoryService: RegionalInventoryService,
     protected activatedRoute: ActivatedRoute
   ) {}
 
   compareUser = (o1: IUser | null, o2: IUser | null): boolean => this.userService.compareUser(o1, o2);
 
-  compareInventory = (o1: IInventory | null, o2: IInventory | null): boolean => this.inventoryService.compareInventory(o1, o2);
+  compareRegionalInventory = (o1: IRegionalInventory | null, o2: IRegionalInventory | null): boolean =>
+    this.regionalInventoryService.compareRegionalInventory(o1, o2);
 
   ngOnInit(): void {
     this.activatedRoute.data.subscribe(({ stockMovement }) => {
@@ -92,9 +93,9 @@ export class StockMovementUpdateComponent implements OnInit {
       stockMovement.createdBy,
       stockMovement.modifiedBy
     );
-    this.inventoriesSharedCollection = this.inventoryService.addInventoryToCollectionIfMissing<IInventory>(
-      this.inventoriesSharedCollection,
-      stockMovement.inventory
+    this.regionalInventoriesSharedCollection = this.regionalInventoryService.addRegionalInventoryToCollectionIfMissing<IRegionalInventory>(
+      this.regionalInventoriesSharedCollection,
+      stockMovement.regionalInventory
     );
   }
 
@@ -109,14 +110,17 @@ export class StockMovementUpdateComponent implements OnInit {
       )
       .subscribe((users: IUser[]) => (this.usersSharedCollection = users));
 
-    this.inventoryService
+    this.regionalInventoryService
       .query()
-      .pipe(map((res: HttpResponse<IInventory[]>) => res.body ?? []))
+      .pipe(map((res: HttpResponse<IRegionalInventory[]>) => res.body ?? []))
       .pipe(
-        map((inventories: IInventory[]) =>
-          this.inventoryService.addInventoryToCollectionIfMissing<IInventory>(inventories, this.stockMovement?.inventory)
+        map((regionalInventories: IRegionalInventory[]) =>
+          this.regionalInventoryService.addRegionalInventoryToCollectionIfMissing<IRegionalInventory>(
+            regionalInventories,
+            this.stockMovement?.regionalInventory
+          )
         )
       )
-      .subscribe((inventories: IInventory[]) => (this.inventoriesSharedCollection = inventories));
+      .subscribe((regionalInventories: IRegionalInventory[]) => (this.regionalInventoriesSharedCollection = regionalInventories));
   }
 }

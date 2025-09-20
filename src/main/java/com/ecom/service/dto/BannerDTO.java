@@ -53,6 +53,10 @@ public class BannerDTO implements Serializable {
 
     private String deviceType;
 
+    private Long categoryId;
+
+    private String categoryName;
+
     public Long getId() {
         return id;
     }
@@ -181,6 +185,22 @@ public class BannerDTO implements Serializable {
         this.deviceType = deviceType;
     }
 
+    public Long getCategoryId() {
+        return categoryId;
+    }
+
+    public void setCategoryId(Long categoryId) {
+        this.categoryId = categoryId;
+    }
+
+    public String getCategoryName() {
+        return categoryName;
+    }
+
+    public void setCategoryName(String categoryName) {
+        this.categoryName = categoryName;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -222,6 +242,8 @@ public class BannerDTO implements Serializable {
             ", impressionCount=" + getImpressionCount() +
             ", targetAudience='" + getTargetAudience() + "'" +
             ", deviceType='" + getDeviceType() + "'" +
+            ", categoryId=" + getCategoryId() +
+            ", categoryName='" + getCategoryName() + "'" +
             "}";
     }
 }

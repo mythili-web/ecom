@@ -137,7 +137,7 @@ public class Product implements Serializable {
     @OneToMany(mappedBy = "product")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
     @org.springframework.data.annotation.Transient
-    @JsonIgnoreProperties(value = { "mediaAssociations", "createdBy", "modifiedBy", "product" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "mediaAssociations", "regionalInventories", "createdBy", "modifiedBy", "product" }, allowSetters = true)
     private Set<ProductVariant> variants = new HashSet<>();
 
     @OneToMany(mappedBy = "product")
@@ -145,12 +145,6 @@ public class Product implements Serializable {
     @org.springframework.data.annotation.Transient
     @JsonIgnoreProperties(value = { "createdBy", "modifiedBy", "product" }, allowSetters = true)
     private Set<ProductAttribute> attributes = new HashSet<>();
-
-    @OneToMany(mappedBy = "product")
-    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @org.springframework.data.annotation.Transient
-    @JsonIgnoreProperties(value = { "movements", "createdBy", "modifiedBy", "product" }, allowSetters = true)
-    private Set<Inventory> inventories = new HashSet<>();
 
     @OneToMany(mappedBy = "product")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
@@ -642,37 +636,6 @@ public class Product implements Serializable {
     public Product removeAttributes(ProductAttribute productAttribute) {
         this.attributes.remove(productAttribute);
         productAttribute.setProduct(null);
-        return this;
-    }
-
-    public Set<Inventory> getInventories() {
-        return this.inventories;
-    }
-
-    public void setInventories(Set<Inventory> inventories) {
-        if (this.inventories != null) {
-            this.inventories.forEach(i -> i.setProduct(null));
-        }
-        if (inventories != null) {
-            inventories.forEach(i -> i.setProduct(this));
-        }
-        this.inventories = inventories;
-    }
-
-    public Product inventories(Set<Inventory> inventories) {
-        this.setInventories(inventories);
-        return this;
-    }
-
-    public Product addInventories(Inventory inventory) {
-        this.inventories.add(inventory);
-        inventory.setProduct(this);
-        return this;
-    }
-
-    public Product removeInventories(Inventory inventory) {
-        this.inventories.remove(inventory);
-        inventory.setProduct(null);
         return this;
     }
 

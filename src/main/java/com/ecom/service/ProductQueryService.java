@@ -194,12 +194,12 @@ public class ProductQueryService extends QueryService<Product> {
                         )
                     );
             }
-            if (criteria.getInventoriesId() != null) {
+            if (criteria.getRegionalInventoriesId() != null) {
                 specification =
                     specification.and(
                         buildSpecification(
-                            criteria.getInventoriesId(),
-                            root -> root.join(Product_.inventories, JoinType.LEFT).get(Inventory_.id)
+                            criteria.getRegionalInventoriesId(),
+                            root -> root.join(Product_.regionalInventories, JoinType.LEFT).get(RegionalInventory_.id)
                         )
                     );
             }

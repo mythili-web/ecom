@@ -50,7 +50,6 @@ type StatusHistoryFormGroupContent = {
   payment: FormControl<StatusHistoryFormRawValue['payment']>;
   returnOrder: FormControl<StatusHistoryFormRawValue['returnOrder']>;
   category: FormControl<StatusHistoryFormRawValue['category']>;
-  inventory: FormControl<StatusHistoryFormRawValue['inventory']>;
   cart: FormControl<StatusHistoryFormRawValue['cart']>;
   wishlist: FormControl<StatusHistoryFormRawValue['wishlist']>;
   changedBy: FormControl<StatusHistoryFormRawValue['changedBy']>;
@@ -104,7 +103,6 @@ export class StatusHistoryFormService {
       payment: new FormControl(statusHistoryRawValue.payment),
       returnOrder: new FormControl(statusHistoryRawValue.returnOrder),
       category: new FormControl(statusHistoryRawValue.category),
-      inventory: new FormControl(statusHistoryRawValue.inventory),
       cart: new FormControl(statusHistoryRawValue.cart),
       wishlist: new FormControl(statusHistoryRawValue.wishlist),
       changedBy: new FormControl(statusHistoryRawValue.changedBy),

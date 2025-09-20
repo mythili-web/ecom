@@ -261,18 +261,20 @@
         </div>
 
         <div class="row mb-3">
-          <label class="form-label" sysTranslate="ecomApp.stockMovement.inventory" for="field_inventory">Inventory</label>
+          <label class="form-label" sysTranslate="ecomApp.stockMovement.regionalInventory" for="field_regionalInventory"
+            >Regional Inventory</label
+          >
           <select
             class="form-control"
-            id="field_inventory"
-            data-cy="inventory"
-            name="inventory"
-            formControlName="inventory"
-            [compareWith]="compareInventory"
+            id="field_regionalInventory"
+            data-cy="regionalInventory"
+            name="regionalInventory"
+            formControlName="regionalInventory"
+            [compareWith]="compareRegionalInventory"
           >
             <option [ngValue]="null"></option>
-            <option [ngValue]="inventoryOption" *ngFor="let inventoryOption of inventoriesSharedCollection">
-              {{ inventoryOption.id }}
+            <option [ngValue]="regionalInventoryOption" *ngFor="let regionalInventoryOption of regionalInventoriesSharedCollection">
+              {{ regionalInventoryOption.id }}
             </option>
           </select>
         </div>

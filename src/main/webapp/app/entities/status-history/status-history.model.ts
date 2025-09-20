@@ -7,7 +7,6 @@ import { IVendor } from 'app/entities/vendor/vendor.model';
 import { IPayment } from 'app/entities/payment/payment.model';
 import { IReturnOrder } from 'app/entities/return-order/return-order.model';
 import { ICategory } from 'app/entities/category/category.model';
-import { IInventory } from 'app/entities/inventory/inventory.model';
 import { ICart } from 'app/entities/cart/cart.model';
 import { IWishlist } from 'app/entities/wishlist/wishlist.model';
 import { EntityType } from 'app/entities/enumerations/entity-type.model';
@@ -31,7 +30,6 @@ export interface IStatusHistory {
   payment?: Pick<IPayment, 'id'> | null;
   returnOrder?: Pick<IReturnOrder, 'id'> | null;
   category?: Pick<ICategory, 'id'> | null;
-  inventory?: Pick<IInventory, 'id'> | null;
   cart?: Pick<ICart, 'id'> | null;
   wishlist?: Pick<IWishlist, 'id'> | null;
   changedBy?: Pick<IUser, 'id'> | null;

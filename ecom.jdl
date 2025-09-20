@@ -459,30 +459,9 @@ entity ProductAttribute {
   // Audit columns
   createdDate Instant required
   modifiedDate Instant
-
-
 }
 
-// Inventory Management
-entity Inventory {
-  sku String required maxlength(50)
-  quantity Integer required min(0)
-  reservedQuantity Integer min(0)
-  availableQuantity Integer min(0)
-  reorderLevel Integer min(0)
-  maxStockLevel Integer
-  lastRestockedAt Instant
-  lastSoldAt Instant
-  location String maxlength(100)
-  batchNumber String maxlength(50)
-  expiryDate LocalDate
-  costPrice BigDecimal min(0)
-  // Audit columns
-  createdDate Instant required
-  modifiedDate Instant
 
-
-}
 
 // Geo-based Product Pricing
 entity ProductPrice {
@@ -1671,7 +1650,6 @@ enum Priority {
 enum OrderEventType {
   ORDER_CREATED, ORDER_CONFIRMED, ORDER_MODIFIED, ORDER_CANCELLED,
   PAYMENT_INITIATED, PAYMENT_COMPLETED, PAYMENT_FAILED, PAYMENT_REFUNDED,
-  INVENTORY_RESERVED, INVENTORY_RELEASED, INVENTORY_ALLOCATED,
   SHIPMENT_CREATED, SHIPPED, OUT_FOR_DELIVERY, DELIVERED, DELIVERY_FAILED,
   RETURN_REQUESTED, RETURN_APPROVED, RETURN_REJECTED, RETURN_RECEIVED,
   REFUND_INITIATED, REFUND_PROCESSED, REFUND_FAILED,
@@ -1698,14 +1676,13 @@ enum EventSource {
   SHIPPING_CARRIER,  // Shipping provider
   FRAUD_SYSTEM,      // Fraud detection
   NOTIFICATION_SYSTEM, // Notification service
-  INVENTORY_SYSTEM,  // Inventory management
   MOBILE_APP,        // Mobile application
   WEB_APP,           // Web application
   THIRD_PARTY        // External integration
 }
 
 enum EntityType {
-  ORDER, PRODUCT, USER, VENDOR, PAYMENT, RETURN_ORDER, CATEGORY, INVENTORY, CART, WISHLIST
+  ORDER, PRODUCT, USER, VENDOR, PAYMENT, RETURN_ORDER, CATEGORY, CART, WISHLIST
 }
 
 enum StatusType {
@@ -1849,8 +1826,8 @@ relationship OneToMany {
   Product{variants} to ProductVariant{product}
   ProductMedia{variantAssociations} to ProductMediaVariant{media}
   ProductVariant{mediaAssociations} to ProductMediaVariant{variant}
+  ProductVariant{regionalInventories} to RegionalInventory{variant}
   Product{attributes} to ProductAttribute{product}
-  Product{inventories} to Inventory{product}
   Product{prices} to ProductPrice{product}
   Product{availabilities} to ProductAvailability{product}
   Product{regionalInventories} to RegionalInventory{product}
@@ -1911,8 +1888,6 @@ relationship OneToMany {
 
   Coupon{usages} to CouponUsage{coupon}
 
-  Inventory{movements} to StockMovement{inventory}
-
   UserProfile{notifications} to Notification{user}
   Vendor{notifications} to Notification{vendor}
 
@@ -1971,7 +1946,10 @@ relationship ManyToOne {
   WishlistItem{variant} to ProductVariant
   ProductPrice{variant} to ProductVariant
   ProductAvailability{variant} to ProductVariant
+  ProductAvailability{regionalInventory} to RegionalInventory
   RegionalInventory{variant} to ProductVariant
+  RegionalInventory{stockMovements} to StockMovement{regionalInventory}
+  Banner{category} to Category
   UserProfile{country} to Country
   OtpVerification{country} to Country
   AuthenticationLog{country} to Country
@@ -2033,8 +2011,6 @@ relationship ManyToOne {
   ProductPrice{modifiedBy} to User
   ProductAvailability{createdBy required} to User
   ProductAvailability{modifiedBy} to User
-  Inventory{createdBy required} to User
-  Inventory{modifiedBy} to User
   Payment{createdBy required} to User
   Payment{modifiedBy} to User
   PaymentGateway{createdBy required} to User
@@ -2060,7 +2036,6 @@ relationship ManyToOne {
   StatusHistory{payment} to Payment
   StatusHistory{returnOrder} to ReturnOrder
   StatusHistory{category} to Category
-  StatusHistory{inventory} to Inventory
   StatusHistory{cart} to Cart
   StatusHistory{wishlist} to Wishlist
 
@@ -2432,7 +2407,7 @@ dto all with mapstruct except AppConfiguration, NotificationTemplate
 
 // Product Catalog Service
 microservice Product, Category, ProductMedia, ProductMediaVariant, ProductVariant,
-           ProductAttribute, Inventory, StockMovement with productService
+           ProductAttribute, StockMovement with productService
 
 // Order Management Service
 microservice Order, OrderItem, OrderAddress, OrderHistory, Cart, CartItem,

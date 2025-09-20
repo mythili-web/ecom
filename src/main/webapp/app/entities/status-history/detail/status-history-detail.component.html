@@ -96,18 +96,6 @@
             <a [routerLink]="['/category', statusHistory.category.id, 'view']">{{ statusHistory.category.id }}</a>
           </div>
         </dd>
-        <dt><span sysTranslate="ecomApp.statusHistory.inventory">Inventory</span></dt>
-        <dd>
-          <div *ngIf="statusHistory.inventory">
-            <a [routerLink]="['/inventory', statusHistory.inventory.id, 'view']">{{ statusHistory.inventory.id }}</a>
-          </div>
-        </dd>
-        <dt><span sysTranslate="ecomApp.statusHistory.cart">Cart</span></dt>
-        <dd>
-          <div *ngIf="statusHistory.cart">
-            <a [routerLink]="['/cart', statusHistory.cart.id, 'view']">{{ statusHistory.cart.id }}</a>
-          </div>
-        </dd>
         <dt><span sysTranslate="ecomApp.statusHistory.wishlist">Wishlist</span></dt>
         <dd>
           <div *ngIf="statusHistory.wishlist">

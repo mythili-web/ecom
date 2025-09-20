@@ -45,7 +45,7 @@ type StockMovementFormGroupContent = {
   modifiedDate: FormControl<StockMovementFormRawValue['modifiedDate']>;
   createdBy: FormControl<StockMovementFormRawValue['createdBy']>;
   modifiedBy: FormControl<StockMovementFormRawValue['modifiedBy']>;
-  inventory: FormControl<StockMovementFormRawValue['inventory']>;
+  regionalInventory: FormControl<StockMovementFormRawValue['regionalInventory']>;
 };
 
 export type StockMovementFormGroup = FormGroup<StockMovementFormGroupContent>;
@@ -93,7 +93,7 @@ export class StockMovementFormService {
         validators: [Validators.required],
       }),
       modifiedBy: new FormControl(stockMovementRawValue.modifiedBy),
-      inventory: new FormControl(stockMovementRawValue.inventory),
+      regionalInventory: new FormControl(stockMovementRawValue.regionalInventory),
     });
   }
 

@@ -2,13 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { HttpResponse } from '@angular/common/http';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
-import { finalize } from 'rxjs/operators';
+import { finalize, map } from 'rxjs/operators';
 
 import { BannerFormService, BannerFormGroup } from './banner-form.service';
 import { IBanner } from '../banner.model';
 import { BannerService } from '../service/banner.service';
 import { LinkType } from 'app/entities/enumerations/link-type.model';
 import { BannerPosition } from 'app/entities/enumerations/banner-position.model';
+import { CategoryService } from 'app/entities/category/service/category.service';
+import { ICategory } from 'app/entities/category/category.model';
 
 @Component({
   selector: 'sys-banner-update',
@@ -20,11 +22,14 @@ export class BannerUpdateComponent implements OnInit {
   linkTypeValues = Object.keys(LinkType);
   bannerPositionValues = Object.keys(BannerPosition);
 
+  categoriesSharedCollection: ICategory[] = [];
+
   editForm: BannerFormGroup = this.bannerFormService.createBannerFormGroup();
 
   constructor(
     protected bannerService: BannerService,
     protected bannerFormService: BannerFormService,
+    protected categoryService: CategoryService,
     protected activatedRoute: ActivatedRoute
   ) {}
 
@@ -35,6 +40,8 @@ export class BannerUpdateComponent implements OnInit {
         this.updateForm(banner);
       }
     });
+
+    this.loadRelationshipsOptions();
   }
 
   previousState(): void {
@@ -73,5 +80,19 @@ export class BannerUpdateComponent implements OnInit {
   protected updateForm(banner: IBanner): void {
     this.banner = banner;
     this.bannerFormService.resetForm(this.editForm, banner);
+  }
+
+  compareCategory = (o1: ICategory | null, o2: ICategory | null): boolean => this.categoryService.compareCategory(o1, o2);
+
+  protected loadRelationshipsOptions(): void {
+    this.categoryService
+      .query()
+      .pipe(map((res: HttpResponse<ICategory[]>) => res.body ?? []))
+      .pipe(
+        map((categories: ICategory[]) =>
+          this.categoryService.addCategoryToCollectionIfMissing<ICategory>(categories, this.banner?.category)
+        )
+      )
+      .subscribe((categories: ICategory[]) => (this.categoriesSharedCollection = categories));
   }
 }
