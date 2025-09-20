@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AccountService } from 'app/core/auth/account.service';
+import { StateStorageService } from 'app/core/auth/state-storage.service';
 import { SIGNIN_FORM, SIGNIN_MESSAGES, SIGNIN_ROUTES } from './signin.constants';
 import { LoginService } from 'app/login/login.service';
 import { UserCartService } from 'app/shared/cart/user-cart.service';
@@ -24,7 +25,8 @@ export class SignInComponent implements OnInit {
     private loginService: LoginService,
     private router: Router,
     private userCartService: UserCartService,
-    private accountService: AccountService
+    private accountService: AccountService,
+    private stateStorageService: StateStorageService
   ) {
     this.signinForm = this.fb.group({
       [SIGNIN_FORM.EMAIL]: ['', [Validators.required, Validators.email]],
@@ -70,14 +72,46 @@ export class SignInComponent implements OnInit {
             this.userCartService.transferGuestCart().subscribe({
               next: () => {
                 console.log('Guest cart items transferred successfully');
+                // Check for stored intended URL and navigate to it
+                const intendedUrl = this.stateStorageService.getUrl();
+                if (intendedUrl) {
+                  this.stateStorageService.clearUrl();
+                  this.router.navigateByUrl(intendedUrl);
+                }
               },
               error: error => {
                 console.error('Failed to transfer guest cart items:', error);
+                // Even if cart transfer fails, still try to navigate to intended URL
+                const intendedUrl = this.stateStorageService.getUrl();
+                if (intendedUrl) {
+                  this.stateStorageService.clearUrl();
+                  this.router.navigateByUrl(intendedUrl);
+                }
               },
             });
           },
           error: () => {
-            // non-fatal
+            // Cart summary failed, but still try to transfer cart and navigate
+            this.userCartService.transferGuestCart().subscribe({
+              next: () => {
+                console.log('Guest cart items transferred successfully');
+                // Check for stored intended URL and navigate to it
+                const intendedUrl = this.stateStorageService.getUrl();
+                if (intendedUrl) {
+                  this.stateStorageService.clearUrl();
+                  this.router.navigateByUrl(intendedUrl);
+                }
+              },
+              error: error => {
+                console.error('Failed to transfer guest cart items:', error);
+                // Even if cart transfer fails, still try to navigate to intended URL
+                const intendedUrl = this.stateStorageService.getUrl();
+                if (intendedUrl) {
+                  this.stateStorageService.clearUrl();
+                  this.router.navigateByUrl(intendedUrl);
+                }
+              },
+            });
           },
         });
 

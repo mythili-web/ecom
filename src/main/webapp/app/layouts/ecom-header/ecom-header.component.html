@@ -97,7 +97,7 @@
 
           <ng-template #loginButton>
             <!-- Login and Sign Up buttons for unauthenticated users -->
-            <a class="btn btn-link text-dark p-2" [routerLink]="['/signin']">
+            <a class="btn btn-link text-dark p-2" href="javascript:void(0);" (click)="goToSignin()">
               <fa-icon icon="sign-in-alt" size="lg"></fa-icon>
               <span class="d-none d-lg-inline ms-1">Login</span>
             </a>
