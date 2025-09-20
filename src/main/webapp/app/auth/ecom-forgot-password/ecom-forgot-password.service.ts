@@ -52,9 +52,9 @@ export class EcomForgotPasswordService {
     return this.http.post(FORGOT_PASSWORD_API_ENDPOINTS.VERIFY_OTP, body);
   }
 
-  resetPassword(otpId: string, newPassword: string): Observable<any> {
+  resetPassword(email: string, newPassword: string): Observable<any> {
     const body = {
-      id: otpId,
+      email: email,
       newPassword: newPassword,
     };
     return this.http.post(FORGOT_PASSWORD_API_ENDPOINTS.RESET_PASSWORD, body);

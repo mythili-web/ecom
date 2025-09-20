@@ -12,11 +12,7 @@ public class ResetPasswordRequestDTO {
 
     @NotBlank
     @Size(min = 6)
-    private String password;
-
-    @NotBlank
-    @Size(min = 6)
-    private String confirmPassword;
+    private String newPassword;
 
     public String getEmail() {
         return email;
@@ -26,19 +22,11 @@ public class ResetPasswordRequestDTO {
         this.email = email;
     }
 
-    public String getPassword() {
-        return password;
+    public String getNewPassword() {
+        return newPassword;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getConfirmPassword() {
-        return confirmPassword;
-    }
-
-    public void setConfirmPassword(String confirmPassword) {
-        this.confirmPassword = confirmPassword;
+    public void setNewPassword(String newPassword) {
+        this.newPassword = newPassword;
     }
 }

@@ -200,6 +200,37 @@ public class MailService {
     }
 
     /**
+     * Sends the password change confirmation email to the user using the ecom template.
+     * @param user the user to send the password change email to
+     */
+    @Async
+    public void sendPasswordChangeEmail(User user) {
+        log.debug("Sending password change confirmation email to '{}'", user.getEmail());
+        if (user.getEmail() == null) {
+            log.debug("Email doesn't exist for user '{}'", user.getLogin());
+            return;
+        }
+        String langKey = user.getLangKey();
+        if (langKey == null || langKey.isEmpty()) {
+            langKey = Constants.DEFAULT_LANGUAGE;
+        }
+        Locale locale = Locale.forLanguageTag(langKey);
+        Context context = new Context(locale);
+        context.setVariable(Constants.USER, user);
+        context.setVariable(Constants.BASE_URL, jHipsterProperties.getMail().getBaseUrl());
+        context.setVariable(Constants.APP_NAME_VARIABLE, environment.getProperty("APP_NAME", Constants.APP_NAME));
+        context.setVariable("loginUrl", jHipsterProperties.getMail().getBaseUrl());
+        context.setVariable("year", java.time.Year.now().getValue());
+        context.setVariable(
+            "changeDate",
+            java.time.format.DateTimeFormatter.ofPattern("MMMM dd, yyyy 'at' HH:mm").format(java.time.LocalDateTime.now())
+        );
+        String content = templateEngine.process(Constants.MAIL_TEMPLATE_PASSWORD_CHANGE, context);
+        String subject = messageSource.getMessage(Constants.EMAIL_TITLE_PASSWORD_CHANGE, null, locale);
+        sendEmail(user.getEmail(), subject, content, false, true);
+    }
+
+    /**
      * Sends order confirmation email to the user.
      * @param user the user to send the order confirmation email to
      * @param orderDTO the order details

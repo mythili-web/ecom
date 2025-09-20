@@ -17,7 +17,6 @@ import com.ecom.repository.search.UserSearchRepository;
 import com.ecom.security.AuthoritiesConstants;
 import com.ecom.service.dto.RegisterUserRequestDTO;
 import com.ecom.service.dto.ResetPasswordRequestDTO;
-import com.ecom.service.dto.UserProfileDTO;
 import java.time.Instant;
 import java.util.HashSet;
 import java.util.Objects;
@@ -76,13 +75,13 @@ public class AuthService {
     @Autowired
     private UserProfileRepository userProfileRepository;
 
-    private static final int OTP_LENGTH = Constants.OTP_LENGTH;
-    private static final int OTP_EXPIRY_MINUTES = Constants.OTP_EXPIRY_MINUTES;
-    private static final int MAX_ATTEMPTS = Constants.MAX_ATTEMPTS;
-
     public void resetPassword(ResetPasswordRequestDTO request) {
-        // TODO: Find user and reset password
-        userService.completePasswordReset(request.getPassword(), request.getEmail());
+        userService.completePasswordReset(request.getNewPassword(), request.getEmail());
+        // Send password change confirmation email after successful reset
+        User user = userRepository.findOneByEmailIgnoreCase(request.getEmail()).orElse(null);
+        if (user != null) {
+            mailService.sendPasswordChangeEmail(user);
+        }
     }
 
     public Object registerEcomUser(RegisterUserRequestDTO request) {

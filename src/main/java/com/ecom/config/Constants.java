@@ -90,6 +90,7 @@ public final class Constants {
     public static final String MAIL_TEMPLATE_ACTIVATION = "mail/activationEmail";
     public static final String MAIL_TEMPLATE_CREATION = "mail/creationEmail";
     public static final String MAIL_TEMPLATE_PASSWORD_RESET = "mail/passwordResetEmail";
+    public static final String MAIL_TEMPLATE_PASSWORD_CHANGE = "mail/ecom/ecomUserPasswordChangeEmail";
     public static final String MAIL_TEMPLATE_ORDER_CONFIRMATION = "mail/ecom/order/order-confirmation";
 
     // Email title keys
@@ -99,6 +100,7 @@ public final class Constants {
     public static final String EMAIL_TITLE_PASSWORD_RESET = "email.otp.reset.title";
     public static final String EMAIL_TITLE_CREATION = "email.creation.title";
     public static final String EMAIL_TITLE_RESET = "email.reset.title";
+    public static final String EMAIL_TITLE_PASSWORD_CHANGE = "email.password.change.title";
     public static final String EMAIL_TITLE_ORDER_CONFIRMATION = "email.order.confirmation.title";
     public static final String EMAIL_TITLE_ORDER_SHIPPED = "email.order.shipped.title";
     public static final String EMAIL_TITLE_ORDER_DELIVERED = "email.order.delivered.title";

@@ -52,6 +52,10 @@ export const FORGOT_PASSWORD_STORAGE_KEYS = {
   STEP: 'forgot_password_step',
 };
 
+export const FORGOT_PASSWORD_UI = {
+  MESSAGE_TIMEOUT: 7000, // 7 seconds in milliseconds
+};
+
 export const OTP_PURPOSE = {
   PASSWORD_RESET: 'PASSWORD_RESET',
 };
