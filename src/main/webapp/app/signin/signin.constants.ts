@@ -3,7 +3,7 @@ import { ECOMMERCE_ROUTES } from 'app/config/ecom.constants';
 export const SIGNIN_ROUTES = {
   LOGIN: ECOMMERCE_ROUTES.SIGNIN,
   FORGOT_PASSWORD: '/forgot-password',
-  CREATE_ACCOUNT: '/register',
+  CREATE_ACCOUNT: '/signup',
 };
 
 export const SIGNIN_FORM = {
