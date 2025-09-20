@@ -31,6 +31,7 @@ import com.ecom.repository.PaymentRepository;
 import com.ecom.repository.ProductMediaRepository;
 import com.ecom.repository.UserAddressRepository;
 import com.ecom.repository.search.OrderSearchRepository;
+import com.ecom.service.MailService;
 import com.ecom.service.dto.CheckoutRequestDTO;
 import com.ecom.service.dto.OrderDTO;
 import com.ecom.service.mapper.OrderMapper;
@@ -80,6 +81,8 @@ public class OrderService {
 
     private final CartService cartService;
 
+    private final MailService mailService;
+
     @Autowired
     private AppDataUtil appDataUtil;
 
@@ -95,7 +98,8 @@ public class OrderService {
         UserAddressRepository userAddressRepository,
         CountryRepository countryRepository,
         ProductMediaRepository productMediaRepository,
-        CartService cartService
+        CartService cartService,
+        MailService mailService
     ) {
         this.orderRepository = orderRepository;
         this.orderMapper = orderMapper;
@@ -109,6 +113,7 @@ public class OrderService {
         this.countryRepository = countryRepository;
         this.productMediaRepository = productMediaRepository;
         this.cartService = cartService;
+        this.mailService = mailService;
     }
 
     /**
@@ -154,6 +159,37 @@ public class OrderService {
         return createOnlineOrder(userAddress, paymentMethodType, userProfile, country);
     }
 
+    /**
+     * Confirm an order and send confirmation email if needed.
+     * This method can be called when online orders get confirmed through payment callbacks.
+     *
+     * @param orderId the order ID to confirm
+     * @return the updated OrderDTO
+     */
+    @Transactional
+    public OrderDTO confirmOrder(Long orderId) {
+        log.debug("Request to confirm order with id: {}", orderId);
+
+        Order order = orderRepository
+            .findById(orderId)
+            .orElseThrow(() -> new BaseException(org.springframework.http.HttpStatus.BAD_REQUEST, "Order not found"));
+
+        if (!OrderStatus.PENDING.equals(order.getStatus())) {
+            throw new BaseException(org.springframework.http.HttpStatus.BAD_REQUEST, "Order is not in PENDING status");
+        }
+
+        // Update order status to CONFIRMED
+        updateOrderStatus(order, OrderStatus.CONFIRMED, OrderEventType.ORDER_CONFIRMED, "Order confirmed via payment");
+
+        OrderDTO confirmedOrderDTO = orderMapper.toDto(order);
+
+        // Send order confirmation email
+        UserProfile userProfile = order.getCustomer();
+        sendOrderConfirmationEmailIfNeeded(confirmedOrderDTO, userProfile);
+
+        return confirmedOrderDTO;
+    }
+
     // create order for COD payment method
     private OrderDTO createCODOrder(
         UserAddress userAddress,
@@ -170,7 +206,12 @@ public class OrderService {
         // After initial creation (PENDING), move to CONFIRMED and record history
         updateOrderStatus(order, OrderStatus.CONFIRMED, OrderEventType.ORDER_CONFIRMED, "Order confirmed for COD");
 
-        return orderMapper.toDto(order);
+        OrderDTO confirmedOrderDTO = orderMapper.toDto(order);
+
+        // Send order confirmation email for COD orders
+        sendOrderConfirmationEmailIfNeeded(confirmedOrderDTO, userProfile);
+
+        return confirmedOrderDTO;
     }
 
     // create order for Online payment methods
@@ -182,6 +223,23 @@ public class OrderService {
     ) {
         // Use common order creation logic
         return createOrderBase(userAddress, paymentMethodType, userProfile, country, "GATE-", "Order created for online payment");
+    }
+
+    /**
+     * Send order confirmation email if order status is CONFIRMED
+     * @param orderDTO the order DTO
+     * @param userProfile the user profile
+     */
+    private void sendOrderConfirmationEmailIfNeeded(OrderDTO orderDTO, UserProfile userProfile) {
+        if (OrderStatus.CONFIRMED.equals(orderDTO.getStatus())) {
+            try {
+                mailService.sendOrderConfirmationEmail(userProfile, orderDTO);
+                log.debug("Order confirmation email sent for order: {}", orderDTO.getOrderNumber());
+            } catch (Exception e) {
+                log.error("Failed to send order confirmation email for order: {}", orderDTO.getOrderNumber(), e);
+                // Don't fail the order creation if email fails
+            }
+        }
     }
 
     // common method for order creation logic shared between COD and online orders

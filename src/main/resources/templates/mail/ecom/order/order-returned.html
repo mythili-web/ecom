@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Returned - <span th:text="${orderNumber}">ORDER123</span></title>
+    <style>
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #f8f9fa;
+      }
+      .container {
+        background-color: #ffffff;
+        margin: 20px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .header {
+        background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        color: #333;
+        padding: 30px 20px;
+        text-align: center;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+      }
+      .content {
+        padding: 30px 20px;
+      }
+      .return-notice {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 8px;
+        padding: 25px;
+        margin: 20px 0;
+        text-align: center;
+      }
+      .return-notice h3 {
+        margin: 0 0 10px 0;
+        font-size: 20px;
+      }
+      .order-info {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        border-left: 4px solid #a8edea;
+      }
+      .status-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        background-color: #17a2b8;
+        color: white;
+      }
+      .return-details {
+        background-color: #e8f5e8;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        border-left: 4px solid #28a745;
+      }
+      .return-items {
+        margin: 15px 0;
+      }
+      .return-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #dee2e6;
+      }
+      .return-item:last-child {
+        border-bottom: none;
+      }
+      .item-name {
+        font-weight: 600;
+        flex: 1;
+      }
+      .item-status {
+        color: #28a745;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .refund-info {
+        background-color: #fff3cd;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        border-left: 4px solid #ffc107;
+      }
+      .refund-amount {
+        font-size: 18px;
+        font-weight: 600;
+        color: #28a745;
+        margin: 10px 0;
+      }
+      .next-steps {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .next-steps h4 {
+        margin: 0 0 15px 0;
+        color: #495057;
+      }
+      .next-steps ol {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .next-steps li {
+        margin-bottom: 8px;
+        color: #495057;
+      }
+      .button {
+        display: inline-block;
+        background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        color: #333;
+        padding: 12px 24px;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        margin: 10px 5px;
+      }
+      .button.secondary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+      .button:hover {
+        opacity: 0.9;
+      }
+      .feedback-section {
+        background-color: #f0f8ff;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        border-left: 4px solid #4facfe;
+      }
+      .order-details {
+        background-color: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .order-details h3 {
+        margin: 0 0 15px 0;
+        color: #333;
+        font-size: 20px;
+        border-bottom: 2px solid #a8edea;
+        padding-bottom: 10px;
+      }
+      .order-details .item {
+        display: flex;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 1px solid #e9ecef;
+      }
+      .order-details .item:last-child {
+        border-bottom: none;
+      }
+      .item-image {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-right: 15px;
+        border: 1px solid #e9ecef;
+      }
+      .order-details .item-info {
+        flex: 1;
+      }
+      .order-details .item-name {
+        font-weight: 600;
+        font-size: 16px;
+        margin-bottom: 5px;
+        color: #333;
+      }
+      .item-sku {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 5px;
+      }
+      .order-details .item-price {
+        text-align: right;
+        font-weight: 600;
+        color: #a8edea;
+      }
+      .address-info {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .address-info h4 {
+        margin: 0 0 15px 0;
+        color: #333;
+        font-size: 18px;
+      }
+      .address-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+      .address-card {
+        background-color: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        padding: 15px;
+      }
+      .address-card h5 {
+        margin: 0 0 10px 0;
+        color: #a8edea;
+        font-size: 16px;
+      }
+      .address-details p {
+        margin: 5px 0;
+        font-size: 14px;
+        color: #555;
+      }
+      .payment-info {
+        background-color: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .payment-info h4 {
+        margin: 0 0 15px 0;
+        color: #333;
+        font-size: 18px;
+      }
+      .payment-details {
+        background-color: #f8f9fa;
+        border-radius: 6px;
+        padding: 15px;
+      }
+      .payment-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+      .payment-row:last-child {
+        margin-bottom: 0;
+      }
+      .payment-info .status-badge {
+        background-color: #17a2b8;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .footer {
+        background-color: #f8f9fa;
+        padding: 20px;
+        text-align: center;
+        color: #666;
+        font-size: 14px;
+      }
+      @media (max-width: 600px) {
+        .container {
+          margin: 10px;
+        }
+        .header {
+          padding: 20px 15px;
+        }
+        .content {
+          padding: 20px 15px;
+        }
+        .return-notice {
+          padding: 20px 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>↩️ Return Processed</h1>
+        <p>Your return has been successfully processed</p>
+      </div>
+
+      <div class="content">
+        <div class="return-notice">
+          <h3>✅ Return Completed</h3>
+          <p>Thank you for returning the items. Your return has been processed successfully.</p>
+        </div>
+
+        <div class="order-info">
+          <h3>Return Details</h3>
+          <p><strong>Order Number:</strong> <span th:text="${orderNumber}">ORDER123</span></p>
+          <p><strong>Original Order Date:</strong> <span th:text="${#temporals.format(orderDate, 'MMM dd, yyyy')}">Jan 01, 2024</span></p>
+          <p><strong>Status:</strong> <span class="status-badge" th:text="${status}">RETURNED</span></p>
+          <p>
+            <strong>Return Processed:</strong> <span th:text="${#temporals.format(#dates.createNow(), 'MMM dd, yyyy')}">Jan 01, 2024</span>
+          </p>
+        </div>
+
+        <div th:if="${items != null and #lists.size(items) > 0}" class="order-details">
+          <h3>📋 Returned Items</h3>
+          <div th:each="item : ${items}" class="item">
+            <img
+              th:if="${item.productMainImage != null}"
+              th:src="${item.productMainImage}"
+              th:alt="${item.productName}"
+              class="item-image"
+            />
+            <div class="item-info">
+              <div class="item-name" th:text="${item.productName}">Product Name</div>
+              <div class="item-sku" th:text="'SKU: ' + ${item.productSku}">SKU: PROD123</div>
+              <div th:if="${item.variantInfo != null}" style="color: #666; font-size: 14px" th:text="${item.variantInfo}">Variant Info</div>
+              <div style="margin-top: 8px">
+                <span style="color: #666" th:text="'Quantity: ' + ${item.quantity}">Quantity: 1</span>
+                <span
+                  th:if="${item.unitPrice != null}"
+                  style="margin-left: 15px; color: #666"
+                  th:text="'Unit Price: ' + ${currency} + ' ' + ${#numbers.formatDecimal(item.unitPrice, 1, 2)}"
+                  >Unit Price: $10.00</span
+                >
+              </div>
+              <div
+                th:if="${item.discountAmount != null and item.discountAmount > 0}"
+                style="color: #28a745; font-size: 14px"
+                th:text="'Discount: -' + ${currency} + ' ' + ${#numbers.formatDecimal(item.discountAmount, 1, 2)}"
+              >
+                Discount: -$5.00
+              </div>
+              <div
+                th:if="${item.taxAmount != null and item.taxAmount > 0}"
+                style="color: #666; font-size: 14px"
+                th:text="'Tax: ' + ${currency} + ' ' + ${#numbers.formatDecimal(item.taxAmount, 1, 2)}"
+              >
+                Tax: $2.00
+              </div>
+            </div>
+            <div class="item-price">
+              <div style="font-weight: 600; color: #a8edea" th:text="${currency} + ' ' + ${#numbers.formatDecimal(item.totalPrice, 1, 2)}">
+                $10.00
+              </div>
+              <div th:if="${item.status != null}" style="font-size: 12px; color: #666; text-transform: uppercase" th:text="${item.status}">
+                RETURNED
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div th:if="${addresses != null and #lists.size(addresses) > 0}" class="address-info">
+          <h4>📍 Order Address</h4>
+          <div class="address-grid">
+            <div th:each="address : ${addresses}" th:if="${address.type != null and address.userAddress != null}" class="address-card">
+              <h5 th:text="${#strings.capitalize(#strings.replace(address.type, '_', ' '))}">Shipping Address</h5>
+              <div class="address-details">
+                <p><strong th:text="${address.userAddress.name}">John Doe</strong></p>
+                <p th:text="${address.userAddress.addressLine1}">123 Main St</p>
+                <p th:if="${address.userAddress.addressLine2 != null}" th:text="${address.userAddress.addressLine2}">Apt 4B</p>
+                <p
+                  th:text="${address.userAddress.cityStr} + ', ' + ${address.userAddress.stateStr} + ' ' + ${address.userAddress.pincodeStr}"
+                >
+                  City, State 12345
+                </p>
+                <p th:text="${address.userAddress.countryStr}">Country</p>
+                <p>📞 <span th:text="${address.userAddress.phoneNumberStr}">+1-234-567-8900</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div th:if="${payments != null and #lists.size(payments) > 0}" class="payment-info">
+          <h4>💳 Payment Details</h4>
+          <div th:each="payment : ${payments}" class="payment-details">
+            <div class="payment-row">
+              <span><strong>Payment Method:</strong></span>
+              <span th:text="${payment.paymentType != null ? payment.paymentType : 'N/A'}">Credit Card</span>
+            </div>
+            <div class="payment-row">
+              <span><strong>Transaction ID:</strong></span>
+              <span th:text="${payment.gatewayTransactionId != null ? payment.gatewayTransactionId : 'N/A'}">TXN123456</span>
+            </div>
+            <div class="payment-row">
+              <span><strong>Amount Paid:</strong></span>
+              <span th:text="${currency} + ' ' + ${#numbers.formatDecimal(payment.amount, 1, 2)}">$100.00</span>
+            </div>
+            <div class="payment-row">
+              <span><strong>Payment Date:</strong></span>
+              <span th:text="${#temporals.format(payment.paymentDate, 'MMM dd, yyyy HH:mm')}">Jan 01, 2024 10:30</span>
+            </div>
+            <div class="payment-row">
+              <span><strong>Payment Status:</strong></span>
+              <span class="status-badge" th:text="${payment.status}">COMPLETED</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="return-details">
+          <h4>📦 Returned Items</h4>
+          <div class="return-items">
+            <div class="return-item" th:each="item : ${items}" th:if="${item.status == 'RETURNED'}">
+              <span class="item-name" th:text="${item.productName}">Product Name</span>
+              <span class="item-status">Returned</span>
+            </div>
+          </div>
+          <p><strong>Return Reason:</strong> Customer requested return</p>
+          <p><strong>Return Condition:</strong> Items received in good condition</p>
+        </div>
+
+        <div class="refund-info">
+          <h4>💰 Refund Information</h4>
+          <p>Your refund has been processed and will be credited to your original payment method.</p>
+          <div
+            class="refund-amount"
+            th:if="${finalAmount != null}"
+            th:text="'Refund Amount: ' + ${currency} + ' ' + ${#numbers.formatDecimal(finalAmount, 1, 2)}"
+          >
+            Refund Amount: $50.00
+          </div>
+          <p><strong>Refund Status:</strong> ${paymentStatus}</p>
+          <p>Please allow 3-5 business days for the refund to appear in your account.</p>
+        </div>
+
+        <div class="next-steps">
+          <h4>📋 What happens next?</h4>
+          <ol>
+            <li>Refund has been initiated to your original payment method</li>
+            <li>You will receive a confirmation email once the refund is processed</li>
+            <li>The refund will appear in your account within 3-5 business days</li>
+            <li>A return confirmation will be added to your order history</li>
+          </ol>
+        </div>
+
+        <div class="feedback-section">
+          <h4>📝 Help us improve</h4>
+          <p>We'd love to hear why you returned these items. Your feedback helps us serve you better in the future.</p>
+          <p style="margin: 10px 0; font-size: 14px; color: #666">
+            Common reasons: Size didn't fit, Changed my mind, Product didn't meet expectations, etc.
+          </p>
+        </div>
+
+        <div style="text-align: center; margin: 30px 0">
+          <a href="${baseUrl}/orders/${id}" class="button">View Order Details</a>
+          <a href="${baseUrl}/products" class="button secondary">Shop Again</a>
+        </div>
+
+        <div style="background-color: #f8f9fa; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center">
+          <h4>❓ Questions about your return?</h4>
+          <p>If you have any questions about this return or need further assistance, please contact our customer support team.</p>
+          <p style="margin: 10px 0">
+            <strong>Email:</strong> returns@yourstore.com<br />
+            <strong>Phone:</strong> 1-800-RETURNS
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>Thank you for your understanding. We hope to serve you better in the future.</p>
+        <p>© <span th:text="${#dates.year(#dates.createNow())}">2024</span> Your E-commerce Store. All rights reserved.</p>
+      </div>
+    </div>
+  </body>
+</html>

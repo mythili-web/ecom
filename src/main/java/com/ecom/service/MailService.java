@@ -2,6 +2,8 @@ package com.ecom.service;
 
 import com.ecom.config.Constants;
 import com.ecom.domain.User;
+import com.ecom.domain.UserProfile;
+import com.ecom.service.dto.OrderDTO;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.Map;
@@ -96,6 +98,17 @@ public class MailService {
 
     @Async
     public void sendEmailFromTemplateWithContext(User user, String templateName, String titleKey, Map<String, Object> contextVariables) {
+        sendEmailFromTemplateWithContext(user, templateName, titleKey, null, contextVariables);
+    }
+
+    @Async
+    public void sendEmailFromTemplateWithContext(
+        User user,
+        String templateName,
+        String titleKey,
+        Object[] titleParams,
+        Map<String, Object> contextVariables
+    ) {
         if (user == null || user.getEmail() == null) {
             log.debug("Email or user doesn't exist");
             return;
@@ -113,7 +126,7 @@ public class MailService {
             }
         }
         String content = templateEngine.process(templateName, context);
-        String subject = messageSource.getMessage(titleKey, null, locale);
+        String subject = messageSource.getMessage(titleKey, titleParams, locale);
         sendEmail(user.getEmail(), subject, content, false, true);
     }
 
@@ -177,5 +190,297 @@ public class MailService {
     public void sendPasswordResetMail(User user) {
         log.debug("Sending password reset email to '{}'", user.getEmail());
         sendEmailFromTemplate(user, Constants.MAIL_TEMPLATE_PASSWORD_RESET, Constants.EMAIL_TITLE_RESET);
+    }
+
+    /**
+     * Sends order confirmation email to the user.
+     * @param user the user to send the order confirmation email to
+     * @param orderDTO the order details
+     */
+    @Async
+    public void sendOrderConfirmationEmail(UserProfile user, OrderDTO orderDTO) {
+        if (user == null || user.getUser() == null || user.getUser().getEmail() == null) {
+            log.debug("User or email doesn't exist for order confirmation");
+            return;
+        }
+
+        log.debug("Sending order confirmation email to '{}' for order '{}'", user.getUser().getEmail(), orderDTO.getOrderNumber());
+
+        Map<String, Object> contextVariables = new java.util.HashMap<>();
+        contextVariables.put("orderNumber", orderDTO.getOrderNumber());
+        contextVariables.put("orderDate", orderDTO.getOrderDate());
+        contextVariables.put("status", orderDTO.getStatus());
+        contextVariables.put("paymentStatus", orderDTO.getPaymentStatus());
+        contextVariables.put("totalAmount", orderDTO.getTotalAmount());
+        contextVariables.put("discountAmount", orderDTO.getDiscountAmount());
+        contextVariables.put("taxAmount", orderDTO.getTaxAmount());
+        contextVariables.put("shippingAmount", orderDTO.getShippingAmount());
+        contextVariables.put("finalAmount", orderDTO.getFinalAmount());
+        contextVariables.put("currency", orderDTO.getCurrency());
+        contextVariables.put("shippingMethod", orderDTO.getShippingMethod());
+        contextVariables.put("trackingNumber", orderDTO.getTrackingNumber());
+        contextVariables.put("estimatedDelivery", orderDTO.getEstimatedDelivery());
+        contextVariables.put("actualDelivery", orderDTO.getActualDelivery());
+        contextVariables.put("isGift", orderDTO.getIsGift());
+        contextVariables.put("giftMessage", orderDTO.getGiftMessage());
+        contextVariables.put("couponCode", orderDTO.getCouponCode());
+        contextVariables.put("items", orderDTO.getItems());
+        contextVariables.put("addresses", orderDTO.getAddresses());
+        contextVariables.put("payments", orderDTO.getPayments());
+        contextVariables.put("baseUrl", jHipsterProperties.getMail().getBaseUrl());
+
+        sendEmailFromTemplateWithContext(
+            user.getUser(),
+            Constants.MAIL_TEMPLATE_ORDER_CONFIRMATION,
+            Constants.EMAIL_TITLE_ORDER_CONFIRMATION,
+            new Object[] { orderDTO.getOrderNumber() },
+            contextVariables
+        );
+    }
+
+    @Async
+    public void sendOrderShippedEmail(UserProfile user, OrderDTO orderDTO) {
+        if (user == null || user.getUser() == null || user.getUser().getEmail() == null) {
+            log.debug("User or email doesn't exist for order shipped email");
+            return;
+        }
+
+        log.debug("Sending order shipped email to '{}' for order '{}'", user.getUser().getEmail(), orderDTO.getOrderNumber());
+
+        Map<String, Object> contextVariables = new java.util.HashMap<>();
+        contextVariables.put("orderNumber", orderDTO.getOrderNumber());
+        contextVariables.put("orderDate", orderDTO.getOrderDate());
+        contextVariables.put("status", orderDTO.getStatus());
+        contextVariables.put("paymentStatus", orderDTO.getPaymentStatus());
+        contextVariables.put("totalAmount", orderDTO.getTotalAmount());
+        contextVariables.put("discountAmount", orderDTO.getDiscountAmount());
+        contextVariables.put("taxAmount", orderDTO.getTaxAmount());
+        contextVariables.put("shippingAmount", orderDTO.getShippingAmount());
+        contextVariables.put("finalAmount", orderDTO.getFinalAmount());
+        contextVariables.put("currency", orderDTO.getCurrency());
+        contextVariables.put("shippingMethod", orderDTO.getShippingMethod());
+        contextVariables.put("trackingNumber", orderDTO.getTrackingNumber());
+        contextVariables.put("estimatedDelivery", orderDTO.getEstimatedDelivery());
+        contextVariables.put("actualDelivery", orderDTO.getActualDelivery());
+        contextVariables.put("isGift", orderDTO.getIsGift());
+        contextVariables.put("giftMessage", orderDTO.getGiftMessage());
+        contextVariables.put("couponCode", orderDTO.getCouponCode());
+        contextVariables.put("items", orderDTO.getItems());
+        contextVariables.put("addresses", orderDTO.getAddresses());
+        contextVariables.put("payments", orderDTO.getPayments());
+        contextVariables.put("baseUrl", jHipsterProperties.getMail().getBaseUrl());
+
+        sendEmailFromTemplateWithContext(
+            user.getUser(),
+            "mail/ecom/order/order-shipped",
+            Constants.EMAIL_TITLE_ORDER_SHIPPED,
+            new Object[] { orderDTO.getOrderNumber() },
+            contextVariables
+        );
+    }
+
+    @Async
+    public void sendOrderDeliveredEmail(UserProfile user, OrderDTO orderDTO) {
+        if (user == null || user.getUser() == null || user.getUser().getEmail() == null) {
+            log.debug("User or email doesn't exist for order delivered email");
+            return;
+        }
+
+        log.debug("Sending order delivered email to '{}' for order '{}'", user.getUser().getEmail(), orderDTO.getOrderNumber());
+
+        Map<String, Object> contextVariables = new java.util.HashMap<>();
+        contextVariables.put("orderNumber", orderDTO.getOrderNumber());
+        contextVariables.put("orderDate", orderDTO.getOrderDate());
+        contextVariables.put("status", orderDTO.getStatus());
+        contextVariables.put("paymentStatus", orderDTO.getPaymentStatus());
+        contextVariables.put("totalAmount", orderDTO.getTotalAmount());
+        contextVariables.put("discountAmount", orderDTO.getDiscountAmount());
+        contextVariables.put("taxAmount", orderDTO.getTaxAmount());
+        contextVariables.put("shippingAmount", orderDTO.getShippingAmount());
+        contextVariables.put("finalAmount", orderDTO.getFinalAmount());
+        contextVariables.put("currency", orderDTO.getCurrency());
+        contextVariables.put("shippingMethod", orderDTO.getShippingMethod());
+        contextVariables.put("trackingNumber", orderDTO.getTrackingNumber());
+        contextVariables.put("estimatedDelivery", orderDTO.getEstimatedDelivery());
+        contextVariables.put("actualDelivery", orderDTO.getActualDelivery());
+        contextVariables.put("isGift", orderDTO.getIsGift());
+        contextVariables.put("giftMessage", orderDTO.getGiftMessage());
+        contextVariables.put("couponCode", orderDTO.getCouponCode());
+        contextVariables.put("items", orderDTO.getItems());
+        contextVariables.put("addresses", orderDTO.getAddresses());
+        contextVariables.put("payments", orderDTO.getPayments());
+        contextVariables.put("baseUrl", jHipsterProperties.getMail().getBaseUrl());
+
+        sendEmailFromTemplateWithContext(
+            user.getUser(),
+            "mail/ecom/order/order-delivered",
+            Constants.EMAIL_TITLE_ORDER_DELIVERED,
+            new Object[] { orderDTO.getOrderNumber() },
+            contextVariables
+        );
+    }
+
+    @Async
+    public void sendOrderCancelledEmail(UserProfile user, OrderDTO orderDTO) {
+        if (user == null || user.getUser() == null || user.getUser().getEmail() == null) {
+            log.debug("User or email doesn't exist for order cancelled email");
+            return;
+        }
+
+        log.debug("Sending order cancelled email to '{}' for order '{}'", user.getUser().getEmail(), orderDTO.getOrderNumber());
+
+        Map<String, Object> contextVariables = new java.util.HashMap<>();
+        contextVariables.put("orderNumber", orderDTO.getOrderNumber());
+        contextVariables.put("orderDate", orderDTO.getOrderDate());
+        contextVariables.put("status", orderDTO.getStatus());
+        contextVariables.put("paymentStatus", orderDTO.getPaymentStatus());
+        contextVariables.put("totalAmount", orderDTO.getTotalAmount());
+        contextVariables.put("discountAmount", orderDTO.getDiscountAmount());
+        contextVariables.put("taxAmount", orderDTO.getTaxAmount());
+        contextVariables.put("shippingAmount", orderDTO.getShippingAmount());
+        contextVariables.put("finalAmount", orderDTO.getFinalAmount());
+        contextVariables.put("currency", orderDTO.getCurrency());
+        contextVariables.put("shippingMethod", orderDTO.getShippingMethod());
+        contextVariables.put("trackingNumber", orderDTO.getTrackingNumber());
+        contextVariables.put("estimatedDelivery", orderDTO.getEstimatedDelivery());
+        contextVariables.put("actualDelivery", orderDTO.getActualDelivery());
+        contextVariables.put("isGift", orderDTO.getIsGift());
+        contextVariables.put("giftMessage", orderDTO.getGiftMessage());
+        contextVariables.put("couponCode", orderDTO.getCouponCode());
+        contextVariables.put("items", orderDTO.getItems());
+        contextVariables.put("addresses", orderDTO.getAddresses());
+        contextVariables.put("payments", orderDTO.getPayments());
+        contextVariables.put("baseUrl", jHipsterProperties.getMail().getBaseUrl());
+
+        sendEmailFromTemplateWithContext(
+            user.getUser(),
+            "mail/ecom/order/order-cancelled",
+            Constants.EMAIL_TITLE_ORDER_CANCELLED,
+            new Object[] { orderDTO.getOrderNumber() },
+            contextVariables
+        );
+    }
+
+    @Async
+    public void sendOrderRefundedEmail(UserProfile user, OrderDTO orderDTO) {
+        if (user == null || user.getUser() == null || user.getUser().getEmail() == null) {
+            log.debug("User or email doesn't exist for order refunded email");
+            return;
+        }
+
+        log.debug("Sending order refunded email to '{}' for order '{}'", user.getUser().getEmail(), orderDTO.getOrderNumber());
+
+        Map<String, Object> contextVariables = new java.util.HashMap<>();
+        contextVariables.put("orderNumber", orderDTO.getOrderNumber());
+        contextVariables.put("orderDate", orderDTO.getOrderDate());
+        contextVariables.put("status", orderDTO.getStatus());
+        contextVariables.put("paymentStatus", orderDTO.getPaymentStatus());
+        contextVariables.put("totalAmount", orderDTO.getTotalAmount());
+        contextVariables.put("discountAmount", orderDTO.getDiscountAmount());
+        contextVariables.put("taxAmount", orderDTO.getTaxAmount());
+        contextVariables.put("shippingAmount", orderDTO.getShippingAmount());
+        contextVariables.put("finalAmount", orderDTO.getFinalAmount());
+        contextVariables.put("currency", orderDTO.getCurrency());
+        contextVariables.put("shippingMethod", orderDTO.getShippingMethod());
+        contextVariables.put("trackingNumber", orderDTO.getTrackingNumber());
+        contextVariables.put("estimatedDelivery", orderDTO.getEstimatedDelivery());
+        contextVariables.put("actualDelivery", orderDTO.getActualDelivery());
+        contextVariables.put("isGift", orderDTO.getIsGift());
+        contextVariables.put("giftMessage", orderDTO.getGiftMessage());
+        contextVariables.put("couponCode", orderDTO.getCouponCode());
+        contextVariables.put("items", orderDTO.getItems());
+        contextVariables.put("addresses", orderDTO.getAddresses());
+        contextVariables.put("payments", orderDTO.getPayments());
+        contextVariables.put("baseUrl", jHipsterProperties.getMail().getBaseUrl());
+
+        sendEmailFromTemplateWithContext(
+            user.getUser(),
+            "mail/ecom/order/order-refunded",
+            Constants.EMAIL_TITLE_ORDER_REFUNDED,
+            new Object[] { orderDTO.getOrderNumber() },
+            contextVariables
+        );
+    }
+
+    @Async
+    public void sendOrderReturnedEmail(UserProfile user, OrderDTO orderDTO) {
+        if (user == null || user.getUser() == null || user.getUser().getEmail() == null) {
+            log.debug("User or email doesn't exist for order returned email");
+            return;
+        }
+
+        log.debug("Sending order returned email to '{}' for order '{}'", user.getUser().getEmail(), orderDTO.getOrderNumber());
+
+        Map<String, Object> contextVariables = new java.util.HashMap<>();
+        contextVariables.put("orderNumber", orderDTO.getOrderNumber());
+        contextVariables.put("orderDate", orderDTO.getOrderDate());
+        contextVariables.put("status", orderDTO.getStatus());
+        contextVariables.put("paymentStatus", orderDTO.getPaymentStatus());
+        contextVariables.put("totalAmount", orderDTO.getTotalAmount());
+        contextVariables.put("discountAmount", orderDTO.getDiscountAmount());
+        contextVariables.put("taxAmount", orderDTO.getTaxAmount());
+        contextVariables.put("shippingAmount", orderDTO.getShippingAmount());
+        contextVariables.put("finalAmount", orderDTO.getFinalAmount());
+        contextVariables.put("currency", orderDTO.getCurrency());
+        contextVariables.put("shippingMethod", orderDTO.getShippingMethod());
+        contextVariables.put("trackingNumber", orderDTO.getTrackingNumber());
+        contextVariables.put("estimatedDelivery", orderDTO.getEstimatedDelivery());
+        contextVariables.put("actualDelivery", orderDTO.getActualDelivery());
+        contextVariables.put("isGift", orderDTO.getIsGift());
+        contextVariables.put("giftMessage", orderDTO.getGiftMessage());
+        contextVariables.put("couponCode", orderDTO.getCouponCode());
+        contextVariables.put("items", orderDTO.getItems());
+        contextVariables.put("addresses", orderDTO.getAddresses());
+        contextVariables.put("payments", orderDTO.getPayments());
+        contextVariables.put("baseUrl", jHipsterProperties.getMail().getBaseUrl());
+
+        sendEmailFromTemplateWithContext(
+            user.getUser(),
+            "mail/ecom/order/order-returned",
+            Constants.EMAIL_TITLE_ORDER_RETURNED,
+            new Object[] { orderDTO.getOrderNumber() },
+            contextVariables
+        );
+    }
+
+    @Async
+    public void sendOrderProcessingEmail(UserProfile user, OrderDTO orderDTO) {
+        if (user == null || user.getUser() == null || user.getUser().getEmail() == null) {
+            log.debug("User or email doesn't exist for order processing email");
+            return;
+        }
+
+        log.debug("Sending order processing email to '{}' for order '{}'", user.getUser().getEmail(), orderDTO.getOrderNumber());
+
+        Map<String, Object> contextVariables = new java.util.HashMap<>();
+        contextVariables.put("orderNumber", orderDTO.getOrderNumber());
+        contextVariables.put("orderDate", orderDTO.getOrderDate());
+        contextVariables.put("status", orderDTO.getStatus());
+        contextVariables.put("paymentStatus", orderDTO.getPaymentStatus());
+        contextVariables.put("totalAmount", orderDTO.getTotalAmount());
+        contextVariables.put("discountAmount", orderDTO.getDiscountAmount());
+        contextVariables.put("taxAmount", orderDTO.getTaxAmount());
+        contextVariables.put("shippingAmount", orderDTO.getShippingAmount());
+        contextVariables.put("finalAmount", orderDTO.getFinalAmount());
+        contextVariables.put("currency", orderDTO.getCurrency());
+        contextVariables.put("shippingMethod", orderDTO.getShippingMethod());
+        contextVariables.put("trackingNumber", orderDTO.getTrackingNumber());
+        contextVariables.put("estimatedDelivery", orderDTO.getEstimatedDelivery());
+        contextVariables.put("actualDelivery", orderDTO.getActualDelivery());
+        contextVariables.put("isGift", orderDTO.getIsGift());
+        contextVariables.put("giftMessage", orderDTO.getGiftMessage());
+        contextVariables.put("couponCode", orderDTO.getCouponCode());
+        contextVariables.put("items", orderDTO.getItems());
+        contextVariables.put("addresses", orderDTO.getAddresses());
+        contextVariables.put("payments", orderDTO.getPayments());
+        contextVariables.put("baseUrl", jHipsterProperties.getMail().getBaseUrl());
+
+        sendEmailFromTemplateWithContext(
+            user.getUser(),
+            "mail/ecom/order/order-processing",
+            Constants.EMAIL_TITLE_ORDER_PROCESSING,
+            new Object[] { orderDTO.getOrderNumber() },
+            contextVariables
+        );
     }
 }

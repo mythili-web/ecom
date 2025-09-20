@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, NavigationEnd } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { TranslateService } from '@ngx-translate/core';
 import { SessionStorageService } from 'ngx-webstorage';
@@ -16,6 +16,7 @@ export class AccountService {
   private userIdentity: Account | null = null;
   private authenticationState = new ReplaySubject<Account | null>(1);
   private accountCache$?: Observable<Account> | null;
+  private isNavigating = false;
 
   constructor(
     private translateService: TranslateService,
@@ -88,16 +89,64 @@ export class AccountService {
   }
 
   private navigateToStoredUrl(): void {
+    // Prevent multiple rapid navigation attempts
+    if (this.isNavigating) {
+      console.log('Navigation already in progress, skipping...');
+      return;
+    }
+
+    this.isNavigating = true;
+
     // previousState can be set in the authExpiredInterceptor and in the userRouteAccessService
     // if login is successful, go to stored previousState and clear previousState
     const previousUrl = this.stateStorageService.getUrl();
     if (previousUrl) {
       this.stateStorageService.clearUrl();
       this.router.navigateByUrl(previousUrl);
-    } else {
-      // No stored URL: navigate to home as a sensible default so standard
-      // sign-in flows return the user to the homepage after success.
+      setTimeout(() => {
+        this.isNavigating = false;
+      }, 100);
+      return;
+    }
+
+    // No stored URL: wait for router to be ready before checking current URL
+    // Use router events to ensure navigation has stabilized
+    const checkNavigation = () => {
+      // Use router state snapshot for more reliable URL detection
+      const currentUrl = this.router.routerState.snapshot.url;
+
+      // Check if current URL is valid (not root, not empty, and not just a fragment)
+      if (
+        currentUrl &&
+        currentUrl !== '/' &&
+        currentUrl !== '' &&
+        currentUrl !== '/#' &&
+        !currentUrl.startsWith('/?') &&
+        currentUrl.length > 1
+      ) {
+        // User is already on a valid page, don't navigate away
+        console.log('Preserving current route:', currentUrl);
+        this.isNavigating = false;
+        return;
+      }
+
+      // Only navigate to home as default if we're actually at root or undefined URL
+      console.log('Navigating to home from:', currentUrl);
       this.router.navigate(['']);
+      this.isNavigating = false;
+    };
+
+    // Check if router is already stable
+    if (this.router.navigated) {
+      checkNavigation();
+    } else {
+      // Wait for first navigation to complete
+      const subscription = this.router.events.subscribe(event => {
+        if (event instanceof NavigationEnd) {
+          subscription.unsubscribe();
+          checkNavigation();
+        }
+      });
     }
   }
 }

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Shipped - <span th:text="${orderNumber}">ORDER123</span></title>
+    <style>
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #f8f9fa;
+      }
+      .container {
+        background-color: #ffffff;
+        margin: 20px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .header {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+        padding: 30px 20px;
+        text-align: center;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+      }
+      .content {
+        padding: 30px 20px;
+      }
+      .tracking-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 8px;
+        padding: 25px;
+        margin: 20px 0;
+        text-align: center;
+      }
+      .tracking-number {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 10px 0;
+        letter-spacing: 1px;
+      }
+      .delivery-info {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        border-left: 4px solid #4facfe;
+      }
+      .delivery-info h4 {
+        margin: 0 0 10px 0;
+        color: #4facfe;
+        font-size: 18px;
+      }
+      .order-details {
+        background-color: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .order-details h3 {
+        margin: 0 0 15px 0;
+        color: #333;
+        font-size: 20px;
+        border-bottom: 2px solid #4facfe;
+        padding-bottom: 10px;
+      }
+      .item {
+        display: flex;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 1px solid #e9ecef;
+      }
+      .item:last-child {
+        border-bottom: none;
+      }
+      .item-image {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-right: 15px;
+        border: 1px solid #e9ecef;
+      }
+      .item-info {
+        flex: 1;
+      }
+      .item-name {
+        font-weight: 600;
+        font-size: 16px;
+        margin-bottom: 5px;
+        color: #333;
+      }
+      .item-sku {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 5px;
+      }
+      .item-price {
+        text-align: right;
+        font-weight: 600;
+        color: #4facfe;
+      }
+      .address-info {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .address-info h4 {
+        margin: 0 0 15px 0;
+        color: #333;
+        font-size: 18px;
+      }
+      .address-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+      .address-card {
+        background-color: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        padding: 15px;
+      }
+      .address-card h5 {
+        margin: 0 0 10px 0;
+        color: #4facfe;
+        font-size: 16px;
+      }
+      .address-details p {
+        margin: 5px 0;
+        font-size: 14px;
+        color: #555;
+      }
+      .payment-info {
+        background-color: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .payment-info h4 {
+        margin: 0 0 15px 0;
+        color: #333;
+        font-size: 18px;
+      }
+      .payment-details {
+        background-color: #f8f9fa;
+        border-radius: 6px;
+        padding: 15px;
+      }
+      .payment-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+      .payment-row:last-child {
+        margin-bottom: 0;
+      }
+      .status-badge {
+        background-color: #28a745;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .btn {
+        display: inline-block;
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+        text-decoration: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(79, 172, 254, 0.3);
+      }
+      .footer {
+        background-color: #f8f9fa;
+        padding: 20px;
+        text-align: center;
+        color: #666;
+        font-size: 14px;
+      }
+      .footer a {
+        color: #4facfe;
+        text-decoration: none;
+      }
+      .footer a:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 480px) {
+        .container {
+          margin: 10px;
+        }
+        .header {
+          padding: 20px 15px;
+        }
+        .content {
+          padding: 20px 15px;
+        }
+        .item {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .item-price {
+          text-align: left;
+          margin-top: 10px;
+        }
+        .payment-row {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .payment-row span:last-child {
+          margin-top: 5px;
+        }
+      }
+      .order-info {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        border-left: 4px solid #4facfe;
+      }
+      .status-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        background-color: #17a2b8;
+        color: white;
+      }
+      .shipping-timeline {
+        margin: 30px 0;
+      }
+      .timeline-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        position: relative;
+      }
+      .timeline-item:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        left: 15px;
+        top: 30px;
+        width: 2px;
+        height: 40px;
+        background-color: #dee2e6;
+      }
+      .timeline-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+      .timeline-icon.active {
+        background-color: #28a745;
+        color: white;
+      }
+      .timeline-icon.pending {
+        background-color: #dee2e6;
+        color: #666;
+      }
+      .timeline-content {
+        flex: 1;
+      }
+      .timeline-title {
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+      .timeline-date {
+        color: #666;
+        font-size: 14px;
+      }
+      .delivery-info {
+        background-color: #e8f5e8;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        border-left: 4px solid #28a745;
+      }
+      .button {
+        display: inline-block;
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+        padding: 12px 24px;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        margin: 10px 5px;
+      }
+      .button:hover {
+        opacity: 0.9;
+      }
+      .footer {
+        background-color: #f8f9fa;
+        padding: 20px;
+        text-align: center;
+        color: #666;
+        font-size: 14px;
+      }
+      @media (max-width: 600px) {
+        .container {
+          margin: 10px;
+        }
+        .header {
+          padding: 20px 15px;
+        }
+        .content {
+          padding: 20px 15px;
+        }
+        .tracking-section {
+          padding: 20px 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🚚 Order Shipped!</h1>
+        <p>Your order is on its way</p>
+      </div>
+
+      <div class="content">
+        <div class="tracking-section">
+          <h3>📦 Track Your Package</h3>
+          <div th:if="${trackingNumber != null}" class="tracking-number" th:text="${trackingNumber}">TRACK123456</div>
+          <p th:if="${trackingNumber != null}">Use this tracking number to monitor your shipment</p>
+        </div>
+
+        <div class="order-info">
+          <h3>Order Details</h3>
+          <p><strong>Order Number:</strong> <span th:text="${orderNumber}">ORDER123</span></p>
+          <p><strong>Status:</strong> <span class="status-badge" th:text="${status}">SHIPPED</span></p>
+          <p th:if="${shippingMethod != null}">
+            <strong>Shipping Method:</strong> <span th:text="${shippingMethod}">Standard Shipping</span>
+          </p>
+        </div>
+
+        <div class="shipping-timeline">
+          <h3>Shipping Progress</h3>
+          <div class="timeline-item">
+            <div class="timeline-icon active">✓</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Order Confirmed</div>
+              <div class="timeline-date" th:text="${#temporals.format(orderDate, 'MMM dd, yyyy')}">Jan 01, 2024</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-icon active">📦</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Order Processed</div>
+              <div class="timeline-date">Completed</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-icon active">🚚</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Order Shipped</div>
+              <div class="timeline-date" th:text="${#temporals.format(#dates.createNow(), 'MMM dd, yyyy')}">Jan 01, 2024</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-icon pending">📍</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Out for Delivery</div>
+              <div class="timeline-date">Pending</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-icon pending">✓</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Delivered</div>
+              <div
+                class="timeline-date"
+                th:text="${estimatedDelivery != null ? 'Expected: ' + #temporals.format(estimatedDelivery, 'MMM dd, yyyy') : 'Pending'}"
+              >
+                Expected: Jan 05, 2024
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div th:if="${estimatedDelivery != null}" class="delivery-info">
+          <h4>📅 Delivery Information</h4>
+          <p>
+            <strong>Estimated Delivery:</strong> <span th:text="${#temporals.format(estimatedDelivery, 'MMM dd, yyyy')}">Jan 05, 2024</span>
+          </p>
+          <p>Please ensure someone is available to receive the package. You may need to show ID for verification.</p>
+        </div>
+
+        <div th:if="${items != null and #lists.size(items) > 0}" class="order-details">
+          <h3>📋 Order Items</h3>
+          <div th:each="item : ${items}" class="item">
+            <img
+              th:if="${item.productMainImage != null}"
+              th:src="${item.productMainImage}"
+              th:alt="${item.productName}"
+              class="item-image"
+            />
+            <div class="item-info">
+              <div class="item-name" th:text="${item.productName}">Product Name</div>
+              <div class="item-sku" th:text="'SKU: ' + ${item.productSku}">SKU: PROD123</div>
+              <div th:if="${item.variantInfo != null}" style="color: #666; font-size: 14px" th:text="${item.variantInfo}">Variant Info</div>
+              <div style="margin-top: 8px">
+                <span style="color: #666" th:text="'Quantity: ' + ${item.quantity}">Quantity: 1</span>
+                <span
+                  th:if="${item.unitPrice != null}"
+                  style="margin-left: 15px; color: #666"
+                  th:text="'Unit Price: ' + ${currency} + ' ' + ${#numbers.formatDecimal(item.unitPrice, 1, 2)}"
+                  >Unit Price: $10.00</span
+                >
+              </div>
+              <div
+                th:if="${item.discountAmount != null and item.discountAmount > 0}"
+                style="color: #28a745; font-size: 14px"
+                th:text="'Discount: -' + ${currency} + ' ' + ${#numbers.formatDecimal(item.discountAmount, 1, 2)}"
+              >
+                Discount: -$5.00
+              </div>
+              <div
+                th:if="${item.taxAmount != null and item.taxAmount > 0}"
+                style="color: #666; font-size: 14px"
+                th:text="'Tax: ' + ${currency} + ' ' + ${#numbers.formatDecimal(item.taxAmount, 1, 2)}"
+              >
+                Tax: $2.00
+              </div>
+            </div>
+            <div class="item-price">
+              <div style="font-weight: 600; color: #4facfe" th:text="${currency} + ' ' + ${#numbers.formatDecimal(item.totalPrice, 1, 2)}">
+                $10.00
+              </div>
+              <div th:if="${item.status != null}" style="font-size: 12px; color: #666; text-transform: uppercase" th:text="${item.status}">
+                SHIPPED
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div th:if="${addresses != null and #lists.size(addresses) > 0}" class="address-info">
+          <h4>📍 Delivery Address</h4>
+          <div class="address-grid">
+            <div
+              th:each="address : ${addresses}"
+              th:if="${address.type != null and address.userAddress != null and address.type.name() == 'SHIPPINGADDRESS'}"
+              class="address-card"
+            >
+              <h5 th:text="${#strings.capitalize(#strings.replace(address.type, '_', ' '))}">Shipping Address</h5>
+              <div class="address-details">
+                <p><strong th:text="${address.userAddress.name}">John Doe</strong></p>
+                <p th:text="${address.userAddress.addressLine1}">123 Main St</p>
+                <p th:if="${address.userAddress.addressLine2 != null}" th:text="${address.userAddress.addressLine2}">Apt 4B</p>
+                <p
+                  th:text="${address.userAddress.cityStr} + ', ' + ${address.userAddress.stateStr} + ' ' + ${address.userAddress.pincodeStr}"
+                >
+                  City, State 12345
+                </p>
+                <p th:text="${address.userAddress.countryStr}">Country</p>
+                <p>📞 <span th:text="${address.userAddress.phoneNumberStr}">+1-234-567-8900</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div th:if="${payments != null and #lists.size(payments) > 0}" class="payment-info">
+          <h4>💳 Payment Details</h4>
+          <div th:each="payment : ${payments}" class="payment-details">
+            <div class="payment-row">
+              <span><strong>Payment Method:</strong></span>
+              <span th:text="${payment.paymentType != null ? payment.paymentType : 'N/A'}">Credit Card</span>
+            </div>
+            <div class="payment-row">
+              <span><strong>Transaction ID:</strong></span>
+              <span th:text="${payment.gatewayTransactionId != null ? payment.gatewayTransactionId : 'N/A'}">TXN123456</span>
+            </div>
+            <div class="payment-row">
+              <span><strong>Amount Paid:</strong></span>
+              <span th:text="${currency} + ' ' + ${#numbers.formatDecimal(payment.amount, 1, 2)}">$100.00</span>
+            </div>
+            <div class="payment-row">
+              <span><strong>Payment Date:</strong></span>
+              <span th:text="${#temporals.format(payment.paymentDate, 'MMM dd, yyyy HH:mm')}">Jan 01, 2024 10:30</span>
+            </div>
+            <div class="payment-row">
+              <span><strong>Payment Status:</strong></span>
+              <span class="status-badge" th:text="${payment.status}">COMPLETED</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin: 30px 0">
+          <a href="${baseUrl}/track/${trackingNumber}" class="button" th:if="${trackingNumber != null}">Track Package</a>
+          <a href="${baseUrl}/orders/${id}" class="button">View Order</a>
+        </div>
+
+        <div style="background-color: #fff3cd; border-radius: 8px; padding: 20px; margin: 20px 0; border-left: 4px solid #ffc107">
+          <h4>📞 Need Help?</h4>
+          <p>
+            If you have any questions about your shipment or need to make changes to your delivery, please contact our customer support
+            team.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>Thank you for choosing our service!</p>
+        <p>© <span th:text="${#dates.year(#dates.createNow())}">2024</span> Your E-commerce Store. All rights reserved.</p>
+      </div>
+    </div>
+  </body>
+</html>
