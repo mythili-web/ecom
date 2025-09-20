@@ -8,6 +8,7 @@ import { takeUntil } from 'rxjs/operators';
 
 import { AccountService } from 'app/core/auth/account.service';
 import { Account } from 'app/core/auth/account.model';
+import { ECOMMERCE_ROUTES } from 'app/config/ecom.constants';
 
 @Component({
   selector: 'sys-home',
@@ -47,7 +48,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   login(): void {
-    this.router.navigate(['/login']);
+    this.router.navigate([ECOMMERCE_ROUTES.LOGIN]);
   }
 
   ngOnDestroy(): void {

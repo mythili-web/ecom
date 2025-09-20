@@ -7,6 +7,7 @@ import { Router } from '@angular/router';
 import { LoginService } from 'app/login/login.service';
 import { StateStorageService } from 'app/core/auth/state-storage.service';
 import { AccountService } from 'app/core/auth/account.service';
+import { ECOMMERCE_ROUTES } from 'app/config/ecom.constants';
 
 @Injectable()
 export class AuthExpiredInterceptor implements HttpInterceptor {
@@ -24,7 +25,7 @@ export class AuthExpiredInterceptor implements HttpInterceptor {
           if (err.status === 401 && err.url && !err.url.includes('api/account') && this.accountService.isAuthenticated()) {
             this.stateStorageService.storeUrl(this.router.routerState.snapshot.url);
             this.loginService.logout();
-            this.router.navigate(['/login']);
+            this.router.navigate([ECOMMERCE_ROUTES.LOGIN]);
           }
         },
       })

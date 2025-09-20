@@ -3,6 +3,7 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { UserCartService, CartItemDTO, CartDTO } from 'app/shared/cart/user-cart.service';
 import { AccountService } from 'app/core/auth/account.service';
+import { StateStorageService } from 'app/core/auth/state-storage.service';
 import { faMinus, faPlus, faTrashAlt } from '@fortawesome/free-solid-svg-icons';
 import { Router } from '@angular/router';
 import { AlertService } from 'app/core/util/alert.service';
@@ -44,6 +45,7 @@ export class ViewcartComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     private alertService: AlertService,
     private accountService: AccountService,
+    private stateStorageService: StateStorageService,
     private ecomLayoutService: EcomLayoutService
   ) {}
 
@@ -301,9 +303,28 @@ export class ViewcartComponent implements OnInit, OnDestroy {
   }
 
   proceedToCheckout(): void {
-    this.router.navigate([this.ROUTES.CHECKOUT_ADDRESS], {
-      queryParams: { context: 'checkout' },
-    });
+    // If user is not authenticated, store a safe return URL (viewcart)
+    // so after login the user is returned to the cart to review any changes.
+    if (this.accountService.isAuthenticated()) {
+      this.router.navigate([this.ROUTES.CHECKOUT_ADDRESS], {
+        queryParams: { context: 'checkout' },
+      });
+    } else {
+      // If user is not authenticated, store the viewcart URL so after login they
+      // return to the cart (to validate quantities/prices) instead of jumping
+      // directly into checkout where the cart may have changed.
+      try {
+        this.stateStorageService.storeUrl(this.ROUTES.VIEWCART);
+      } catch (err) {
+        console.error('Failed to store return URL for login redirect:', err);
+      }
+      // Navigate to signin page. UserRouteAccessService will also redirect to signin
+      // for guarded routes, but we explicitly send the user to signin so we control
+      // the stored return URL.
+      this.router.navigate([this.ROUTES.SIGNIN]);
+    }
+
+    // All navigation is handled above depending on authentication state.
   }
 
   continueShopping(): void {

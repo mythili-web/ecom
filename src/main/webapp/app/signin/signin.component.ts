@@ -73,7 +73,8 @@ export class SignInComponent implements OnInit {
           },
         });
 
-        this.router.navigate(['']); // navigate to home on success
+        // Post-login navigation handled by AccountService.navigateToStoredUrl()
+        // which will redirect to a stored URL (if any) or default home.
       },
       error: error => {
         this.loading = false;

@@ -255,7 +255,7 @@ export class SignUpComponent implements OnInit {
         clearInterval(this.popupInterval);
         this.showSuccessPopup = false;
         // Redirect to Sign In page
-        window.location.href = '/signin';
+        this.router.navigate([SIGN_UP_ROUTES.SIGN_IN]);
       }
     }, 1000);
   }

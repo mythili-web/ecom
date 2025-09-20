@@ -1,3 +1,5 @@
+import { ECOMMERCE_ROUTES } from 'app/config/ecom.constants';
+
 export const PDP_CONSTANTS = {
   API_URL: '/api/product/details',
   // Use server-side user cart endpoints
@@ -15,7 +17,7 @@ export const PDP_CONSTANTS = {
   LOCAL_STORAGE_GUEST_CART: 'guestCart',
   ROUTE_PRODUCT: '/product',
   ROUTE_CART: '/cart',
-  ROUTE_LOGIN: '/login',
+  ROUTE_LOGIN: ECOMMERCE_ROUTES.LOGIN,
 
   // UI Constants
   THUMBNAIL_HEIGHT: 400,
