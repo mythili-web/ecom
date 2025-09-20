@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { AccountService } from 'app/core/auth/account.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ERROR_MESSAGES } from '../error-messages.constants';
-import { SIGN_UP_FORM, SIGN_UP_MESSAGES, SIGN_UP_ROUTES } from './sign-up.constants';
+import { SIGN_UP_FORM, SIGN_UP_MESSAGES, SIGN_UP_ROUTES, OTP_PURPOSES, LOCAL_STORAGE_KEYS, MESSAGE_KEYS } from './sign-up.constants';
 
 @Component({
   selector: 'sys-sign-up',
@@ -67,16 +67,16 @@ export class SignUpComponent implements OnInit {
         this.emailCheckInProgress = false;
         if (res.output === false) {
           this.emailAvailable = true;
-          this.errorMessages['email'] = '';
+          this.errorMessages[MESSAGE_KEYS.EMAIL] = '';
         } else {
           this.emailAvailable = false;
-          this.errorMessages['email'] = 'Email Already In Use';
+          this.errorMessages[MESSAGE_KEYS.EMAIL] = SIGN_UP_MESSAGES.EMAIL_ALREADY_USED;
         }
       },
       (err: any) => {
         this.emailCheckInProgress = false;
         this.emailAvailable = null;
-        this.errorMessages['email'] = 'Error checking email.';
+        this.errorMessages[MESSAGE_KEYS.EMAIL] = SIGN_UP_MESSAGES.EMAIL_CHECK_ERROR;
       }
     );
   }
@@ -89,11 +89,11 @@ export class SignUpComponent implements OnInit {
     if (this.signUpForm.get(SIGN_UP_FORM.EMAIL)!.valid && this.emailAvailable === true) {
       this.sendOtpBtnDisabled = true;
       const email = this.signUpForm.get(SIGN_UP_FORM.EMAIL)!.value;
-      this.authService.sendOtpToEmail(email).subscribe(
+      this.authService.sendOtp(email, OTP_PURPOSES.REGISTRATION).subscribe(
         (res: any) => {
           if (res && res.output && res.output.id != null) {
             this.otpId = res.output.id;
-            localStorage.setItem('otpId', String(res.output.id));
+            localStorage.setItem(LOCAL_STORAGE_KEYS.OTP_ID, String(res.output.id));
             this.otpSent = true;
             this.successMessages[SIGN_UP_FORM.EMAIL] = SIGN_UP_MESSAGES.OTP_SENT_SUCCESS;
             this.errorMessages[SIGN_UP_FORM.EMAIL] = '';
@@ -104,8 +104,8 @@ export class SignUpComponent implements OnInit {
           }
           if (this.emailMsgTimeout) clearTimeout(this.emailMsgTimeout);
           this.emailMsgTimeout = setTimeout(() => {
-            this.successMessages['email'] = '';
-            this.errorMessages['email'] = '';
+            this.successMessages[MESSAGE_KEYS.EMAIL] = '';
+            this.errorMessages[MESSAGE_KEYS.EMAIL] = '';
           }, 7000);
         },
         (err: any) => {
@@ -114,42 +114,42 @@ export class SignUpComponent implements OnInit {
           this.sendOtpBtnDisabled = false;
           if (this.emailMsgTimeout) clearTimeout(this.emailMsgTimeout);
           this.emailMsgTimeout = setTimeout(() => {
-            this.errorMessages['email'] = '';
-            this.successMessages['email'] = '';
+            this.errorMessages[MESSAGE_KEYS.EMAIL] = '';
+            this.successMessages[MESSAGE_KEYS.EMAIL] = '';
           }, 7000);
         }
       );
     } else if (this.emailAvailable === false) {
-      this.errorMessages[SIGN_UP_FORM.EMAIL] = SIGN_UP_MESSAGES.EMAIL_ALREADY_USED;
+      this.errorMessages[MESSAGE_KEYS.EMAIL] = SIGN_UP_MESSAGES.EMAIL_ALREADY_USED;
       this.successMessages[SIGN_UP_FORM.EMAIL] = '';
       if (this.emailMsgTimeout) clearTimeout(this.emailMsgTimeout);
       this.emailMsgTimeout = setTimeout(() => {
-        this.errorMessages['email'] = '';
-        this.successMessages['email'] = '';
+        this.errorMessages[MESSAGE_KEYS.EMAIL] = '';
+        this.successMessages[MESSAGE_KEYS.EMAIL] = '';
       }, 7000);
     } else {
       this.errorMessages[SIGN_UP_FORM.EMAIL] = SIGN_UP_MESSAGES.INVALID_EMAIL;
       this.successMessages[SIGN_UP_FORM.EMAIL] = '';
       if (this.emailMsgTimeout) clearTimeout(this.emailMsgTimeout);
       this.emailMsgTimeout = setTimeout(() => {
-        this.errorMessages['email'] = '';
-        this.successMessages['email'] = '';
+        this.errorMessages[MESSAGE_KEYS.EMAIL] = '';
+        this.successMessages[MESSAGE_KEYS.EMAIL] = '';
       }, 7000);
     }
   }
 
   verifyOtp() {
     if (this.signUpForm.get('otp')!.valid) {
-      const otpId = localStorage.getItem('otpId');
+      const otpId = localStorage.getItem(LOCAL_STORAGE_KEYS.OTP_ID);
       const email = this.signUpForm.get('email')!.value;
       const otp = this.signUpForm.get('otp')!.value;
       if (!otpId) {
-        this.errorMessages['otp'] = 'OTP session expired. Please resend OTP.';
+        this.errorMessages[MESSAGE_KEYS.OTP] = SIGN_UP_MESSAGES.OTP_SESSION_EXPIRED;
         this.successMessages['otp'] = '';
         if (this.otpMsgTimeout) clearTimeout(this.otpMsgTimeout);
         this.otpMsgTimeout = setTimeout(() => {
-          this.errorMessages['otp'] = '';
-          this.successMessages['otp'] = '';
+          this.errorMessages[MESSAGE_KEYS.OTP] = '';
+          this.successMessages[MESSAGE_KEYS.OTP] = '';
         }, 7000);
         return;
       }
@@ -157,41 +157,41 @@ export class SignUpComponent implements OnInit {
       this.authService.verifyEmailOtp(payload).subscribe(
         (res: any) => {
           if (res && res.statusCode === 200) {
-            localStorage.removeItem('otpId');
+            localStorage.removeItem(LOCAL_STORAGE_KEYS.OTP_ID);
             this.otpVerified = true;
             this.otpFieldsFrozen = true;
             this.showChangeEmailBtn = true;
-            this.errorMessages['otp'] = '';
-            this.successMessages['otp'] = res.output || 'OTP verified successfully.';
+            this.errorMessages[MESSAGE_KEYS.OTP] = '';
+            this.successMessages[MESSAGE_KEYS.OTP] = res.output || 'OTP verified successfully.';
             this.signUpForm.get('email')!.disable();
             this.signUpForm.get('otp')!.disable();
           } else {
-            this.errorMessages['otp'] = res?.message || 'OTP verification failed.';
-            this.successMessages['otp'] = '';
+            this.errorMessages[MESSAGE_KEYS.OTP] = res?.message || 'OTP verification failed.';
+            this.successMessages[MESSAGE_KEYS.OTP] = '';
           }
           if (this.otpMsgTimeout) clearTimeout(this.otpMsgTimeout);
           this.otpMsgTimeout = setTimeout(() => {
-            this.successMessages['otp'] = '';
-            this.errorMessages['otp'] = '';
+            this.successMessages[MESSAGE_KEYS.OTP] = '';
+            this.errorMessages[MESSAGE_KEYS.OTP] = '';
           }, 7000);
         },
         (err: any) => {
-          this.errorMessages['otp'] = 'OTP verification failed.';
-          this.successMessages['otp'] = '';
+          this.errorMessages[MESSAGE_KEYS.OTP] = 'OTP verification failed.';
+          this.successMessages[MESSAGE_KEYS.OTP] = '';
           if (this.otpMsgTimeout) clearTimeout(this.otpMsgTimeout);
           this.otpMsgTimeout = setTimeout(() => {
-            this.errorMessages['otp'] = '';
-            this.successMessages['otp'] = '';
+            this.errorMessages[MESSAGE_KEYS.OTP] = '';
+            this.successMessages[MESSAGE_KEYS.OTP] = '';
           }, 7000);
         }
       );
     } else {
-      this.errorMessages['otp'] = 'Please enter a valid 6-digit OTP.';
-      this.successMessages['otp'] = '';
+      this.errorMessages[MESSAGE_KEYS.OTP] = 'Please enter a valid 6-digit OTP.';
+      this.successMessages[MESSAGE_KEYS.OTP] = '';
       if (this.otpMsgTimeout) clearTimeout(this.otpMsgTimeout);
       this.otpMsgTimeout = setTimeout(() => {
-        this.errorMessages['otp'] = '';
-        this.successMessages['otp'] = '';
+        this.errorMessages[MESSAGE_KEYS.OTP] = '';
+        this.successMessages[MESSAGE_KEYS.OTP] = '';
       }, 7000);
     }
   }
@@ -205,10 +205,10 @@ export class SignUpComponent implements OnInit {
     this.signUpForm.get('otp')!.enable();
     this.signUpForm.get('otp')!.reset();
     this.signUpForm.get('email')!.reset();
-    this.successMessages['email'] = '';
-    this.successMessages['otp'] = '';
-    this.errorMessages['email'] = '';
-    this.errorMessages['otp'] = '';
+    this.successMessages[MESSAGE_KEYS.EMAIL] = '';
+    this.successMessages[MESSAGE_KEYS.OTP] = '';
+    this.errorMessages[MESSAGE_KEYS.EMAIL] = '';
+    this.errorMessages[MESSAGE_KEYS.OTP] = '';
     if (this.emailMsgTimeout) clearTimeout(this.emailMsgTimeout);
     if (this.otpMsgTimeout) clearTimeout(this.otpMsgTimeout);
   }

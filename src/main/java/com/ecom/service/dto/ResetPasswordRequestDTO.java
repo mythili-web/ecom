@@ -11,9 +11,6 @@ public class ResetPasswordRequestDTO {
     private String email;
 
     @NotBlank
-    private String otp;
-
-    @NotBlank
     @Size(min = 6)
     private String password;
 
@@ -27,14 +24,6 @@ public class ResetPasswordRequestDTO {
 
     public void setEmail(String email) {
         this.email = email;
-    }
-
-    public String getOtp() {
-        return otp;
-    }
-
-    public void setOtp(String otp) {
-        this.otp = otp;
     }
 
     public String getPassword() {

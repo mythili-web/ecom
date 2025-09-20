@@ -95,6 +95,8 @@ public final class Constants {
     // Email title keys
     public static final String EMAIL_TITLE_ACTIVATION = "email.activation.title";
     public static final String EMAIL_TITLE_OTP = "email.otp.title";
+    public static final String EMAIL_TITLE_REGISTRATION = "email.otp.registration.title";
+    public static final String EMAIL_TITLE_PASSWORD_RESET = "email.otp.reset.title";
     public static final String EMAIL_TITLE_CREATION = "email.creation.title";
     public static final String EMAIL_TITLE_RESET = "email.reset.title";
     public static final String EMAIL_TITLE_ORDER_CONFIRMATION = "email.order.confirmation.title";

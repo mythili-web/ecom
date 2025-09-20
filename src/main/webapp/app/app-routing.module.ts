@@ -88,6 +88,10 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
           loadChildren: () => import('./auth/sign-up/sign-up.module').then(m => m.SignUpModule),
         },
         {
+          path: 'forgot-password',
+          loadChildren: () => import('./auth/ecom-forgot-password/ecom-forgot-password.module').then(m => m.EcomForgotPasswordModule),
+        },
+        {
           path: 'auth',
           loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule),
         },

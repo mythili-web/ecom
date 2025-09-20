@@ -9,6 +9,7 @@ import com.ecom.repository.UserRepository;
 import com.ecom.repository.search.OtpVerificationSearchRepository;
 import com.ecom.service.dto.OtpSendResponseDTO;
 import com.ecom.service.dto.OtpVerificationDTO;
+import com.ecom.service.dto.SendOtpRequestDTO;
 import com.ecom.service.mapper.OtpVerificationMapper;
 import com.ecom.util.AppHelperUtil;
 import java.time.Instant;
@@ -168,7 +169,8 @@ public class OtpVerificationService {
      * @param email the email to send OTP to
      * @return OtpSendResponseDTO with id and message
      */
-    public OtpSendResponseDTO generateOtpAndSendToEmail(String email) {
+    public OtpSendResponseDTO generateOtpAndSendToEmail(SendOtpRequestDTO requestDTO) {
+        String email = requestDTO.getEmail().trim().toLowerCase();
         String otp = String.format("%06d", new Random().nextInt(999999));
         OtpVerification otpVerification = new OtpVerification();
         otpVerification.setIdentifier(email);
@@ -176,7 +178,7 @@ public class OtpVerificationService {
         otpVerification.setGeneratedAt(Instant.now());
         otpVerification.setExpiresAt(Instant.now().plusSeconds(OTP_EXPIRY_MINUTES * 60));
         otpVerification.setAttemptsCount(0);
-        otpVerification.setPurpose(OtpPurpose.REGISTRATION);
+        otpVerification.setPurpose(OtpPurpose.valueOf(requestDTO.getOtpPurpose().toUpperCase()));
         otpVerification.setOtpType(OtpType.EMAIL);
         otpVerification.setIsUsed(false);
         otpVerification.setMaxAttempts(MAX_ATTEMPTS);
@@ -185,11 +187,7 @@ public class OtpVerificationService {
 
         try {
             Long id = otpVerification.getId();
-            mailService.sendUserRegistrationOtpEmail(
-                email.trim(),
-                otpVerification.getOtp(),
-                null // Hide verificationUrl
-            );
+            mailService.sendUserRegistrationOtpEmail(email.trim(), otpVerification.getOtp(), null, otpVerification.getPurpose());
             return new OtpSendResponseDTO(id, "OTP sent successfully");
         } catch (Exception e) {
             log.error("Failed to send OTP email", e);

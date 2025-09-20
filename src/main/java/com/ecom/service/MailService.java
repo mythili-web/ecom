@@ -3,6 +3,7 @@ package com.ecom.service;
 import com.ecom.config.Constants;
 import com.ecom.domain.User;
 import com.ecom.domain.UserProfile;
+import com.ecom.domain.enumeration.OtpPurpose;
 import com.ecom.service.dto.OrderDTO;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
@@ -143,7 +144,7 @@ public class MailService {
      * @param verificationUrl the verification URL
      */
     //@Async
-    public void sendUserRegistrationOtpEmail(String email, String otp, String verificationUrl) {
+    public void sendUserRegistrationOtpEmail(String email, String otp, String verificationUrl, OtpPurpose purpose) {
         if (email == null || email.isEmpty()) {
             log.debug("Email is missing");
             return;
@@ -158,7 +159,13 @@ public class MailService {
             context.setVariable(entry.getKey(), entry.getValue());
         }
         String content = templateEngine.process(Constants.MAIL_TEMPLATE_USER_REG_OTP, context);
-        String subject = messageSource.getMessage(Constants.EMAIL_TITLE_OTP, null, locale);
+        String titleMsg = "";
+        if (purpose == OtpPurpose.REGISTRATION) {
+            titleMsg = Constants.EMAIL_TITLE_REGISTRATION;
+        } else if (purpose == OtpPurpose.PASSWORD_RESET) {
+            titleMsg = Constants.EMAIL_TITLE_PASSWORD_RESET;
+        }
+        String subject = messageSource.getMessage(titleMsg, null, locale);
         sendEmail(email, subject, content, false, true);
     }
 
