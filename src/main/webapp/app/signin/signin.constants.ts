@@ -1,5 +1,7 @@
+import { ECOMMERCE_ROUTES } from 'app/config/ecom.constants';
+
 export const SIGNIN_ROUTES = {
-  LOGIN: '/signin',
+  LOGIN: ECOMMERCE_ROUTES.SIGNIN,
   FORGOT_PASSWORD: '/forgot-password',
   CREATE_ACCOUNT: '/register',
 };

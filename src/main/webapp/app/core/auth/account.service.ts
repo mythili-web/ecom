@@ -94,6 +94,10 @@ export class AccountService {
     if (previousUrl) {
       this.stateStorageService.clearUrl();
       this.router.navigateByUrl(previousUrl);
+    } else {
+      // No stored URL: navigate to home as a sensible default so standard
+      // sign-in flows return the user to the homepage after success.
+      this.router.navigate(['']);
     }
   }
 }

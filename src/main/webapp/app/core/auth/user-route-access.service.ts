@@ -5,6 +5,7 @@ import { map } from 'rxjs/operators';
 
 import { AccountService } from 'app/core/auth/account.service';
 import { StateStorageService } from './state-storage.service';
+import { ECOMMERCE_ROUTES } from 'app/config/ecom.constants';
 
 @Injectable({ providedIn: 'root' })
 export class UserRouteAccessService implements CanActivate {
@@ -28,7 +29,9 @@ export class UserRouteAccessService implements CanActivate {
         }
 
         this.stateStorageService.storeUrl(state.url);
-        this.router.navigate(['/']);
+        // Redirect unauthenticated users to the signin page so they can sign in
+        // and be returned to the originally requested URL afterwards.
+        this.router.navigate([ECOMMERCE_ROUTES.SIGNIN]);
         return false;
       })
     );

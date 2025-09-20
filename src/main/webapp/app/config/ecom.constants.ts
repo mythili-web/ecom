@@ -48,6 +48,8 @@ export const ECOMMERCE_ROUTES = {
   NEW_ARRIVALS: '/new-arrivals',
   BEST_SELLERS: '/best-sellers',
   SALE: '/sale',
+  LOGIN: '/login',
+  SIGNIN: '/signin',
   MYPROFILE: '/myprofile',
 };
 

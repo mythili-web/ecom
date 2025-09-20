@@ -47,10 +47,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
     this.loginService.login(this.loginForm.getRawValue()).subscribe({
       next: () => {
         this.authenticationError = false;
-        if (!this.router.getCurrentNavigation()) {
-          // There were no routing during login (eg from navigationToStoredUrl)
-          this.router.navigate(['']);
-        }
+        // Post-login navigation is handled by AccountService.navigateToStoredUrl()
+        // which will redirect to a stored URL (if any) or default home.
       },
       error: () => (this.authenticationError = true),
     });

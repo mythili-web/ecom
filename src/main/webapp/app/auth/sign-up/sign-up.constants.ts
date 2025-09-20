@@ -1,3 +1,5 @@
+import { ECOMMERCE_ROUTES } from 'app/config/ecom.constants';
+
 export const SIGN_UP_FORM = {
   FIRST_NAME: 'firstName',
   LAST_NAME: 'lastName',
@@ -24,5 +26,5 @@ export const SIGN_UP_MESSAGES = {
 
 export const SIGN_UP_ROUTES = {
   SIGN_UP: '/signup',
-  SIGN_IN: '/signin',
+  SIGN_IN: ECOMMERCE_ROUTES.SIGNIN,
 };
