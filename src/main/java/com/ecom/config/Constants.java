@@ -115,7 +115,16 @@ public final class Constants {
     public static final int MAX_ATTEMPTS = 5;
     public static final String ROLE_CODE_CUSTOMER = "CUSTOMER";
     public static final String ROLE_CODE_VENDOR = "VENDOR";
+    public static final String ROLE_CODE_ADMIN = "ADMIN";
     public static final String ROLE_CATEGORY_BUSINESS = "BUSINESS";
+
+    // Authentication error messages
+    public static final String USER_NOT_FOUND_MSG = "User not found";
+    public static final String USER_NOT_ACTIVATED_MSG = "User account is not activated";
+    public static final String USER_PROFILE_NOT_FOUND_MSG = "User profile not found";
+    public static final String USER_PROFILE_NOT_ACTIVE_MSG = "User profile is not active";
+    public static final String USER_INSUFFICIENT_ROLE_MSG = "User does not have required role (VENDOR or ADMIN)";
+    public static final String VENDOR_NOT_FOUND_MSG = "No active vendor found for this user";
 
     // Cart related constants
     public static final String CART_SESSION_PREFIX = "user-";
