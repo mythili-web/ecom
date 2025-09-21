@@ -143,7 +143,7 @@ public class UserJWTController {
         List<String> businessRoles = getBusinessRolesForUser(loginVM.getUsername(), authentication);
 
         // For business users, validate vendor-specific requirements
-        if (!"admin".equals(loginVM.getUsername()) && !"user".equals(loginVM.getUsername())) {
+        /*if (!"admin".equals(loginVM.getUsername()) && !"user".equals(loginVM.getUsername())) {
             // Check if user has VENDOR role
             boolean hasVendorRole = businessRoles.contains(Constants.ROLE_CODE_VENDOR);
 
@@ -157,12 +157,15 @@ public class UserJWTController {
                 throw new RuntimeException(Constants.USER_INSUFFICIENT_ROLE_MSG);
             }
 
-            // Find active vendor - assuming vendor email matches user email
-            vendorRepository
-                .findByEmailIgnoreCase(loginVM.getUsername())
-                .filter(v -> Boolean.TRUE.equals(v.getIsActive()))
-                .orElseThrow(() -> new RuntimeException(Constants.USER_NOT_ACTIVATED_MSG));
-        }
+            if(!businessRoles.contains(Constants.ROLE_ADMIN)) {
+            	// Find active vendor - assuming vendor email matches user email
+                vendorRepository
+                    .findByEmailIgnoreCase(loginVM.getUsername())
+                    .filter(v -> Boolean.TRUE.equals(v.getIsActive()))
+                    .orElseThrow(() -> new RuntimeException(Constants.USER_NOT_ACTIVATED_MSG));
+            }
+            
+        } */
 
         // All checks passed, generate token with business roles
         String jwt = tokenProvider.createTokenWithBusinessRoles(authentication, businessRoles, loginVM.isRememberMe());
