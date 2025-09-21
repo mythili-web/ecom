@@ -80,6 +80,8 @@ public class SecurityConfiguration {
             .antMatchers("/api/authenticate").permitAll()
             .antMatchers("/api/register").permitAll()
             .antMatchers("/api/activate").permitAll()
+            .antMatchers("/api/vendor/signin").permitAll()
+            .antMatchers("/api/user/signin").permitAll()
             .antMatchers("/api/auth/register-vendor").permitAll()
             .antMatchers("/api/auth/reset-password").permitAll()
             .antMatchers("/api/account/reset-password/init").permitAll()
