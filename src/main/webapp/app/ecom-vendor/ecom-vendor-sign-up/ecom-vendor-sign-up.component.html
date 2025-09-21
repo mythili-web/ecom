@@ -1,7 +1,7 @@
 <div class="container-fluid vh-100 d-flex align-items-center justify-content-center">
   <div class="row w-100 justify-content-center">
     <div class="col-md-8 col-lg-6">
-      <div class="card shadow-sm">
+      <div class="card shadow-sm vendor-signup-card">
         <div class="card-header form-header">
           <h4 class="mb-0">Vendor Sign Up</h4>
         </div>
@@ -106,11 +106,15 @@
             </div>
             <div class="d-grid">
               <button type="submit" class="btn btn-primary" [disabled]="loading || signupForm.invalid">
-                <span class="spinner-border spinner-border-sm me-2" *ngIf="loading" role="status" aria-hidden="true"></span>
-                {{ loading ? 'Creating Account...' : 'Sign Up' }}
+                <div class="ecom-inline-loading" *ngIf="loading">
+                  <div class="spinner ecom-spinner-sm"></div>
+                  <span class="text">Creating Account...</span>
+                </div>
+                <span *ngIf="!loading">Sign Up</span>
               </button>
             </div>
-            <div class="text-center mt-3">
+
+            <div class="links text-center mt-3">
               <span>Already have an account? </span>
               <a [routerLink]="ECOM_VENDOR_SIGNUP_ROUTES.SIGN_IN" class="text-decoration-none fw-bold">Sign In</a>
             </div>

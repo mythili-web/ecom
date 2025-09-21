@@ -1,2 +1,105 @@
-/* Vendor Sign In Component Styles */
-/* Following global.scss standards - using Bootstrap classes and global form styles */
+/* Vendor Sign In Component Styles
+	 Mirrors animations and layout of main signin component to keep UX consistent
+*/
+
+.vendor-signin-card {
+  max-width: 420px;
+  margin: 24px auto 0 auto;
+  padding: 0;
+  background: transparent;
+  animation: fadeIn 0.7s;
+}
+
+/* Keep heading styles consistent with signin */
+.vendor-signin-card .card-header h4 {
+  text-align: center;
+  margin-bottom: 0;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Inputs inside the card body */
+.vendor-signin-card .form-control {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.2s;
+}
+.vendor-signin-card .form-control.is-invalid,
+.vendor-signin-card .form-control.invalid {
+  border-color: #e74c3c;
+}
+
+/* Button: use bootstrap btn but ensure gradient like main signin */
+.vendor-signin-card .btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #4f8cff, #38c6ff);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.vendor-signin-card .btn-primary:disabled {
+  background: #b2bec3;
+  cursor: not-allowed;
+}
+
+/* Links container mirrors signin.links */
+.vendor-signin-card .links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.vendor-signin-card .links a {
+  color: #4f8cff;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.2s;
+}
+.vendor-signin-card .links a:hover {
+  color: #38c6ff;
+}
+
+/* Error message animation */
+.vendor-signin-card .invalid-feedback {
+  color: #e74c3c;
+  font-size: 14px;
+  margin-top: 6px;
+  min-height: 18px;
+  animation: shake 0.3s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
