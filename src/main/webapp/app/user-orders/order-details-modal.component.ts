@@ -5,7 +5,7 @@ import { IOrder, IOrderItem } from 'app/entities/order/order.model';
 @Component({
   selector: 'sys-order-details-modal',
   template: `
-    <div class="modal-header">
+    <div class="modal-header card-header form-header">
       <h4 class="modal-title">Order Details</h4>
       <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss()"></button>
     </div>
@@ -132,10 +132,9 @@ import { IOrder, IOrderItem } from 'app/entities/order/order.model';
   `,
   styles: [
     `
-      .modal-header {
-        background: linear-gradient(180deg, #f6f3ea 0%, #efe6cf 100%);
-        border-bottom: 1px solid #dee2e6;
-      }
+      /* Use the global .form-header/.card-header styles for consistent header height and color.
+         Avoid local background overrides here so the canonical header styles (defined in global.scss)
+         are applied uniformly across the application. */
 
       .badge {
         font-size: 0.75rem;
