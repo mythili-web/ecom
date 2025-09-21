@@ -8,10 +8,15 @@
     box-shadow: 0 2px 6px rgba(33, 37, 41, 0.06), 0 1px 3px rgba(33, 37, 41, 0.04);
   }
 
+  /* Use global .card-header/.form-header styles for consistent height and padding.
+     If a variant color is needed, use a modifier class such as .card-header--muted */
   .card-header {
+    @extend .card-header; /* inherit global canonical header rules */
+  }
+
+  /* Optional muted header variant: keeps padding/height but changes color/bg */
+  .card-header--muted {
     background: linear-gradient(180deg, #f6f3ea 0%, #efe6cf 100%);
-    border-bottom: none;
-    padding: 1rem 1.25rem;
     color: #2b2b2b;
     font-weight: 500;
   }

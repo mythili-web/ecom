@@ -1,7 +1,7 @@
 <div class="container-fluid vh-100 d-flex align-items-center justify-content-center">
   <div class="row w-100 justify-content-center">
     <div class="col-md-6 col-lg-4">
-      <div class="card shadow-sm">
+      <div class="card shadow-sm vendor-signin-card">
         <div class="card-header form-header">
           <h4 class="mb-0">Vendor Sign In</h4>
         </div>
@@ -41,16 +41,17 @@
             </div>
             <div class="d-grid">
               <button type="submit" class="btn btn-primary" [disabled]="loading || signinForm.invalid">
-                <span class="spinner-border spinner-border-sm me-2" *ngIf="loading" role="status" aria-hidden="true"></span>
-                {{ loading ? 'Signing In...' : 'Sign In' }}
+                <div class="ecom-inline-loading" *ngIf="loading">
+                  <div class="spinner ecom-spinner-sm"></div>
+                  <span class="text">Signing In...</span>
+                </div>
+                <span *ngIf="!loading">Sign In</span>
               </button>
             </div>
-            <div class="text-center mt-3">
+
+            <div class="links text-center mt-3">
               <a [routerLink]="ECOM_VENDOR_SIGNIN_ROUTES.FORGOT_PASSWORD" class="text-decoration-none">Forgot Password?</a>
-            </div>
-            <div class="text-center mt-2">
-              <span>Don't have an account? </span>
-              <a [routerLink]="ECOM_VENDOR_SIGNIN_ROUTES.SIGN_UP" class="text-decoration-none fw-bold">Sign Up</a>
+              <a [routerLink]="ECOM_VENDOR_SIGNIN_ROUTES.SIGN_UP" class="text-decoration-none fw-bold">Create Account</a>
             </div>
           </form>
         </div>
