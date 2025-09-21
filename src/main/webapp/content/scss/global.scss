@@ -138,8 +138,8 @@ $form-header-color: #18324a !default;
 }
 
 .form-control:focus {
-  border-color: #a78a3c; /* warm accent similar to link color */
-  box-shadow: 0 0 0 0.15rem rgba(167, 138, 60, 0.12);
+  border-color: $primary;
+  box-shadow: 0 0 0 0.15rem rgba($primary, 0.25);
 }
 
 /* Make all text elements inherit the base font-family so component-level
