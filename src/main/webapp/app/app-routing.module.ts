@@ -95,6 +95,18 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
           path: 'auth',
           loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule),
         },
+        {
+          path: 'vendor/signin',
+          loadChildren: () => import('./ecom-vendor/ecom-vendor-sign-in/ecom-vendor-sign-in.module').then(m => m.EcomVendorSignInModule),
+        },
+        {
+          path: 'vendor/signup',
+          loadChildren: () => import('./ecom-vendor/ecom-vendor-sign-up/ecom-vendor-sign-up.module').then(m => m.EcomVendorSignUpModule),
+        },
+        {
+          path: 'vendor/management',
+          loadChildren: () => import('./ecom-vendor/vendor-management/vendor-management.module').then(m => m.VendorManagementModule),
+        },
         // navbarRoute, // Navbar is now part of ecom-header
         ...errorRoute,
       ],

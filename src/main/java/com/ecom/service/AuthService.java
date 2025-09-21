@@ -6,6 +6,7 @@ import com.ecom.domain.Role;
 import com.ecom.domain.User;
 import com.ecom.domain.UserProfile;
 import com.ecom.domain.UserRole;
+import com.ecom.domain.Vendor;
 import com.ecom.domain.enumeration.RoleCategory;
 import com.ecom.repository.AuthorityRepository;
 import com.ecom.repository.OtpVerificationRepository;
@@ -13,9 +14,11 @@ import com.ecom.repository.RoleRepository;
 import com.ecom.repository.UserProfileRepository;
 import com.ecom.repository.UserRepository;
 import com.ecom.repository.UserRoleRepository;
+import com.ecom.repository.VendorRepository;
 import com.ecom.repository.search.UserSearchRepository;
 import com.ecom.security.AuthoritiesConstants;
 import com.ecom.service.dto.RegisterUserRequestDTO;
+import com.ecom.service.dto.RegisterVendorRequestDTO;
 import com.ecom.service.dto.ResetPasswordRequestDTO;
 import java.time.Instant;
 import java.util.HashSet;
@@ -35,6 +38,26 @@ import tech.jhipster.security.RandomUtil;
 public class AuthService {
 
     private final Logger log = LoggerFactory.getLogger(AuthService.class);
+
+    // Private class to hold registration parameters
+    private static class RegistrationParams {
+
+        String email;
+        String password;
+        String firstName;
+        String lastName;
+        boolean activated;
+        boolean profileEmailVerified;
+        boolean profileIsActive;
+        Instant profileEmailVerifiedAt;
+        String roleCode;
+        boolean userRoleIsActive;
+        Instant userRoleApprovedAt;
+        boolean isVendor;
+        String companyName;
+        String phone;
+        // Constructor or builder, but for simplicity, use setters or direct access
+    }
 
     @Autowired
     private OtpVerificationRepository otpVerificationRepository;
@@ -75,6 +98,9 @@ public class AuthService {
     @Autowired
     private UserProfileRepository userProfileRepository;
 
+    @Autowired
+    private VendorRepository vendorRepository;
+
     public void resetPassword(ResetPasswordRequestDTO request) {
         userService.completePasswordReset(request.getNewPassword(), request.getEmail());
         // Send password change confirmation email after successful reset
@@ -85,8 +111,46 @@ public class AuthService {
     }
 
     public Object registerEcomUser(RegisterUserRequestDTO request) {
+        RegistrationParams params = new RegistrationParams();
+        params.email = request.getEmail();
+        params.password = request.getPassword();
+        params.firstName = request.getFirstName();
+        params.lastName = request.getLastName();
+        params.activated = true;
+        params.profileEmailVerified = true;
+        params.profileIsActive = true;
+        params.profileEmailVerifiedAt = Instant.now();
+        params.roleCode = Constants.ROLE_CODE_CUSTOMER;
+        params.userRoleIsActive = true;
+        params.userRoleApprovedAt = Instant.now();
+        params.isVendor = false;
+        params.companyName = null;
+        params.phone = null;
+        return registerUserCommon(params);
+    }
+
+    public Object registerEcomVendor(RegisterVendorRequestDTO request) {
+        RegistrationParams params = new RegistrationParams();
+        params.email = request.getEmail();
+        params.password = request.getPassword();
+        params.firstName = request.getFirstName();
+        params.lastName = request.getLastName();
+        params.activated = false;
+        params.profileEmailVerified = false;
+        params.profileIsActive = false;
+        params.profileEmailVerifiedAt = null;
+        params.roleCode = Constants.ROLE_CODE_VENDOR;
+        params.userRoleIsActive = false;
+        params.userRoleApprovedAt = null;
+        params.isVendor = true;
+        params.companyName = request.getCompanyName();
+        params.phone = request.getPhone();
+        return registerUserCommon(params);
+    }
+
+    private Object registerUserCommon(RegistrationParams params) {
         userRepository
-            .findOneByLogin(request.getEmail().toLowerCase())
+            .findOneByLogin(params.email.toLowerCase())
             .ifPresent(existingUser -> {
                 boolean removed = removeNonActivatedUser(existingUser);
                 if (!removed) {
@@ -94,7 +158,7 @@ public class AuthService {
                 }
             });
         userRepository
-            .findOneByEmailIgnoreCase(request.getEmail())
+            .findOneByEmailIgnoreCase(params.email)
             .ifPresent(existingUser -> {
                 boolean removed = removeNonActivatedUser(existingUser);
                 if (!removed) {
@@ -102,13 +166,13 @@ public class AuthService {
                 }
             });
         User newUser = new User();
-        newUser.setLogin(request.getEmail().toLowerCase());
-        newUser.setPassword(passwordEncoder.encode(request.getPassword()));
-        newUser.setFirstName(request.getFirstName());
-        newUser.setLastName(request.getLastName());
-        newUser.setEmail(request.getEmail().toLowerCase());
+        newUser.setLogin(params.email.toLowerCase());
+        newUser.setPassword(passwordEncoder.encode(params.password));
+        newUser.setFirstName(params.firstName);
+        newUser.setLastName(params.lastName);
+        newUser.setEmail(params.email.toLowerCase());
         newUser.setLangKey(Constants.DEFAULT_LANGUAGE);
-        newUser.setActivated(true);
+        newUser.setActivated(params.activated);
         newUser.setActivationKey(RandomUtil.generateActivationKey());
         // Ensure authorities are loaded from DB and set before saving
         Set<Authority> authorities = new HashSet<>();
@@ -124,41 +188,49 @@ public class AuthService {
 
         // Create and persist UserProfile
         UserProfile userProfile = new UserProfile();
-        userProfile.setIsEmailVerified(true);
+        userProfile.setIsEmailVerified(params.profileEmailVerified);
         userProfile.setPreferredLanguage(Constants.DEFAULT_LANGUAGE);
-        userProfile.setIsActive(true);
-        userProfile.setEmailVerifiedAt(Instant.now());
+        userProfile.setIsActive(params.profileIsActive);
+        userProfile.setEmailVerifiedAt(params.profileEmailVerifiedAt);
         userProfile.setCreatedDate(Instant.now());
         userProfile.setUser(newUser);
 
         userProfileRepository.save(userProfile);
 
-        // Fetch role with code='Customer' and category='BUSINESS'
+        // Fetch role
         Role role = roleRepository
-            .findByCodeAndCategory(Constants.ROLE_CODE_CUSTOMER, RoleCategory.valueOf(Constants.ROLE_CATEGORY_BUSINESS))
-            .orElseThrow(() -> new RuntimeException("Role with code 'Customer' and category 'BUSINESS' not found"));
+            .findByCodeAndCategory(params.roleCode, RoleCategory.valueOf(Constants.ROLE_CATEGORY_BUSINESS))
+            .orElseThrow(() -> new RuntimeException("Role with code '" + params.roleCode + "' and category 'BUSINESS' not found"));
 
         // Create UserRole record
         UserRole userRole = new UserRole();
         userRole.setAssignedAt(Instant.now());
-        userRole.setIsActive(true);
-        userRole.setApprovedAt(Instant.now());
+        userRole.setIsActive(params.userRoleIsActive);
+        userRole.setApprovedAt(params.userRoleApprovedAt);
         userRole.setUser(userProfile);
         userRole.setRole(role);
         userRole.setCreatedDate(Instant.now());
 
-        // Set other required fields as needed
-
         userRoleRepository.save(userRole);
+
+        if (params.isVendor) {
+            // Create Vendor record
+            Vendor vendor = new Vendor();
+            vendor.setName(params.firstName + " " + params.lastName);
+            vendor.setCompanyName(params.companyName);
+            vendor.setEmail(params.email.toLowerCase());
+            vendor.setPhone(params.phone);
+            vendor.setIsActive(false); // Deactivate by default
+            vendor.setJoinedDate(Instant.now());
+
+            vendorRepository.save(vendor);
+        }
 
         // Send activation email using the new template
         mailService.sendEcomUserAccountActivationEmail(newUser);
         return Constants.ACCOUNT_CREATED_SUCCESS_MSG;
     }
 
-    /**
-     * Check if a user exists by email.
-     */
     public boolean isEmailExists(String email) {
         return userService.findOneByEmailIgnoreCase(email).isPresent();
     }

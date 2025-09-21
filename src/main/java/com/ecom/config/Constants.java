@@ -114,6 +114,7 @@ public final class Constants {
     public static final int OTP_EXPIRY_MINUTES = 10;
     public static final int MAX_ATTEMPTS = 5;
     public static final String ROLE_CODE_CUSTOMER = "CUSTOMER";
+    public static final String ROLE_CODE_VENDOR = "VENDOR";
     public static final String ROLE_CATEGORY_BUSINESS = "BUSINESS";
 
     // Cart related constants

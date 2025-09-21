@@ -49,6 +49,16 @@ public class AuthResource {
     }
 
     /**
+     * Register vendor with firstName, lastName, email, password, companyName, phone (no authentication required).
+     */
+    @PostMapping("/register-vendor")
+    public ResponseEntity<Object> registerEcomVendor(@Valid @RequestBody RegisterVendorRequestDTO request) {
+        log.debug("REST request to register vendor: {}", request.getEmail());
+        Object result = authService.registerEcomVendor(request);
+        return com.ecom.util.AppHelperUtil.prepareSuccessResponse(com.ecom.config.Constants.HTTP_OK, result);
+    }
+
+    /**
      * Check if email exists (no authentication required).
      */
     @GetMapping("/check-email")

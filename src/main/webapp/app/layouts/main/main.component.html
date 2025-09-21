@@ -4,11 +4,17 @@
 <!-- <sys-page-ribbon *ngIf="isDevProfile"></sys-page-ribbon> -->
 
 <!-- E-commerce Header -->
-<sys-ecom-header></sys-ecom-header>
+<sys-ecom-header *ngIf="!isVendorRoute"></sys-ecom-header>
+
+<!-- Vendor Header -->
+<app-ecom-vendor-header *ngIf="isVendorRoute"></app-ecom-vendor-header>
 
 <div class="main-content">
   <router-outlet></router-outlet>
 </div>
 
 <!-- E-commerce Footer -->
-<sys-ecom-footer></sys-ecom-footer>
+<sys-ecom-footer *ngIf="!isVendorRoute"></sys-ecom-footer>
+
+<!-- Vendor Footer -->
+<app-ecom-vendor-footer *ngIf="isVendorRoute"></app-ecom-vendor-footer>
