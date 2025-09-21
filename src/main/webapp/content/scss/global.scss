@@ -81,10 +81,11 @@ label {
 /* Form header style: background color, padding, and consistent heading color */
 .card-header,
 .form-header {
-  background: linear-gradient(180deg, #f6f3ea 0%, #efe6cf 100%); /* soft warm gradient matching profile */
+  /* Updated to application theme: light blue gradient to match primary accents */
+  background: linear-gradient(180deg, #e9f2ff 0%, #d6ecff 100%);
   border-bottom: none;
   padding: 1rem 1.25rem;
-  color: #2b2b2b;
+  color: #18324a; /* slightly darker blue for good contrast */
 }
 
 /* Override Bootstrap's .bg-primary on card headers so forms keep the unified look
@@ -94,15 +95,16 @@ label {
    visual language for forms. We still keep this narrowly targeted to card headers. */
 .card .card-header.bg-primary,
 .card-header.bg-primary {
-  background: linear-gradient(180deg, #f6f3ea 0%, #efe6cf 100%) !important;
-  color: #2b2b2b !important;
+  /* Ensure Bootstrap utility .bg-primary on card headers follows the app theme */
+  background: linear-gradient(180deg, #e9f2ff 0%, #d6ecff 100%) !important;
+  color: #18324a !important;
 }
 
 /* Optional utility you can add to markup: <div class="form-header"> for consistent headers */
 .form-header {
-  background: linear-gradient(180deg, #f6f3ea 0%, #efe6cf 100%);
+  background: linear-gradient(180deg, #e9f2ff 0%, #d6ecff 100%);
   padding: 1rem 1.25rem;
-  color: #2b2b2b;
+  color: #18324a;
 }
 /* Make card body slightly elevated and consistent */
 .card-body {
