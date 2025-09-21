@@ -8,6 +8,7 @@ import com.ecom.service.dto.BannerDTO;
 import com.ecom.web.rest.errors.BadRequestAlertException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -201,5 +202,33 @@ public class BannerResource {
         Page<BannerDTO> page = bannerService.search(query, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    /**
+     * {@code GET  /banners/homepage} : get banners for homepage display.
+     *
+     * @param position the banner position (optional filter).
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of homepage banners in body.
+     */
+    @GetMapping("/banners/homepage")
+    public ResponseEntity<List<BannerDTO>> getHomepageBanners(@RequestParam(required = false) String position) {
+        log.debug("REST request to get homepage banners for position {}", position);
+
+        List<BannerDTO> banners;
+
+        if (position != null && !position.isEmpty()) {
+            // Get banners for specific position
+            banners = bannerService.findByPositionAndActive(position, true);
+        } else {
+            // Get all active homepage banners (HOME_HERO and HOME_SECONDARY)
+            List<BannerDTO> heroBanners = bannerService.findByPositionAndActive("HOME_HERO", true);
+            List<BannerDTO> secondaryBanners = bannerService.findByPositionAndActive("HOME_SECONDARY", true);
+
+            banners = new ArrayList<>();
+            banners.addAll(heroBanners);
+            banners.addAll(secondaryBanners);
+        }
+
+        return ResponseEntity.ok().body(banners);
     }
 }

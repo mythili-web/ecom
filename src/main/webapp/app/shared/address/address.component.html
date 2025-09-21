@@ -42,7 +42,10 @@
               </div>
 
               <div *ngIf="isLoading" class="text-center py-4">
-                <div class="spinner-border" role="status"></div>
+                <div class="ecom-inline-loading">
+                  <div class="spinner"></div>
+                  <span class="text">Loading addresses...</span>
+                </div>
               </div>
 
               <div *ngIf="addresses.length > 0">
@@ -315,8 +318,10 @@
                     {{ ADDRESS_CONFIG.BACK_BUTTON_TEXT }}
                   </button>
                   <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+                    <div class="ecom-inline-loading me-2" *ngIf="isLoading">
+                      <div class="spinner ecom-spinner-sm"></div>
+                    </div>
                     <fa-icon [icon]="faSave" class="me-2" *ngIf="!isLoading"></fa-icon>
-                    <span class="spinner-border spinner-border-sm me-2" *ngIf="isLoading" role="status"></span>
                     {{ isLoading ? ADDRESS_CONFIG.LOADING_TEXT : ADDRESS_CONFIG.SAVE_BUTTON_TEXT }}
                   </button>
                 </div>

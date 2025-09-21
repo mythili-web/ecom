@@ -1,0 +1,133 @@
+@keyframes ecom-loading-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ecom-loading-bounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes ecom-loading-fade {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.ecom-loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ecom-loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #007bff;
+  border-radius: 50%;
+  animation: ecom-loading-spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+.ecom-loading-cart {
+  position: relative;
+  width: 80px;
+  height: 60px;
+  margin-bottom: 20px;
+}
+
+.ecom-loading-cart::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 40px;
+  height: 30px;
+  border: 2px solid #28a745;
+  border-radius: 5px 5px 0 0;
+  background: #fff;
+}
+
+.ecom-loading-cart::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 8px;
+  height: 15px;
+  background: #28a745;
+  border-radius: 2px 2px 0 0;
+}
+
+.ecom-loading-cart .wheel {
+  position: absolute;
+  bottom: 5px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #28a745;
+  border-radius: 50%;
+  animation: ecom-loading-spin 0.8s linear infinite;
+}
+
+.ecom-loading-cart .wheel.left {
+  left: 8px;
+}
+
+.ecom-loading-cart .wheel.right {
+  right: 8px;
+}
+
+.ecom-loading-dots {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.ecom-loading-dots div {
+  width: 12px;
+  height: 12px;
+  background: #007bff;
+  border-radius: 50%;
+  animation: ecom-loading-bounce 1.4s ease-in-out infinite both;
+}
+
+.ecom-loading-dots div:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.ecom-loading-dots div:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+.ecom-loading-dots div:nth-child(3) {
+  animation-delay: 0s;
+}
+
+.ecom-loading-text {
+  font-size: 16px;
+  color: #666;
+  font-weight: 500;
+  animation: ecom-loading-fade 2s ease-in-out infinite;
+}

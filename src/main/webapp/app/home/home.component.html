@@ -1,78 +1,75 @@
-<div class="row">
-  <div class="col-md-3">
-    <span class="hipster img-fluid rounded"></span>
-  </div>
-
-  <div class="col-md-9">
-    <h1 class="display-4"><span sysTranslate="home.title">Welcome, Java Hipster!</span> (Ecom)</h1>
-
-    <p class="lead" sysTranslate="home.subtitle">This is your homepage</p>
-
-    <div [ngSwitch]="account !== null">
-      <div class="alert alert-success" *ngSwitchCase="true">
-        <span id="home-logged-message" *ngIf="account" sysTranslate="home.logged.message" [translateValues]="{ username: account.login }"
-          >You are logged in as user "{{ account.login }}".</span
-        >
+<!-- Hero Banner Section -->
+<section class="hero-banner" *ngIf="heroBanner">
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">{{ heroBanner.title }}</h1>
+        <p class="hero-description">{{ heroBanner.description }}</p>
+        <a [href]="heroBanner.linkUrl" class="hero-cta-btn" *ngIf="heroBanner.linkUrl"> Shop Now </a>
       </div>
-
-      <div class="alert alert-warning" *ngSwitchCase="false">
-        <span sysTranslate="global.messages.info.authenticated.prefix">If you want to </span>
-        <a class="alert-link" (click)="login()" sysTranslate="global.messages.info.authenticated.link">sign in</a
-        ><span sysTranslate="global.messages.info.authenticated.suffix"
-          >, you can try the default accounts:<br />- Administrator (login="admin" and password="admin") <br />- User (login="user" and
-          password="user").</span
-        >
-      </div>
-
-      <div class="alert alert-warning" *ngSwitchCase="false">
-        <span sysTranslate="global.messages.info.register.noaccount">You don't have an account yet?</span>&nbsp;
-        <a class="alert-link" routerLink="account/register" sysTranslate="global.messages.info.register.link">Register a new account</a>
+      <div class="hero-image">
+        <img [src]="heroBanner.imageUrl" [alt]="heroBanner.title" class="hero-img" />
       </div>
     </div>
-
-    <p sysTranslate="home.question">If you have any question on JHipster:</p>
-
-    <ul>
-      <li>
-        <a href="https://www.jhipster.tech/" target="_blank" rel="noopener noreferrer" sysTranslate="home.link.homepage"
-          >JHipster homepage</a
-        >
-      </li>
-      <li>
-        <a
-          href="https://stackoverflow.com/tags/jhipster/info"
-          target="_blank"
-          rel="noopener noreferrer"
-          sysTranslate="home.link.stackoverflow"
-          >JHipster on Stack Overflow</a
-        >
-      </li>
-      <li>
-        <a
-          href="https://github.com/jhipster/generator-jhipster/issues?state=open"
-          target="_blank"
-          rel="noopener noreferrer"
-          sysTranslate="home.link.bugtracker"
-          >JHipster bug tracker</a
-        >
-      </li>
-      <li>
-        <a href="https://gitter.im/jhipster/generator-jhipster" target="_blank" rel="noopener noreferrer" sysTranslate="home.link.chat"
-          >JHipster public chat room</a
-        >
-      </li>
-      <li>
-        <a href="https://twitter.com/jhipster" target="_blank" rel="noopener noreferrer" sysTranslate="home.link.follow"
-          >follow @jhipster on Twitter</a
-        >
-      </li>
-    </ul>
-
-    <p>
-      <span sysTranslate="home.like">If you like JHipster, don't forget to give us a star on</span>
-      <a href="https://github.com/jhipster/generator-jhipster" target="_blank" rel="noopener noreferrer" sysTranslate="home.github"
-        >GitHub</a
-      >!
-    </p>
   </div>
-</div>
+</section>
+
+<!-- Secondary Banners Section -->
+<section class="secondary-banners" *ngIf="secondaryBanners.length > 0">
+  <div class="container">
+    <div class="banners-grid">
+      <div class="banner-card" *ngFor="let banner of secondaryBanners; trackBy: trackByBannerId">
+        <div class="banner-content">
+          <div class="banner-text">
+            <h3 class="banner-title">{{ banner.title }}</h3>
+            <p class="banner-description">{{ banner.description }}</p>
+            <a [href]="banner.linkUrl" class="banner-link" *ngIf="banner.linkUrl">
+              {{ getLinkText(banner) }}
+            </a>
+          </div>
+          <div class="banner-image">
+            <img [src]="banner.imageUrl" [alt]="banner.title" class="banner-img" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Categories Section -->
+<section class="featured-categories">
+  <div class="container">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="categories-grid">
+      <div class="category-card" *ngFor="let category of featuredCategories">
+        <div class="category-image">
+          <img [src]="category.image" [alt]="category.name" class="category-img" />
+        </div>
+        <div class="category-content">
+          <h3 class="category-title">{{ category.name }}</h3>
+          <p class="category-description">{{ category.description }}</p>
+          <a [routerLink]="['/shop/category', category.id]" class="category-link"> Shop {{ category.name }} </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products Section -->
+<section class="featured-products">
+  <div class="container">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="products-grid">
+      <div class="product-card" *ngFor="let product of featuredProducts">
+        <div class="product-image">
+          <img [src]="product.image" [alt]="product.name" class="product-img" />
+        </div>
+        <div class="product-content">
+          <h3 class="product-title">{{ product.name }}</h3>
+          <p class="product-price">${{ product.price }}</p>
+          <button class="add-to-cart-btn" (click)="addToCart(product)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

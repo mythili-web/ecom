@@ -15,6 +15,7 @@ import { ProfileService } from 'app/layouts/profiles/profile.service';
 export class MainComponent implements OnInit {
   private renderer: Renderer2;
   isDevProfile = false;
+  isVendorRoute = false;
 
   constructor(
     private accountService: AccountService,
@@ -38,6 +39,7 @@ export class MainComponent implements OnInit {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         this.updateTitle();
+        this.isVendorRoute = event.url.startsWith('/vendor');
       }
     });
 

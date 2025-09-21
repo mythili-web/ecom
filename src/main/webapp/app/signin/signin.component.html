@@ -24,7 +24,13 @@
     <div class="error-message" *ngIf="errorMessage">
       {{ errorMessage }}
     </div>
-    <button type="submit" [disabled]="loading">{{ loading ? 'Logging in...' : 'Login' }}</button>
+    <button type="submit" [disabled]="loading">
+      <div class="ecom-inline-loading" *ngIf="loading">
+        <div class="spinner ecom-spinner-sm"></div>
+        <span class="text">Logging in...</span>
+      </div>
+      <span *ngIf="!loading">Login</span>
+    </button>
     <div class="links">
       <a [routerLink]="SIGNIN_ROUTES.FORGOT_PASSWORD">Forgot Password?</a>
       <a [routerLink]="SIGNIN_ROUTES.CREATE_ACCOUNT">Create Account</a>

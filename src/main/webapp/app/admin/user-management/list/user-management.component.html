@@ -4,7 +4,10 @@
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info me-2" (click)="loadAll()" [disabled]="isLoading">
-        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <div class="ecom-inline-loading me-2" *ngIf="isLoading">
+          <div class="spinner ecom-spinner-sm"></div>
+        </div>
+        <fa-icon icon="sync" class="me-2" *ngIf="!isLoading"></fa-icon>
         <span sysTranslate="userManagement.home.refreshListLabel">Refresh list</span>
       </button>
       <button class="btn btn-primary jh-create-entity" [routerLink]="['./new']">
