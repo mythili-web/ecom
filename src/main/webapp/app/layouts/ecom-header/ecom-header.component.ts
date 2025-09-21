@@ -197,23 +197,7 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
       }
     });
 
-    // Fetch categories for Shop menu
-    this.http.get<any>('/api/categories/home').subscribe(res => {
-      if (res && res.output) {
-        this.categories = res.output;
-        this.mainNavigationItems = this.categories.map((cat: any) => ({
-          label: cat.name,
-          icon: 'shopping-bag' as IconProp,
-          children:
-            cat.subcategories?.map((sub: any) => ({
-              label: sub.name,
-              route: `/shop/category/${sub.id}`,
-            })) || [],
-        }));
-      }
-    });
-
-    // Monitor route changes to hide categories on payment page
+    // Monitor route changes to hide categories on payment page and fetch categories only on non-vendor routes
     this.router.events
       .pipe(
         filter((event): event is NavigationEnd => event instanceof NavigationEnd),
@@ -221,6 +205,23 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
       )
       .subscribe((event: NavigationEnd) => {
         this.isPaymentRoute = event.url.includes('/checkout/payment');
+        // Fetch categories only if not on vendor routes
+        if (!event.url.startsWith('/vendor') && this.categories.length === 0) {
+          this.http.get<any>('/api/categories/home').subscribe(res => {
+            if (res && res.output) {
+              this.categories = res.output;
+              this.mainNavigationItems = this.categories.map((cat: any) => ({
+                label: cat.name,
+                icon: 'shopping-bag' as IconProp,
+                children:
+                  cat.subcategories?.map((sub: any) => ({
+                    label: sub.name,
+                    route: `/shop/category/${sub.id}`,
+                  })) || [],
+              }));
+            }
+          });
+        }
       });
 
     // Check initial route
