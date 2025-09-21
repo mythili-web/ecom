@@ -1,0 +1,51 @@
+<!-- This is a placeholder for the e-commerce loading GIF.
+To create a suitable loading GIF for your e-commerce application:
+
+1. Use online tools like:
+   - Canva GIF Maker
+   - Adobe Photoshop/Illustrator
+   - GIMP
+   - Online GIF generators
+
+2. Design elements could include:
+   - Shopping cart with moving wheels
+   - Product boxes/packages
+   - Delivery truck
+   - Spinning products
+   - E-commerce related icons
+
+3. Recommended specifications:
+   - Size: 200x200px or 100x100px
+   - Frame rate: 15-30 FPS
+   - Duration: 2-3 seconds (looping)
+   - Background: Transparent or white
+   - Style: Match your brand colors
+
+4. Once created, replace this file with your actual GIF file.
+
+For immediate use, you can also use the CSS-based animations defined in loading.css
+which provide e-commerce themed loading without requiring external GIF files.
+-->
+
+<!-- Sample SVG loading icon as fallback -->
+<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .cart { fill: #28a745; }
+      .wheel { fill: #007bff; animation: spin 2s linear infinite; }
+      @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+
+  <!-- Shopping cart body -->
+  <rect x="20" y="30" width="50" height="30" rx="5" class="cart"/>
+  <rect x="15" y="25" width="10" height="15" class="cart"/>
+
+  <!-- Wheels -->
+  <circle cx="30" cy="70" r="8" class="wheel"/>
+  <circle cx="60" cy="70" r="8" class="wheel"/>
+
+  <!-- Cart handle -->
+  <rect x="60" y="20" width="3" height="15" class="cart"/>
+  <rect x="57" y="17" width="9" height="3" class="cart"/>
+</svg>

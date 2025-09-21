@@ -1,0 +1,122 @@
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center">
+  <div class="row w-100 justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-header form-header">
+          <h4 class="mb-0">Vendor Sign Up</h4>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" novalidate>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="firstName" class="form-label">First Name</label>
+                <input
+                  id="firstName"
+                  type="text"
+                  class="form-control"
+                  formControlName="firstName"
+                  [class.is-invalid]="firstName?.invalid && (firstName?.dirty || firstName?.touched)"
+                  placeholder="Enter first name"
+                />
+                <div class="invalid-feedback" *ngIf="firstName?.invalid && (firstName?.dirty || firstName?.touched)">
+                  <span *ngIf="firstName?.errors?.['required']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.REQUIRED_FIRST_NAME }}</span>
+                </div>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="lastName" class="form-label">Last Name</label>
+                <input
+                  id="lastName"
+                  type="text"
+                  class="form-control"
+                  formControlName="lastName"
+                  [class.is-invalid]="lastName?.invalid && (lastName?.dirty || lastName?.touched)"
+                  placeholder="Enter last name"
+                />
+                <div class="invalid-feedback" *ngIf="lastName?.invalid && (lastName?.dirty || lastName?.touched)">
+                  <span *ngIf="lastName?.errors?.['required']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.REQUIRED_LAST_NAME }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="businessName" class="form-label">Business Name</label>
+              <input
+                id="businessName"
+                type="text"
+                class="form-control"
+                formControlName="businessName"
+                [class.is-invalid]="businessName?.invalid && (businessName?.dirty || businessName?.touched)"
+                placeholder="Enter business name"
+              />
+              <div class="invalid-feedback" *ngIf="businessName?.invalid && (businessName?.dirty || businessName?.touched)">
+                <span *ngIf="businessName?.errors?.['required']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.REQUIRED_BUSINESS_NAME }}</span>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email Address</label>
+              <input
+                id="email"
+                type="email"
+                class="form-control"
+                formControlName="email"
+                [class.is-invalid]="email?.invalid && (email?.dirty || email?.touched)"
+                placeholder="Enter your email"
+              />
+              <div class="invalid-feedback" *ngIf="email?.invalid && (email?.dirty || email?.touched)">
+                <span *ngIf="email?.errors?.['required']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.REQUIRED_EMAIL }}</span>
+                <span *ngIf="email?.errors?.['email']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.INVALID_EMAIL }}</span>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input
+                  id="password"
+                  type="password"
+                  class="form-control"
+                  formControlName="password"
+                  [class.is-invalid]="password?.invalid && (password?.dirty || password?.touched)"
+                  placeholder="Enter password"
+                />
+                <div class="invalid-feedback" *ngIf="password?.invalid && (password?.dirty || password?.touched)">
+                  <span *ngIf="password?.errors?.['required']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.REQUIRED_PASSWORD }}</span>
+                  <span *ngIf="password?.errors?.['minlength']">Password must be at least 8 characters</span>
+                </div>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input
+                  id="confirmPassword"
+                  type="password"
+                  class="form-control"
+                  formControlName="confirmPassword"
+                  [class.is-invalid]="confirmPassword?.invalid && (confirmPassword?.dirty || confirmPassword?.touched)"
+                  placeholder="Confirm password"
+                />
+                <div class="invalid-feedback" *ngIf="confirmPassword?.invalid && (confirmPassword?.dirty || confirmPassword?.touched)">
+                  <span *ngIf="confirmPassword?.errors?.['required']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.REQUIRED_PASSWORD }}</span>
+                  <span *ngIf="confirmPassword?.errors?.['mismatch']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.PASSWORD_MISMATCH }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="alert alert-danger" *ngIf="errorMessage" role="alert">
+              {{ errorMessage }}
+            </div>
+            <div class="alert alert-success" *ngIf="successMessage" role="alert">
+              {{ successMessage }}
+            </div>
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary" [disabled]="loading || signupForm.invalid">
+                <span class="spinner-border spinner-border-sm me-2" *ngIf="loading" role="status" aria-hidden="true"></span>
+                {{ loading ? 'Creating Account...' : 'Sign Up' }}
+              </button>
+            </div>
+            <div class="text-center mt-3">
+              <span>Already have an account? </span>
+              <a [routerLink]="ECOM_VENDOR_SIGNUP_ROUTES.SIGN_IN" class="text-decoration-none fw-bold">Sign In</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

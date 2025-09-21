@@ -27,6 +27,8 @@ import { PageRibbonComponent } from './layouts/profiles/page-ribbon.component';
 import { ActiveMenuDirective } from './layouts/navbar/active-menu.directive';
 import { ErrorComponent } from './layouts/error/error.component';
 import { EcomLayoutModule } from './layouts/ecom-layout.module';
+import { EcomVendorHeaderModule } from './ecom-vendor/ecom-vendor-header/ecom-vendor-header.module';
+import { EcomVendorFooterModule } from './ecom-vendor/ecom-vendor-footer/ecom-vendor-footer.module';
 
 @NgModule({
   imports: [
@@ -34,6 +36,8 @@ import { EcomLayoutModule } from './layouts/ecom-layout.module';
     SharedModule,
     HomeModule,
     EcomLayoutModule,
+    EcomVendorHeaderModule,
+    EcomVendorFooterModule,
     PdpModule,
     FontAwesomeModule,
     // jhipster-needle-angular-add-module JHipster will add new module here

@@ -93,8 +93,8 @@
                 <div class="mb-4">
                   <div class="alert" [ngClass]="paymentMethodsError ? 'alert-danger' : 'alert-info'">
                     <div class="d-flex align-items-center" *ngIf="!paymentMethodsError">
-                      <div class="spinner-border spinner-border-sm me-2" role="status">
-                        <span class="visually-hidden">Loading...</span>
+                      <div class="ecom-inline-loading me-2">
+                        <div class="spinner ecom-spinner-sm"></div>
                       </div>
                       <span>Loading available payment options...</span>
                     </div>
@@ -116,8 +116,10 @@
                   {{ PAYMENT_CONFIG.BACK_BUTTON_TEXT }}
                 </button>
                 <button type="submit" class="btn btn-success" [disabled]="paymentForm.invalid || isLoading">
+                  <div class="ecom-inline-loading me-2" *ngIf="isLoading">
+                    <div class="spinner ecom-spinner-sm"></div>
+                  </div>
                   <fa-icon [icon]="faCheck" class="me-2" *ngIf="!isLoading"></fa-icon>
-                  <span class="spinner-border spinner-border-sm me-2" *ngIf="isLoading" role="status"></span>
                   {{ getSubmitButtonText() }}
                 </button>
               </div>
