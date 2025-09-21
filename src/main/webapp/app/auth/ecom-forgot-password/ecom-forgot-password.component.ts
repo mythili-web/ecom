@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { EcomForgotPasswordService } from './ecom-forgot-password.service';
+import { ECOMMERCE_ROUTES } from 'app/config/ecom.constants';
 import {
   FORGOT_PASSWORD_FORM,
   FORGOT_PASSWORD_STEPS,
@@ -20,6 +21,11 @@ import {
 export class EcomForgotPasswordComponent implements OnInit, OnDestroy {
   // Expose constants to template
   FORGOT_PASSWORD_MESSAGES = FORGOT_PASSWORD_MESSAGES;
+  FORGOT_PASSWORD_ROUTES = FORGOT_PASSWORD_ROUTES;
+
+  // Dynamic routes based on current URL
+  signInRoute: string = '';
+  signUpRoute: string = '';
 
   forgotPasswordForm!: FormGroup;
   currentStep: string = FORGOT_PASSWORD_STEPS.EMAIL_INPUT;
@@ -36,10 +42,22 @@ export class EcomForgotPasswordComponent implements OnInit, OnDestroy {
     this.initializeForm();
     this.restoreStateFromStorage();
     this.setupEmailValidation();
+    this.setDynamicRoutes();
   }
 
   ngOnDestroy(): void {
     this.clearMessageTimeout();
+  }
+
+  private setDynamicRoutes(): void {
+    const currentUrl = this.router.url;
+    if (currentUrl.includes('/vendor/')) {
+      this.signInRoute = FORGOT_PASSWORD_ROUTES.VENDOR_SIGNIN;
+      this.signUpRoute = FORGOT_PASSWORD_ROUTES.VENDOR_SIGNUP;
+    } else {
+      this.signInRoute = FORGOT_PASSWORD_ROUTES.SIGNIN;
+      this.signUpRoute = '/signup';
+    }
   }
 
   private setupEmailValidation(): void {
