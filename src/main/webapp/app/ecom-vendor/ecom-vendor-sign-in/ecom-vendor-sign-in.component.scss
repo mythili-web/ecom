@@ -3,8 +3,8 @@
 */
 
 .vendor-signin-card {
-  max-width: 420px;
-  margin: 24px auto 0 auto;
+  max-width: 720px;
+  margin: 0 auto;
   padding: 0;
   background: transparent;
   animation: fadeIn 0.7s;
@@ -53,7 +53,8 @@
 /* Links container mirrors signin.links */
 .vendor-signin-card .links {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 8px;
   margin-top: 12px;
 }
 .vendor-signin-card .links a {
