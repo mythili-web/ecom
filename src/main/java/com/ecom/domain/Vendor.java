@@ -137,6 +137,28 @@ public class Vendor implements Serializable {
     @JsonIgnoreProperties(value = { "user", "vendor" }, allowSetters = true)
     private Set<Notification> notifications = new HashSet<>();
 
+    @OneToOne
+    @JoinColumn(name = "user_profile_id", unique = true)
+    @JsonIgnoreProperties(
+        value = {
+            "user",
+            "addresses",
+            "userRoles",
+            "orders",
+            "carts",
+            "wishlists",
+            "contactForms",
+            "assignedContactForms",
+            "processedReturnOrders",
+            "searchQueries",
+            "otpVerifications",
+            "authenticationLogs",
+            "notifications",
+        },
+        allowSetters = true
+    )
+    private UserProfile userProfile;
+
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
     public Long getId() {
@@ -384,6 +406,19 @@ public class Vendor implements Serializable {
 
     public void setLastActiveDate(Instant lastActiveDate) {
         this.lastActiveDate = lastActiveDate;
+    }
+
+    public UserProfile getUserProfile() {
+        return this.userProfile;
+    }
+
+    public void setUserProfile(UserProfile userProfile) {
+        this.userProfile = userProfile;
+    }
+
+    public Vendor userProfile(UserProfile userProfile) {
+        this.setUserProfile(userProfile);
+        return this;
     }
 
     public Set<Product> getProducts() {

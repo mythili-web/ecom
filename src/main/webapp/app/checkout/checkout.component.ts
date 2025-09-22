@@ -51,7 +51,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
         next: (cart: CartDTO) => {
           console.log('Checkout cart data received:', cart);
           this.cart = cart;
-          this.cartItems = cart?.items || [];
+          this.cartItems = cart.items || [];
           this.isLoading = false;
           this.cdr.detectChanges();
         },

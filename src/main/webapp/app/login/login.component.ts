@@ -56,7 +56,9 @@ export class LoginComponent implements OnInit, AfterViewInit {
 
   sendOtp(): void {
     const emailId = this.otpForm.get('emailId')?.value;
-    if (!emailId) return;
+    if (!emailId) {
+      return;
+    }
     this.loginService.sendOtp(emailId).subscribe((response: any) => {
       if (response.statusCode === 200 && response.output?.id) {
         localStorage.setItem('otpId', response.output.id.toString());

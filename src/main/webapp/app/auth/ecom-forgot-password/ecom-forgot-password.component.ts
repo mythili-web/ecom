@@ -25,16 +25,16 @@ export class EcomForgotPasswordComponent implements OnInit, OnDestroy {
   FORGOT_PASSWORD_ROUTES = FORGOT_PASSWORD_ROUTES;
 
   // Dynamic routes based on current URL
-  signInRoute: string = '';
-  signUpRoute: string = '';
+  signInRoute = '';
+  signUpRoute = '';
 
   forgotPasswordForm!: FormGroup;
   currentStep: string = FORGOT_PASSWORD_STEPS.EMAIL_INPUT;
-  loading: boolean = false;
+  loading = false;
   errorMessages: { [key: string]: string } = {};
   successMessages: { [key: string]: string } = {};
-  emailVerified: boolean = false;
-  emailReadOnly: boolean = false;
+  emailVerified = false;
+  emailReadOnly = false;
   messageTimeout: any = null;
 
   constructor(private fb: FormBuilder, private router: Router, private forgotPasswordService: EcomForgotPasswordService) {}
@@ -169,7 +169,7 @@ export class EcomForgotPasswordComponent implements OnInit, OnDestroy {
   }
 
   onEmailBlur(): void {
-    if (this.email?.valid && this.email?.value && !this.emailVerified) {
+    if (this.email?.valid && this.email.value && !this.emailVerified) {
       this.checkEmailProactively();
     }
   }

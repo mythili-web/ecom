@@ -45,7 +45,9 @@ export class AddressComponent implements OnInit, OnDestroy {
    * Extract data from API response, handling both direct and wrapped response structures
    */
   private extractResponseData(response: any): { message: string; statusCode: number; output: any } | null {
-    if (!response) return null;
+    if (!response) {
+      return null;
+    }
 
     // Check if it's a wrapped response (like orders API)
     if (response.body) {
@@ -150,7 +152,9 @@ export class AddressComponent implements OnInit, OnDestroy {
   editAddress(id?: number): void {
     // navigate to same component in edit mode
     const queryParams: any = { edit: 'true' };
-    if (id) queryParams.addressId = id;
+    if (id) {
+      queryParams.addressId = id;
+    }
     this.router.navigate([], { relativeTo: this.route, queryParams, queryParamsHandling: 'merge' });
   }
 
@@ -181,7 +185,7 @@ export class AddressComponent implements OnInit, OnDestroy {
           this.addressForm.patchValue(data.output);
         }
       },
-      error: error => {
+      error(error) {
         console.error('Error loading address:', error);
         // Handle error - maybe show a message
       },
@@ -274,7 +278,9 @@ export class AddressComponent implements OnInit, OnDestroy {
    * Handles variations like CountryStr vs countryStr vs country, etc.
    */
   private mapServerFieldToControl(serverField?: string | null): string {
-    if (!serverField) return '';
+    if (!serverField) {
+      return '';
+    }
     const f = serverField.trim();
 
     const mapping: { [k: string]: string } = {
@@ -295,14 +301,20 @@ export class AddressComponent implements OnInit, OnDestroy {
       'userAddressDTO.pincodeStr': 'pincodeStr',
     };
 
-    if (mapping[f]) return mapping[f];
+    if (mapping[f]) {
+      return mapping[f];
+    }
 
     // fallback: try to normalize casing
     const lower = f.charAt(0).toLowerCase() + f.slice(1);
-    if (this.addressForm.contains(lower)) return lower;
+    if (this.addressForm.contains(lower)) {
+      return lower;
+    }
 
     const alt = f.charAt(0).toUpperCase() + f.slice(1);
-    if (this.addressForm.contains(alt)) return alt;
+    if (this.addressForm.contains(alt)) {
+      return alt;
+    }
 
     return f;
   }

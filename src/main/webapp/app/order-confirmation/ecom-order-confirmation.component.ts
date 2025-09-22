@@ -18,17 +18,17 @@ export class EcomOrderConfirmationComponent implements OnInit {
   readonly faCheckCircle = faCheckCircle;
   readonly faArrowRight = faArrowRight;
 
-  orderNumber: string = '';
-  orderDate: string = '';
-  estimatedDelivery: string = '';
-  status: string = '';
-  paymentStatus: string = '';
-  totalAmount: number = 0;
-  discountAmount: number = 0;
-  taxAmount: number = 0;
-  shippingAmount: number = 0;
-  finalAmount: number = 0;
-  currency: string = 'INR';
+  orderNumber = '';
+  orderDate = '';
+  estimatedDelivery = '';
+  status = '';
+  paymentStatus = '';
+  totalAmount = 0;
+  discountAmount = 0;
+  taxAmount = 0;
+  shippingAmount = 0;
+  finalAmount = 0;
+  currency = 'INR';
   items: any[] = [];
 
   constructor(private router: Router) {}

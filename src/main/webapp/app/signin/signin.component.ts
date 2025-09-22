@@ -15,8 +15,8 @@ import { Login } from 'app/login/login.model';
 })
 export class SignInComponent implements OnInit {
   signinForm: FormGroup;
-  errorMessage: string = '';
-  loading: boolean = false;
+  errorMessage = '';
+  loading = false;
   SIGNIN_ROUTES = SIGNIN_ROUTES;
   SIGNIN_MESSAGES = SIGNIN_MESSAGES;
 

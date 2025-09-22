@@ -1803,6 +1803,7 @@ enum GiftCardCategory {
 relationship OneToOne {
   UserProfile{user(login)} to User
   SupportAgent{user(login)} to User
+  Vendor{userProfile} to UserProfile
 }
 
 // =====================================================

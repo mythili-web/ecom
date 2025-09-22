@@ -50,14 +50,18 @@ export class PlpComponent implements OnInit {
     let params = new HttpParams();
     // Use JHipster Criteria filter format so ProductCriteria binds correctly on the backend
     if (this.categoryId) {
-      params = params.set('categoryId.equals', this.categoryId as string);
+      params = params.set('categoryId.equals', this.categoryId);
     }
-    params = params.set('countryId', (this.countryId || '') as string);
+    params = params.set('countryId', this.countryId || '');
     params = params.set('page', String(this.page));
     params = params.set('size', String(this.size));
     params = params.set('sort', this.sort);
-    if (this.priceMin !== null) params = params.set('price.greaterThanOrEqual', String(this.priceMin));
-    if (this.priceMax !== null) params = params.set('price.lessThanOrEqual', String(this.priceMax));
+    if (this.priceMin !== null) {
+      params = params.set('price.greaterThanOrEqual', String(this.priceMin));
+    }
+    if (this.priceMax !== null) {
+      params = params.set('price.lessThanOrEqual', String(this.priceMax));
+    }
     // If user selected rating checkboxes, use them. Otherwise, fall back to ratingMin numeric filter
     if (this.selectedRatings.size > 0) {
       // Determine whether selected ratings are numeric thresholds (e.g. '4.0') or special tokens (e.g. 'm-trusted')
@@ -103,7 +107,7 @@ export class PlpComponent implements OnInit {
     this.loadPage(0);
   }
 
-  loadPage(pageIndex: number = 0): void {
+  loadPage(pageIndex = 0): void {
     this.page = pageIndex;
     this.loading = true;
     this.error = '';
@@ -142,9 +146,15 @@ export class PlpComponent implements OnInit {
     this.loadPage(0);
   }
   anyFilterApplied(): boolean {
-    if (this.priceMin !== null || this.priceMax !== null) return true;
-    if (this.ratingMin !== null) return true;
-    if (this.selectedRatings && this.selectedRatings.size > 0) return true;
+    if (this.priceMin !== null || this.priceMax !== null) {
+      return true;
+    }
+    if (this.ratingMin !== null) {
+      return true;
+    }
+    if (this.selectedRatings && this.selectedRatings.size > 0) {
+      return true;
+    }
     return false;
   }
 
