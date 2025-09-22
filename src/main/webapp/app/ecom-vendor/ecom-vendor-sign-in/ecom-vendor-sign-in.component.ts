@@ -3,6 +3,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { ECOM_VENDOR_SIGNIN_FORM, ECOM_VENDOR_SIGNIN_MESSAGES, ECOM_VENDOR_SIGNIN_ROUTES } from '../ecom-vendor.constants';
+import { AuthServerProvider } from 'app/core/auth/auth-jwt.service';
+import { Login } from 'app/login/login.model';
 
 @Component({
   selector: 'app-ecom-vendor-sign-in',
@@ -16,7 +18,7 @@ export class EcomVendorSignInComponent implements OnInit {
   ECOM_VENDOR_SIGNIN_ROUTES = ECOM_VENDOR_SIGNIN_ROUTES;
   ECOM_VENDOR_SIGNIN_MESSAGES = ECOM_VENDOR_SIGNIN_MESSAGES;
 
-  constructor(private fb: FormBuilder, private router: Router, private http: HttpClient) {
+  constructor(private fb: FormBuilder, private router: Router, private http: HttpClient, private authServerProvider: AuthServerProvider) {
     this.signinForm = this.fb.group({
       [ECOM_VENDOR_SIGNIN_FORM.EMAIL]: ['', [Validators.required, Validators.email]],
       [ECOM_VENDOR_SIGNIN_FORM.PASSWORD]: ['', [Validators.required]],
@@ -40,17 +42,17 @@ export class EcomVendorSignInComponent implements OnInit {
       this.loading = true;
       this.errorMessage = '';
 
-      const credentials = {
-        username: this.signinForm.value.email,
-        password: this.signinForm.value.password,
-        rememberMe: false,
-      };
+      const credentials = new Login(
+        this.signinForm.value.email,
+        this.signinForm.value.password,
+        false // rememberMe
+      );
 
-      this.http.post('/api/vendor/signin', credentials).subscribe({
-        next: (response: any) => {
+      this.authServerProvider.vendorLogin(credentials).subscribe({
+        next: () => {
           this.loading = false;
           // On success, navigate to vendor management
-          this.router.navigate(['/vendor/management']);
+          this.router.navigate([ECOM_VENDOR_SIGNIN_ROUTES.VENDOR_MANAGEMENT]);
         },
         error: error => {
           this.loading = false;

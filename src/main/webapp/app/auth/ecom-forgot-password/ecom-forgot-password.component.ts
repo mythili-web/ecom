@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { EcomForgotPasswordService } from './ecom-forgot-password.service';
 import { ECOMMERCE_ROUTES } from 'app/config/ecom.constants';
+import { VENDOR_ROUTE_PREFIX } from 'app/config/ecom.constants';
 import {
   FORGOT_PASSWORD_FORM,
   FORGOT_PASSWORD_STEPS,
@@ -51,7 +52,7 @@ export class EcomForgotPasswordComponent implements OnInit, OnDestroy {
 
   private setDynamicRoutes(): void {
     const currentUrl = this.router.url;
-    if (currentUrl.includes('/vendor/')) {
+    if (currentUrl.includes(`${VENDOR_ROUTE_PREFIX}/`)) {
       this.signInRoute = FORGOT_PASSWORD_ROUTES.VENDOR_SIGNIN;
       this.signUpRoute = FORGOT_PASSWORD_ROUTES.VENDOR_SIGNUP;
     } else {

@@ -1,10 +1,11 @@
 import { ECOMMERCE_ROUTES } from 'app/config/ecom.constants';
+import { VENDOR_ROUTE_PREFIX } from 'app/config/ecom.constants';
 
 export const FORGOT_PASSWORD_ROUTES = {
   FORGOT_PASSWORD: '/forgot-password',
   SIGNIN: ECOMMERCE_ROUTES.SIGNIN,
-  VENDOR_SIGNIN: '/vendor/signin',
-  VENDOR_SIGNUP: '/vendor/signup',
+  VENDOR_SIGNIN: `${VENDOR_ROUTE_PREFIX}/signin`,
+  VENDOR_SIGNUP: `${VENDOR_ROUTE_PREFIX}/signup`,
 };
 
 export const FORGOT_PASSWORD_FORM = {

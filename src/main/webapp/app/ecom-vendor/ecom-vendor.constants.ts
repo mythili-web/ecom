@@ -1,8 +1,10 @@
+import { VENDOR_ROUTE_PREFIX } from 'app/config/ecom.constants';
+
 export const ECOM_VENDOR_SIGNIN_ROUTES = {
-  SIGN_IN: '/vendor/signin',
-  SIGN_UP: '/vendor/signup',
-  VENDOR_MANAGEMENT: '/vendor/management',
-  FORGOT_PASSWORD: '/vendor/forgot-password',
+  SIGN_IN: `${VENDOR_ROUTE_PREFIX}/signin`,
+  SIGN_UP: `${VENDOR_ROUTE_PREFIX}/signup`,
+  VENDOR_MANAGEMENT: `${VENDOR_ROUTE_PREFIX}/management`,
+  FORGOT_PASSWORD: `${VENDOR_ROUTE_PREFIX}/forgot-password`,
 };
 
 export const ECOM_VENDOR_SIGNIN_FORM = {
@@ -18,9 +20,9 @@ export const ECOM_VENDOR_SIGNIN_MESSAGES = {
 };
 
 export const ECOM_VENDOR_SIGNUP_ROUTES = {
-  SIGN_IN: '/vendor/signin',
-  SIGN_UP: '/vendor/signup',
-  VENDOR_MANAGEMENT: '/vendor/management',
+  SIGN_IN: `${VENDOR_ROUTE_PREFIX}/signin`,
+  SIGN_UP: `${VENDOR_ROUTE_PREFIX}/signup`,
+  VENDOR_MANAGEMENT: `${VENDOR_ROUTE_PREFIX}/management`,
 };
 
 export const OTP_PURPOSES = {

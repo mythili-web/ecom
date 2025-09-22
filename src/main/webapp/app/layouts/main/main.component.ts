@@ -6,6 +6,7 @@ import dayjs from 'dayjs/esm';
 
 import { AccountService } from 'app/core/auth/account.service';
 import { ProfileService } from 'app/layouts/profiles/profile.service';
+import { VENDOR_ROUTE_PREFIX } from 'app/config/ecom.constants';
 
 @Component({
   selector: 'sys-main',
@@ -29,8 +30,10 @@ export class MainComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // try to log in automatically
-    this.accountService.identity().subscribe();
+    // try to log in automatically, but not for vendor routes
+    if (!window.location.pathname.startsWith(VENDOR_ROUTE_PREFIX)) {
+      this.accountService.identity().subscribe();
+    }
 
     this.profileService.getProfileInfo().subscribe(profileInfo => {
       this.isDevProfile = profileInfo.activeProfiles?.includes('dev') ?? false;
@@ -39,7 +42,7 @@ export class MainComponent implements OnInit {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         this.updateTitle();
-        this.isVendorRoute = event.url.startsWith('/vendor');
+        this.isVendorRoute = event.url.startsWith(VENDOR_ROUTE_PREFIX);
       }
     });
 
