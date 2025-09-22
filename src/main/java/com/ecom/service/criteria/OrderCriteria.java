@@ -175,6 +175,8 @@ public class OrderCriteria implements Serializable, Criteria {
 
     private LongFilter customerId;
 
+    private LongFilter vendorId;
+
     private Boolean distinct;
 
     public OrderCriteria() {}
@@ -212,6 +214,7 @@ public class OrderCriteria implements Serializable, Criteria {
         this.deliveryAttemptsId = other.deliveryAttemptsId == null ? null : other.deliveryAttemptsId.copy();
         this.supportTicketsId = other.supportTicketsId == null ? null : other.supportTicketsId.copy();
         this.customerId = other.customerId == null ? null : other.customerId.copy();
+        this.vendorId = other.vendorId == null ? null : other.vendorId.copy();
         this.distinct = other.distinct;
     }
 
@@ -700,6 +703,21 @@ public class OrderCriteria implements Serializable, Criteria {
         this.customerId = customerId;
     }
 
+    public LongFilter getVendorId() {
+        return vendorId;
+    }
+
+    public LongFilter vendorId() {
+        if (vendorId == null) {
+            vendorId = new LongFilter();
+        }
+        return vendorId;
+    }
+
+    public void setVendorId(LongFilter vendorId) {
+        this.vendorId = vendorId;
+    }
+
     public Boolean getDistinct() {
         return distinct;
     }
@@ -750,6 +768,7 @@ public class OrderCriteria implements Serializable, Criteria {
             Objects.equals(deliveryAttemptsId, that.deliveryAttemptsId) &&
             Objects.equals(supportTicketsId, that.supportTicketsId) &&
             Objects.equals(customerId, that.customerId) &&
+            Objects.equals(vendorId, that.vendorId) &&
             Objects.equals(distinct, that.distinct)
         );
     }
@@ -789,6 +808,7 @@ public class OrderCriteria implements Serializable, Criteria {
             deliveryAttemptsId,
             supportTicketsId,
             customerId,
+            vendorId,
             distinct
         );
     }
@@ -829,6 +849,7 @@ public class OrderCriteria implements Serializable, Criteria {
             (deliveryAttemptsId != null ? "deliveryAttemptsId=" + deliveryAttemptsId + ", " : "") +
             (supportTicketsId != null ? "supportTicketsId=" + supportTicketsId + ", " : "") +
             (customerId != null ? "customerId=" + customerId + ", " : "") +
+            (vendorId != null ? "vendorId=" + vendorId + ", " : "") +
             (distinct != null ? "distinct=" + distinct + ", " : "") +
             "}";
     }

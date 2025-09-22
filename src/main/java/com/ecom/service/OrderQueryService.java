@@ -270,6 +270,20 @@ public class OrderQueryService extends QueryService<Order> {
                         buildSpecification(criteria.getCustomerId(), root -> root.join(Order_.customer, JoinType.LEFT).get(UserProfile_.id))
                     );
             }
+            if (criteria.getVendorId() != null) {
+                specification =
+                    specification.and(
+                        buildSpecification(
+                            criteria.getVendorId(),
+                            root ->
+                                root
+                                    .join(Order_.items, JoinType.LEFT)
+                                    .join(OrderItem_.product, JoinType.LEFT)
+                                    .join(Product_.vendor, JoinType.LEFT)
+                                    .get(Vendor_.id)
+                        )
+                    );
+            }
         }
         return specification;
     }
