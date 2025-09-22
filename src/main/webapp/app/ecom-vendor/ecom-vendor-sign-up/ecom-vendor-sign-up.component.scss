@@ -1,2 +1,146 @@
-/* Vendor Sign Up Component Styles */
-/* Following global.scss standards - using Bootstrap classes and global form styles */
+/* Vendor Sign Up Component Styles
+	 Mirrors vendor signin styles for consistent animations and layout
+*/
+
+.vendor-signup-card {
+  max-width: 720px;
+  margin: 24px auto 0 auto;
+  padding: 0;
+  background: transparent;
+  animation: fadeIn 0.7s;
+}
+
+.vendor-signup-card .card-header h4 {
+  text-align: center;
+  margin-bottom: 0;
+  font-weight: 600;
+  color: #222;
+}
+
+.vendor-signup-card .form-control {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.2s;
+}
+.vendor-signup-card .form-control.is-invalid,
+.vendor-signup-card .form-control.invalid {
+  border-color: #e74c3c;
+}
+
+.vendor-signup-card .btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #4f8cff, #38c6ff);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.vendor-signup-card .btn-primary:disabled {
+  background: #b2bec3;
+  cursor: not-allowed;
+}
+
+.vendor-signup-card .links {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.vendor-signup-card .links a {
+  color: #4f8cff;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.2s;
+}
+.vendor-signup-card .links a:hover {
+  color: #38c6ff;
+}
+
+.vendor-signup-card .invalid-feedback {
+  color: #e74c3c;
+  font-size: 14px;
+  margin-top: 6px;
+  min-height: 18px;
+  animation: shake 0.3s;
+}
+
+.error-message {
+  color: #e74c3c;
+  font-size: 14px;
+  margin-top: 6px;
+  min-height: 18px;
+  animation: shake 0.3s;
+}
+
+.success-message {
+  color: #28a745;
+  font-size: 14px;
+  margin-top: 6px;
+  min-height: 18px;
+  animation: fadeIn 0.3s;
+}
+
+/* Container for input and button */
+/* Row for input and button side by side */
+.input-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.input-btn-row input.form-control {
+  flex: 1;
+  padding-right: 12px;
+}
+.send-otp-btn,
+.verify-otp-btn,
+.change-email-btn {
+  position: static;
+  height: 44px; /* Match input height */
+  padding: 0 16px;
+  margin-left: 0;
+  border-radius: 8px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+.input-btn-row input.form-control {
+  flex: 1;
+  height: 44px;
+  padding-right: 12px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}

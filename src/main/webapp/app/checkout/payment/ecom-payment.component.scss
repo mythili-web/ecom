@@ -37,7 +37,6 @@
        payment header uses the same font family and weight as the rest of the app. */
     .card-header {
       @extend .card-header;
-      padding: 1.25rem;
 
       &.bg-primary {
         /* map primary to the form header look so local .bg-primary doesn't force blue */

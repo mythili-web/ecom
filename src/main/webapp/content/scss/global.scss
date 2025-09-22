@@ -13,6 +13,7 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  font-family: inherit;
 }
 
 html,
@@ -78,13 +79,33 @@ label {
   box-shadow: 0 2px 6px rgba(33, 37, 41, 0.06), 0 1px 3px rgba(33, 37, 41, 0.04) !important;
 }
 
-/* Form header style: background color, padding, and consistent heading color */
+/* Form header style: background color, padding, and consistent heading color
+  Canonical variables for form header appearance - single source of truth.
+  Future components should reference these variables or @extend the
+  `%form-header` placeholder below. */
+$form-header-padding: 1rem 1.25rem !default;
+$form-header-bg: linear-gradient(180deg, #e9f2ff 0%, #d6ecff 100%) !default;
+$form-header-color: #18324a !default;
+
+/* Placeholder & mixin for consistent form header styling across the app.
+   Use `@extend %form-header` in component scss to inherit the canonical
+   padding/background/color. This avoids copy-pasting padding values and
+   ensures future forms keep the same height/appearance. */
+%form-header {
+  background: $form-header-bg;
+  border-bottom: none;
+  padding: $form-header-padding;
+  color: $form-header-color;
+}
+
+@mixin form-header() {
+  @extend %form-header;
+}
+
+/* Apply the canonical form-header to card headers and the .form-header utility */
 .card-header,
 .form-header {
-  background: linear-gradient(180deg, #f6f3ea 0%, #efe6cf 100%); /* soft warm gradient matching profile */
-  border-bottom: none;
-  padding: 1rem 1.25rem;
-  color: #2b2b2b;
+  @extend %form-header;
 }
 
 /* Override Bootstrap's .bg-primary on card headers so forms keep the unified look
@@ -94,16 +115,15 @@ label {
    visual language for forms. We still keep this narrowly targeted to card headers. */
 .card .card-header.bg-primary,
 .card-header.bg-primary {
-  background: linear-gradient(180deg, #f6f3ea 0%, #efe6cf 100%) !important;
-  color: #2b2b2b !important;
+  /* Ensure Bootstrap utility .bg-primary on card headers follows the app theme */
+  background: linear-gradient(180deg, #e9f2ff 0%, #d6ecff 100%) !important;
+  color: #18324a !important;
 }
 
 /* Optional utility you can add to markup: <div class="form-header"> for consistent headers */
-.form-header {
-  background: linear-gradient(180deg, #f6f3ea 0%, #efe6cf 100%);
-  padding: 1rem 1.25rem;
-  color: #2b2b2b;
-}
+/* Note: use the `%form-header` placeholder or `.form-header` class (already
+   extended above) for consistent header appearance. Avoid adding another
+   `.form-header` block here to prevent duplication. */
 /* Make card body slightly elevated and consistent */
 .card-body {
   padding: 1.25rem;
@@ -118,8 +138,8 @@ label {
 }
 
 .form-control:focus {
-  border-color: #a78a3c; /* warm accent similar to link color */
-  box-shadow: 0 0 0 0.15rem rgba(167, 138, 60, 0.12);
+  border-color: $primary;
+  box-shadow: 0 0 0 0.15rem rgba($primary, 0.25);
 }
 
 /* Make all text elements inherit the base font-family so component-level
@@ -146,6 +166,14 @@ label {
 .viewcart-container .page-title,
 .address-container .page-title {
   font-weight: 400 !important;
+}
+
+/* Muted header variant: keeps canonical padding/height but uses a warm/beige background
+   suitable for sections like Order Summary in the checkout UI. Use by adding
+   `card-header--muted` alongside `card-header` or `form-header`. */
+.card-header--muted {
+  background: linear-gradient(180deg, #f6f3ea 0%, #efe6cf 100%);
+  color: #2b2b2b;
 }
 
 /* If product names or other elements explicitly force 600/700 in local scss,

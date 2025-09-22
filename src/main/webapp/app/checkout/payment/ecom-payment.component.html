@@ -27,7 +27,7 @@
       <!-- Payment Form -->
       <div class="col-lg-8 mb-4">
         <div class="card border-0 shadow-sm">
-          <div class="card-header bg-primary text-white">
+          <div class="card-header form-header">
             <h4 class="mb-0">
               <fa-icon [icon]="faCreditCard" class="me-2"></fa-icon>
               {{ PAYMENT_CONFIG.PAYMENT_METHOD_TITLE }}
@@ -133,7 +133,7 @@
         <div class="sticky-top">
           <!-- Delivery Address -->
           <div class="card border-0 shadow-sm mb-4" *ngIf="selectedAddress">
-            <div class="card-header bg-light">
+            <div class="card-header form-header">
               <h5 class="mb-0">{{ PAYMENT_CONFIG.DELIVERY_ADDRESS_TITLE }}</h5>
             </div>
             <div class="card-body">
@@ -150,7 +150,7 @@
 
           <!-- Order Summary -->
           <div class="card border-0 shadow-sm">
-            <div class="card-header bg-primary text-white">
+            <div class="card-header form-header">
               <h5 class="mb-0">{{ PAYMENT_CONFIG.ORDER_SUMMARY_TITLE }}</h5>
             </div>
             <div class="card-body">

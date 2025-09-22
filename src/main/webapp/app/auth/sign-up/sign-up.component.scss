@@ -1,10 +1,29 @@
-.sign-up-form {
+.signup-card {
   max-width: 600px;
   margin: 2rem auto;
+  border-radius: 16px;
+}
+.signup-card .card-body {
   padding: 2.5rem 2.5rem 2rem 2.5rem;
   background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.1);
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+/* Normalize header inside signup card to use the same visual weight/spacing
+   as other form headers that use h4 in markup (keeps visual parity without
+   changing existing HTML structure). */
+.signup-card .card-header h2 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 1.25rem; /* match typical h4 size used across form headers */
+  text-align: center;
+}
+.sign-up-form {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
 }
 .form-row {
   display: flex;

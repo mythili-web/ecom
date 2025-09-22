@@ -1,21 +1,28 @@
-import { Component, OnInit, RendererFactory2, Renderer2 } from '@angular/core';
+import { Component, OnInit, OnDestroy, RendererFactory2, Renderer2 } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Router, ActivatedRouteSnapshot, NavigationEnd } from '@angular/router';
 import { TranslateService, LangChangeEvent } from '@ngx-translate/core';
+import { Subscription } from 'rxjs';
 import dayjs from 'dayjs/esm';
 
+import { Account } from 'app/core/auth/account.model';
 import { AccountService } from 'app/core/auth/account.service';
 import { ProfileService } from 'app/layouts/profiles/profile.service';
+import { VENDOR_ROUTE_PREFIX } from 'app/config/ecom.constants';
+import { SidebarService } from 'app/ecom-vendor/vendor-sidebar/sidebar.service';
 
 @Component({
   selector: 'sys-main',
   templateUrl: './main.component.html',
   styleUrls: ['./main.component.scss'],
 })
-export class MainComponent implements OnInit {
+export class MainComponent implements OnInit, OnDestroy {
   private renderer: Renderer2;
+  private subscription: Subscription = new Subscription();
+  account: Account | null = null;
   isDevProfile = false;
   isVendorRoute = false;
+  isSidebarCollapsed = false;
 
   constructor(
     private accountService: AccountService,
@@ -23,14 +30,25 @@ export class MainComponent implements OnInit {
     private router: Router,
     private translateService: TranslateService,
     rootRenderer: RendererFactory2,
-    private profileService: ProfileService
+    private profileService: ProfileService,
+    private sidebarService: SidebarService
   ) {
     this.renderer = rootRenderer.createRenderer(document.querySelector('html'), null);
   }
 
   ngOnInit(): void {
-    // try to log in automatically
+    // try to log in automatically for both user and vendor routes
     this.accountService.identity().subscribe();
+
+    // Subscribe to authentication state
+    this.subscription.add(
+      this.accountService.getAuthenticationState().subscribe(account => {
+        this.account = account;
+      })
+    );
+
+    // Set initial vendor route state based on current URL
+    this.isVendorRoute = this.router.url.startsWith(VENDOR_ROUTE_PREFIX);
 
     this.profileService.getProfileInfo().subscribe(profileInfo => {
       this.isDevProfile = profileInfo.activeProfiles?.includes('dev') ?? false;
@@ -39,15 +57,21 @@ export class MainComponent implements OnInit {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         this.updateTitle();
-        this.isVendorRoute = event.url.startsWith('/vendor');
+        this.isVendorRoute = event.url.startsWith(VENDOR_ROUTE_PREFIX);
       }
     });
+
+    this.subscription.add(this.sidebarService.isCollapsed$.subscribe(isCollapsed => (this.isSidebarCollapsed = isCollapsed)));
 
     this.translateService.onLangChange.subscribe((langChangeEvent: LangChangeEvent) => {
       this.updateTitle();
       dayjs.locale(langChangeEvent.lang);
       this.renderer.setAttribute(document.querySelector('html'), 'lang', langChangeEvent.lang);
     });
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 
   private getPageTitle(routeSnapshot: ActivatedRouteSnapshot): string {
