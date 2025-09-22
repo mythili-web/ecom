@@ -30,10 +30,8 @@ export class MainComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // try to log in automatically, but not for vendor routes
-    if (!window.location.pathname.startsWith(VENDOR_ROUTE_PREFIX)) {
-      this.accountService.identity().subscribe();
-    }
+    // try to log in automatically for both user and vendor routes
+    this.accountService.identity().subscribe();
 
     this.profileService.getProfileInfo().subscribe(profileInfo => {
       this.isDevProfile = profileInfo.activeProfiles?.includes('dev') ?? false;
