@@ -191,6 +191,7 @@
                     <th class="text-center">Quantity</th>
                     <th class="text-end">Unit Price</th>
                     <th class="text-end">Total</th>
+                    <th class="text-center">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -216,6 +217,11 @@
                     <td class="text-end">
                       <strong>{{ item.totalPrice | currency: selectedOrder.currency || 'USD' }}</strong>
                     </td>
+                    <td class="text-center">
+                      <button type="button" class="btn btn-outline-primary btn-sm" (click)="openStatusChangeModal(item)">
+                        Change Item Status
+                      </button>
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -232,3 +238,43 @@
 
 <!-- Modal Backdrop -->
 <div class="modal-backdrop fade show" *ngIf="showOrderDetailsModal" (click)="closeModal()"></div>
+
+<!-- Status Change Modal -->
+<div
+  class="modal fade status-change-modal"
+  [class.show]="showStatusChangeModal"
+  [style.display]="showStatusChangeModal ? 'block' : 'none'"
+  tabindex="-1"
+  *ngIf="selectedItem"
+>
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Change Item Status</h6>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closeStatusChangeModal()"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label fw-bold">Status From:</label>
+          <div class="form-control-plaintext">{{ selectedItem.status }}</div>
+        </div>
+        <div class="mb-3">
+          <label for="statusTo" class="form-label fw-bold">Status To:</label>
+          <select id="statusTo" class="form-select" [(ngModel)]="selectedStatusToChange">
+            <option value="" disabled>Select status...</option>
+            <option *ngFor="let status of getAvailableStatuses()" [value]="status">
+              {{ status }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" (click)="closeStatusChangeModal()">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" (click)="confirmStatusChange()">Confirm Change</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Status Change Modal Backdrop -->
+<div class="modal-backdrop fade show" *ngIf="showStatusChangeModal" (click)="closeStatusChangeModal()"></div>

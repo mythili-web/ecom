@@ -17,7 +17,10 @@ import { VendorOrdersService } from './vendor-orders.service';
 export class VendorOrdersComponent implements OnInit, OnDestroy {
   orders: IOrderSummaryDTO[] = [];
   selectedOrder: IOrderSummaryDTO | null = null;
+  selectedItem: any = null;
+  selectedStatusToChange: string = '';
   showOrderDetailsModal = false;
+  showStatusChangeModal = false;
   loading = false;
   totalItems = 0;
   itemsPerPage = ITEMS_PER_PAGE;
@@ -143,9 +146,36 @@ export class VendorOrdersComponent implements OnInit, OnDestroy {
   closeModal(): void {
     console.log('Closing modal');
     this.selectedOrder = null;
+    this.selectedItem = null;
+    this.selectedStatusToChange = '';
     this.showOrderDetailsModal = false;
+    this.showStatusChangeModal = false;
     // Restore body scrolling
     document.body.style.overflow = 'auto';
+  }
+
+  openStatusChangeModal(item: any): void {
+    console.log('Opening status change modal for item:', item);
+    this.selectedItem = item;
+    this.selectedStatusToChange = '';
+    this.showStatusChangeModal = true;
+  }
+
+  closeStatusChangeModal(): void {
+    console.log('Closing status change modal');
+    this.selectedItem = null;
+    this.selectedStatusToChange = '';
+    this.showStatusChangeModal = false;
+  }
+
+  confirmStatusChange(): void {
+    if (!this.selectedStatusToChange) {
+      alert('Please select a status to change to.');
+      return;
+    }
+    console.log('Confirming status change for item:', this.selectedItem, 'to status:', this.selectedStatusToChange);
+    // TODO: Implement actual status change logic
+    this.closeStatusChangeModal();
   }
 
   getPageNumbers(): number[] {
@@ -187,5 +217,19 @@ export class VendorOrdersComponent implements OnInit, OnDestroy {
           address.userAddress?.addressType === 'billing'
       ) || (this.selectedOrder.addresses.length > 1 ? this.selectedOrder.addresses[1] : null)
     ); // fallback to second address if no type match
+  }
+
+  getAvailableStatuses(): string[] {
+    const allStatuses = [
+      OrderItemStatus.PENDING,
+      OrderItemStatus.CONFIRMED,
+      OrderItemStatus.PROCESSING,
+      OrderItemStatus.SHIPPED,
+      OrderItemStatus.DELIVERED,
+      OrderItemStatus.CANCELLED,
+      OrderItemStatus.RETURNED,
+      OrderItemStatus.REFUNDED,
+    ];
+    return allStatuses.filter(status => status !== this.selectedItem?.status);
   }
 }
