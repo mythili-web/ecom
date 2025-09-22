@@ -34,4 +34,6 @@ public interface UserProfileMapper extends EntityMapper<UserProfileDTO, UserProf
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
     CountryDTO toDtoCountryId(Country country);
+
+    UserProfile toEntity(UserProfileDTO userProfileDTO);
 }

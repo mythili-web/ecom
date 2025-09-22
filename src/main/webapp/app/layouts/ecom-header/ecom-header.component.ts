@@ -79,7 +79,7 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
             .pipe(takeUntil(this.destroy$))
             .subscribe(
               (summary: CartDTO) => {
-                const count = summary?.totalItems || 0;
+                const count = summary.totalItems || 0;
                 this.ecomLayoutService.updateCartItemsCount(count);
               },
               (err: any) => {
@@ -145,7 +145,7 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (summary: CartDTO) => {
-            const count = summary?.totalItems || 0;
+            const count = summary.totalItems || 0;
             this.ecomLayoutService.updateCartItemsCount(count);
           },
           (err: any) => {

@@ -163,7 +163,9 @@ export class OrderDetailsModalComponent {
   constructor(public activeModal: NgbActiveModal) {}
 
   formatDate(date: any): string {
-    if (!date) return 'N/A';
+    if (!date) {
+      return 'N/A';
+    }
     try {
       return new Date(date).toLocaleDateString('en-US', {
         year: 'numeric',
@@ -178,7 +180,9 @@ export class OrderDetailsModalComponent {
   }
 
   formatCurrency(amount: number | null | undefined, currency: string | null | undefined): string {
-    if (amount == null) return 'N/A';
+    if (amount == null) {
+      return 'N/A';
+    }
     const curr = currency || 'GBP';
     return new Intl.NumberFormat('en-US', {
       style: 'currency',

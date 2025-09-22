@@ -83,7 +83,9 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
    * Extract data from API response, handling both direct and wrapped response structures
    */
   private extractResponseData(response: any): { message: string; statusCode: number; output: any } | null {
-    if (!response) return null;
+    if (!response) {
+      return null;
+    }
 
     // Check if it's a wrapped response (like orders API)
     if (response.body) {
@@ -210,7 +212,9 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
   }
 
   formatDate(date: any): string {
-    if (!date) return '';
+    if (!date) {
+      return '';
+    }
     // Handle Dayjs objects
     if (date && typeof date === 'object' && 'toDate' in date) {
       return date.toDate().toLocaleDateString('en-US', {

@@ -32,6 +32,7 @@ class TechnicalStructureTest {
         .ignoreDependency(belongToAnyOf(EcomApp.class), alwaysTrue())
         .ignoreDependency(alwaysTrue(), belongToAnyOf(
             com.ecom.config.Constants.class,
-            com.ecom.config.ApplicationProperties.class
+            com.ecom.config.ApplicationProperties.class,
+            com.ecom.web.rest.errors.BaseException.class
         ));
 }

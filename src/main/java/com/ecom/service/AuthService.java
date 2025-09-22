@@ -225,6 +225,7 @@ public class AuthService {
             vendor.setPhone(params.phone);
             vendor.setIsActive(false); // Deactivate by default
             vendor.setJoinedDate(Instant.now());
+            vendor.setUserProfile(userProfile);
 
             vendorRepository.save(vendor);
         }

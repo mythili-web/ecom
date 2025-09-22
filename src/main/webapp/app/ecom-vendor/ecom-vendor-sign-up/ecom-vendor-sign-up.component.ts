@@ -18,11 +18,11 @@ import {
 })
 export class EcomVendorSignUpComponent implements OnInit {
   signupForm: FormGroup;
-  errorMessage: string = '';
-  successMessage: string = '';
-  loading: boolean = false;
+  errorMessage = '';
+  successMessage = '';
+  loading = false;
   sendOtpBtnDisabled = false;
-  otpSent: boolean = false;
+  otpSent = false;
   otpId: number | null = null;
   otpVerified = false;
   errorMessages: { [key: string]: string } = {};
@@ -103,7 +103,9 @@ export class EcomVendorSignUpComponent implements OnInit {
             this.successMessages[ECOM_VENDOR_SIGNUP_FORM.EMAIL] = '';
             this.sendOtpBtnDisabled = false;
           }
-          if (this.emailMsgTimeout) clearTimeout(this.emailMsgTimeout);
+          if (this.emailMsgTimeout) {
+            clearTimeout(this.emailMsgTimeout);
+          }
           this.emailMsgTimeout = setTimeout(() => {
             this.successMessages[MESSAGE_KEYS.EMAIL] = '';
             this.errorMessages[MESSAGE_KEYS.EMAIL] = '';
@@ -113,7 +115,9 @@ export class EcomVendorSignUpComponent implements OnInit {
           this.errorMessages[ECOM_VENDOR_SIGNUP_FORM.EMAIL] = ECOM_VENDOR_SIGNUP_MESSAGES.OTP_SEND_FAIL;
           this.successMessages[ECOM_VENDOR_SIGNUP_FORM.EMAIL] = '';
           this.sendOtpBtnDisabled = false;
-          if (this.emailMsgTimeout) clearTimeout(this.emailMsgTimeout);
+          if (this.emailMsgTimeout) {
+            clearTimeout(this.emailMsgTimeout);
+          }
           this.emailMsgTimeout = setTimeout(() => {
             this.errorMessages[MESSAGE_KEYS.EMAIL] = '';
             this.successMessages[MESSAGE_KEYS.EMAIL] = '';
@@ -123,7 +127,9 @@ export class EcomVendorSignUpComponent implements OnInit {
     } else if (this.emailAvailable === false) {
       this.errorMessages[MESSAGE_KEYS.EMAIL] = ECOM_VENDOR_SIGNUP_MESSAGES.EMAIL_ALREADY_USED;
       this.successMessages[ECOM_VENDOR_SIGNUP_FORM.EMAIL] = '';
-      if (this.emailMsgTimeout) clearTimeout(this.emailMsgTimeout);
+      if (this.emailMsgTimeout) {
+        clearTimeout(this.emailMsgTimeout);
+      }
       this.emailMsgTimeout = setTimeout(() => {
         this.errorMessages[MESSAGE_KEYS.EMAIL] = '';
         this.successMessages[MESSAGE_KEYS.EMAIL] = '';
@@ -131,7 +137,9 @@ export class EcomVendorSignUpComponent implements OnInit {
     } else {
       this.errorMessages[ECOM_VENDOR_SIGNUP_FORM.EMAIL] = ECOM_VENDOR_SIGNUP_MESSAGES.INVALID_EMAIL;
       this.successMessages[ECOM_VENDOR_SIGNUP_FORM.EMAIL] = '';
-      if (this.emailMsgTimeout) clearTimeout(this.emailMsgTimeout);
+      if (this.emailMsgTimeout) {
+        clearTimeout(this.emailMsgTimeout);
+      }
       this.emailMsgTimeout = setTimeout(() => {
         this.errorMessages[MESSAGE_KEYS.EMAIL] = '';
         this.successMessages[MESSAGE_KEYS.EMAIL] = '';
@@ -147,7 +155,9 @@ export class EcomVendorSignUpComponent implements OnInit {
       if (!otpId) {
         this.errorMessages[MESSAGE_KEYS.OTP] = ECOM_VENDOR_SIGNUP_MESSAGES.OTP_SESSION_EXPIRED;
         this.successMessages['otp'] = '';
-        if (this.otpMsgTimeout) clearTimeout(this.otpMsgTimeout);
+        if (this.otpMsgTimeout) {
+          clearTimeout(this.otpMsgTimeout);
+        }
         this.otpMsgTimeout = setTimeout(() => {
           this.errorMessages[MESSAGE_KEYS.OTP] = '';
           this.successMessages[MESSAGE_KEYS.OTP] = '';
@@ -170,7 +180,9 @@ export class EcomVendorSignUpComponent implements OnInit {
             this.errorMessages[MESSAGE_KEYS.OTP] = res?.message || 'OTP verification failed.';
             this.successMessages[MESSAGE_KEYS.OTP] = '';
           }
-          if (this.otpMsgTimeout) clearTimeout(this.otpMsgTimeout);
+          if (this.otpMsgTimeout) {
+            clearTimeout(this.otpMsgTimeout);
+          }
           this.otpMsgTimeout = setTimeout(() => {
             this.successMessages[MESSAGE_KEYS.OTP] = '';
             this.errorMessages[MESSAGE_KEYS.OTP] = '';
@@ -179,7 +191,9 @@ export class EcomVendorSignUpComponent implements OnInit {
         (err: any) => {
           this.errorMessages[MESSAGE_KEYS.OTP] = 'OTP verification failed.';
           this.successMessages[MESSAGE_KEYS.OTP] = '';
-          if (this.otpMsgTimeout) clearTimeout(this.otpMsgTimeout);
+          if (this.otpMsgTimeout) {
+            clearTimeout(this.otpMsgTimeout);
+          }
           this.otpMsgTimeout = setTimeout(() => {
             this.errorMessages[MESSAGE_KEYS.OTP] = '';
             this.successMessages[MESSAGE_KEYS.OTP] = '';
@@ -189,7 +203,9 @@ export class EcomVendorSignUpComponent implements OnInit {
     } else {
       this.errorMessages[MESSAGE_KEYS.OTP] = 'Please enter a valid 6-digit OTP.';
       this.successMessages[MESSAGE_KEYS.OTP] = '';
-      if (this.otpMsgTimeout) clearTimeout(this.otpMsgTimeout);
+      if (this.otpMsgTimeout) {
+        clearTimeout(this.otpMsgTimeout);
+      }
       this.otpMsgTimeout = setTimeout(() => {
         this.errorMessages[MESSAGE_KEYS.OTP] = '';
         this.successMessages[MESSAGE_KEYS.OTP] = '';
@@ -210,8 +226,12 @@ export class EcomVendorSignUpComponent implements OnInit {
     this.successMessages[MESSAGE_KEYS.OTP] = '';
     this.errorMessages[MESSAGE_KEYS.EMAIL] = '';
     this.errorMessages[MESSAGE_KEYS.OTP] = '';
-    if (this.emailMsgTimeout) clearTimeout(this.emailMsgTimeout);
-    if (this.otpMsgTimeout) clearTimeout(this.otpMsgTimeout);
+    if (this.emailMsgTimeout) {
+      clearTimeout(this.emailMsgTimeout);
+    }
+    if (this.otpMsgTimeout) {
+      clearTimeout(this.otpMsgTimeout);
+    }
   }
 
   passwordMatchValidator(form: FormGroup) {

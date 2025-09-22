@@ -7,11 +7,11 @@ import { IconProp } from '@fortawesome/fontawesome-svg-core';
   styleUrls: ['./star-rating.component.scss'],
 })
 export class StarRatingComponent {
-  @Input() rating: number = 0;
-  @Input() maxRating: number = 5;
-  @Input() readonly: boolean = false;
+  @Input() rating = 0;
+  @Input() maxRating = 5;
+  @Input() readonly = false;
   @Input() size: 'sm' | 'md' | 'lg' = 'md';
-  @Input() showValue: boolean = false;
+  @Input() showValue = false;
 
   @Output() ratingChange = new EventEmitter<number>();
 
