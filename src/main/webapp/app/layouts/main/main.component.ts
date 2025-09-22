@@ -33,6 +33,9 @@ export class MainComponent implements OnInit {
     // try to log in automatically for both user and vendor routes
     this.accountService.identity().subscribe();
 
+    // Set initial vendor route state based on current URL
+    this.isVendorRoute = this.router.url.startsWith(VENDOR_ROUTE_PREFIX);
+
     this.profileService.getProfileInfo().subscribe(profileInfo => {
       this.isDevProfile = profileInfo.activeProfiles?.includes('dev') ?? false;
     });

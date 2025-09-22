@@ -30,6 +30,9 @@ export class EcomVendorHeaderComponent implements OnInit, OnDestroy {
   constructor(private accountService: AccountService, private loginService: LoginService, private router: Router) {}
 
   ngOnInit(): void {
+    // Load account data when vendor header is initialized
+    this.accountService.identity().subscribe();
+
     this.accountService
       .getAuthenticationState()
       .pipe(takeUntil(this.destroy$))
@@ -45,6 +48,7 @@ export class EcomVendorHeaderComponent implements OnInit, OnDestroy {
 
   logout(): void {
     this.loginService.logout();
+    // Navigate to vendor signin page after logout
     this.router.navigate([`${VENDOR_ROUTE_PREFIX}/signin`]);
   }
 
