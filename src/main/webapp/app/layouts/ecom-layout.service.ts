@@ -70,7 +70,7 @@ export class EcomLayoutService {
     return this.cartItemsCount$;
   }
 
-  public addToCart(productId: string, quantity: number = 1): void {
+  public addToCart(productId: string, quantity = 1): void {
     if (FEATURE_FLAGS.USE_MICROSERVICES_CART) {
       // TODO: Call cart microservice
       console.log('Adding to cart via microservice:', { productId, quantity });

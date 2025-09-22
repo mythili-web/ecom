@@ -115,7 +115,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         window.localStorage.setItem('countryId', countryId.toString());
         document.cookie = `countryId=${countryId.toString()}; path=/; SameSite=Strict`;
       },
-      error: () => {
+      error() {
         // handle error if needed
       },
     });
@@ -148,7 +148,7 @@ export class HomeComponent implements OnInit, OnDestroy {
             this.heroBanner = response.body[0];
           }
         },
-        error: error => {
+        error(error) {
           console.error('Error loading hero banner:', error);
         },
       });
@@ -165,7 +165,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         next: response => {
           this.secondaryBanners = response.body || [];
         },
-        error: error => {
+        error(error) {
           console.error('Error loading secondary banners:', error);
         },
       });

@@ -14,8 +14,8 @@ import { Login } from 'app/login/login.model';
 })
 export class EcomVendorSignInComponent implements OnInit {
   signinForm: FormGroup;
-  errorMessage: string = '';
-  loading: boolean = false;
+  errorMessage = '';
+  loading = false;
   ECOM_VENDOR_SIGNIN_ROUTES = ECOM_VENDOR_SIGNIN_ROUTES;
   ECOM_VENDOR_SIGNIN_MESSAGES = ECOM_VENDOR_SIGNIN_MESSAGES;
 

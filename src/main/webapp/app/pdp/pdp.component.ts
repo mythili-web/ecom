@@ -25,8 +25,8 @@ export class PdpComponent implements OnInit {
   countryId: string | null = null;
   product: any = null;
   mediaList: any[] = [];
-  selectedMediaIndex: number = 0;
-  thumbnailStart: number = 0;
+  selectedMediaIndex = 0;
+  thumbnailStart = 0;
   thumbnailVisibleCount: number = PDP_CONSTANTS.THUMBNAIL_VISIBLE_COUNT;
   loading = true;
   error = '';
@@ -115,7 +115,7 @@ export class PdpComponent implements OnInit {
     }
 
     // Default fallback - you can set a default country ID
-    return PDP_CONSTANTS.DEFAULT_COUNTRY_ID?.toString() || null;
+    return PDP_CONSTANTS.DEFAULT_COUNTRY_ID.toString() || null;
   }
 
   private getCookie(name: string): string | null {

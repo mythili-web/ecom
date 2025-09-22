@@ -71,7 +71,7 @@ export class ViewcartComponent implements OnInit, OnDestroy {
           next: (cart: CartDTO) => {
             console.log('Cart data received:', cart);
             this.cart = cart;
-            this.cartItems = cart?.items || [];
+            this.cartItems = cart.items || [];
             this.isLoading = false;
             this.cdr.detectChanges(); // Force change detection
           },
@@ -94,8 +94,11 @@ export class ViewcartComponent implements OnInit, OnDestroy {
               imageUrl = g.product.imageUrl || undefined;
               if (!imageUrl && Array.isArray(g.product.media)) {
                 const mainMedia = g.product.media.find((m: any) => m.isMain && m.mediaType === 'IMAGE');
-                if (mainMedia) imageUrl = mainMedia.mediaUrl;
-                else if (g.product.media.length > 0) imageUrl = g.product.media[0].mediaUrl;
+                if (mainMedia) {
+                  imageUrl = mainMedia.mediaUrl;
+                } else if (g.product.media.length > 0) {
+                  imageUrl = g.product.media[0].mediaUrl;
+                }
               }
             }
 
@@ -107,7 +110,7 @@ export class ViewcartComponent implements OnInit, OnDestroy {
               totalPrice: (g.product?.basePrice || 0) * (g.quantity || 1),
               addedAt: g.addedAt || new Date().toISOString(),
               product: g.product || null,
-              imageUrl: imageUrl, // used by template fallback
+              imageUrl, // used by template fallback
             } as CartItemDTO;
           });
         } else {
@@ -126,7 +129,9 @@ export class ViewcartComponent implements OnInit, OnDestroy {
   updateQuantity(itemId: number, newQuantity: number): void {
     // Find the cart item to get product constraints
     const cartItem = this.cartItems.find(item => item.id === itemId);
-    if (!cartItem) return;
+    if (!cartItem) {
+      return;
+    }
 
     const minQuantity = cartItem.product && cartItem.product.minimumQuantity ? cartItem.product.minimumQuantity : 1;
     const maxQuantity = cartItem.product && cartItem.product.maximumQuantity ? cartItem.product.maximumQuantity : 99;
@@ -156,7 +161,7 @@ export class ViewcartComponent implements OnInit, OnDestroy {
             this.showQuantitySuccess(itemId, QTY_UPDATED_MESSAGE);
             this.cdr.detectChanges(); // Force change detection
           },
-          error: (error: any) => {
+          error(error: any) {
             // Log the error (global ErrorHandlerInterceptor will broadcast an event that shows the friendly alert)
             console.error('Failed to update quantity:', error);
           },
@@ -208,9 +213,11 @@ export class ViewcartComponent implements OnInit, OnDestroy {
   // Template-friendly change handler that extracts value safely from input events
   onQuantityInputChange(itemId: number, event: Event): void {
     const target = event.target as HTMLInputElement | null;
-    if (!target) return;
+    if (!target) {
+      return;
+    }
     const raw = target.value;
-    const parsed = parseInt(raw as string, 10);
+    const parsed = parseInt(raw, 10);
 
     // Find the cart item to get minimum quantity
     const cartItem = this.cartItems.find(item => item.id === itemId);
@@ -237,7 +244,7 @@ export class ViewcartComponent implements OnInit, OnDestroy {
             this.alertService.addAlert({ type: 'success', message: ITEM_REMOVED_MESSAGE });
             this.cdr.detectChanges(); // Force change detection
           },
-          error: (error: any) => {
+          error(error: any) {
             // Log the error (global ErrorHandlerInterceptor will broadcast an event that shows the friendly alert)
             console.error('Failed to remove item:', error);
           },
@@ -283,7 +290,7 @@ export class ViewcartComponent implements OnInit, OnDestroy {
             this.cartItems = [];
             this.cdr.detectChanges(); // Force change detection
           },
-          error: (error: any) => {
+          error(error: any) {
             // Log the error (global ErrorHandlerInterceptor will broadcast an event that shows the friendly alert)
             console.error('Failed to clear cart:', error);
           },

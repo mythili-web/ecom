@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20250922-1" author="dev">
+        <!-- Add user_profile_id column to vendor table for One-to-One relationship -->
+        <addColumn tableName="vendor">
+            <column name="user_profile_id" type="bigint">
+                <constraints nullable="true" unique="true" uniqueConstraintName="ux_vendor__user_profile_id" />
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="20250922-2" author="dev">
+        <!-- Add foreign key constraint for user_profile_id -->
+        <addForeignKeyConstraint baseColumnNames="user_profile_id"
+                                 baseTableName="vendor"
+                                 constraintName="fk_vendor__user_profile_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="user_profile"/>
+    </changeSet>
+</databaseChangeLog>

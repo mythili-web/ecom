@@ -75,21 +75,27 @@ export class UserCartService {
     const ls = localStorage.getItem('selectedCountryId') || localStorage.getItem('countryId');
     if (ls) {
       const v = parseInt(ls, 10);
-      if (!isNaN(v)) return v;
+      if (!isNaN(v)) {
+        return v;
+      }
     }
     const ss = sessionStorage.getItem('selectedCountryId') || sessionStorage.getItem('countryId');
     if (ss) {
       const v = parseInt(ss, 10);
-      if (!isNaN(v)) return v;
+      if (!isNaN(v)) {
+        return v;
+      }
     }
     // cookie
     const name = 'selectedCountryId=';
     const ca = document.cookie.split(';');
     for (let i = 0; i < ca.length; i++) {
-      let c = ca[i].trim();
+      const c = ca[i].trim();
       if (c.indexOf(name) === 0) {
         const v = parseInt(c.substring(name.length), 10);
-        if (!isNaN(v)) return v;
+        if (!isNaN(v)) {
+          return v;
+        }
       }
     }
     return 1; // default fallback
@@ -98,7 +104,7 @@ export class UserCartService {
   /**
    * Convenience method: build request with countryId automatically from storage.
    */
-  addProductToCart(productId: number, variantId: number | null = null, quantity: number = 1): Observable<CartDTO> {
+  addProductToCart(productId: number, variantId: number | null = null, quantity = 1): Observable<CartDTO> {
     const countryId = this.getCountryIdFromStorage();
     const request: AddCartItemRequest = {
       productId,
@@ -356,10 +362,10 @@ export class UserCartService {
    */
   private refreshCartItems(): void {
     this.getCurrentCart().subscribe({
-      next: (cart: CartDTO) => {
+      next(cart: CartDTO) {
         // Cart and items are already updated via the observable
       },
-      error: (error: any) => {
+      error(error: any) {
         console.error('Failed to refresh cart items:', error);
       },
     });
@@ -412,7 +418,7 @@ export class UserCartService {
           };
 
           this.addToCart(request).subscribe({
-            next: () => {
+            next() {
               processedCount++;
               if (processedCount === totalItems) {
                 // All items processed, clear guest cart
@@ -421,7 +427,7 @@ export class UserCartService {
                 observer.complete();
               }
             },
-            error: error => {
+            error(error) {
               console.error('Failed to transfer guest cart item:', error);
               processedCount++;
               if (processedCount === totalItems) {

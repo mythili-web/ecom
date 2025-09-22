@@ -65,6 +65,8 @@ public class VendorDTO implements Serializable {
 
     private Instant lastActiveDate;
 
+    private Long userProfileId;
+
     public Long getId() {
         return id;
     }
@@ -215,6 +217,14 @@ public class VendorDTO implements Serializable {
 
     public void setLastActiveDate(Instant lastActiveDate) {
         this.lastActiveDate = lastActiveDate;
+    }
+
+    public Long getUserProfileId() {
+        return userProfileId;
+    }
+
+    public void setUserProfileId(Long userProfileId) {
+        this.userProfileId = userProfileId;
     }
 
     @Override

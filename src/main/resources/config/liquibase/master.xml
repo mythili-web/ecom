@@ -36,6 +36,7 @@
     <include file="config/liquibase/changelog/20250910182301_added_entity_StockMovement.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182401_added_entity_Vendor.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182501_added_entity_VendorAddress.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250922_add_userprofile_to_vendor.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182601_added_entity_Order.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250919_add_audit_columns_order.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182701_added_entity_OrderItem.xml" relativeToChangelogFile="false"/>
