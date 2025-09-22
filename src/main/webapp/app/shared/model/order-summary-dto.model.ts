@@ -20,18 +20,19 @@ export interface IOrderItemSummary {
 
 export interface IOrderAddressSummary {
   id: number;
-  addressType?: string | null;
-  firstName?: string | null;
-  lastName?: string | null;
-  company?: string | null;
-  addressLine1?: string | null;
-  addressLine2?: string | null;
-  city?: string | null;
-  state?: string | null;
-  postalCode?: string | null;
-  country?: string | null;
-  phone?: string | null;
-  email?: string | null;
+  type?: string | null;
+  userAddress?: {
+    id: number;
+    addressType?: string | null;
+    addressLine1?: string | null;
+    addressLine2?: string | null;
+    cityStr?: string | null;
+    stateStr?: string | null;
+    pincodeStr?: string | null;
+    countryStr?: string | null;
+    phoneNumberStr?: string | null;
+    name?: string | null;
+  } | null;
 }
 
 export interface IPaymentSummary {

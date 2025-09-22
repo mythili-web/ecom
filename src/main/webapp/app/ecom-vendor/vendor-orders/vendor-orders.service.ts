@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { IOrderSummaryDTO } from 'app/shared/model/order-summary-dto.model';
 import { OrderStatus } from 'app/entities/enumerations/order-status.model';
+import { OrderItemStatus } from 'app/entities/enumerations/order-item-status.model';
 import { ITEMS_PER_PAGE, TOTAL_COUNT_RESPONSE_HEADER } from 'app/config/pagination.constants';
 import dayjs from 'dayjs/esm';
 
@@ -22,7 +23,7 @@ export class VendorOrdersService {
   constructor(private http: HttpClient) {}
 
   query(
-    status?: OrderStatus,
+    status?: OrderItemStatus,
     fromDate?: string,
     toDate?: string,
     page?: number,
@@ -32,7 +33,7 @@ export class VendorOrdersService {
     let params = new HttpParams();
 
     if (status) {
-      params = params.set('status.equals', status);
+      params = params.set('itemsStatus.equals', status);
     }
     if (fromDate) {
       params = params.set('orderDate.greaterThanOrEqual', fromDate + 'T00:00:00Z');

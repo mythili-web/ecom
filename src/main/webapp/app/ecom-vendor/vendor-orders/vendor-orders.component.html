@@ -89,3 +89,146 @@
     </div>
   </div>
 </div>
+
+<!-- Order Details Modal -->
+<div
+  class="modal fade"
+  [class.show]="showOrderDetailsModal"
+  [style.display]="showOrderDetailsModal ? 'block' : 'none'"
+  tabindex="-1"
+  *ngIf="selectedOrder"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="orderDetailsModalLabel">Order Details</h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closeModal()"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row mb-2">
+          <!-- Order Information -->
+          <div class="col-md-4">
+            <h5 class="text-primary mb-3">Order Information</h5>
+            <div class="card">
+              <div class="card-body">
+                <div class="mb-2">
+                  <small class="text-muted d-block">OrderId</small>
+                  <strong>{{ selectedOrder.orderNumber }}</strong>
+                </div>
+                <div class="mb-2">
+                  <small class="text-muted d-block">Order Date</small>
+                  <strong>{{ selectedOrder.orderDate | date: 'medium' }}</strong>
+                </div>
+                <div class="mb-2">
+                  <small class="text-muted d-block">Status</small>
+                  <strong>{{ selectedOrder.status }}</strong>
+                </div>
+                <div class="mb-2">
+                  <small class="text-muted d-block">Payment Status</small>
+                  <strong>{{ selectedOrder.paymentStatus }}</strong>
+                </div>
+                <div class="mb-2">
+                  <small class="text-muted d-block">Total Amount</small>
+                  <strong class="text-success">{{ selectedOrder.totalAmount | currency: selectedOrder.currency || 'USD' }}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shipping Address -->
+          <div class="col-md-4">
+            <h5 class="text-primary mb-3">Shipping Address</h5>
+            <div class="card">
+              <div class="card-body">
+                <div *ngIf="getShippingAddress(); let shippingAddress" class="mb-2">
+                  <strong>{{ shippingAddress.userAddress?.name }}</strong
+                  ><br />
+                  {{ shippingAddress.userAddress?.addressLine1 }}<br />
+                  <span *ngIf="shippingAddress.userAddress?.addressLine2">{{ shippingAddress.userAddress?.addressLine2 }}<br /></span>
+                  {{ shippingAddress.userAddress?.cityStr }}, {{ shippingAddress.userAddress?.stateStr }}
+                  {{ shippingAddress.userAddress?.pincodeStr }}<br />
+                  {{ shippingAddress.userAddress?.countryStr }}<br />
+                  <span *ngIf="shippingAddress.userAddress?.phoneNumberStr">Phone: {{ shippingAddress.userAddress?.phoneNumberStr }}</span>
+                </div>
+                <div *ngIf="!getShippingAddress()">
+                  <small class="text-muted">No shipping address available</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Billing Address -->
+          <div class="col-md-4">
+            <h5 class="text-primary mb-3">Billing Address</h5>
+            <div class="card">
+              <div class="card-body">
+                <div *ngIf="getBillingAddress(); let billingAddress" class="mb-2">
+                  <strong>{{ billingAddress.userAddress?.name }}</strong
+                  ><br />
+                  {{ billingAddress.userAddress?.addressLine1 }}<br />
+                  <span *ngIf="billingAddress.userAddress?.addressLine2">{{ billingAddress.userAddress?.addressLine2 }}<br /></span>
+                  {{ billingAddress.userAddress?.cityStr }}, {{ billingAddress.userAddress?.stateStr }}
+                  {{ billingAddress.userAddress?.pincodeStr }}<br />
+                  {{ billingAddress.userAddress?.countryStr }}<br />
+                  <span *ngIf="billingAddress.userAddress?.phoneNumberStr">Phone: {{ billingAddress.userAddress?.phoneNumberStr }}</span>
+                </div>
+                <div *ngIf="!getBillingAddress()">
+                  <small class="text-muted">No billing address available</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <h5 class="text-primary mb-2">Order Items</h5>
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead class="table-light">
+                  <tr>
+                    <th>Product</th>
+                    <th class="text-center">Quantity</th>
+                    <th class="text-end">Unit Price</th>
+                    <th class="text-end">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of selectedOrder.items">
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <img
+                          *ngIf="item.productMainImage"
+                          [src]="item.productMainImage"
+                          [alt]="item.productName"
+                          class="rounded me-3"
+                          style="width: 50px; height: 50px; object-fit: cover"
+                        />
+                        <div>
+                          <strong>{{ item.productName }}</strong>
+                          <br />
+                          <small class="text-muted">{{ item.productSku }}</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center">{{ item.quantity }}</td>
+                    <td class="text-end">{{ item.unitPrice | currency: selectedOrder.currency || 'USD' }}</td>
+                    <td class="text-end">
+                      <strong>{{ item.totalPrice | currency: selectedOrder.currency || 'USD' }}</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Backdrop -->
+<div class="modal-backdrop fade show" *ngIf="showOrderDetailsModal" (click)="closeModal()"></div>

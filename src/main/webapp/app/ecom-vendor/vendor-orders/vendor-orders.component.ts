@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { IOrderSummaryDTO } from 'app/shared/model/order-summary-dto.model';
 import { OrderStatus } from 'app/entities/enumerations/order-status.model';
+import { OrderItemStatus } from 'app/entities/enumerations/order-item-status.model';
 import { ITEMS_PER_PAGE } from 'app/config/pagination.constants';
 import { VENDOR_ORDERS_ROUTES } from 'app/ecom-vendor/ecom-vendor.constants';
 import { VendorOrdersService } from './vendor-orders.service';
@@ -15,6 +16,8 @@ import { VendorOrdersService } from './vendor-orders.service';
 })
 export class VendorOrdersComponent implements OnInit, OnDestroy {
   orders: IOrderSummaryDTO[] = [];
+  selectedOrder: IOrderSummaryDTO | null = null;
+  showOrderDetailsModal = false;
   loading = false;
   totalItems = 0;
   itemsPerPage = ITEMS_PER_PAGE;
@@ -23,14 +26,14 @@ export class VendorOrdersComponent implements OnInit, OnDestroy {
   ascending = true;
 
   orderStatuses = [
-    { value: OrderStatus.PENDING, label: 'PENDING' },
-    { value: OrderStatus.CONFIRMED, label: 'CONFIRMED' },
-    { value: OrderStatus.PROCESSING, label: 'PROCESSING' },
-    { value: OrderStatus.SHIPPED, label: 'SHIPPED' },
-    { value: OrderStatus.DELIVERED, label: 'DELIVERED' },
-    { value: OrderStatus.CANCELLED, label: 'CANCELLED' },
-    { value: OrderStatus.RETURNED, label: 'RETURNED' },
-    { value: OrderStatus.REFUNDED, label: 'REFUNDED' },
+    { value: OrderItemStatus.PENDING, label: 'PENDING' },
+    { value: OrderItemStatus.CONFIRMED, label: 'CONFIRMED' },
+    { value: OrderItemStatus.PROCESSING, label: 'PROCESSING' },
+    { value: OrderItemStatus.SHIPPED, label: 'SHIPPED' },
+    { value: OrderItemStatus.DELIVERED, label: 'DELIVERED' },
+    { value: OrderItemStatus.CANCELLED, label: 'CANCELLED' },
+    { value: OrderItemStatus.RETURNED, label: 'RETURNED' },
+    { value: OrderItemStatus.REFUNDED, label: 'REFUNDED' },
   ];
 
   filterForm: FormGroup;
@@ -41,7 +44,7 @@ export class VendorOrdersComponent implements OnInit, OnDestroy {
     const today = new Date();
     const todayString = today.toISOString().split('T')[0];
     this.filterForm = this.fb.group({
-      status: [OrderStatus.CONFIRMED],
+      status: [OrderItemStatus.CONFIRMED],
       fromDate: [todayString],
       toDate: [todayString],
     });
@@ -130,8 +133,19 @@ export class VendorOrdersComponent implements OnInit, OnDestroy {
   }
 
   viewOrderDetails(order: IOrderSummaryDTO): void {
-    // TODO: Implement order details view
-    console.log('View order details:', order);
+    console.log('Opening modal for order:', order);
+    this.selectedOrder = order;
+    this.showOrderDetailsModal = true;
+    // Prevent body scrolling when modal is open
+    document.body.style.overflow = 'hidden';
+  }
+
+  closeModal(): void {
+    console.log('Closing modal');
+    this.selectedOrder = null;
+    this.showOrderDetailsModal = false;
+    // Restore body scrolling
+    document.body.style.overflow = 'auto';
   }
 
   getPageNumbers(): number[] {
@@ -143,5 +157,35 @@ export class VendorOrdersComponent implements OnInit, OnDestroy {
       pages.push(i);
     }
     return pages;
+  }
+
+  getShippingAddress(): any {
+    if (!this.selectedOrder?.addresses) {
+      return null;
+    }
+    return (
+      this.selectedOrder.addresses.find(
+        (address: any) =>
+          address.type === 'SHIPPING' ||
+          address.type === 'shipping' ||
+          address.userAddress?.addressType === 'SHIPPING' ||
+          address.userAddress?.addressType === 'shipping'
+      ) || this.selectedOrder.addresses[0]
+    ); // fallback to first address if no type match
+  }
+
+  getBillingAddress(): any {
+    if (!this.selectedOrder?.addresses) {
+      return null;
+    }
+    return (
+      this.selectedOrder.addresses.find(
+        (address: any) =>
+          address.type === 'BILLING' ||
+          address.type === 'billing' ||
+          address.userAddress?.addressType === 'BILLING' ||
+          address.userAddress?.addressType === 'billing'
+      ) || (this.selectedOrder.addresses.length > 1 ? this.selectedOrder.addresses[1] : null)
+    ); // fallback to second address if no type match
   }
 }

@@ -17,10 +17,12 @@ import com.ecom.service.mapper.PaymentSummaryMapper;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 import javax.persistence.criteria.JoinType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -80,7 +82,15 @@ public class OrderQueryService extends QueryService<Order> {
     public List<OrderSummaryDTO> findByCriteria(OrderCriteria criteria) {
         log.debug("find by criteria : {}", criteria);
         final Specification<Order> specification = createSpecification(criteria);
-        List<OrderSummaryDTO> orderDTOs = orderMapper.toDto(orderRepository.findAll(specification));
+        List<Order> orders = orderRepository.findAll(specification);
+        // Remove duplicates based on order ID
+        List<Order> uniqueOrders = orders
+            .stream()
+            .collect(Collectors.toMap(Order::getId, order -> order, (existing, replacement) -> existing))
+            .values()
+            .stream()
+            .collect(Collectors.toList());
+        List<OrderSummaryDTO> orderDTOs = orderMapper.toDto(uniqueOrders);
         populatePayments(orderDTOs);
         populateAddresses(orderDTOs);
         return orderDTOs;
@@ -96,10 +106,23 @@ public class OrderQueryService extends QueryService<Order> {
     public Page<OrderSummaryDTO> findByCriteria(OrderCriteria criteria, Pageable page) {
         log.debug("find by criteria : {}, page: {}", criteria, page);
         final Specification<Order> specification = createSpecification(criteria);
-        Page<OrderSummaryDTO> orderDTOs = orderRepository.findAll(specification, page).map(orderMapper::toDto);
-        populatePayments(orderDTOs.getContent());
-        populateAddresses(orderDTOs.getContent());
-        return orderDTOs;
+        Page<Order> ordersPage = orderRepository.findAll(specification, page);
+        // Remove duplicates based on order ID
+        List<Order> uniqueOrders = ordersPage
+            .getContent()
+            .stream()
+            .collect(Collectors.toMap(Order::getId, order -> order, (existing, replacement) -> existing))
+            .values()
+            .stream()
+            .collect(Collectors.toList());
+        List<OrderSummaryDTO> orderDTOs = orderMapper.toDto(uniqueOrders);
+        populatePayments(orderDTOs);
+        populateAddresses(orderDTOs);
+        // Create a new page with unique orders and adjusted total
+        long uniqueTotal = ordersPage.getTotalElements() > 0
+            ? orderRepository.findAll(specification).stream().map(Order::getId).distinct().count()
+            : 0;
+        return new PageImpl<>(orderDTOs, page, uniqueTotal);
     }
 
     /**
@@ -111,7 +134,7 @@ public class OrderQueryService extends QueryService<Order> {
     public long countByCriteria(OrderCriteria criteria) {
         log.debug("count by criteria : {}", criteria);
         final Specification<Order> specification = createSpecification(criteria);
-        return orderRepository.count(specification);
+        return orderRepository.findAll(specification).stream().map(Order::getId).distinct().count();
     }
 
     /**
@@ -196,6 +219,12 @@ public class OrderQueryService extends QueryService<Order> {
                 specification =
                     specification.and(
                         buildSpecification(criteria.getItemsId(), root -> root.join(Order_.items, JoinType.LEFT).get(OrderItem_.id))
+                    );
+            }
+            if (criteria.getItemsStatus() != null) {
+                specification =
+                    specification.and(
+                        buildSpecification(criteria.getItemsStatus(), root -> root.join(Order_.items, JoinType.LEFT).get(OrderItem_.status))
                     );
             }
             if (criteria.getAddressesId() != null) {

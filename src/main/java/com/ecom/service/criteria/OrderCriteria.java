@@ -2,6 +2,7 @@ package com.ecom.service.criteria;
 
 import com.ecom.domain.enumeration.CustomerType;
 import com.ecom.domain.enumeration.DeviceType;
+import com.ecom.domain.enumeration.OrderItemStatus;
 import com.ecom.domain.enumeration.OrderSource;
 import com.ecom.domain.enumeration.OrderStatus;
 import com.ecom.domain.enumeration.PaymentStatus;
@@ -109,6 +110,23 @@ public class OrderCriteria implements Serializable, Criteria {
         }
     }
 
+    /**
+     * Class for filtering OrderItemStatus
+     */
+    public static class OrderItemStatusFilter extends Filter<OrderItemStatus> {
+
+        public OrderItemStatusFilter() {}
+
+        public OrderItemStatusFilter(OrderItemStatusFilter filter) {
+            super(filter);
+        }
+
+        @Override
+        public OrderItemStatusFilter copy() {
+            return new OrderItemStatusFilter(this);
+        }
+    }
+
     private static final long serialVersionUID = 1L;
 
     private LongFilter id;
@@ -118,6 +136,8 @@ public class OrderCriteria implements Serializable, Criteria {
     private InstantFilter orderDate;
 
     private OrderStatusFilter status;
+
+    private OrderItemStatusFilter itemsStatus;
 
     private BigDecimalFilter totalAmount;
 
@@ -186,6 +206,7 @@ public class OrderCriteria implements Serializable, Criteria {
         this.orderNumber = other.orderNumber == null ? null : other.orderNumber.copy();
         this.orderDate = other.orderDate == null ? null : other.orderDate.copy();
         this.status = other.status == null ? null : other.status.copy();
+        this.itemsStatus = other.itemsStatus == null ? null : other.itemsStatus.copy();
         this.totalAmount = other.totalAmount == null ? null : other.totalAmount.copy();
         this.discountAmount = other.discountAmount == null ? null : other.discountAmount.copy();
         this.taxAmount = other.taxAmount == null ? null : other.taxAmount.copy();
@@ -281,6 +302,21 @@ public class OrderCriteria implements Serializable, Criteria {
 
     public void setStatus(OrderStatusFilter status) {
         this.status = status;
+    }
+
+    public OrderItemStatusFilter getItemsStatus() {
+        return itemsStatus;
+    }
+
+    public OrderItemStatusFilter itemsStatus() {
+        if (itemsStatus == null) {
+            itemsStatus = new OrderItemStatusFilter();
+        }
+        return itemsStatus;
+    }
+
+    public void setItemsStatus(OrderItemStatusFilter itemsStatus) {
+        this.itemsStatus = itemsStatus;
     }
 
     public BigDecimalFilter getTotalAmount() {
@@ -740,6 +776,7 @@ public class OrderCriteria implements Serializable, Criteria {
             Objects.equals(orderNumber, that.orderNumber) &&
             Objects.equals(orderDate, that.orderDate) &&
             Objects.equals(status, that.status) &&
+            Objects.equals(itemsStatus, that.itemsStatus) &&
             Objects.equals(totalAmount, that.totalAmount) &&
             Objects.equals(discountAmount, that.discountAmount) &&
             Objects.equals(taxAmount, that.taxAmount) &&
@@ -780,6 +817,7 @@ public class OrderCriteria implements Serializable, Criteria {
             orderNumber,
             orderDate,
             status,
+            itemsStatus,
             totalAmount,
             discountAmount,
             taxAmount,
