@@ -1,7 +1,10 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
 import { SidebarService } from './sidebar.service';
+import { LoginService } from 'app/login/login.service';
+import { VENDOR_ROUTE_PREFIX } from 'app/config/ecom.constants';
 
 interface MenuItem {
   label: string;
@@ -9,6 +12,7 @@ interface MenuItem {
   route: string;
   children: MenuItem[];
   expanded?: boolean;
+  action?: () => void;
 }
 
 @Component({
@@ -28,49 +32,73 @@ export class VendorSidebarComponent implements OnInit, OnDestroy {
       children: [],
     },
     {
-      label: 'Products',
-      icon: 'box',
-      route: '/vendor/products',
-      children: [
-        { label: 'All Products', route: '/vendor/products', icon: 'box', children: [] },
-        { label: 'Add Product', route: '/vendor/products/add', icon: 'plus', children: [] },
-        { label: 'Categories', route: '/vendor/categories', icon: 'tags', children: [] },
-      ],
-    },
-    {
-      label: 'Orders',
+      label: 'Order Management',
       icon: 'shopping-cart',
       route: '/vendor/orders',
-      children: [
-        { label: 'All Orders', route: '/vendor/orders', icon: 'shopping-cart', children: [] },
-        { label: 'Pending', route: '/vendor/orders/pending', icon: 'clock', children: [] },
-        { label: 'Completed', route: '/vendor/orders/completed', icon: 'check', children: [] },
-      ],
+      children: [],
     },
     {
-      label: 'Inventory',
+      label: 'Category Management',
+      icon: 'tags',
+      route: '/vendor/categories',
+      children: [],
+    },
+    {
+      label: 'Inventory Management',
       icon: 'warehouse',
       route: '/vendor/inventory',
       children: [],
     },
     {
-      label: 'Reports',
-      icon: 'chart-bar',
-      route: '/vendor/reports',
+      label: 'Banner Management',
+      icon: 'image',
+      route: '/vendor/banners',
+      children: [],
+    },
+    {
+      label: 'Geo Management',
+      icon: 'map',
+      route: '/vendor/geo',
       children: [
-        { label: 'Sales Report', route: '/vendor/reports/sales', icon: 'chart-line', children: [] },
-        { label: 'Inventory Report', route: '/vendor/reports/inventory', icon: 'chart-pie', children: [] },
+        {
+          label: 'Country',
+          route: '/vendor/geo/country',
+          icon: 'flag',
+          children: [
+            { label: 'List', route: '/vendor/geo/country', icon: 'list', children: [] },
+            { label: 'Create', route: '/vendor/geo/country/create', icon: 'plus', children: [] },
+          ],
+        },
+        {
+          label: 'State',
+          route: '/vendor/geo/state',
+          icon: 'map-marker',
+          children: [
+            { label: 'List', route: '/vendor/geo/state', icon: 'list', children: [] },
+            { label: 'Create', route: '/vendor/geo/state/create', icon: 'plus', children: [] },
+          ],
+        },
+        {
+          label: 'District',
+          route: '/vendor/geo/district',
+          icon: 'building',
+          children: [
+            { label: 'List', route: '/vendor/geo/district', icon: 'list', children: [] },
+            { label: 'Create', route: '/vendor/geo/district/create', icon: 'plus', children: [] },
+          ],
+        },
       ],
     },
     {
-      label: 'Settings',
-      icon: 'cog',
-      route: '/vendor/settings',
+      label: 'Sign Out',
+      icon: 'sign-out-alt',
+      route: '',
       children: [],
+      action: () => this.logout(),
     },
   ];
 
-  constructor(private sidebarService: SidebarService) {}
+  constructor(private sidebarService: SidebarService, private router: Router, private loginService: LoginService) {}
 
   ngOnInit(): void {
     this.subscription = this.sidebarService.isCollapsed$.subscribe(isCollapsed => (this.isCollapsed = isCollapsed));
@@ -86,5 +114,11 @@ export class VendorSidebarComponent implements OnInit, OnDestroy {
 
   toggleSubmenu(item: MenuItem): void {
     item.expanded = !item.expanded;
+  }
+
+  logout(): void {
+    this.loginService.logout();
+    // Navigate to vendor signin page after logout
+    this.router.navigate([`${VENDOR_ROUTE_PREFIX}/signin`]);
   }
 }

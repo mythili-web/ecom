@@ -92,6 +92,37 @@
             }
           }
 
+          .action-btn {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            color: #adb5bd;
+            background: none;
+            border: none;
+            text-decoration: none;
+            transition: all 0.2s;
+            width: 100%;
+            cursor: pointer;
+            text-align: left;
+
+            &:hover,
+            &.active {
+              background-color: #495057;
+              color: #ffffff;
+            }
+
+            .nav-icon {
+              font-size: 1.1rem;
+              margin-right: 0.75rem;
+              min-width: 20px;
+            }
+
+            .nav-text {
+              flex: 1;
+              font-size: 0.95rem;
+            }
+          }
+
           .submenu-toggle {
             background: none;
             border: none;
@@ -118,18 +149,112 @@
           background-color: #495057;
 
           .submenu-item {
-            .submenu-link {
-              display: block;
-              padding: 0.5rem 1rem 0.5rem 2.5rem;
-              color: #adb5bd;
-              text-decoration: none;
-              font-size: 0.9rem;
-              transition: all 0.2s;
+            .submenu-link-wrapper {
+              display: flex;
+              align-items: center;
+              position: relative;
 
-              &:hover,
-              &.active {
-                background-color: #6c757d;
-                color: #ffffff;
+              .submenu-link {
+                display: flex;
+                align-items: center;
+                padding: 0.5rem 1rem 0.5rem 2.5rem;
+                color: #adb5bd;
+                text-decoration: none;
+                font-size: 0.9rem;
+                transition: all 0.2s;
+                flex: 1;
+
+                &:hover,
+                &.active {
+                  background-color: #6c757d;
+                  color: #ffffff;
+                }
+
+                .submenu-icon {
+                  font-size: 0.9rem;
+                  margin-right: 0.5rem;
+                  min-width: 16px;
+                }
+              }
+
+              .action-btn {
+                display: flex;
+                align-items: center;
+                padding: 0.5rem 1rem 0.5rem 2.5rem;
+                color: #adb5bd;
+                background: none;
+                border: none;
+                text-decoration: none;
+                font-size: 0.9rem;
+                transition: all 0.2s;
+                flex: 1;
+                cursor: pointer;
+                text-align: left;
+
+                &:hover,
+                &.active {
+                  background-color: #6c757d;
+                  color: #ffffff;
+                }
+
+                .submenu-icon {
+                  font-size: 0.9rem;
+                  margin-right: 0.5rem;
+                  min-width: 16px;
+                }
+              }
+
+              .sub-submenu-toggle {
+                background: none;
+                border: none;
+                color: #adb5bd;
+                cursor: pointer;
+                padding: 0.25rem;
+                margin-left: auto;
+                transition: transform 0.2s;
+
+                &.expanded {
+                  transform: rotate(180deg);
+                }
+
+                &:hover {
+                  color: #ffffff;
+                }
+
+                .sub-submenu-icon {
+                  font-size: 0.8rem;
+                }
+              }
+            }
+
+            .sub-submenu {
+              list-style: none;
+              padding: 0;
+              margin: 0;
+              background-color: #6c757d;
+
+              .sub-submenu-item {
+                .sub-submenu-link {
+                  display: flex;
+                  align-items: center;
+                  padding: 0.4rem 1rem 0.4rem 3.5rem;
+                  color: #adb5bd;
+                  text-decoration: none;
+                  font-size: 0.85rem;
+                  transition: all 0.2s;
+
+                  &:hover,
+                  &.active {
+                    background-color: #495057;
+                    color: #ffffff;
+                  }
+
+                  .sub-submenu-icon {
+                    font-size: 0.8rem;
+                    margin-right: 0.5rem;
+                    min-width: 14px;
+                  }
+                }
               }
             }
           }

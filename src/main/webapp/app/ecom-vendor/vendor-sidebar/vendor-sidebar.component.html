@@ -13,6 +13,7 @@
       <li class="nav-item" *ngFor="let item of menuItems">
         <div class="nav-link-wrapper">
           <a
+            *ngIf="!item.action"
             class="nav-link"
             [routerLink]="item.route"
             routerLinkActive="active"
@@ -22,6 +23,11 @@
             <fa-icon [icon]="item.icon" class="nav-icon"></fa-icon>
             <span class="nav-text" *ngIf="!isCollapsed">{{ item.label }}</span>
           </a>
+
+          <button *ngIf="item.action" class="nav-link action-btn" (click)="item.action()" [title]="isCollapsed ? item.label : ''">
+            <fa-icon [icon]="item.icon" class="nav-icon"></fa-icon>
+            <span class="nav-text" *ngIf="!isCollapsed">{{ item.label }}</span>
+          </button>
 
           <button
             class="submenu-toggle"
@@ -35,9 +41,46 @@
 
         <ul class="submenu" *ngIf="item.children && item.children.length > 0 && item.expanded && !isCollapsed">
           <li class="submenu-item" *ngFor="let child of item.children">
-            <a class="submenu-link" [routerLink]="child.route" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: false }">
-              {{ child.label }}
-            </a>
+            <div class="submenu-link-wrapper">
+              <a
+                *ngIf="!child.action"
+                class="submenu-link"
+                [routerLink]="child.route"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: false }"
+              >
+                <fa-icon [icon]="child.icon" class="submenu-icon"></fa-icon>
+                {{ child.label }}
+              </a>
+
+              <button *ngIf="child.action" class="submenu-link action-btn" (click)="child.action()">
+                <fa-icon [icon]="child.icon" class="submenu-icon"></fa-icon>
+                {{ child.label }}
+              </button>
+
+              <button
+                class="sub-submenu-toggle"
+                *ngIf="child.children && child.children.length > 0"
+                (click)="toggleSubmenu(child)"
+                [class.expanded]="child.expanded"
+              >
+                <fa-icon icon="chevron-down" class="sub-submenu-icon"></fa-icon>
+              </button>
+            </div>
+
+            <ul class="sub-submenu" *ngIf="child.children && child.children.length > 0 && child.expanded">
+              <li class="sub-submenu-item" *ngFor="let grandchild of child.children">
+                <a
+                  class="sub-submenu-link"
+                  [routerLink]="grandchild.route"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: false }"
+                >
+                  <fa-icon [icon]="grandchild.icon" class="sub-submenu-icon"></fa-icon>
+                  {{ grandchild.label }}
+                </a>
+              </li>
+            </ul>
           </li>
         </ul>
       </li>
