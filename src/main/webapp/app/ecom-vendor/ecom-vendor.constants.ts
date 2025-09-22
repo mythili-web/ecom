@@ -1,4 +1,5 @@
 import { VENDOR_ROUTE_PREFIX } from 'app/config/ecom.constants';
+import { IconProp } from '@fortawesome/fontawesome-svg-core';
 
 export const ECOM_VENDOR_SIGNIN_ROUTES = {
   SIGN_IN: `${VENDOR_ROUTE_PREFIX}/signin`,

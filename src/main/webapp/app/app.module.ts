@@ -29,6 +29,7 @@ import { ErrorComponent } from './layouts/error/error.component';
 import { EcomLayoutModule } from './layouts/ecom-layout.module';
 import { EcomVendorHeaderModule } from './ecom-vendor/ecom-vendor-header/ecom-vendor-header.module';
 import { EcomVendorFooterModule } from './ecom-vendor/ecom-vendor-footer/ecom-vendor-footer.module';
+import { VendorSidebarModule } from './ecom-vendor/vendor-sidebar/vendor-sidebar.module';
 
 @NgModule({
   imports: [
@@ -38,6 +39,7 @@ import { EcomVendorFooterModule } from './ecom-vendor/ecom-vendor-footer/ecom-ve
     EcomLayoutModule,
     EcomVendorHeaderModule,
     EcomVendorFooterModule,
+    VendorSidebarModule,
     PdpModule,
     FontAwesomeModule,
     // jhipster-needle-angular-add-module JHipster will add new module here
