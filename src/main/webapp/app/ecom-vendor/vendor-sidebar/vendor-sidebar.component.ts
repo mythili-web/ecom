@@ -35,7 +35,16 @@ export class VendorSidebarComponent implements OnInit, OnDestroy {
       label: 'Order Management',
       icon: 'shopping-cart',
       route: '/vendor/orders',
-      children: [],
+      children: [
+        { label: 'PENDING', route: '/vendor/orders/pending', icon: 'clock', children: [] },
+        { label: 'CONFIRMED', route: '/vendor/orders/confirmed', icon: 'check-circle', children: [] },
+        { label: 'PROCESSING', route: '/vendor/orders/processing', icon: 'cog', children: [] },
+        { label: 'SHIPPED', route: '/vendor/orders/shipped', icon: 'truck', children: [] },
+        { label: 'DELIVERED', route: '/vendor/orders/delivered', icon: 'box-open', children: [] },
+        { label: 'CANCELLED', route: '/vendor/orders/cancelled', icon: 'times-circle', children: [] },
+        { label: 'RETURNED', route: '/vendor/orders/returned', icon: 'undo', children: [] },
+        { label: 'REFUNDED', route: '/vendor/orders/refunded', icon: 'dollar-sign', children: [] },
+      ],
     },
     {
       label: 'Category Management',
