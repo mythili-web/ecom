@@ -1,7 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { VENDOR_ROUTE_PREFIX } from 'app/config/ecom.constants';
 
 export interface AddCartItemRequest {
   productId: number;
@@ -62,7 +64,11 @@ export class UserCartService {
   private cartSubject = new BehaviorSubject<CartDTO | null>(null);
   public cart$ = this.cartSubject.asObservable();
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private router: Router) {}
+
+  private isVendorRoute(): boolean {
+    return window.location.pathname.startsWith(VENDOR_ROUTE_PREFIX);
+  }
 
   private getCountryIdFromStorage(): number {
     // Try localStorage, then sessionStorage, then cookie, else fallback to 1
@@ -123,6 +129,13 @@ export class UserCartService {
    * Add product to cart
    */
   addToCart(request: AddCartItemRequest): Observable<CartDTO> {
+    // Don't make API calls in vendor flow
+    if (this.isVendorRoute()) {
+      return new Observable(observer => {
+        observer.error(new Error('Cart operations not available in vendor flow'));
+      });
+    }
+
     return this.http.post<ApiResponseDTO>(`${this.API_BASE}/user/cart/items`, request).pipe(
       map(response => {
         if (response.statusCode === 200) {
@@ -254,6 +267,24 @@ export class UserCartService {
    * Get cart summary
    */
   getCartSummary(): Observable<CartDTO> {
+    // Don't make API calls in vendor flow
+    if (this.isVendorRoute()) {
+      return new Observable(observer => {
+        const emptyCart: CartDTO = {
+          id: 0,
+          sessionId: '',
+          createdAt: '',
+          totalItems: 0,
+          totalAmount: 0,
+          currency: 'USD',
+          status: 'EMPTY',
+          items: [],
+        };
+        observer.next(emptyCart);
+        observer.complete();
+      });
+    }
+
     // Backend exposes current user's cart at /api/user/cart
     return this.http.get<ApiResponseDTO>(`${this.API_BASE}/user/cart`).pipe(
       map(response => {

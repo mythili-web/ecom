@@ -1,5 +1,5 @@
-<div class="container-fluid vh-100 d-flex align-items-center justify-content-center">
-  <div class="row w-100 justify-content-center">
+<div class="container-fluid d-flex align-items-center justify-content-center" style="height: 100%">
+  <div class="row w-100 justify-content-center mt-5">
     <div class="col-md-8 col-lg-6">
       <div class="card shadow-sm vendor-signup-card">
         <div class="card-header form-header">
@@ -52,52 +52,130 @@
               </div>
             </div>
             <div class="mb-3">
-              <label for="email" class="form-label">Email Address</label>
+              <label for="phone" class="form-label">Phone Number</label>
               <input
-                id="email"
-                type="email"
+                id="phone"
+                type="tel"
                 class="form-control"
-                formControlName="email"
-                [class.is-invalid]="email?.invalid && (email?.dirty || email?.touched)"
-                placeholder="Enter your email"
+                formControlName="phone"
+                [class.is-invalid]="phone?.invalid && (phone?.dirty || phone?.touched)"
+                placeholder="Enter your phone number"
               />
+              <div class="invalid-feedback" *ngIf="phone?.invalid && (phone?.dirty || phone?.touched)">
+                <span *ngIf="phone?.errors?.['required']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.REQUIRED_PHONE }}</span>
+              </div>
+            </div>
+            <div class="mb-3 email-otp-group input-btn-container">
+              <label for="email" class="form-label">Email Address</label>
+              <div class="input-btn-row">
+                <input
+                  id="email"
+                  type="email"
+                  class="form-control"
+                  formControlName="email"
+                  [class.is-invalid]="email?.invalid && (email?.dirty || email?.touched)"
+                  [disabled]="otpFieldsFrozen"
+                  placeholder="Enter your email"
+                />
+                <ng-container *ngIf="!showChangeEmailBtn">
+                  <button
+                    type="button"
+                    class="btn btn-outline-primary send-otp-btn"
+                    (click)="sendOtp()"
+                    [disabled]="!signupForm.get('email')!.valid || otpSent || emailAvailable !== true || otpVerified || sendOtpBtnDisabled"
+                  >
+                    Send OTP
+                  </button>
+                </ng-container>
+                <ng-container *ngIf="showChangeEmailBtn">
+                  <button type="button" class="btn btn-outline-warning change-email-btn" (click)="changeEmail()">Change Email</button>
+                </ng-container>
+              </div>
               <div class="invalid-feedback" *ngIf="email?.invalid && (email?.dirty || email?.touched)">
                 <span *ngIf="email?.errors?.['required']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.REQUIRED_EMAIL }}</span>
                 <span *ngIf="email?.errors?.['email']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.INVALID_EMAIL }}</span>
               </div>
-            </div>
-            <div class="row">
-              <div class="col-md-6 mb-3">
-                <label for="password" class="form-label">Password</label>
-                <input
-                  id="password"
-                  type="password"
-                  class="form-control"
-                  formControlName="password"
-                  [class.is-invalid]="password?.invalid && (password?.dirty || password?.touched)"
-                  placeholder="Enter password"
-                />
-                <div class="invalid-feedback" *ngIf="password?.invalid && (password?.dirty || password?.touched)">
-                  <span *ngIf="password?.errors?.['required']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.REQUIRED_PASSWORD }}</span>
-                  <span *ngIf="password?.errors?.['minlength']">Password must be at least 8 characters</span>
-                </div>
+              <div *ngIf="successMessages['email']" class="success-message animated fadeIn">
+                <div class="alert alert-success" role="alert">{{ successMessages['email'] }}</div>
               </div>
-              <div class="col-md-6 mb-3">
-                <label for="confirmPassword" class="form-label">Confirm Password</label>
-                <input
-                  id="confirmPassword"
-                  type="password"
-                  class="form-control"
-                  formControlName="confirmPassword"
-                  [class.is-invalid]="confirmPassword?.invalid && (confirmPassword?.dirty || confirmPassword?.touched)"
-                  placeholder="Confirm password"
-                />
-                <div class="invalid-feedback" *ngIf="confirmPassword?.invalid && (confirmPassword?.dirty || confirmPassword?.touched)">
-                  <span *ngIf="confirmPassword?.errors?.['required']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.REQUIRED_PASSWORD }}</span>
-                  <span *ngIf="confirmPassword?.errors?.['mismatch']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.PASSWORD_MISMATCH }}</span>
-                </div>
+              <div *ngIf="errorMessages['email']" class="error-message animated shake">
+                <div class="alert alert-danger" role="alert">{{ errorMessages['email'] }}</div>
               </div>
             </div>
+
+            <!-- OTP field: only show after Send OTP is successful -->
+            <ng-container *ngIf="otpSent && otpId">
+              <div class="mb-3 otp-group input-btn-container">
+                <label for="otp" class="form-label">Enter OTP</label>
+                <div class="input-btn-row">
+                  <input
+                    id="otp"
+                    formControlName="otp"
+                    type="text"
+                    maxlength="6"
+                    class="form-control"
+                    [class.is-invalid]="otp?.invalid && (otp?.dirty || otp?.touched)"
+                    [disabled]="otpFieldsFrozen || otpVerified"
+                    placeholder="Enter OTP"
+                  />
+                  <button
+                    type="button"
+                    class="btn btn-outline-success verify-otp-btn"
+                    (click)="verifyOtp()"
+                    [disabled]="!signupForm.get('otp')!.valid || otpVerified"
+                  >
+                    Verify OTP
+                  </button>
+                </div>
+                <div class="invalid-feedback" *ngIf="otp?.invalid && (otp?.dirty || otp?.touched)">
+                  <span *ngIf="otp?.errors?.['required']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.REQUIRED_OTP }}</span>
+                  <span *ngIf="otp?.errors?.['pattern']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.INVALID_OTP }}</span>
+                </div>
+                <div *ngIf="successMessages['otp']" class="success-message animated fadeIn">
+                  <div class="alert alert-success" role="alert">{{ successMessages['otp'] }}</div>
+                </div>
+                <div *ngIf="errorMessages['otp']" class="error-message animated shake">
+                  <div class="alert alert-danger" role="alert">{{ errorMessages['otp'] }}</div>
+                </div>
+              </div>
+            </ng-container>
+
+            <!-- Password fields: only show after OTP is verified -->
+            <ng-container *ngIf="otpVerified">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="password" class="form-label">Password</label>
+                  <input
+                    id="password"
+                    type="password"
+                    class="form-control"
+                    formControlName="password"
+                    [class.is-invalid]="password?.invalid && (password?.dirty || password?.touched)"
+                    placeholder="Enter password"
+                  />
+                  <div class="invalid-feedback" *ngIf="password?.invalid && (password?.dirty || password?.touched)">
+                    <span *ngIf="password?.errors?.['required']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.REQUIRED_PASSWORD }}</span>
+                    <span *ngIf="password?.errors?.['minlength']">Password must be at least 8 characters</span>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="confirmPassword" class="form-label">Confirm Password</label>
+                  <input
+                    id="confirmPassword"
+                    type="password"
+                    class="form-control"
+                    formControlName="confirmPassword"
+                    [class.is-invalid]="confirmPassword?.invalid && (confirmPassword?.dirty || confirmPassword?.touched)"
+                    placeholder="Confirm password"
+                  />
+                  <div class="invalid-feedback" *ngIf="confirmPassword?.invalid && (confirmPassword?.dirty || confirmPassword?.touched)">
+                    <span *ngIf="confirmPassword?.errors?.['required']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.REQUIRED_PASSWORD }}</span>
+                    <span *ngIf="confirmPassword?.errors?.['mismatch']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.PASSWORD_MISMATCH }}</span>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+
             <div class="alert alert-danger" *ngIf="errorMessage" role="alert">
               {{ errorMessage }}
             </div>
@@ -105,7 +183,7 @@
               {{ successMessage }}
             </div>
             <div class="d-grid">
-              <button type="submit" class="btn btn-primary" [disabled]="loading || signupForm.invalid">
+              <button type="submit" class="btn btn-primary" [disabled]="loading || !signupForm.valid || !otpVerified">
                 <div class="ecom-inline-loading" *ngIf="loading">
                   <div class="spinner ecom-spinner-sm"></div>
                   <span class="text">Creating Account...</span>

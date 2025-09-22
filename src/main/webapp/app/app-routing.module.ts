@@ -107,6 +107,10 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
           path: 'vendor/management',
           loadChildren: () => import('./ecom-vendor/vendor-management/vendor-management.module').then(m => m.VendorManagementModule),
         },
+        {
+          path: 'vendor/forgot-password',
+          loadChildren: () => import('./auth/ecom-forgot-password/ecom-forgot-password.module').then(m => m.EcomForgotPasswordModule),
+        },
         // navbarRoute, // Navbar is now part of ecom-header
         ...errorRoute,
       ],

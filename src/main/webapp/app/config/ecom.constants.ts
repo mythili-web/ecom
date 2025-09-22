@@ -53,6 +53,9 @@ export const ECOMMERCE_ROUTES = {
   MYPROFILE: '/myprofile',
 };
 
+// Vendor Route Prefix
+export const VENDOR_ROUTE_PREFIX = '/vendor';
+
 // Authentication Routes
 export const AUTH_ROUTES = {};
 

@@ -12,7 +12,7 @@ import { Account } from 'app/core/auth/account.model';
 import { AccountService } from 'app/core/auth/account.service';
 import { StateStorageService } from 'app/core/auth/state-storage.service';
 import { LoginService } from 'app/login/login.service';
-import { ECOMMERCE_ROUTES, COMPANY_INFO } from 'app/config/ecom.constants';
+import { ECOMMERCE_ROUTES, COMPANY_INFO, VENDOR_ROUTE_PREFIX } from 'app/config/ecom.constants';
 import { SIGN_UP_ROUTES } from 'app/auth/sign-up/sign-up.constants';
 import { EcomLayoutService } from '../ecom-layout.service';
 import { UserCartService, CartDTO } from 'app/shared/cart/user-cart.service';
@@ -68,7 +68,7 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
       .subscribe(account => {
         this.account = account;
         // If user logged in, remove guest storage listener (if any) and refresh cart summary
-        if (this.account) {
+        if (this.account && !this.isVendorRoute()) {
           if (this.storageListener) {
             window.removeEventListener('storage', this.storageListener);
             this.storageListener = null;
@@ -87,7 +87,7 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
               }
             );
         } else {
-          // When user logs out or is unauthenticated, hydrate guest cart from localStorage and listen for changes
+          // When user logs out or is unauthenticated, or in vendor route, hydrate guest cart from localStorage and listen for changes
           try {
             const cartData = localStorage.getItem('guestCart');
             if (cartData) {
@@ -138,8 +138,8 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
       });
 
     // Hydrate cart count from backend on header init so it persists across refresh
-    // Only fetch cart summary if user is already authenticated
-    if (this.accountService.isAuthenticated()) {
+    // Only fetch cart summary if user is already authenticated and not in vendor route
+    if (this.accountService.isAuthenticated() && !this.isVendorRoute()) {
       this.userCartService
         .getCartSummary()
         .pipe(takeUntil(this.destroy$))
@@ -189,31 +189,15 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
       window.addEventListener('storage', this.storageListener);
     }
 
-    // Keep header in sync with cart changes (only when user is authenticated)
+    // Keep header in sync with cart changes (only when user is authenticated and not in vendor route)
     this.userCartService.cart$.pipe(takeUntil(this.destroy$)).subscribe((cart: CartDTO | null) => {
-      if (this.accountService.isAuthenticated()) {
+      if (this.accountService.isAuthenticated() && !this.isVendorRoute()) {
         const count = cart?.totalItems || 0;
         this.ecomLayoutService.updateCartItemsCount(count);
       }
     });
 
-    // Fetch categories for Shop menu
-    this.http.get<any>('/api/categories/home').subscribe(res => {
-      if (res && res.output) {
-        this.categories = res.output;
-        this.mainNavigationItems = this.categories.map((cat: any) => ({
-          label: cat.name,
-          icon: 'shopping-bag' as IconProp,
-          children:
-            cat.subcategories?.map((sub: any) => ({
-              label: sub.name,
-              route: `/shop/category/${sub.id}`,
-            })) || [],
-        }));
-      }
-    });
-
-    // Monitor route changes to hide categories on payment page
+    // Monitor route changes to hide categories on payment page and fetch categories only on non-vendor routes
     this.router.events
       .pipe(
         filter((event): event is NavigationEnd => event instanceof NavigationEnd),
@@ -221,6 +205,23 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
       )
       .subscribe((event: NavigationEnd) => {
         this.isPaymentRoute = event.url.includes('/checkout/payment');
+        // Fetch categories only if not on vendor routes
+        if (!event.url.startsWith(VENDOR_ROUTE_PREFIX) && this.categories.length === 0) {
+          this.http.get<any>('/api/categories/home').subscribe(res => {
+            if (res && res.output) {
+              this.categories = res.output;
+              this.mainNavigationItems = this.categories.map((cat: any) => ({
+                label: cat.name,
+                icon: 'shopping-bag' as IconProp,
+                children:
+                  cat.subcategories?.map((sub: any) => ({
+                    label: sub.name,
+                    route: `/shop/category/${sub.id}`,
+                  })) || [],
+              }));
+            }
+          });
+        }
       });
 
     // Check initial route
@@ -284,5 +285,9 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   openSearch(): void {
     // TODO: Implement search functionality
     console.log('Search functionality to be implemented');
+  }
+
+  private isVendorRoute(): boolean {
+    return window.location.pathname.startsWith(VENDOR_ROUTE_PREFIX);
   }
 }

@@ -192,6 +192,9 @@ public class AuthService {
         userProfile.setPreferredLanguage(Constants.DEFAULT_LANGUAGE);
         userProfile.setIsActive(params.profileIsActive);
         userProfile.setEmailVerifiedAt(params.profileEmailVerifiedAt);
+        if (null != params.phone && !params.phone.isEmpty()) {
+            userProfile.setPhoneNumber(params.phone);
+        }
         userProfile.setCreatedDate(Instant.now());
         userProfile.setUser(newUser);
 

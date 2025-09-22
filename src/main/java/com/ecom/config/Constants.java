@@ -117,6 +117,11 @@ public final class Constants {
     public static final String ROLE_CODE_VENDOR = "VENDOR";
     public static final String ROLE_CATEGORY_BUSINESS = "BUSINESS";
 
+    // Authentication error messages
+    public static final String USER_NOT_FOUND_MSG = "User not found";
+    public static final String USER_NOT_ACTIVATED_MSG = "User account is not activated";
+    public static final String USER_INSUFFICIENT_ROLE_MSG = "User does not have required role";
+
     // Cart related constants
     public static final String CART_SESSION_PREFIX = "user-";
     public static final String CART_ACCESS_DENIED_CUSTOMER_MSG = "Access denied: User must be a customer";

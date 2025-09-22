@@ -11,7 +11,40 @@
       </div>
       <div class="col-md-3 text-end">
         <div class="vendor-nav">
-          <span class="text-muted small">ShettyMart Vendor Management</span>
+          <!-- User account dropdown when signed in -->
+          <div ngbDropdown class="nav-item dropdown" *ngIf="account; else vendorText">
+            <a
+              class="nav-link dropdown-toggle d-flex align-items-center p-2 text-dark"
+              ngbDropdownToggle
+              href="javascript:void(0);"
+              id="vendorUserDropdown"
+            >
+              <span *ngIf="!account?.imageUrl">
+                <fa-icon icon="user"></fa-icon>
+                <span class="d-none d-lg-inline ms-1">{{ account.login }}</span>
+              </span>
+              <span *ngIf="account?.imageUrl">
+                <img [src]="account!.imageUrl" class="profile-image rounded-circle" alt="Avatar" />
+              </span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" ngbDropdownMenu aria-labelledby="vendorUserDropdown">
+              <li *ngFor="let item of userMenuItems">
+                <a *ngIf="item.label !== 'SignOut'" class="dropdown-item" [routerLink]="item.route">
+                  <fa-icon [icon]="item.icon" class="me-2"></fa-icon>
+                  {{ item.label }}
+                </a>
+                <a *ngIf="item.label === 'SignOut'" class="dropdown-item" href="javascript:void(0);" (click)="logout()">
+                  <fa-icon [icon]="item.icon" class="me-2"></fa-icon>
+                  {{ item.label }}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Default vendor text when not signed in -->
+          <ng-template #vendorText>
+            <span class="text-muted small">ShettyMart Vendor Management</span>
+          </ng-template>
         </div>
       </div>
     </div>
