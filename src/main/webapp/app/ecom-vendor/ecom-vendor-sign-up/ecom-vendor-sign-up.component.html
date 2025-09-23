@@ -1,5 +1,5 @@
 <div class="container-fluid d-flex align-items-center justify-content-center" style="height: 100%">
-  <div class="row w-100 justify-content-center mt-5">
+  <div class="row w-100 justify-content-center mt-0">
     <div class="col-md-8 col-lg-6">
       <div class="card shadow-sm vendor-signup-card">
         <div class="card-header form-header">
@@ -96,10 +96,10 @@
                 <span *ngIf="email?.errors?.['email']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.INVALID_EMAIL }}</span>
               </div>
               <div *ngIf="successMessages['email']" class="success-message animated fadeIn">
-                <div class="alert alert-success" role="alert">{{ successMessages['email'] }}</div>
+                <div class="alert-success" role="alert">{{ successMessages['email'] }}</div>
               </div>
               <div *ngIf="errorMessages['email']" class="error-message animated shake">
-                <div class="alert alert-danger" role="alert">{{ errorMessages['email'] }}</div>
+                <div class="alert-danger" role="alert">{{ errorMessages['email'] }}</div>
               </div>
             </div>
 
@@ -132,10 +132,10 @@
                   <span *ngIf="otp?.errors?.['pattern']">{{ ECOM_VENDOR_SIGNUP_MESSAGES.INVALID_OTP }}</span>
                 </div>
                 <div *ngIf="successMessages['otp']" class="success-message animated fadeIn">
-                  <div class="alert alert-success" role="alert">{{ successMessages['otp'] }}</div>
+                  <div class="alert-success" role="alert">{{ successMessages['otp'] }}</div>
                 </div>
                 <div *ngIf="errorMessages['otp']" class="error-message animated shake">
-                  <div class="alert alert-danger" role="alert">{{ errorMessages['otp'] }}</div>
+                  <div class="alert-danger" role="alert">{{ errorMessages['otp'] }}</div>
                 </div>
               </div>
             </ng-container>
@@ -176,10 +176,10 @@
               </div>
             </ng-container>
 
-            <div class="alert alert-danger" *ngIf="errorMessage" role="alert">
+            <div class="alert-danger" *ngIf="errorMessage" role="alert">
               {{ errorMessage }}
             </div>
-            <div class="alert alert-success" *ngIf="successMessage" role="alert">
+            <div class="alert-success" *ngIf="successMessage" role="alert">
               {{ successMessage }}
             </div>
             <div class="d-grid">
