@@ -399,6 +399,6 @@ public class OrderResource {
         // Generate pagination headers
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), ordersPage);
 
-        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, orderSummaries);
+        return ResponseEntity.ok().headers(headers).body(AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, orderSummaries));
     }
 }
