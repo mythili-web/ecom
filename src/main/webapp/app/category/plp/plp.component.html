@@ -56,24 +56,25 @@
     </div>
 
     <!-- Centered loading state -->
-    <div class="ecom-loading-container" *ngIf="loading">
-      <div class="ecom-loading-cart">
-        <div class="wheel left"></div>
-        <div class="wheel right"></div>
+    <div class="app-loading" *ngIf="loading">
+      <div class="ecom-loading-container">
+        <div class="ecom-loading-cart">
+          <div class="wheel left"></div>
+          <div class="wheel right"></div>
+        </div>
+        <div class="ecom-loading-dots">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+        <div class="ecom-loading-text">Loading products...</div>
       </div>
-      <div class="ecom-loading-dots">
-        <div></div>
-        <div></div>
-        <div></div>
-      </div>
-      <div class="ecom-loading-text">Loading products...</div>
     </div>
 
     <!-- Product results (only show when not loading and we have products) -->
     <div *ngIf="!loading && products.length > 0">
       <div class="plp-header"></div>
 
-      <div *ngIf="loading">Loading products...</div>
       <div *ngIf="error" class="error">{{ error }}</div>
 
       <div class="plp-list">
