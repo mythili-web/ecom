@@ -81,10 +81,10 @@
             <span *ngIf="signUpForm.get('email')?.errors?.email">Please enter a valid email address.</span>
           </div>
           <div *ngIf="successMessages['email']" class="success-message animated fadeIn">
-            <div class="alert alert-success" role="alert">{{ successMessages['email'] }}</div>
+            <div class="alert-success" role="alert">{{ successMessages['email'] }}</div>
           </div>
           <div *ngIf="errorMessages['email']" class="error-message animated shake">
-            <div class="alert alert-danger" role="alert">{{ errorMessages['email'] }}</div>
+            <div class="alert-danger" role="alert">{{ errorMessages['email'] }}</div>
           </div>
         </div>
 
@@ -119,10 +119,10 @@
               <span *ngIf="signUpForm.get('otp')?.errors?.pattern">Please enter a valid 6-digit OTP.</span>
             </div>
             <div *ngIf="successMessages['otp']" class="success-message animated fadeIn">
-              <div class="alert alert-success" role="alert">{{ successMessages['otp'] }}</div>
+              <div class="alert-success" role="alert">{{ successMessages['otp'] }}</div>
             </div>
             <div *ngIf="errorMessages['otp']" class="error-message animated shake">
-              <div class="alert alert-danger" role="alert">{{ errorMessages['otp'] }}</div>
+              <div class="alert-danger" role="alert">{{ errorMessages['otp'] }}</div>
             </div>
           </div>
         </ng-container>
@@ -184,7 +184,7 @@
         <!-- Create Account button always visible, only enabled when all mandatory fields are valid and OTP is verified -->
 
         <div *ngIf="errorMessages['submit']" class="error-message animated shake mt-3">
-          <div class="alert alert-danger" role="alert">{{ errorMessages['submit'] }}</div>
+          <div class="alert-danger" role="alert">{{ errorMessages['submit'] }}</div>
         </div>
 
         <button type="submit" class="btn btn-primary create-account-btn" [disabled]="!signUpForm.valid || !otpVerified">
