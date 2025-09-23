@@ -80,11 +80,17 @@
         <div *ngFor="let p of products" class="plp-card" (click)="navigateToPDP(p.id)" style="cursor: pointer">
           <div class="card-media">
             <img class="plp-thumb" [src]="p.mediaUrl" alt="{{ p.name }}" />
-            <div class="more-count" *ngIf="p.extraImagesCount &gt; 0">+{{ p.extraImagesCount }} More</div>
           </div>
 
           <div class="card-body">
             <h3 class="product-name">{{ p.name }}</h3>
+
+            <div class="availability-status" *ngIf="!p.productAvailability">
+              <span class="out-of-stock">Out of Stock</span>
+            </div>
+            <div class="availability-status" *ngIf="p.productAvailability">
+              <span class="in-stock">In Stock</span>
+            </div>
 
             <div class="price-row">
               <div class="price-left">

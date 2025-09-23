@@ -274,6 +274,20 @@
     overflow: hidden;
   }
 
+  .availability-status {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 4px 0;
+  }
+
+  .in-stock {
+    color: #28a745;
+  }
+
+  .out-of-stock {
+    color: #dc3545;
+  }
+
   .price-row {
     display: flex;
     justify-content: space-between;

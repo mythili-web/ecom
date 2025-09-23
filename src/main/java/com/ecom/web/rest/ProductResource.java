@@ -3,12 +3,19 @@ package com.ecom.web.rest;
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
 import com.ecom.config.Constants;
+import com.ecom.domain.ProductAvailability;
+import com.ecom.domain.ProductMedia;
+import com.ecom.domain.ProductPrice;
+import com.ecom.repository.ProductAvailabilityRepository;
+import com.ecom.repository.ProductMediaRepository;
+import com.ecom.repository.ProductPriceRepository;
 import com.ecom.repository.ProductRepository;
 import com.ecom.service.ProductQueryService;
 import com.ecom.service.ProductService;
 import com.ecom.service.criteria.ProductCriteria;
 import com.ecom.service.dto.ProductDTO;
 import com.ecom.service.dto.ProductDetailsDTO;
+import com.ecom.service.dto.ProductPLPDTO;
 import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
 import java.net.URI;
@@ -52,10 +59,26 @@ public class ProductResource {
 
     private final ProductQueryService productQueryService;
 
-    public ProductResource(ProductService productService, ProductRepository productRepository, ProductQueryService productQueryService) {
+    private final ProductPriceRepository productPriceRepository;
+
+    private final ProductMediaRepository productMediaRepository;
+
+    private final ProductAvailabilityRepository productAvailabilityRepository;
+
+    public ProductResource(
+        ProductService productService,
+        ProductRepository productRepository,
+        ProductQueryService productQueryService,
+        ProductPriceRepository productPriceRepository,
+        ProductMediaRepository productMediaRepository,
+        ProductAvailabilityRepository productAvailabilityRepository
+    ) {
         this.productService = productService;
         this.productRepository = productRepository;
         this.productQueryService = productQueryService;
+        this.productPriceRepository = productPriceRepository;
+        this.productMediaRepository = productMediaRepository;
+        this.productAvailabilityRepository = productAvailabilityRepository;
     }
 
     /**
@@ -266,24 +289,48 @@ public class ProductResource {
         }
         Long categoryIdVal = criteria.getCategoryId().getEquals();
 
-        Page<com.ecom.service.dto.ProductPLPDTO> page = productQueryService
-            .findByCriteria(criteria, pageable)
-            .map(p -> {
-                // Map ProductDTO to ProductPLPDTO by fetching price and media from service
-                return productService
-                    .getProductPLPByCategoryIdAndCountryId(p.getCategory() != null ? p.getCategory().getId() : null, countryId, pageable)
-                    .getContent()
-                    .stream()
-                    .filter(item -> item.id.equals(p.getId()))
-                    .findFirst()
-                    .orElse(null);
-            });
+        Page<ProductDTO> filteredProducts = productQueryService.findByCriteria(criteria, pageable);
+
+        Page<ProductPLPDTO> plpPage = filteredProducts.map(productDTO -> {
+            ProductPLPDTO dto = new ProductPLPDTO();
+            dto.id = productDTO.getId();
+            dto.name = productDTO.getName();
+
+            // Check product availability using ProductAvailability table
+            Optional<ProductAvailability> availabilityOpt = productAvailabilityRepository.findByProductIdAndCountryId(
+                productDTO.getId(),
+                countryId
+            );
+            dto.productAvailability = availabilityOpt.map(ProductAvailability::getIsAvailable).orElse(false);
+
+            dto.totalReviews = productDTO.getTotalReviews();
+
+            // Get price
+            Optional<ProductPrice> priceOpt = productPriceRepository.findActiveByProductIdAndCountryId(productDTO.getId(), countryId);
+            if (priceOpt.isPresent()) {
+                ProductPrice price = priceOpt.get();
+                dto.basePrice = price.getBasePrice() != null ? price.getBasePrice().doubleValue() : null;
+                dto.discountPrice = price.getDiscountPrice() != null ? price.getDiscountPrice().doubleValue() : null;
+                dto.currency = price.getCurrency();
+            }
+
+            // Get main media
+            List<ProductMedia> mediaList = productMediaRepository.findMainByProductId(productDTO.getId());
+            if (!mediaList.isEmpty()) {
+                dto.mediaUrl = mediaList.get(0).getMediaUrl();
+            }
+
+            // Average rating
+            dto.averageRating = productDTO.getAverageRating();
+
+            return dto;
+        });
 
         // build pagination headers and ApiResponseDTO
-        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), plpPage);
         return AppHelperUtil.prepareSuccessResponse(
             Constants.HTTP_OK,
-            new org.springframework.data.domain.PageImpl<>(page.getContent(), pageable, page.getTotalElements())
+            new org.springframework.data.domain.PageImpl<>(plpPage.getContent(), pageable, plpPage.getTotalElements())
         );
     }
 }

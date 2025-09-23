@@ -3,13 +3,25 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PLP_CONSTANTS } from './plp.constants';
 
+interface PlpProduct {
+  id: number;
+  name: string;
+  productAvailability: boolean;
+  totalReviews?: number;
+  basePrice?: number;
+  discountPrice?: number;
+  currency?: string;
+  mediaUrl?: string;
+  averageRating?: number;
+}
+
 @Component({
   selector: 'app-plp',
   templateUrl: './plp.component.html',
   styleUrls: ['./plp.component.scss'],
 })
 export class PlpComponent implements OnInit {
-  products: any[] = [];
+  products: PlpProduct[] = [];
   loading = false;
   error = '';
   page = 0;

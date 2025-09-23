@@ -3,8 +3,10 @@ package com.ecom.service;
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
 import com.ecom.domain.Product;
+import com.ecom.domain.ProductAvailability;
 import com.ecom.domain.ProductMedia;
 import com.ecom.domain.ProductPrice;
+import com.ecom.repository.ProductAvailabilityRepository;
 import com.ecom.repository.ProductMediaRepository;
 import com.ecom.repository.ProductPriceRepository;
 import com.ecom.repository.ProductRepository;
@@ -45,6 +47,9 @@ public class ProductService {
 
     @Autowired
     private ProductMediaRepository productMediaRepository;
+
+    @Autowired
+    private ProductAvailabilityRepository productAvailabilityRepository;
 
     public ProductService(
         ProductRepository productRepository,
@@ -219,7 +224,14 @@ public class ProductService {
             ProductPLPDTO dto = new ProductPLPDTO();
             dto.id = product.getId();
             dto.name = product.getName();
-            dto.stockStatus = product.getStockStatus() != null ? product.getStockStatus().name() : null;
+
+            // Check product availability using ProductAvailability table
+            Optional<ProductAvailability> availabilityOpt = productAvailabilityRepository.findByProductIdAndCountryId(
+                product.getId(),
+                countryId
+            );
+            dto.productAvailability = availabilityOpt.map(ProductAvailability::getIsAvailable).orElse(false);
+
             dto.totalReviews = product.getTotalReviews();
 
             // Get price
