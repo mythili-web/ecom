@@ -8,6 +8,10 @@ export const ECOM_VENDOR_SIGNIN_ROUTES = {
   FORGOT_PASSWORD: `${VENDOR_ROUTE_PREFIX}/forgot-password`,
 };
 
+export const VENDOR_ORDERS_ROUTES = {
+  ORDERS: `${VENDOR_ROUTE_PREFIX}/orders`,
+};
+
 export const ECOM_VENDOR_SIGNIN_FORM = {
   EMAIL: 'email',
   PASSWORD: 'password',

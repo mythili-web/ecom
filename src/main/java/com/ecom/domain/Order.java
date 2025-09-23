@@ -5,6 +5,7 @@ import com.ecom.domain.enumeration.DeviceType;
 import com.ecom.domain.enumeration.OrderSource;
 import com.ecom.domain.enumeration.OrderStatus;
 import com.ecom.domain.enumeration.PaymentStatus;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -131,53 +132,48 @@ public class Order implements Serializable {
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+    @JsonIgnore
     @JsonIgnoreProperties(value = { "product", "variant", "order" }, allowSetters = true)
     private Set<OrderItem> items = new HashSet<>();
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+    @JsonIgnore
     @JsonIgnoreProperties(value = { "city", "state", "country", "pincode", "order" }, allowSetters = true)
     private Set<OrderAddress> addresses = new HashSet<>();
 
     @OneToMany(mappedBy = "order")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @org.springframework.data.annotation.Transient
     @JsonIgnoreProperties(value = { "createdBy", "modifiedBy", "order", "gateway", "paymentMethodType" }, allowSetters = true)
     private Set<Payment> payments = new HashSet<>();
 
     @OneToMany(mappedBy = "order")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @org.springframework.data.annotation.Transient
     @JsonIgnoreProperties(value = { "items", "createdBy", "modifiedBy", "order", "processedByUser" }, allowSetters = true)
     private Set<ReturnOrder> returnOrders = new HashSet<>();
 
     @OneToMany(mappedBy = "order")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @org.springframework.data.annotation.Transient
     @JsonIgnoreProperties(value = { "adjustmentHistories", "createdBy", "approvedBy", "order" }, allowSetters = true)
     private Set<OrderAdjustment> adjustments = new HashSet<>();
 
     @OneToMany(mappedBy = "order")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @org.springframework.data.annotation.Transient
     @JsonIgnoreProperties(value = { "eventBy", "reversedBy", "order" }, allowSetters = true)
     private Set<OrderHistory> orderHistories = new HashSet<>();
 
     @OneToMany(mappedBy = "order")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @org.springframework.data.annotation.Transient
     @JsonIgnoreProperties(value = { "trackingUpdates", "deliveryAttempts", "shippingMethod", "order" }, allowSetters = true)
     private Set<Shipment> shipments = new HashSet<>();
 
     @OneToMany(mappedBy = "order")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @org.springframework.data.annotation.Transient
     @JsonIgnoreProperties(value = { "deliveryAgent", "pincode", "createdBy", "modifiedBy", "order", "shipment" }, allowSetters = true)
     private Set<DeliveryAttempt> deliveryAttempts = new HashSet<>();
 
     @OneToMany(mappedBy = "order")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @org.springframework.data.annotation.Transient
     @JsonIgnoreProperties(
         value = { "messages", "escalations", "createdBy", "assignedAgent", "assignedTeam", "customer", "product", "order" },
         allowSetters = true

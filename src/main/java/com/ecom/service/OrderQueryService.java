@@ -17,10 +17,12 @@ import com.ecom.service.mapper.PaymentSummaryMapper;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 import javax.persistence.criteria.JoinType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -80,7 +82,15 @@ public class OrderQueryService extends QueryService<Order> {
     public List<OrderSummaryDTO> findByCriteria(OrderCriteria criteria) {
         log.debug("find by criteria : {}", criteria);
         final Specification<Order> specification = createSpecification(criteria);
-        List<OrderSummaryDTO> orderDTOs = orderMapper.toDto(orderRepository.findAll(specification));
+        List<Order> orders = orderRepository.findAll(specification);
+        // Remove duplicates based on order ID
+        List<Order> uniqueOrders = orders
+            .stream()
+            .collect(Collectors.toMap(Order::getId, order -> order, (existing, replacement) -> existing))
+            .values()
+            .stream()
+            .collect(Collectors.toList());
+        List<OrderSummaryDTO> orderDTOs = orderMapper.toDto(uniqueOrders);
         populatePayments(orderDTOs);
         populateAddresses(orderDTOs);
         return orderDTOs;
@@ -96,10 +106,52 @@ public class OrderQueryService extends QueryService<Order> {
     public Page<OrderSummaryDTO> findByCriteria(OrderCriteria criteria, Pageable page) {
         log.debug("find by criteria : {}, page: {}", criteria, page);
         final Specification<Order> specification = createSpecification(criteria);
-        Page<OrderSummaryDTO> orderDTOs = orderRepository.findAll(specification, page).map(orderMapper::toDto);
-        populatePayments(orderDTOs.getContent());
-        populateAddresses(orderDTOs.getContent());
-        return orderDTOs;
+        Page<Order> ordersPage = orderRepository.findAll(specification, page);
+        // Remove duplicates based on order ID
+        List<Order> uniqueOrders = ordersPage
+            .getContent()
+            .stream()
+            .collect(Collectors.toMap(Order::getId, order -> order, (existing, replacement) -> existing))
+            .values()
+            .stream()
+            .collect(Collectors.toList());
+        List<OrderSummaryDTO> orderDTOs = orderMapper.toDto(uniqueOrders);
+
+        // Filter items based on criteria if itemsStatus is specified
+        if (criteria != null && criteria.getItemsStatus() != null && criteria.getItemsStatus().getEquals() != null) {
+            for (OrderSummaryDTO orderDTO : orderDTOs) {
+                if (orderDTO.getItems() != null) {
+                    orderDTO.getItems().removeIf(item -> !criteria.getItemsStatus().getEquals().equals(item.getStatus()));
+                }
+            }
+            // Remove orders that have no items after filtering
+            orderDTOs.removeIf(orderDTO -> orderDTO.getItems() == null || orderDTO.getItems().isEmpty());
+        }
+
+        populatePayments(orderDTOs);
+        populateAddresses(orderDTOs);
+        // Create a new page with unique orders and adjusted total
+        long uniqueTotal = ordersPage.getTotalElements() > 0
+            ? orderRepository.findAll(specification).stream().map(Order::getId).distinct().count()
+            : 0;
+
+        // If itemsStatus filter is applied, we need to recalculate the total based on filtered results
+        if (criteria != null && criteria.getItemsStatus() != null && criteria.getItemsStatus().getEquals() != null) {
+            // For accurate total count with item filtering, we need to get all orders and filter them
+            List<Order> allOrders = orderRepository.findAll(specification);
+            uniqueTotal =
+                allOrders
+                    .stream()
+                    .filter(order ->
+                        order.getItems() != null &&
+                        order.getItems().stream().anyMatch(item -> criteria.getItemsStatus().getEquals().equals(item.getStatus()))
+                    )
+                    .map(Order::getId)
+                    .distinct()
+                    .count();
+        }
+
+        return new PageImpl<>(orderDTOs, page, uniqueTotal);
     }
 
     /**
@@ -111,7 +163,7 @@ public class OrderQueryService extends QueryService<Order> {
     public long countByCriteria(OrderCriteria criteria) {
         log.debug("count by criteria : {}", criteria);
         final Specification<Order> specification = createSpecification(criteria);
-        return orderRepository.count(specification);
+        return orderRepository.findAll(specification).stream().map(Order::getId).distinct().count();
     }
 
     /**
@@ -198,6 +250,12 @@ public class OrderQueryService extends QueryService<Order> {
                         buildSpecification(criteria.getItemsId(), root -> root.join(Order_.items, JoinType.LEFT).get(OrderItem_.id))
                     );
             }
+            if (criteria.getItemsStatus() != null) {
+                specification =
+                    specification.and(
+                        buildSpecification(criteria.getItemsStatus(), root -> root.join(Order_.items, JoinType.LEFT).get(OrderItem_.status))
+                    );
+            }
             if (criteria.getAddressesId() != null) {
                 specification =
                     specification.and(
@@ -268,6 +326,20 @@ public class OrderQueryService extends QueryService<Order> {
                 specification =
                     specification.and(
                         buildSpecification(criteria.getCustomerId(), root -> root.join(Order_.customer, JoinType.LEFT).get(UserProfile_.id))
+                    );
+            }
+            if (criteria.getVendorId() != null) {
+                specification =
+                    specification.and(
+                        buildSpecification(
+                            criteria.getVendorId(),
+                            root ->
+                                root
+                                    .join(Order_.items, JoinType.LEFT)
+                                    .join(OrderItem_.product, JoinType.LEFT)
+                                    .join(Product_.vendor, JoinType.LEFT)
+                                    .get(Vendor_.id)
+                        )
                     );
             }
         }

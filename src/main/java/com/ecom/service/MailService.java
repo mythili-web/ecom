@@ -5,6 +5,7 @@ import com.ecom.domain.User;
 import com.ecom.domain.UserProfile;
 import com.ecom.domain.enumeration.OtpPurpose;
 import com.ecom.service.dto.OrderDTO;
+import com.ecom.service.dto.OrderItemDTO;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.Map;
@@ -518,6 +519,62 @@ public class MailService {
             "mail/ecom/order/order-processing",
             Constants.EMAIL_TITLE_ORDER_PROCESSING,
             new Object[] { orderDTO.getOrderNumber() },
+            contextVariables
+        );
+    }
+
+    @Async
+    public void sendOrderItemStatusChangeEmail(
+        UserProfile user,
+        OrderDTO orderDTO,
+        OrderItemDTO changedItem,
+        String previousStatus,
+        String newStatus
+    ) {
+        if (user == null || user.getUser() == null || user.getUser().getEmail() == null) {
+            log.debug("User or email doesn't exist for order item status change email");
+            return;
+        }
+
+        log.debug(
+            "Sending order item status change email to '{}' for order '{}' item '{}'",
+            user.getUser().getEmail(),
+            orderDTO.getOrderNumber(),
+            changedItem.getId()
+        );
+
+        Map<String, Object> contextVariables = new java.util.HashMap<>();
+        contextVariables.put("orderNumber", orderDTO.getOrderNumber());
+        contextVariables.put("orderId", orderDTO.getId());
+        contextVariables.put("orderItemId", changedItem.getId());
+        contextVariables.put("item", changedItem); // Pass the specific changed item
+        contextVariables.put("previousStatus", previousStatus);
+        contextVariables.put("newStatus", newStatus);
+        contextVariables.put("orderDate", orderDTO.getOrderDate());
+        contextVariables.put("status", orderDTO.getStatus());
+        contextVariables.put("paymentStatus", orderDTO.getPaymentStatus());
+        contextVariables.put("totalAmount", orderDTO.getTotalAmount());
+        contextVariables.put("discountAmount", orderDTO.getDiscountAmount());
+        contextVariables.put("taxAmount", orderDTO.getTaxAmount());
+        contextVariables.put("shippingAmount", orderDTO.getShippingAmount());
+        contextVariables.put("finalAmount", orderDTO.getFinalAmount());
+        contextVariables.put("currency", orderDTO.getCurrency());
+        contextVariables.put("shippingMethod", orderDTO.getShippingMethod());
+        contextVariables.put("trackingNumber", orderDTO.getTrackingNumber());
+        contextVariables.put("estimatedDelivery", orderDTO.getEstimatedDelivery());
+        contextVariables.put("actualDelivery", orderDTO.getActualDelivery());
+        contextVariables.put("isGift", orderDTO.getIsGift());
+        contextVariables.put("giftMessage", orderDTO.getGiftMessage());
+        contextVariables.put("couponCode", orderDTO.getCouponCode());
+        contextVariables.put("addresses", orderDTO.getAddresses());
+        contextVariables.put("payments", orderDTO.getPayments());
+        contextVariables.put("baseUrl", jHipsterProperties.getMail().getBaseUrl());
+
+        sendEmailFromTemplateWithContext(
+            user.getUser(),
+            Constants.MAIL_TEMPLATE_ORDER_ITEM_STATUS_CHANGE,
+            Constants.EMAIL_TITLE_ORDER_ITEM_STATUS_CHANGE,
+            new Object[] { orderDTO.getOrderNumber(), changedItem.getId() },
             contextVariables
         );
     }
