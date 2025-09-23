@@ -1,5 +1,5 @@
 <div class="container-fluid d-flex align-items-center justify-content-center" style="height: 100%">
-  <div class="row w-100 justify-content-center mt-5">
+  <div class="row w-100 justify-content-center mt-0">
     <div class="col-md-6 col-lg-4">
       <div class="card shadow-sm vendor-signin-card">
         <div class="card-header form-header">
@@ -36,7 +36,7 @@
                 <span *ngIf="password?.errors?.['required']">{{ ECOM_VENDOR_SIGNIN_MESSAGES.REQUIRED_PASSWORD }}</span>
               </div>
             </div>
-            <div class="alert alert-danger" *ngIf="errorMessage" role="alert">
+            <div class="text-danger" *ngIf="errorMessage" role="alert">
               {{ errorMessage }}
             </div>
             <div class="d-grid">
