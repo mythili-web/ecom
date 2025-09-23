@@ -239,6 +239,16 @@
                             <button type="button" class="btn btn-sm btn-secondary" (click)="closeStatusChangeModal()">Cancel</button>
                           </div>
                         </div>
+                        <!-- Success Message -->
+                        <div *ngIf="showSuccessAlert" class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+                          <i class="bi bi-check-circle-fill me-2"></i>{{ successMessage }}
+                          <button type="button" class="btn-close" (click)="showSuccessAlert = false" aria-label="Close"></button>
+                        </div>
+                        <!-- Error Message -->
+                        <div *ngIf="showErrorAlert" class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
+                          <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+                          <button type="button" class="btn-close" (click)="showErrorAlert = false" aria-label="Close"></button>
+                        </div>
                       </td>
                     </tr>
                   </ng-container>

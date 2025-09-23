@@ -28,6 +28,12 @@ export class VendorOrdersComponent implements OnInit, OnDestroy {
   predicate = 'id';
   ascending = true;
 
+  // Message properties
+  successMessage: string = '';
+  errorMessage: string = '';
+  showSuccessAlert = false;
+  showErrorAlert = false;
+
   orderStatuses = [
     { value: OrderItemStatus.PENDING, label: 'PENDING' },
     { value: OrderItemStatus.CONFIRMED, label: 'CONFIRMED' },
@@ -174,10 +180,90 @@ export class VendorOrdersComponent implements OnInit, OnDestroy {
       alert('Please select a status to change to.');
       return;
     }
-    console.log('Confirming status change for item:', this.selectedItem, 'to status:', this.selectedStatusToChange);
-    // TODO: Implement actual status change logic
-    // After confirming, close the inline UI
-    this.closeStatusChangeModal();
+
+    if (!this.selectedItem?.id) {
+      alert('Invalid item selected.');
+      return;
+    }
+
+    // Call the API to change status
+    this.vendorOrdersService.changeOrderItemStatus(this.selectedItem.id, this.selectedStatusToChange as OrderItemStatus).subscribe({
+      next: (response: HttpResponse<any>) => {
+        if (response.body?.statusCode === 200 && response.body?.output) {
+          const updatedItem = response.body.output;
+
+          // Check if status actually changed
+          if (updatedItem.status !== this.selectedItem.status) {
+            // Status changed successfully, remove item from the list
+            this.removeItemFromOrders(updatedItem.id);
+            this.showSuccessMessage('Order item status changed successfully!');
+          } else {
+            // Status didn't change (possibly same status selected)
+            this.showErrorMessage('Status was not changed. Please select a different status.');
+          }
+        } else {
+          // API returned success but with different status code or no output
+          this.showErrorMessage(response.body?.message || 'Failed to change order item status.');
+        }
+        this.closeStatusChangeModal();
+      },
+      error: error => {
+        // API call failed
+        console.error('Error changing order item status:', error);
+        let errorMessage = 'Failed to change order item status.';
+        if (error.error?.message) {
+          errorMessage = error.error.message;
+        } else if (error.status === 403) {
+          errorMessage = 'You do not have permission to change order item status.';
+        } else if (error.status === 404) {
+          errorMessage = 'Order item not found.';
+        }
+        this.showErrorMessage(errorMessage);
+        this.closeStatusChangeModal();
+      },
+    });
+  }
+
+  showSuccessMessage(message: string): void {
+    this.successMessage = message;
+    this.showSuccessAlert = true;
+    this.errorMessage = '';
+    this.showErrorAlert = false;
+    // Auto-hide after 5 seconds
+    setTimeout(() => {
+      this.showSuccessAlert = false;
+    }, 5000);
+  }
+
+  showErrorMessage(message: string): void {
+    this.errorMessage = message;
+    this.showErrorAlert = true;
+    this.successMessage = '';
+    this.showSuccessAlert = false;
+    // Auto-hide after 5 seconds
+    setTimeout(() => {
+      this.showErrorAlert = false;
+    }, 5000);
+  }
+
+  removeItemFromOrders(itemId: number): void {
+    // Find the order that contains this item and remove it
+    for (let i = 0; i < this.orders.length; i++) {
+      const order = this.orders[i];
+      if (order.items) {
+        const itemIndex = order.items.findIndex(item => item.id === itemId);
+        if (itemIndex !== -1) {
+          // Remove the item from the order
+          order.items.splice(itemIndex, 1);
+
+          // If the order has no more items, remove the order from the list
+          if (order.items.length === 0) {
+            this.orders.splice(i, 1);
+          }
+          break;
+        }
+      }
+    }
   }
 
   getPageNumbers(): number[] {

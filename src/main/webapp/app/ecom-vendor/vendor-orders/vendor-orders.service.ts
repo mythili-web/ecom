@@ -98,4 +98,13 @@ export class VendorOrdersService {
         })
       );
   }
+
+  changeOrderItemStatus(orderItemId: number, newStatus: OrderItemStatus): Observable<HttpResponse<ApiResponseDTO>> {
+    const requestBody = {
+      orderItemId: orderItemId,
+      newStatus: newStatus,
+    };
+
+    return this.http.put<ApiResponseDTO>('/api/order-items/change-status', requestBody, { observe: 'response' });
+  }
 }

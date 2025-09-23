@@ -116,12 +116,41 @@ public class OrderQueryService extends QueryService<Order> {
             .stream()
             .collect(Collectors.toList());
         List<OrderSummaryDTO> orderDTOs = orderMapper.toDto(uniqueOrders);
+
+        // Filter items based on criteria if itemsStatus is specified
+        if (criteria != null && criteria.getItemsStatus() != null && criteria.getItemsStatus().getEquals() != null) {
+            for (OrderSummaryDTO orderDTO : orderDTOs) {
+                if (orderDTO.getItems() != null) {
+                    orderDTO.getItems().removeIf(item -> !criteria.getItemsStatus().getEquals().equals(item.getStatus()));
+                }
+            }
+            // Remove orders that have no items after filtering
+            orderDTOs.removeIf(orderDTO -> orderDTO.getItems() == null || orderDTO.getItems().isEmpty());
+        }
+
         populatePayments(orderDTOs);
         populateAddresses(orderDTOs);
         // Create a new page with unique orders and adjusted total
         long uniqueTotal = ordersPage.getTotalElements() > 0
             ? orderRepository.findAll(specification).stream().map(Order::getId).distinct().count()
             : 0;
+
+        // If itemsStatus filter is applied, we need to recalculate the total based on filtered results
+        if (criteria != null && criteria.getItemsStatus() != null && criteria.getItemsStatus().getEquals() != null) {
+            // For accurate total count with item filtering, we need to get all orders and filter them
+            List<Order> allOrders = orderRepository.findAll(specification);
+            uniqueTotal =
+                allOrders
+                    .stream()
+                    .filter(order ->
+                        order.getItems() != null &&
+                        order.getItems().stream().anyMatch(item -> criteria.getItemsStatus().getEquals().equals(item.getStatus()))
+                    )
+                    .map(Order::getId)
+                    .distinct()
+                    .count();
+        }
+
         return new PageImpl<>(orderDTOs, page, uniqueTotal);
     }
 
