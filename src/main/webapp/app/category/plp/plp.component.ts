@@ -179,4 +179,15 @@ export class PlpComponent implements OnInit {
   navigateToPDP(productId: number): void {
     this.router.navigate(['/product', productId]);
   }
+
+  getPageNumbers(): number[] {
+    const totalPages = Math.ceil(this.totalElements / this.size);
+    const startPage = Math.max(0, this.page - 2);
+    const endPage = Math.min(totalPages - 1, this.page + 2);
+    const pages: number[] = [];
+    for (let i = startPage; i <= endPage; i++) {
+      pages.push(i);
+    }
+    return pages;
+  }
 }

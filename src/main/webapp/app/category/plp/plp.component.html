@@ -112,10 +112,20 @@
         </div>
       </div>
 
-      <div class="plp-footer" *ngIf="!loading && products.length > 0">
-        <button (click)="loadPage(page - 1)" [disabled]="page <= 0">Prev</button>
-        <span>Page {{ page + 1 }}</span>
-        <button (click)="loadPage(page + 1)" [disabled]="(page + 1) * size >= totalElements">Next</button>
+      <div class="plp-footer d-flex justify-content-center mt-4" *ngIf="!loading && products.length > 0">
+        <nav aria-label="Products pagination">
+          <ul class="pagination">
+            <li class="page-item" [class.disabled]="page === 0">
+              <button class="page-link" (click)="loadPage(page - 1)" [disabled]="page === 0">Previous</button>
+            </li>
+            <li class="page-item" *ngFor="let pageNum of getPageNumbers()" [class.active]="pageNum === page">
+              <button class="page-link" (click)="loadPage(pageNum)">{{ pageNum + 1 }}</button>
+            </li>
+            <li class="page-item" [class.disabled]="(page + 1) * size >= totalElements">
+              <button class="page-link" (click)="loadPage(page + 1)" [disabled]="(page + 1) * size >= totalElements">Next</button>
+            </li>
+          </ul>
+        </nav>
       </div>
     </div>
   </div>
