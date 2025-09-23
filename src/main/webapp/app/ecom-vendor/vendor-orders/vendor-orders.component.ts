@@ -50,12 +50,10 @@ export class VendorOrdersComponent implements OnInit, OnDestroy {
   private subscriptions: Subscription[] = [];
 
   constructor(private fb: FormBuilder, private vendorOrdersService: VendorOrdersService) {
-    const today = new Date();
-    const todayString = today.toISOString().split('T')[0];
     this.filterForm = this.fb.group({
       status: [OrderItemStatus.CONFIRMED],
-      fromDate: [todayString],
-      toDate: [todayString],
+      fromDate: [null],
+      toDate: [null],
     });
   }
 
