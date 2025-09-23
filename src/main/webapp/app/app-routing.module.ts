@@ -104,8 +104,8 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
           loadChildren: () => import('./ecom-vendor/ecom-vendor-sign-up/ecom-vendor-sign-up.module').then(m => m.EcomVendorSignUpModule),
         },
         {
-          path: 'vendor/management',
-          loadChildren: () => import('./ecom-vendor/vendor-management/vendor-management.module').then(m => m.VendorManagementModule),
+          path: 'vendor/orders',
+          loadChildren: () => import('./ecom-vendor/vendor-orders/vendor-orders.module').then(m => m.VendorOrdersModule),
         },
         {
           path: 'vendor/forgot-password',

@@ -2,9 +2,13 @@ package com.ecom.web.rest;
 
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
+import com.ecom.config.Constants;
 import com.ecom.repository.OrderItemRepository;
 import com.ecom.service.OrderItemService;
+import com.ecom.service.OrderService;
 import com.ecom.service.dto.OrderItemDTO;
+import com.ecom.service.dto.OrderItemStatusChangeDTO;
+import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -46,9 +50,12 @@ public class OrderItemResource {
 
     private final OrderItemRepository orderItemRepository;
 
-    public OrderItemResource(OrderItemService orderItemService, OrderItemRepository orderItemRepository) {
+    private final OrderService orderService;
+
+    public OrderItemResource(OrderItemService orderItemService, OrderItemRepository orderItemRepository, OrderService orderService) {
         this.orderItemService = orderItemService;
         this.orderItemRepository = orderItemRepository;
+        this.orderService = orderService;
     }
 
     /**
@@ -201,5 +208,21 @@ public class OrderItemResource {
         Page<OrderItemDTO> page = orderItemService.search(query, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    /**
+     * {@code PUT /order-items/change-status} : Change the status of an order item.
+     *
+     * @param statusChangeDTO the status change request containing orderItemId and newStatus.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated OrderItemDTO,
+     * or with status {@code 400 (Bad Request)} if the request is invalid,
+     * or with status {@code 403 (Forbidden)} if the user doesn't have VENDOR role,
+     * or with status {@code 404 (Not Found)} if the order item is not found.
+     */
+    @PutMapping("/order-items/change-status")
+    public ResponseEntity<Object> changeOrderItemStatus(@Valid @RequestBody OrderItemStatusChangeDTO statusChangeDTO) {
+        log.debug("REST request to change order item status : {}", statusChangeDTO);
+        OrderItemDTO result = orderService.changeOrderItemStatus(statusChangeDTO.getOrderItemId(), statusChangeDTO.getNewStatus());
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, result);
     }
 }

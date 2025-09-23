@@ -1,0 +1,309 @@
+<div class="vendor-orders-container">
+  <div class="card">
+    <div class="card-header">
+      <h4 class="mb-0">Vendor Orders</h4>
+    </div>
+    <div class="card-body">
+      <!-- Filters -->
+      <form [formGroup]="filterForm" class="filters-form mb-4">
+        <div class="row">
+          <div class="col-md-4">
+            <label for="status" class="form-label">Status</label>
+            <select id="status" class="form-control" formControlName="status" (change)="onFilterChange()">
+              <option *ngFor="let status of orderStatuses" [value]="status.value">{{ status.label }}</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="fromDate" class="form-label">From Date</label>
+            <input type="date" id="fromDate" class="form-control" formControlName="fromDate" (change)="onFilterChange()" />
+          </div>
+          <div class="col-md-4">
+            <label for="toDate" class="form-label">To Date</label>
+            <input type="date" id="toDate" class="form-control" formControlName="toDate" (change)="onFilterChange()" />
+          </div>
+        </div>
+      </form>
+
+      <!-- Loading -->
+      <div *ngIf="loading" class="text-center py-4">
+        <div class="spinner-border" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+
+      <!-- Orders List -->
+      <div *ngIf="!loading && orders.length > 0" class="orders-list">
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Order Number</th>
+                <th>Order Date</th>
+                <th>Status</th>
+                <th>Payment Status</th>
+                <th>Total Amount</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let order of orders; trackBy: trackId">
+                <td>{{ order.orderNumber }}</td>
+                <td>{{ order.orderDate | date: 'medium' }}</td>
+                <td>
+                  <span class="badge" [ngClass]="getStatusBadgeClass(order.status)">{{ order.status }}</span>
+                </td>
+                <td>
+                  <span class="badge" [ngClass]="getPaymentStatusBadgeClass(order.paymentStatus)">{{ order.paymentStatus }}</span>
+                </td>
+                <td>{{ order.finalAmount | currency: order.currency || 'USD' }}</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary" (click)="viewOrderDetails(order)">View Details</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- No Orders -->
+      <div *ngIf="!loading && orders.length === 0" class="text-center py-4">
+        <p class="text-muted">No orders found.</p>
+      </div>
+
+      <!-- Pagination -->
+      <div *ngIf="orders.length > 0" class="d-flex justify-content-center mt-4">
+        <nav aria-label="Orders pagination">
+          <ul class="pagination">
+            <li class="page-item" [class.disabled]="page === 0">
+              <button class="page-link" (click)="onPageChange(page - 1)" [disabled]="page === 0">Previous</button>
+            </li>
+            <li class="page-item" *ngFor="let pageNum of getPageNumbers()" [class.active]="pageNum === page">
+              <button class="page-link" (click)="onPageChange(pageNum)">{{ pageNum + 1 }}</button>
+            </li>
+            <li class="page-item" [class.disabled]="(page + 1) * itemsPerPage >= totalItems">
+              <button class="page-link" (click)="onPageChange(page + 1)" [disabled]="(page + 1) * itemsPerPage >= totalItems">Next</button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Order Details Modal -->
+<div
+  class="modal fade"
+  [class.show]="showOrderDetailsModal"
+  [style.display]="showOrderDetailsModal ? 'block' : 'none'"
+  tabindex="-1"
+  *ngIf="selectedOrder"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="orderDetailsModalLabel">Order Details</h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closeModal()"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row mb-2">
+          <!-- Order Information -->
+          <div class="col-md-4">
+            <h5 class="text-primary mb-3">Order Information</h5>
+            <div class="card">
+              <div class="card-body">
+                <div class="mb-2">
+                  <small class="text-muted d-block">OrderId</small>
+                  <strong>{{ selectedOrder.orderNumber }}</strong>
+                </div>
+                <div class="mb-2">
+                  <small class="text-muted d-block">Order Date</small>
+                  <strong>{{ selectedOrder.orderDate | date: 'medium' }}</strong>
+                </div>
+                <div class="mb-2">
+                  <small class="text-muted d-block">Status</small>
+                  <strong>{{ selectedOrder.status }}</strong>
+                </div>
+                <div class="mb-2">
+                  <small class="text-muted d-block">Payment Status</small>
+                  <strong>{{ selectedOrder.paymentStatus }}</strong>
+                </div>
+                <div class="mb-2">
+                  <small class="text-muted d-block">Total Amount</small>
+                  <strong class="text-success">{{ selectedOrder.totalAmount | currency: selectedOrder.currency || 'USD' }}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shipping Address -->
+          <div class="col-md-4">
+            <h5 class="text-primary mb-3">Shipping Address</h5>
+            <div class="card">
+              <div class="card-body">
+                <div *ngIf="getShippingAddress(); let shippingAddress" class="mb-2">
+                  <strong>{{ shippingAddress.userAddress?.name }}</strong
+                  ><br />
+                  {{ shippingAddress.userAddress?.addressLine1 }}<br />
+                  <span *ngIf="shippingAddress.userAddress?.addressLine2">{{ shippingAddress.userAddress?.addressLine2 }}<br /></span>
+                  {{ shippingAddress.userAddress?.cityStr }}, {{ shippingAddress.userAddress?.stateStr }}
+                  {{ shippingAddress.userAddress?.pincodeStr }}<br />
+                  {{ shippingAddress.userAddress?.countryStr }}<br />
+                  <span *ngIf="shippingAddress.userAddress?.phoneNumberStr">Phone: {{ shippingAddress.userAddress?.phoneNumberStr }}</span>
+                </div>
+                <div *ngIf="!getShippingAddress()">
+                  <small class="text-muted">No shipping address available</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Billing Address -->
+          <div class="col-md-4">
+            <h5 class="text-primary mb-3">Billing Address</h5>
+            <div class="card">
+              <div class="card-body">
+                <div *ngIf="getBillingAddress(); let billingAddress" class="mb-2">
+                  <strong>{{ billingAddress.userAddress?.name }}</strong
+                  ><br />
+                  {{ billingAddress.userAddress?.addressLine1 }}<br />
+                  <span *ngIf="billingAddress.userAddress?.addressLine2">{{ billingAddress.userAddress?.addressLine2 }}<br /></span>
+                  {{ billingAddress.userAddress?.cityStr }}, {{ billingAddress.userAddress?.stateStr }}
+                  {{ billingAddress.userAddress?.pincodeStr }}<br />
+                  {{ billingAddress.userAddress?.countryStr }}<br />
+                  <span *ngIf="billingAddress.userAddress?.phoneNumberStr">Phone: {{ billingAddress.userAddress?.phoneNumberStr }}</span>
+                </div>
+                <div *ngIf="!getBillingAddress()">
+                  <small class="text-muted">No billing address available</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <h5 class="text-primary mb-2">Order Items</h5>
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead class="table-light">
+                  <tr>
+                    <th>Product</th>
+                    <th class="text-center">Quantity</th>
+                    <th class="text-end">Unit Price</th>
+                    <th class="text-end">Total</th>
+                    <th class="text-center">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <ng-container *ngFor="let item of selectedOrder.items">
+                    <tr>
+                      <td>
+                        <div class="d-flex align-items-center">
+                          <img
+                            *ngIf="item.productMainImage"
+                            [src]="item.productMainImage"
+                            [alt]="item.productName"
+                            class="rounded me-3"
+                            style="width: 50px; height: 50px; object-fit: cover"
+                          />
+                          <div>
+                            <strong>{{ item.productName }}</strong>
+                            <br />
+                            <small class="text-muted">{{ item.productSku }}</small>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="text-center">{{ item.quantity }}</td>
+                      <td class="text-end">{{ item.unitPrice | currency: selectedOrder.currency || 'USD' }}</td>
+                      <td class="text-end">
+                        <strong>{{ item.totalPrice | currency: selectedOrder.currency || 'USD' }}</strong>
+                      </td>
+                      <td class="text-center">
+                        <button type="button" class="btn btn-outline-primary btn-sm" (click)="openStatusChangeModal(item)">
+                          Change Item Status
+                        </button>
+                      </td>
+                    </tr>
+                    <!-- Inline status-change row (kept inside the same ngFor so 'item' is in scope) -->
+                    <tr *ngIf="selectedItem === item" class="table-active">
+                      <td colspan="5">
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div><strong>Change status for:</strong> {{ item.productName }} ({{ item.productSku }})</div>
+                          <div class="d-flex align-items-center">
+                            <label for="inlineStatusTo" class="me-2 mb-0">Status To:</label>
+                            <select id="inlineStatusTo" class="form-select form-select-sm me-3" [(ngModel)]="selectedStatusToChange">
+                              <option value="" disabled>Select status...</option>
+                              <option *ngFor="let status of getAvailableStatuses()" [value]="status">{{ status }}</option>
+                            </select>
+                            <button type="button" class="btn btn-sm btn-primary me-2" (click)="confirmStatusChange()">Confirm</button>
+                            <button type="button" class="btn btn-sm btn-secondary" (click)="closeStatusChangeModal()">Cancel</button>
+                          </div>
+                        </div>
+                        <!-- Success Message -->
+                        <div *ngIf="showSuccessAlert" class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+                          <i class="bi bi-check-circle-fill me-2"></i>{{ successMessage }}
+                          <button type="button" class="btn-close" (click)="showSuccessAlert = false" aria-label="Close"></button>
+                        </div>
+                        <!-- Error Message -->
+                        <div *ngIf="showErrorAlert" class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
+                          <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+                          <button type="button" class="btn-close" (click)="showErrorAlert = false" aria-label="Close"></button>
+                        </div>
+                      </td>
+                    </tr>
+                  </ng-container>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Backdrop -->
+<div class="modal-backdrop fade show" *ngIf="showOrderDetailsModal" (click)="closeModal()"></div>
+
+<!-- Status Change Modal -->
+<div
+  class="modal fade status-change-modal"
+  [class.show]="showStatusChangeModal"
+  [style.display]="showStatusChangeModal ? 'block' : 'none'"
+  tabindex="-1"
+  *ngIf="showStatusChangeModal && selectedItem"
+>
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Change Item Status</h6>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closeStatusChangeModal()"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label fw-bold">Status From:</label>
+          <div class="form-control-plaintext">{{ selectedItem.status }}</div>
+        </div>
+        <div class="mb-3">
+          <label for="statusTo" class="form-label fw-bold">Status To:</label>
+          <select id="statusTo" class="form-select" [(ngModel)]="selectedStatusToChange">
+            <option value="" disabled>Select status...</option>
+            <option *ngFor="let status of getAvailableStatuses()" [value]="status">
+              {{ status }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" (click)="closeStatusChangeModal()">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" (click)="confirmStatusChange()">Confirm Change</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Status Change Modal Backdrop -->
+<div class="modal-backdrop fade show" *ngIf="showStatusChangeModal" (click)="closeStatusChangeModal()"></div>

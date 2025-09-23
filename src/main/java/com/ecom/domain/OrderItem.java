@@ -1,6 +1,7 @@
 package com.ecom.domain;
 
 import com.ecom.domain.enumeration.OrderItemStatus;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -109,6 +110,7 @@ public class OrderItem implements Serializable {
     private ProductVariant variant;
 
     @ManyToOne
+    @JsonIgnore
     @JsonIgnoreProperties(
         value = {
             "items",

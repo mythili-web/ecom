@@ -77,7 +77,7 @@ public class AppDataUtil {
      * @return UserProfileDTO
      */
     public UserProfile getCurrentUserProfile() {
-        Optional<UserProfile> profileOpt = userProfileRepository.findByUserLoginIgnoreCase(getCurrentUserLogin());
+        Optional<UserProfile> profileOpt = userProfileRepository.findByUserLoginIgnoreCaseWithRoles(getCurrentUserLogin());
         if (!profileOpt.isPresent()) {
             throw new BaseException(HttpStatus.NOT_FOUND, Constants.NO_DATA_FOUND_MSG);
         }
