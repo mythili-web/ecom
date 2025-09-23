@@ -1,10 +1,13 @@
 package com.ecom.web.rest;
 
 import com.ecom.config.Constants;
+import com.ecom.domain.Role;
 import com.ecom.domain.UserProfile;
+import com.ecom.domain.Vendor;
 import com.ecom.domain.enumeration.OrderStatus;
 import com.ecom.domain.enumeration.PaymentStatus;
 import com.ecom.repository.OrderRepository;
+import com.ecom.repository.VendorRepository;
 import com.ecom.service.OrderQueryService;
 import com.ecom.service.OrderService;
 import com.ecom.service.criteria.OrderCriteria;
@@ -44,6 +47,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import tech.jhipster.service.filter.InstantFilter;
 import tech.jhipster.service.filter.LongFilter;
 import tech.jhipster.web.util.HeaderUtil;
 import tech.jhipster.web.util.PaginationUtil;
@@ -71,6 +75,8 @@ public class OrderResource {
 
     private final OrderSummaryMapper orderSummaryMapper;
 
+    private final VendorRepository vendorRepository;
+
     @Autowired
     private AppDataUtil appDataUtil;
 
@@ -78,12 +84,14 @@ public class OrderResource {
         OrderService orderService,
         OrderRepository orderRepository,
         OrderQueryService orderQueryService,
-        OrderSummaryMapper orderSummaryMapper
+        OrderSummaryMapper orderSummaryMapper,
+        VendorRepository vendorRepository
     ) {
         this.orderService = orderService;
         this.orderRepository = orderRepository;
         this.orderQueryService = orderQueryService;
         this.orderSummaryMapper = orderSummaryMapper;
+        this.vendorRepository = vendorRepository;
     }
 
     /**
@@ -323,5 +331,75 @@ public class OrderResource {
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), ordersPage);
 
         return ResponseEntity.ok().headers(headers).body(AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, orderSummaries));
+    }
+
+    /**
+     * {@code GET  /vendor/orders} : Get all orders for the current vendor.
+     * Authentication required. Uses current user's profile to find vendor.
+     * Supports filtering by status, createdDate range, and pagination.
+     *
+     * @param status the order status to filter by
+     * @param createdDate the minimum created date (inclusive)
+     * @param throughDate the maximum created date (exclusive)
+     * @param pageable the pagination information
+     * @return success response with paginated list of vendor's OrderDTOs
+     */
+    @GetMapping("/vendor/orders")
+    public ResponseEntity<Object> getVendorOrders(
+        OrderCriteria criteria,
+        @org.springdoc.api.annotations.ParameterObject Pageable pageable
+    ) {
+        log.debug("REST request to get orders for current vendor with criteria: {}", criteria);
+
+        // Get current user profile using AppDataUtil
+        Optional<UserProfile> userProfileOpt = Optional.ofNullable(appDataUtil.getCurrentUserProfile());
+
+        if (userProfileOpt.isEmpty()) {
+            log.warn("No user profile found for current user");
+            return AppHelperUtil.prepareErrorResponse(Constants.HTTP_UNAUTHORIZED, "User profile not found");
+        }
+
+        UserProfile userProfile = userProfileOpt.get();
+        log.debug("Fetching vendor for user profile ID: {}", userProfile.getId());
+
+        // Check if user has VENDOR role
+        boolean hasVendorRole = userProfile
+            .getUserRoles()
+            .stream()
+            .anyMatch(userRole -> userRole.getRole() != null && "VENDOR".equals(userRole.getRole().getCode()) && userRole.getIsActive());
+
+        if (!hasVendorRole) {
+            log.warn("User profile ID: {} does not have VENDOR role", userProfile.getId());
+            return AppHelperUtil.prepareErrorResponse(Constants.HTTP_FORBIDDEN, "User does not have vendor privileges");
+        }
+
+        // Find vendor for current user profile
+        Optional<Vendor> vendorOpt = vendorRepository.findByUserProfile(userProfile);
+
+        if (vendorOpt.isEmpty()) {
+            log.warn("No vendor found for user profile ID: {}", userProfile.getId());
+            return AppHelperUtil.prepareErrorResponse(Constants.HTTP_FORBIDDEN, "Vendor not found for current user");
+        }
+
+        Vendor vendor = vendorOpt.get();
+        log.debug("Fetching orders for vendor ID: {}", vendor.getId());
+
+        // Set vendor ID filter to current vendor's ID (overrides any passed-in value for security)
+        if (criteria.getVendorId() == null) {
+            criteria.setVendorId(new LongFilter());
+        }
+        criteria.getVendorId().setEquals(vendor.getId());
+
+        // Fetch orders using OrderQueryService with criteria and pagination
+        Page<OrderSummaryDTO> ordersPage = orderQueryService.findByCriteria(criteria, pageable);
+
+        // Get the content as list
+        List<OrderSummaryDTO> orderSummaries = ordersPage.getContent();
+
+        // Generate pagination headers
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), ordersPage);
+
+        // return ResponseEntity.ok().headers(headers).body(AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, orderSummaries));
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, orderSummaries);
     }
 }

@@ -92,6 +92,7 @@ public final class Constants {
     public static final String MAIL_TEMPLATE_PASSWORD_RESET = "mail/passwordResetEmail";
     public static final String MAIL_TEMPLATE_PASSWORD_CHANGE = "mail/ecom/ecomUserPasswordChangeEmail";
     public static final String MAIL_TEMPLATE_ORDER_CONFIRMATION = "mail/ecom/order/order-confirmation";
+    public static final String MAIL_TEMPLATE_ORDER_ITEM_STATUS_CHANGE = "mail/ecom/order/order-item-status-change";
 
     // Email title keys
     public static final String EMAIL_TITLE_ACTIVATION = "email.activation.title";
@@ -108,6 +109,7 @@ public final class Constants {
     public static final String EMAIL_TITLE_ORDER_REFUNDED = "email.order.refunded.title";
     public static final String EMAIL_TITLE_ORDER_RETURNED = "email.order.returned.title";
     public static final String EMAIL_TITLE_ORDER_PROCESSING = "email.order.processing.title";
+    public static final String EMAIL_TITLE_ORDER_ITEM_STATUS_CHANGE = "email.order.item.status.change.title";
 
     // AuthService related constants
     public static final int OTP_LENGTH = 6;

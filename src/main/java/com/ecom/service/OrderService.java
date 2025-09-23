@@ -21,10 +21,12 @@ import com.ecom.domain.enumeration.OrderEventType;
 import com.ecom.domain.enumeration.OrderItemStatus;
 import com.ecom.domain.enumeration.OrderStatus;
 import com.ecom.domain.enumeration.PaymentStatus;
+import com.ecom.domain.enumeration.RoleCode;
 import com.ecom.repository.CartItemRepository;
 import com.ecom.repository.CartRepository;
 import com.ecom.repository.CountryRepository;
 import com.ecom.repository.OrderHistoryRepository;
+import com.ecom.repository.OrderItemRepository;
 import com.ecom.repository.OrderRepository;
 import com.ecom.repository.PaymentMethodTypeRepository;
 import com.ecom.repository.PaymentRepository;
@@ -34,6 +36,8 @@ import com.ecom.repository.search.OrderSearchRepository;
 import com.ecom.service.MailService;
 import com.ecom.service.dto.CheckoutRequestDTO;
 import com.ecom.service.dto.OrderDTO;
+import com.ecom.service.dto.OrderItemDTO;
+import com.ecom.service.mapper.OrderItemMapper;
 import com.ecom.service.mapper.OrderMapper;
 import com.ecom.util.AppDataUtil;
 import com.ecom.web.rest.errors.BaseException;
@@ -52,6 +56,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -68,6 +73,8 @@ public class OrderService {
 
     private final OrderMapper orderMapper;
 
+    private final OrderItemMapper orderItemMapper;
+
     private final OrderSearchRepository orderSearchRepository;
 
     private final CartRepository cartRepository;
@@ -75,6 +82,7 @@ public class OrderService {
     private final PaymentRepository paymentRepository;
     private final PaymentMethodTypeRepository paymentMethodTypeRepository;
     private final OrderHistoryRepository orderHistoryRepository;
+    private final OrderItemRepository orderItemRepository;
     private final UserAddressRepository userAddressRepository;
     private final CountryRepository countryRepository;
     private final ProductMediaRepository productMediaRepository;
@@ -89,12 +97,14 @@ public class OrderService {
     public OrderService(
         OrderRepository orderRepository,
         OrderMapper orderMapper,
+        OrderItemMapper orderItemMapper,
         OrderSearchRepository orderSearchRepository,
         CartRepository cartRepository,
         CartItemRepository cartItemRepository,
         PaymentRepository paymentRepository,
         PaymentMethodTypeRepository paymentMethodTypeRepository,
         OrderHistoryRepository orderHistoryRepository,
+        OrderItemRepository orderItemRepository,
         UserAddressRepository userAddressRepository,
         CountryRepository countryRepository,
         ProductMediaRepository productMediaRepository,
@@ -103,12 +113,14 @@ public class OrderService {
     ) {
         this.orderRepository = orderRepository;
         this.orderMapper = orderMapper;
+        this.orderItemMapper = orderItemMapper;
         this.orderSearchRepository = orderSearchRepository;
         this.cartRepository = cartRepository;
         this.cartItemRepository = cartItemRepository;
         this.paymentRepository = paymentRepository;
         this.paymentMethodTypeRepository = paymentMethodTypeRepository;
         this.orderHistoryRepository = orderHistoryRepository;
+        this.orderItemRepository = orderItemRepository;
         this.userAddressRepository = userAddressRepository;
         this.countryRepository = countryRepository;
         this.productMediaRepository = productMediaRepository;
@@ -476,6 +488,82 @@ public class OrderService {
     }
 
     /**
+     * Calculate the order status based on the statuses of all order items.
+     * Rules:
+     * - If all items are PENDING -> PENDING
+     * - If all items are CONFIRMED -> CONFIRMED
+     * - If all items are PROCESSING -> PROCESSING
+     * - If all items are SHIPPED -> SHIPPED
+     * - If all items are DELIVERED -> DELIVERED
+     * - If all items are CANCELLED -> CANCELLED
+     * - If some items are CONFIRMED and some PROCESSING -> PARTIALLY_PROCESSING
+     * - If some items are PROCESSING and some SHIPPED -> PARTIALLY_SHIPPED
+     * - If some items are SHIPPED and some DELIVERED -> PARTIALLY_DELIVERED
+     * - If some items are CANCELLED and some not -> PARTIALLY_CANCELLED
+     * - If some items are RETURNED and some not -> RETURNED
+     * - If some items are REFUNDED and some not -> REFUNDED
+     *
+     * @param orderItems the set of order items
+     * @return the calculated order status
+     */
+    private OrderStatus calculateOrderStatusFromItems(Set<OrderItem> orderItems) {
+        if (orderItems == null || orderItems.isEmpty()) {
+            return OrderStatus.PENDING;
+        }
+
+        // Collect all unique statuses
+        Set<OrderItemStatus> statuses = orderItems.stream().map(item -> item.getStatus()).collect(Collectors.toSet());
+
+        // If all items have the same status, return the corresponding order status
+        if (statuses.size() == 1) {
+            OrderItemStatus singleStatus = statuses.iterator().next();
+            switch (singleStatus) {
+                case PENDING:
+                    return OrderStatus.PENDING;
+                case CONFIRMED:
+                    return OrderStatus.CONFIRMED;
+                case PROCESSING:
+                    return OrderStatus.PROCESSING;
+                case SHIPPED:
+                    return OrderStatus.SHIPPED;
+                case DELIVERED:
+                    return OrderStatus.DELIVERED;
+                case CANCELLED:
+                    return OrderStatus.CANCELLED;
+                case RETURNED:
+                    return OrderStatus.RETURNED;
+                case REFUNDED:
+                    return OrderStatus.REFUNDED;
+                default:
+                    return OrderStatus.PENDING;
+            }
+        }
+
+        // Handle mixed statuses
+        if (statuses.contains(OrderItemStatus.CANCELLED)) {
+            return OrderStatus.PARTIALLY_CANCELLED;
+        }
+        if (statuses.contains(OrderItemStatus.RETURNED)) {
+            return OrderStatus.RETURNED;
+        }
+        if (statuses.contains(OrderItemStatus.REFUNDED)) {
+            return OrderStatus.REFUNDED;
+        }
+        if (statuses.contains(OrderItemStatus.DELIVERED) && statuses.contains(OrderItemStatus.SHIPPED)) {
+            return OrderStatus.PARTIALLY_DELIVERED;
+        }
+        if (statuses.contains(OrderItemStatus.SHIPPED) && statuses.contains(OrderItemStatus.PROCESSING)) {
+            return OrderStatus.PARTIALLY_SHIPPED;
+        }
+        if (statuses.contains(OrderItemStatus.PROCESSING) && statuses.contains(OrderItemStatus.CONFIRMED)) {
+            return OrderStatus.PARTIALLY_PROCESSING;
+        }
+
+        // Default fallback
+        return OrderStatus.PENDING;
+    }
+
+    /**
      * Save a order.
      *
      * @param orderDTO the entity to save.
@@ -582,5 +670,75 @@ public class OrderService {
     public Page<OrderDTO> search(String query, Pageable pageable) {
         log.debug("Request to search for a page of Orders for query {}", query);
         return orderSearchRepository.search(query, pageable).map(orderMapper::toDto);
+    }
+
+    /**
+     * Change the status of an order item and update the order status accordingly.
+     * Only users with VENDOR role can perform this action.
+     *
+     * @param orderItemId the ID of the order item to update
+     * @param newStatus the new status for the order item
+     * @return the updated OrderItemDTO
+     */
+    @Transactional
+    public OrderItemDTO changeOrderItemStatus(Long orderItemId, OrderItemStatus newStatus) {
+        log.debug("Request to change order item status: id={}, newStatus={}", orderItemId, newStatus);
+
+        // Validate user has VENDOR role
+        if (!appDataUtil.hasCurrentUserRole(RoleCode.VENDOR)) {
+            throw new BaseException(HttpStatus.FORBIDDEN, Constants.USER_INSUFFICIENT_ROLE_MSG);
+        }
+
+        // Find the order item
+        OrderItem orderItem = orderItemRepository
+            .findById(orderItemId)
+            .orElseThrow(() -> new BaseException(HttpStatus.NOT_FOUND, Constants.NO_DATA_FOUND_MSG));
+
+        // Update order item status
+        OrderItemStatus previousStatus = orderItem.getStatus();
+        orderItem.setStatus(newStatus);
+        orderItem.setModifiedDate(Instant.now());
+        orderItem = orderItemRepository.save(orderItem);
+
+        // Update order status based on all items
+        Order order = orderItem.getOrder();
+        if (order != null) {
+            OrderStatus newOrderStatus = calculateOrderStatusFromItems(order.getItems());
+            if (!newOrderStatus.equals(order.getStatus())) {
+                // Update order status without changing item statuses
+                OrderStatus previousOrderStatus = order.getStatus();
+                order.setStatus(newOrderStatus);
+                order.setModifiedDate(Instant.now());
+                orderRepository.save(order);
+
+                // Create order history
+                OrderHistory history = new OrderHistory();
+                history.setOrder(order);
+                history.setEventDate(Instant.now());
+                history.setCreatedDate(Instant.now());
+                history.setEventSource(EventSource.SYSTEM);
+                history.setEventType(OrderEventType.ORDER_MODIFIED);
+                history.setDescription("Order status updated due to item status change from " + previousStatus + " to " + newStatus);
+                history.setIsSystemEvent(Boolean.TRUE);
+                history.setIsPublicVisible(Boolean.FALSE);
+                history.setPreviousStatus(previousOrderStatus);
+                history.setNewStatus(newOrderStatus);
+                history.setEventBy(appDataUtil.getCurrentUser());
+                orderHistoryRepository.save(history);
+            }
+        }
+
+        // Send email notification
+        try {
+            OrderDTO orderDTO = orderMapper.toDto(order);
+            OrderItemDTO changedItem = orderItemMapper.toDto(orderItem);
+            UserProfile userProfile = order.getCustomer();
+            mailService.sendOrderItemStatusChangeEmail(userProfile, orderDTO, changedItem, previousStatus.toString(), newStatus.toString());
+        } catch (Exception e) {
+            log.error("Failed to send email for order item status change", e);
+            // Don't fail the operation if email fails
+        }
+
+        return orderItemMapper.toDto(orderItem);
     }
 }
