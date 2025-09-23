@@ -157,18 +157,47 @@ export class PlpComponent implements OnInit {
             });
           }
 
-          // Apply pagination to filtered results
+          // Apply client-side sorting
+          if (this.sort) {
+            const [sortField, sortDirection] = this.sort.split(',');
+            allProducts = allProducts.sort((a: any, b: any) => {
+              let aValue: any, bValue: any;
+
+              if (sortField === 'name') {
+                aValue = a.name || '';
+                bValue = b.name || '';
+              } else if (sortField === 'productPrice.basePrice') {
+                aValue = a.basePrice || 0;
+                bValue = b.basePrice || 0;
+              } else if (sortField === 'averageRating') {
+                aValue = a.averageRating || 0;
+                bValue = b.averageRating || 0;
+              } else {
+                return 0;
+              }
+
+              if (sortDirection === 'asc') {
+                return aValue > bValue ? 1 : aValue < bValue ? -1 : 0;
+              } else {
+                return aValue < bValue ? 1 : aValue > bValue ? -1 : 0;
+              }
+            });
+          }
+
+          // Apply pagination to filtered and sorted results
           const startIndex = this.page * this.size;
           const endIndex = startIndex + this.size;
           this.products = allProducts.slice(startIndex, endIndex);
           this.totalElements = allProducts.length;
         } else {
           this.error = res.body?.message || 'Error fetching products';
+          this.autoHideError();
         }
         this.loading = false;
       },
-      error: err => {
+      error: (err: any) => {
         this.error = 'Error fetching products';
+        this.autoHideError();
         this.loading = false;
       },
     });
@@ -186,6 +215,12 @@ export class PlpComponent implements OnInit {
     // clear checkbox-based rating selections
     this.selectedRatings.clear();
     this.loadPage(0);
+  }
+
+  autoHideError(): void {
+    setTimeout(() => {
+      this.error = '';
+    }, 7000); // Hide error after 7 seconds
   }
   anyFilterApplied(): boolean {
     if (this.priceMin !== null || this.priceMax !== null) {
