@@ -155,17 +155,18 @@ export class VendorOrdersComponent implements OnInit, OnDestroy {
   }
 
   openStatusChangeModal(item: any): void {
-    console.log('Opening status change modal for item:', item);
+    // Open inline status-change UI for the clicked item (do not use the modal popup)
+    console.log('Opening inline status change UI for item:', item);
     this.selectedItem = item;
     this.selectedStatusToChange = '';
-    this.showStatusChangeModal = true;
   }
 
   closeStatusChangeModal(): void {
-    console.log('Closing status change modal');
+    // Close inline status-change UI
+    console.log('Closing inline status change UI');
     this.selectedItem = null;
     this.selectedStatusToChange = '';
-    this.showStatusChangeModal = false;
+    // keep showStatusChangeModal untouched to avoid interfering with other modal flows
   }
 
   confirmStatusChange(): void {
@@ -175,6 +176,7 @@ export class VendorOrdersComponent implements OnInit, OnDestroy {
     }
     console.log('Confirming status change for item:', this.selectedItem, 'to status:', this.selectedStatusToChange);
     // TODO: Implement actual status change logic
+    // After confirming, close the inline UI
     this.closeStatusChangeModal();
   }
 
