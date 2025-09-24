@@ -33,7 +33,7 @@ public interface WishlistItemMapper extends EntityMapper<WishlistItemDTO, Wishli
     @Mapping(target = "shortDescription", source = "shortDescription")
     @Mapping(target = "price", expression = "java(getProductPrice(product))")
     @Mapping(target = "discountPrice", expression = "java(getProductDiscountPrice(product))")
-    @Mapping(target = "imageUrl", expression = "java(getProductImageUrl(product))")
+    @Mapping(target = "imageUrl", source = "mainImageUrl")
     @Mapping(target = "averageRating", source = "averageRating")
     @Mapping(target = "totalReviews", source = "totalReviews")
     ProductDTO toDtoProductId(Product product);
@@ -71,16 +71,10 @@ public interface WishlistItemMapper extends EntityMapper<WishlistItemDTO, Wishli
         return null;
     }
 
-    default String getProductImageUrl(Product product) {
-        if (product != null && product.getMedia() != null) {
-            return product
-                .getMedia()
-                .stream()
-                .filter(media -> Boolean.TRUE.equals(media.getIsActive()))
-                .findFirst()
-                .map(com.ecom.domain.ProductMedia::getMediaUrl)
-                .orElse(null);
+    default Boolean getProductIsActive(Product product) {
+        if (product != null && product.getPrices() != null) {
+            return product.getPrices().stream().anyMatch(price -> Boolean.TRUE.equals(price.getIsActive()));
         }
-        return null;
+        return false;
     }
 }

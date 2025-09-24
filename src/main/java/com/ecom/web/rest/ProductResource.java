@@ -4,10 +4,8 @@ import static org.elasticsearch.index.query.QueryBuilders.*;
 
 import com.ecom.config.Constants;
 import com.ecom.domain.ProductAvailability;
-import com.ecom.domain.ProductMedia;
 import com.ecom.domain.ProductPrice;
 import com.ecom.repository.ProductAvailabilityRepository;
-import com.ecom.repository.ProductMediaRepository;
 import com.ecom.repository.ProductPriceRepository;
 import com.ecom.repository.ProductRepository;
 import com.ecom.service.ProductQueryService;
@@ -64,8 +62,6 @@ public class ProductResource {
 
     private final ProductPriceRepository productPriceRepository;
 
-    private final ProductMediaRepository productMediaRepository;
-
     private final ProductAvailabilityRepository productAvailabilityRepository;
 
     public ProductResource(
@@ -73,14 +69,12 @@ public class ProductResource {
         ProductRepository productRepository,
         ProductQueryService productQueryService,
         ProductPriceRepository productPriceRepository,
-        ProductMediaRepository productMediaRepository,
         ProductAvailabilityRepository productAvailabilityRepository
     ) {
         this.productService = productService;
         this.productRepository = productRepository;
         this.productQueryService = productQueryService;
         this.productPriceRepository = productPriceRepository;
-        this.productMediaRepository = productMediaRepository;
         this.productAvailabilityRepository = productAvailabilityRepository;
     }
 
@@ -274,10 +268,7 @@ public class ProductResource {
             }
 
             // Get main media
-            List<ProductMedia> mediaList = productMediaRepository.findMainByProductId(productDTO.getId());
-            if (!mediaList.isEmpty()) {
-                dto.mediaUrl = mediaList.get(0).getMediaUrl();
-            }
+            dto.mediaUrl = productDTO.getMainImageUrl();
 
             // Average rating
             dto.averageRating = productDTO.getAverageRating();
@@ -359,10 +350,7 @@ public class ProductResource {
             }
 
             // Get main media
-            List<ProductMedia> mediaList = productMediaRepository.findMainByProductId(productDTO.getId());
-            if (!mediaList.isEmpty()) {
-                dto.mediaUrl = mediaList.get(0).getMediaUrl();
-            }
+            dto.mediaUrl = productDTO.getMainImageUrl();
 
             // Average rating
             dto.averageRating = productDTO.getAverageRating();

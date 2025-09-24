@@ -4,7 +4,6 @@ import com.ecom.config.Constants;
 import com.ecom.domain.Cart;
 import com.ecom.domain.CartItem;
 import com.ecom.domain.Product;
-import com.ecom.domain.ProductMedia;
 import com.ecom.domain.ProductPrice;
 import com.ecom.domain.User;
 import com.ecom.domain.UserProfile;
@@ -12,7 +11,6 @@ import com.ecom.domain.enumeration.CartStatus;
 import com.ecom.domain.enumeration.RoleCode;
 import com.ecom.repository.CartItemRepository;
 import com.ecom.repository.CartRepository;
-import com.ecom.repository.ProductMediaRepository;
 import com.ecom.repository.search.CartSearchRepository;
 import com.ecom.service.dto.AddCartItemRequest;
 import com.ecom.service.dto.CartDTO;
@@ -24,9 +22,7 @@ import com.ecom.util.AppDataUtil;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Collectors;
 import javax.persistence.EntityManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -52,7 +48,6 @@ public class CartService {
     private final CartSearchRepository cartSearchRepository;
     private final CartItemRepository cartItemRepository;
     private final CartItemMapper cartItemMapper;
-    private final ProductMediaRepository productMediaRepository;
 
     @Autowired
     private AppDataUtil appDataUtil;
@@ -65,15 +60,13 @@ public class CartService {
         CartMapper cartMapper,
         CartSearchRepository cartSearchRepository,
         CartItemRepository cartItemRepository,
-        CartItemMapper cartItemMapper,
-        ProductMediaRepository productMediaRepository
+        CartItemMapper cartItemMapper
     ) {
         this.cartRepository = cartRepository;
         this.cartMapper = cartMapper;
         this.cartSearchRepository = cartSearchRepository;
         this.cartItemRepository = cartItemRepository;
         this.cartItemMapper = cartItemMapper;
-        this.productMediaRepository = productMediaRepository;
     }
 
     /**
@@ -230,40 +223,17 @@ public class CartService {
     }
 
     /**
-     * Set image URLs for cart items by fetching main ProductMedia.
+     * Set image URLs for cart items using mainImageUrl from Product.
      */
     private void setImageUrlsForCartItems(List<CartItemDTO> cartItemDTOs) {
         if (cartItemDTOs.isEmpty()) {
             return;
         }
 
-        // Get all product IDs from cart items
-        List<Long> productIds = cartItemDTOs
-            .stream()
-            .filter(item -> item.getProduct() != null && item.getProduct().getId() != null)
-            .map(item -> item.getProduct().getId())
-            .distinct()
-            .collect(Collectors.toList());
-
-        if (productIds.isEmpty()) {
-            return;
-        }
-
-        // Fetch all main media for these products in a single query
-        List<ProductMedia> mediaList = productMediaRepository.findMainByProductIds(productIds);
-
-        // Create a map of productId -> main media URL
-        Map<Long, String> productMediaMap = new java.util.HashMap<>();
-        for (ProductMedia media : mediaList) {
-            if (media.getProduct() != null && media.getIsMain() != null && media.getIsMain()) {
-                productMediaMap.putIfAbsent(media.getProduct().getId(), media.getMediaUrl());
-            }
-        }
-
-        // Set image URLs on cart items
+        // Set image URLs from product's mainImageUrl
         for (CartItemDTO item : cartItemDTOs) {
-            if (item.getProduct() != null && item.getProduct().getId() != null) {
-                String imageUrl = productMediaMap.get(item.getProduct().getId());
+            if (item.getProduct() != null) {
+                String imageUrl = item.getProduct().getMainImageUrl();
                 if (imageUrl != null) {
                     item.setImageUrl(imageUrl);
                 }

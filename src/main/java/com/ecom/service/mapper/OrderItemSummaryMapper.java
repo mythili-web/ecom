@@ -1,7 +1,6 @@
 package com.ecom.service.mapper;
 
 import com.ecom.domain.OrderItem;
-import com.ecom.domain.ProductMedia;
 import com.ecom.service.dto.OrderItemSummaryDTO;
 import org.mapstruct.*;
 
@@ -14,8 +13,8 @@ import org.mapstruct.*;
 public interface OrderItemSummaryMapper extends EntityMapper<OrderItemSummaryDTO, OrderItem> {
     @Mapping(target = "productName", source = "product.name")
     @Mapping(target = "productSku", source = "product.sku")
-    @Mapping(target = "productMainImage", expression = "java(getMainImageUrl(s.getProduct()))")
-    @Mapping(target = "productThumbnail", expression = "java(getThumbnailUrl(s.getProduct()))")
+    @Mapping(target = "productMainImage", source = "productMainImage")
+    @Mapping(target = "productThumbnail", source = "productThumbnail")
     @Mapping(target = "variantInfo", source = "variantInfo")
     OrderItemSummaryDTO toDto(OrderItem s);
 
@@ -28,31 +27,5 @@ public interface OrderItemSummaryMapper extends EntityMapper<OrderItemSummaryDTO
         OrderItem orderItem = new OrderItem();
         orderItem.setId(id);
         return orderItem;
-    }
-
-    default String getMainImageUrl(com.ecom.domain.Product product) {
-        if (product == null || product.getMedia() == null) {
-            return null;
-        }
-        return product
-            .getMedia()
-            .stream()
-            .filter(media -> Boolean.TRUE.equals(media.getIsMain()))
-            .findFirst()
-            .map(ProductMedia::getMediaUrl)
-            .orElse(null);
-    }
-
-    default String getThumbnailUrl(com.ecom.domain.Product product) {
-        if (product == null || product.getMedia() == null) {
-            return null;
-        }
-        return product
-            .getMedia()
-            .stream()
-            .filter(media -> media.getThumbnailUrl() != null)
-            .findFirst()
-            .map(ProductMedia::getThumbnailUrl)
-            .orElse(null);
     }
 }

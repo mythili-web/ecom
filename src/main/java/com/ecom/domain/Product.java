@@ -13,6 +13,7 @@ import javax.validation.constraints.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 import org.hibernate.annotations.Type;
+import org.springframework.data.elasticsearch.annotations.Field;
 
 /**
  * A Product.
@@ -120,6 +121,11 @@ public class Product implements Serializable {
     @Min(value = 0)
     @Column(name = "total_sales")
     private Integer totalSales;
+
+    @NotNull
+    @Column(name = "main_image_url", nullable = false)
+    @Field
+    private String mainImageUrl;
 
     @NotNull
     @Column(name = "created_date", nullable = false)
@@ -518,6 +524,19 @@ public class Product implements Serializable {
 
     public void setTotalSales(Integer totalSales) {
         this.totalSales = totalSales;
+    }
+
+    public String getMainImageUrl() {
+        return this.mainImageUrl;
+    }
+
+    public Product mainImageUrl(String mainImageUrl) {
+        this.setMainImageUrl(mainImageUrl);
+        return this;
+    }
+
+    public void setMainImageUrl(String mainImageUrl) {
+        this.mainImageUrl = mainImageUrl;
     }
 
     public Instant getCreatedDate() {
