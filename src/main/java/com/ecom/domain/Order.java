@@ -64,10 +64,6 @@ public class Order implements Serializable {
     @Column(name = "tax_amount", precision = 21, scale = 2)
     private BigDecimal taxAmount;
 
-    @DecimalMin(value = "0")
-    @Column(name = "shipping_amount", precision = 21, scale = 2)
-    private BigDecimal shippingAmount;
-
     @NotNull
     @DecimalMin(value = "0")
     @Column(name = "final_amount", precision = 21, scale = 2, nullable = false)
@@ -82,20 +78,6 @@ public class Order implements Serializable {
     @Enumerated(EnumType.STRING)
     @Column(name = "payment_status", nullable = false)
     private PaymentStatus paymentStatus;
-
-    @Size(max = 100)
-    @Column(name = "shipping_method", length = 100)
-    private String shippingMethod;
-
-    @Size(max = 100)
-    @Column(name = "tracking_number", length = 100)
-    private String trackingNumber;
-
-    @Column(name = "estimated_delivery")
-    private LocalDate estimatedDelivery;
-
-    @Column(name = "actual_delivery")
-    private LocalDate actualDelivery;
 
     @Lob
     @Type(type = "org.hibernate.type.TextType")
@@ -161,11 +143,6 @@ public class Order implements Serializable {
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
     @JsonIgnoreProperties(value = { "eventBy", "reversedBy", "order" }, allowSetters = true)
     private Set<OrderHistory> orderHistories = new HashSet<>();
-
-    @OneToMany(mappedBy = "order")
-    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "trackingUpdates", "deliveryAttempts", "shippingMethod", "order" }, allowSetters = true)
-    private Set<Shipment> shipments = new HashSet<>();
 
     @OneToMany(mappedBy = "order")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
@@ -308,19 +285,6 @@ public class Order implements Serializable {
         this.taxAmount = taxAmount;
     }
 
-    public BigDecimal getShippingAmount() {
-        return this.shippingAmount;
-    }
-
-    public Order shippingAmount(BigDecimal shippingAmount) {
-        this.setShippingAmount(shippingAmount);
-        return this;
-    }
-
-    public void setShippingAmount(BigDecimal shippingAmount) {
-        this.shippingAmount = shippingAmount;
-    }
-
     public BigDecimal getFinalAmount() {
         return this.finalAmount;
     }
@@ -358,58 +322,6 @@ public class Order implements Serializable {
 
     public void setPaymentStatus(PaymentStatus paymentStatus) {
         this.paymentStatus = paymentStatus;
-    }
-
-    public String getShippingMethod() {
-        return this.shippingMethod;
-    }
-
-    public Order shippingMethod(String shippingMethod) {
-        this.setShippingMethod(shippingMethod);
-        return this;
-    }
-
-    public void setShippingMethod(String shippingMethod) {
-        this.shippingMethod = shippingMethod;
-    }
-
-    public String getTrackingNumber() {
-        return this.trackingNumber;
-    }
-
-    public Order trackingNumber(String trackingNumber) {
-        this.setTrackingNumber(trackingNumber);
-        return this;
-    }
-
-    public void setTrackingNumber(String trackingNumber) {
-        this.trackingNumber = trackingNumber;
-    }
-
-    public LocalDate getEstimatedDelivery() {
-        return this.estimatedDelivery;
-    }
-
-    public Order estimatedDelivery(LocalDate estimatedDelivery) {
-        this.setEstimatedDelivery(estimatedDelivery);
-        return this;
-    }
-
-    public void setEstimatedDelivery(LocalDate estimatedDelivery) {
-        this.estimatedDelivery = estimatedDelivery;
-    }
-
-    public LocalDate getActualDelivery() {
-        return this.actualDelivery;
-    }
-
-    public Order actualDelivery(LocalDate actualDelivery) {
-        this.setActualDelivery(actualDelivery);
-        return this;
-    }
-
-    public void setActualDelivery(LocalDate actualDelivery) {
-        this.actualDelivery = actualDelivery;
     }
 
     public String getNotes() {
@@ -702,37 +614,6 @@ public class Order implements Serializable {
         return this;
     }
 
-    public Set<Shipment> getShipments() {
-        return this.shipments;
-    }
-
-    public void setShipments(Set<Shipment> shipments) {
-        if (this.shipments != null) {
-            this.shipments.forEach(i -> i.setOrder(null));
-        }
-        if (shipments != null) {
-            shipments.forEach(i -> i.setOrder(this));
-        }
-        this.shipments = shipments;
-    }
-
-    public Order shipments(Set<Shipment> shipments) {
-        this.setShipments(shipments);
-        return this;
-    }
-
-    public Order addShipments(Shipment shipment) {
-        this.shipments.add(shipment);
-        shipment.setOrder(this);
-        return this;
-    }
-
-    public Order removeShipments(Shipment shipment) {
-        this.shipments.remove(shipment);
-        shipment.setOrder(null);
-        return this;
-    }
-
     public Set<DeliveryAttempt> getDeliveryAttempts() {
         return this.deliveryAttempts;
     }
@@ -864,14 +745,9 @@ public class Order implements Serializable {
             ", totalAmount=" + getTotalAmount() +
             ", discountAmount=" + getDiscountAmount() +
             ", taxAmount=" + getTaxAmount() +
-            ", shippingAmount=" + getShippingAmount() +
             ", finalAmount=" + getFinalAmount() +
             ", currency='" + getCurrency() + "'" +
             ", paymentStatus='" + getPaymentStatus() + "'" +
-            ", shippingMethod='" + getShippingMethod() + "'" +
-            ", trackingNumber='" + getTrackingNumber() + "'" +
-            ", estimatedDelivery='" + getEstimatedDelivery() + "'" +
-            ", actualDelivery='" + getActualDelivery() + "'" +
             ", notes='" + getNotes() + "'" +
             ", customerType='" + getCustomerType() + "'" +
             ", isGift='" + getIsGift() + "'" +

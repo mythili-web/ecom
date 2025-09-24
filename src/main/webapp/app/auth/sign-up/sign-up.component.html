@@ -64,9 +64,10 @@
                 type="button"
                 class="btn btn-outline-primary send-otp-btn"
                 (click)="sendOtp()"
-                [disabled]="!signUpForm.get('email')!.valid || otpSent || emailAvailable !== true || otpVerified || sendOtpBtnDisabled"
+                [disabled]="!signUpForm.get('email')!.valid || otpSent || emailAvailable !== true || otpVerified || isSendingOtp"
               >
-                Send OTP
+                <span *ngIf="isSendingOtp" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                {{ isSendingOtp ? 'Sending OTP' : 'Send OTP' }}
               </button>
             </ng-container>
             <ng-container *ngIf="showChangeEmailBtn">
@@ -106,9 +107,10 @@
                 type="button"
                 class="btn btn-outline-success verify-otp-btn"
                 (click)="verifyOtp()"
-                [disabled]="!signUpForm.get('otp')!.valid || otpVerified"
+                [disabled]="!signUpForm.get('otp')!.valid || otpVerified || isVerifyingOtp"
               >
-                Verify OTP
+                <span *ngIf="isVerifyingOtp" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                {{ isVerifyingOtp ? 'Verifying OTP' : 'Verify OTP' }}
               </button>
             </div>
             <div
@@ -187,8 +189,13 @@
           <div class="alert-danger" role="alert">{{ errorMessages['submit'] }}</div>
         </div>
 
-        <button type="submit" class="btn btn-primary create-account-btn" [disabled]="!signUpForm.valid || !otpVerified">
-          Create Account
+        <button
+          type="submit"
+          class="btn btn-primary create-account-btn"
+          [disabled]="!signUpForm.valid || !otpVerified || isCreatingAccount"
+        >
+          <span *ngIf="isCreatingAccount" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+          {{ isCreatingAccount ? 'Creating Account' : 'Create Account' }}
         </button>
         <!-- Success popup shown after account creation -->
       </form>

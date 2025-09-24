@@ -199,9 +199,6 @@ public class OrderQueryService extends QueryService<Order> {
             if (criteria.getTaxAmount() != null) {
                 specification = specification.and(buildRangeSpecification(criteria.getTaxAmount(), Order_.taxAmount));
             }
-            if (criteria.getShippingAmount() != null) {
-                specification = specification.and(buildRangeSpecification(criteria.getShippingAmount(), Order_.shippingAmount));
-            }
             if (criteria.getFinalAmount() != null) {
                 specification = specification.and(buildRangeSpecification(criteria.getFinalAmount(), Order_.finalAmount));
             }
@@ -210,18 +207,6 @@ public class OrderQueryService extends QueryService<Order> {
             }
             if (criteria.getPaymentStatus() != null) {
                 specification = specification.and(buildSpecification(criteria.getPaymentStatus(), Order_.paymentStatus));
-            }
-            if (criteria.getShippingMethod() != null) {
-                specification = specification.and(buildStringSpecification(criteria.getShippingMethod(), Order_.shippingMethod));
-            }
-            if (criteria.getTrackingNumber() != null) {
-                specification = specification.and(buildStringSpecification(criteria.getTrackingNumber(), Order_.trackingNumber));
-            }
-            if (criteria.getEstimatedDelivery() != null) {
-                specification = specification.and(buildRangeSpecification(criteria.getEstimatedDelivery(), Order_.estimatedDelivery));
-            }
-            if (criteria.getActualDelivery() != null) {
-                specification = specification.and(buildRangeSpecification(criteria.getActualDelivery(), Order_.actualDelivery));
             }
             if (criteria.getCustomerType() != null) {
                 specification = specification.and(buildSpecification(criteria.getCustomerType(), Order_.customerType));
@@ -296,12 +281,6 @@ public class OrderQueryService extends QueryService<Order> {
                             criteria.getOrderHistoryId(),
                             root -> root.join(Order_.orderHistories, JoinType.LEFT).get(OrderHistory_.id)
                         )
-                    );
-            }
-            if (criteria.getShipmentsId() != null) {
-                specification =
-                    specification.and(
-                        buildSpecification(criteria.getShipmentsId(), root -> root.join(Order_.shipments, JoinType.LEFT).get(Shipment_.id))
                     );
             }
             if (criteria.getDeliveryAttemptsId() != null) {

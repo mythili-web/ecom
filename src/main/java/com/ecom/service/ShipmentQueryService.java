@@ -193,11 +193,20 @@ public class ShipmentQueryService extends QueryService<Shipment> {
                         )
                     );
             }
-            if (criteria.getOrderId() != null) {
+            if (criteria.getOrderItemId() != null) {
                 specification =
                     specification.and(
-                        buildSpecification(criteria.getOrderId(), root -> root.join(Shipment_.order, JoinType.LEFT).get(Order_.id))
+                        buildSpecification(
+                            criteria.getOrderItemId(),
+                            root -> root.join(Shipment_.orderItem, JoinType.LEFT).get(OrderItem_.id)
+                        )
                     );
+            }
+            if (criteria.getQuantity() != null) {
+                specification = specification.and(buildRangeSpecification(criteria.getQuantity(), Shipment_.quantity));
+            }
+            if (criteria.getShippedQuantity() != null) {
+                specification = specification.and(buildRangeSpecification(criteria.getShippedQuantity(), Shipment_.shippedQuantity));
             }
         }
         return specification;

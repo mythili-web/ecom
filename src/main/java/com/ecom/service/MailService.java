@@ -253,13 +253,10 @@ public class MailService {
         contextVariables.put("totalAmount", orderDTO.getTotalAmount());
         contextVariables.put("discountAmount", orderDTO.getDiscountAmount());
         contextVariables.put("taxAmount", orderDTO.getTaxAmount());
-        contextVariables.put("shippingAmount", orderDTO.getShippingAmount());
+
         contextVariables.put("finalAmount", orderDTO.getFinalAmount());
         contextVariables.put("currency", orderDTO.getCurrency());
-        contextVariables.put("shippingMethod", orderDTO.getShippingMethod());
-        contextVariables.put("trackingNumber", orderDTO.getTrackingNumber());
-        contextVariables.put("estimatedDelivery", orderDTO.getEstimatedDelivery());
-        contextVariables.put("actualDelivery", orderDTO.getActualDelivery());
+
         contextVariables.put("isGift", orderDTO.getIsGift());
         contextVariables.put("giftMessage", orderDTO.getGiftMessage());
         contextVariables.put("couponCode", orderDTO.getCouponCode());
@@ -294,13 +291,10 @@ public class MailService {
         contextVariables.put("totalAmount", orderDTO.getTotalAmount());
         contextVariables.put("discountAmount", orderDTO.getDiscountAmount());
         contextVariables.put("taxAmount", orderDTO.getTaxAmount());
-        contextVariables.put("shippingAmount", orderDTO.getShippingAmount());
+
         contextVariables.put("finalAmount", orderDTO.getFinalAmount());
         contextVariables.put("currency", orderDTO.getCurrency());
-        contextVariables.put("shippingMethod", orderDTO.getShippingMethod());
-        contextVariables.put("trackingNumber", orderDTO.getTrackingNumber());
-        contextVariables.put("estimatedDelivery", orderDTO.getEstimatedDelivery());
-        contextVariables.put("actualDelivery", orderDTO.getActualDelivery());
+
         contextVariables.put("isGift", orderDTO.getIsGift());
         contextVariables.put("giftMessage", orderDTO.getGiftMessage());
         contextVariables.put("couponCode", orderDTO.getCouponCode());
@@ -335,13 +329,10 @@ public class MailService {
         contextVariables.put("totalAmount", orderDTO.getTotalAmount());
         contextVariables.put("discountAmount", orderDTO.getDiscountAmount());
         contextVariables.put("taxAmount", orderDTO.getTaxAmount());
-        contextVariables.put("shippingAmount", orderDTO.getShippingAmount());
+
         contextVariables.put("finalAmount", orderDTO.getFinalAmount());
         contextVariables.put("currency", orderDTO.getCurrency());
-        contextVariables.put("shippingMethod", orderDTO.getShippingMethod());
-        contextVariables.put("trackingNumber", orderDTO.getTrackingNumber());
-        contextVariables.put("estimatedDelivery", orderDTO.getEstimatedDelivery());
-        contextVariables.put("actualDelivery", orderDTO.getActualDelivery());
+
         contextVariables.put("isGift", orderDTO.getIsGift());
         contextVariables.put("giftMessage", orderDTO.getGiftMessage());
         contextVariables.put("couponCode", orderDTO.getCouponCode());
@@ -376,13 +367,10 @@ public class MailService {
         contextVariables.put("totalAmount", orderDTO.getTotalAmount());
         contextVariables.put("discountAmount", orderDTO.getDiscountAmount());
         contextVariables.put("taxAmount", orderDTO.getTaxAmount());
-        contextVariables.put("shippingAmount", orderDTO.getShippingAmount());
+
         contextVariables.put("finalAmount", orderDTO.getFinalAmount());
         contextVariables.put("currency", orderDTO.getCurrency());
-        contextVariables.put("shippingMethod", orderDTO.getShippingMethod());
-        contextVariables.put("trackingNumber", orderDTO.getTrackingNumber());
-        contextVariables.put("estimatedDelivery", orderDTO.getEstimatedDelivery());
-        contextVariables.put("actualDelivery", orderDTO.getActualDelivery());
+
         contextVariables.put("isGift", orderDTO.getIsGift());
         contextVariables.put("giftMessage", orderDTO.getGiftMessage());
         contextVariables.put("couponCode", orderDTO.getCouponCode());
@@ -417,13 +405,10 @@ public class MailService {
         contextVariables.put("totalAmount", orderDTO.getTotalAmount());
         contextVariables.put("discountAmount", orderDTO.getDiscountAmount());
         contextVariables.put("taxAmount", orderDTO.getTaxAmount());
-        contextVariables.put("shippingAmount", orderDTO.getShippingAmount());
+
         contextVariables.put("finalAmount", orderDTO.getFinalAmount());
         contextVariables.put("currency", orderDTO.getCurrency());
-        contextVariables.put("shippingMethod", orderDTO.getShippingMethod());
-        contextVariables.put("trackingNumber", orderDTO.getTrackingNumber());
-        contextVariables.put("estimatedDelivery", orderDTO.getEstimatedDelivery());
-        contextVariables.put("actualDelivery", orderDTO.getActualDelivery());
+
         contextVariables.put("isGift", orderDTO.getIsGift());
         contextVariables.put("giftMessage", orderDTO.getGiftMessage());
         contextVariables.put("couponCode", orderDTO.getCouponCode());
@@ -458,13 +443,10 @@ public class MailService {
         contextVariables.put("totalAmount", orderDTO.getTotalAmount());
         contextVariables.put("discountAmount", orderDTO.getDiscountAmount());
         contextVariables.put("taxAmount", orderDTO.getTaxAmount());
-        contextVariables.put("shippingAmount", orderDTO.getShippingAmount());
+
         contextVariables.put("finalAmount", orderDTO.getFinalAmount());
         contextVariables.put("currency", orderDTO.getCurrency());
-        contextVariables.put("shippingMethod", orderDTO.getShippingMethod());
-        contextVariables.put("trackingNumber", orderDTO.getTrackingNumber());
-        contextVariables.put("estimatedDelivery", orderDTO.getEstimatedDelivery());
-        contextVariables.put("actualDelivery", orderDTO.getActualDelivery());
+
         contextVariables.put("isGift", orderDTO.getIsGift());
         contextVariables.put("giftMessage", orderDTO.getGiftMessage());
         contextVariables.put("couponCode", orderDTO.getCouponCode());
@@ -499,13 +481,10 @@ public class MailService {
         contextVariables.put("totalAmount", orderDTO.getTotalAmount());
         contextVariables.put("discountAmount", orderDTO.getDiscountAmount());
         contextVariables.put("taxAmount", orderDTO.getTaxAmount());
-        contextVariables.put("shippingAmount", orderDTO.getShippingAmount());
+
         contextVariables.put("finalAmount", orderDTO.getFinalAmount());
         contextVariables.put("currency", orderDTO.getCurrency());
-        contextVariables.put("shippingMethod", orderDTO.getShippingMethod());
-        contextVariables.put("trackingNumber", orderDTO.getTrackingNumber());
-        contextVariables.put("estimatedDelivery", orderDTO.getEstimatedDelivery());
-        contextVariables.put("actualDelivery", orderDTO.getActualDelivery());
+
         contextVariables.put("isGift", orderDTO.getIsGift());
         contextVariables.put("giftMessage", orderDTO.getGiftMessage());
         contextVariables.put("couponCode", orderDTO.getCouponCode());
@@ -556,13 +535,10 @@ public class MailService {
         contextVariables.put("totalAmount", orderDTO.getTotalAmount());
         contextVariables.put("discountAmount", orderDTO.getDiscountAmount());
         contextVariables.put("taxAmount", orderDTO.getTaxAmount());
-        contextVariables.put("shippingAmount", orderDTO.getShippingAmount());
+
         contextVariables.put("finalAmount", orderDTO.getFinalAmount());
         contextVariables.put("currency", orderDTO.getCurrency());
-        contextVariables.put("shippingMethod", orderDTO.getShippingMethod());
-        contextVariables.put("trackingNumber", orderDTO.getTrackingNumber());
-        contextVariables.put("estimatedDelivery", orderDTO.getEstimatedDelivery());
-        contextVariables.put("actualDelivery", orderDTO.getActualDelivery());
+
         contextVariables.put("isGift", orderDTO.getIsGift());
         contextVariables.put("giftMessage", orderDTO.getGiftMessage());
         contextVariables.put("couponCode", orderDTO.getCouponCode());

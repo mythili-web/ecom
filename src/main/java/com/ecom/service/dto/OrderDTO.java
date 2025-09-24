@@ -9,7 +9,6 @@ import com.ecom.service.dto.OrderItemSummaryDTO;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -44,9 +43,6 @@ public class OrderDTO implements Serializable {
     @DecimalMin(value = "0")
     private BigDecimal taxAmount;
 
-    @DecimalMin(value = "0")
-    private BigDecimal shippingAmount;
-
     @NotNull
     @DecimalMin(value = "0")
     private BigDecimal finalAmount;
@@ -57,16 +53,6 @@ public class OrderDTO implements Serializable {
 
     @NotNull
     private PaymentStatus paymentStatus;
-
-    @Size(max = 100)
-    private String shippingMethod;
-
-    @Size(max = 100)
-    private String trackingNumber;
-
-    private LocalDate estimatedDelivery;
-
-    private LocalDate actualDelivery;
 
     @Lob
     private String notes;
@@ -157,14 +143,6 @@ public class OrderDTO implements Serializable {
         this.taxAmount = taxAmount;
     }
 
-    public BigDecimal getShippingAmount() {
-        return shippingAmount;
-    }
-
-    public void setShippingAmount(BigDecimal shippingAmount) {
-        this.shippingAmount = shippingAmount;
-    }
-
     public BigDecimal getFinalAmount() {
         return finalAmount;
     }
@@ -187,38 +165,6 @@ public class OrderDTO implements Serializable {
 
     public void setPaymentStatus(PaymentStatus paymentStatus) {
         this.paymentStatus = paymentStatus;
-    }
-
-    public String getShippingMethod() {
-        return shippingMethod;
-    }
-
-    public void setShippingMethod(String shippingMethod) {
-        this.shippingMethod = shippingMethod;
-    }
-
-    public String getTrackingNumber() {
-        return trackingNumber;
-    }
-
-    public void setTrackingNumber(String trackingNumber) {
-        this.trackingNumber = trackingNumber;
-    }
-
-    public LocalDate getEstimatedDelivery() {
-        return estimatedDelivery;
-    }
-
-    public void setEstimatedDelivery(LocalDate estimatedDelivery) {
-        this.estimatedDelivery = estimatedDelivery;
-    }
-
-    public LocalDate getActualDelivery() {
-        return actualDelivery;
-    }
-
-    public void setActualDelivery(LocalDate actualDelivery) {
-        this.actualDelivery = actualDelivery;
     }
 
     public String getNotes() {
@@ -365,14 +311,9 @@ public class OrderDTO implements Serializable {
             ", totalAmount=" + getTotalAmount() +
             ", discountAmount=" + getDiscountAmount() +
             ", taxAmount=" + getTaxAmount() +
-            ", shippingAmount=" + getShippingAmount() +
             ", finalAmount=" + getFinalAmount() +
             ", currency='" + getCurrency() + "'" +
             ", paymentStatus='" + getPaymentStatus() + "'" +
-            ", shippingMethod='" + getShippingMethod() + "'" +
-            ", trackingNumber='" + getTrackingNumber() + "'" +
-            ", estimatedDelivery='" + getEstimatedDelivery() + "'" +
-            ", actualDelivery='" + getActualDelivery() + "'" +
             ", notes='" + getNotes() + "'" +
             ", customerType='" + getCustomerType() + "'" +
             ", isGift='" + getIsGift() + "'" +
