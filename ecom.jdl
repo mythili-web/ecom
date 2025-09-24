@@ -390,6 +390,7 @@ entity Product {
   averageRating Double min(0) max(5)
   totalReviews Integer min(0)
   totalSales Integer min(0)
+  mainImageUrl String required
   // Audit columns
   createdDate Instant required
   modifiedDate Instant

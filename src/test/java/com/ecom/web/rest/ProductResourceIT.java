@@ -149,6 +149,9 @@ class ProductResourceIT {
     private static final Integer UPDATED_TOTAL_SALES = 1;
     private static final Integer SMALLER_TOTAL_SALES = 0 - 1;
 
+    private static final String DEFAULT_MAIN_IMAGE_URL = "AAAAAAAAAA";
+    private static final String UPDATED_MAIN_IMAGE_URL = "BBBBBBBBBB";
+
     private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
     private static final Instant UPDATED_CREATED_DATE = Instant.now().truncatedTo(ChronoUnit.MILLIS);
 
@@ -210,6 +213,7 @@ class ProductResourceIT {
             .averageRating(DEFAULT_AVERAGE_RATING)
             .totalReviews(DEFAULT_TOTAL_REVIEWS)
             .totalSales(DEFAULT_TOTAL_SALES)
+            .mainImageUrl(DEFAULT_MAIN_IMAGE_URL)
             .createdDate(DEFAULT_CREATED_DATE)
             .modifiedDate(DEFAULT_MODIFIED_DATE);
         // Add required entity
@@ -316,6 +320,7 @@ class ProductResourceIT {
         assertThat(testProduct.getAverageRating()).isEqualTo(DEFAULT_AVERAGE_RATING);
         assertThat(testProduct.getTotalReviews()).isEqualTo(DEFAULT_TOTAL_REVIEWS);
         assertThat(testProduct.getTotalSales()).isEqualTo(DEFAULT_TOTAL_SALES);
+        assertThat(testProduct.getMainImageUrl()).isEqualTo(DEFAULT_MAIN_IMAGE_URL);
         assertThat(testProduct.getCreatedDate()).isEqualTo(DEFAULT_CREATED_DATE);
         assertThat(testProduct.getModifiedDate()).isEqualTo(DEFAULT_MODIFIED_DATE);
     }
@@ -2719,6 +2724,7 @@ class ProductResourceIT {
         assertThat(testProduct.getAverageRating()).isEqualTo(UPDATED_AVERAGE_RATING);
         assertThat(testProduct.getTotalReviews()).isEqualTo(UPDATED_TOTAL_REVIEWS);
         assertThat(testProduct.getTotalSales()).isEqualTo(UPDATED_TOTAL_SALES);
+        assertThat(testProduct.getMainImageUrl()).isEqualTo(UPDATED_MAIN_IMAGE_URL);
         assertThat(testProduct.getCreatedDate()).isEqualTo(UPDATED_CREATED_DATE);
         assertThat(testProduct.getModifiedDate()).isEqualTo(UPDATED_MODIFIED_DATE);
         await()
@@ -2751,6 +2757,7 @@ class ProductResourceIT {
                 assertThat(testProductSearch.getAverageRating()).isEqualTo(UPDATED_AVERAGE_RATING);
                 assertThat(testProductSearch.getTotalReviews()).isEqualTo(UPDATED_TOTAL_REVIEWS);
                 assertThat(testProductSearch.getTotalSales()).isEqualTo(UPDATED_TOTAL_SALES);
+                assertThat(testProductSearch.getMainImageUrl()).isEqualTo(UPDATED_MAIN_IMAGE_URL);
                 assertThat(testProductSearch.getCreatedDate()).isEqualTo(UPDATED_CREATED_DATE);
                 assertThat(testProductSearch.getModifiedDate()).isEqualTo(UPDATED_MODIFIED_DATE);
             });
@@ -2890,6 +2897,7 @@ class ProductResourceIT {
         assertThat(testProduct.getAverageRating()).isEqualTo(UPDATED_AVERAGE_RATING);
         assertThat(testProduct.getTotalReviews()).isEqualTo(DEFAULT_TOTAL_REVIEWS);
         assertThat(testProduct.getTotalSales()).isEqualTo(UPDATED_TOTAL_SALES);
+        assertThat(testProduct.getMainImageUrl()).isEqualTo(UPDATED_MAIN_IMAGE_URL);
         assertThat(testProduct.getCreatedDate()).isEqualTo(UPDATED_CREATED_DATE);
         assertThat(testProduct.getModifiedDate()).isEqualTo(UPDATED_MODIFIED_DATE);
     }
@@ -2968,6 +2976,7 @@ class ProductResourceIT {
         assertThat(testProduct.getAverageRating()).isEqualTo(UPDATED_AVERAGE_RATING);
         assertThat(testProduct.getTotalReviews()).isEqualTo(UPDATED_TOTAL_REVIEWS);
         assertThat(testProduct.getTotalSales()).isEqualTo(UPDATED_TOTAL_SALES);
+        assertThat(testProduct.getMainImageUrl()).isEqualTo(UPDATED_MAIN_IMAGE_URL);
         assertThat(testProduct.getCreatedDate()).isEqualTo(UPDATED_CREATED_DATE);
         assertThat(testProduct.getModifiedDate()).isEqualTo(UPDATED_MODIFIED_DATE);
     }

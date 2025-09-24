@@ -172,4 +172,5 @@
     <include file="config/liquibase/changelog/20250924000001_remove_shipping_fields_from_order.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250924000002_remove_delivery_date_fields_from_order.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250924080000_add_delivery_date_fields_to_order_item.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250924090000_add_main_image_url_to_product.xml" relativeToChangelogFile="false"/>
 </databaseChangeLog>

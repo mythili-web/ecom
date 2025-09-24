@@ -96,6 +96,9 @@ public class ProductDTO implements Serializable {
     @Min(value = 0)
     private Integer totalSales;
 
+    @NotNull
+    private String mainImageUrl;
+
     private Boolean productAvailability;
 
     @NotNull
@@ -329,6 +332,14 @@ public class ProductDTO implements Serializable {
         this.totalSales = totalSales;
     }
 
+    public String getMainImageUrl() {
+        return mainImageUrl;
+    }
+
+    public void setMainImageUrl(String mainImageUrl) {
+        this.mainImageUrl = mainImageUrl;
+    }
+
     public Boolean getProductAvailability() {
         return productAvailability;
     }
@@ -414,6 +425,7 @@ public class ProductDTO implements Serializable {
             ", averageRating=" + getAverageRating() +
             ", totalReviews=" + getTotalReviews() +
             ", totalSales=" + getTotalSales() +
+            ", mainImageUrl='" + getMainImageUrl() + "'" +
             ", productAvailability='" + getProductAvailability() + "'" +
             ", createdDate='" + getCreatedDate() + "'" +
             ", modifiedDate='" + getModifiedDate() + "'" +

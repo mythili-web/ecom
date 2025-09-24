@@ -3,11 +3,9 @@ package com.ecom.service;
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
 import com.ecom.domain.ProductAvailability;
-import com.ecom.domain.ProductMedia;
 import com.ecom.domain.ProductPrice;
 import com.ecom.domain.WishlistItem;
 import com.ecom.repository.ProductAvailabilityRepository;
-import com.ecom.repository.ProductMediaRepository;
 import com.ecom.repository.ProductPriceRepository;
 import com.ecom.repository.WishlistItemRepository;
 import com.ecom.repository.search.WishlistItemSearchRepository;
@@ -41,8 +39,6 @@ public class WishlistItemService {
 
     private final ProductPriceRepository productPriceRepository;
 
-    private final ProductMediaRepository productMediaRepository;
-
     private final ProductAvailabilityRepository productAvailabilityRepository;
 
     public WishlistItemService(
@@ -50,14 +46,12 @@ public class WishlistItemService {
         WishlistItemMapper wishlistItemMapper,
         WishlistItemSearchRepository wishlistItemSearchRepository,
         ProductPriceRepository productPriceRepository,
-        ProductMediaRepository productMediaRepository,
         ProductAvailabilityRepository productAvailabilityRepository
     ) {
         this.wishlistItemRepository = wishlistItemRepository;
         this.wishlistItemMapper = wishlistItemMapper;
         this.wishlistItemSearchRepository = wishlistItemSearchRepository;
         this.productPriceRepository = productPriceRepository;
-        this.productMediaRepository = productMediaRepository;
         this.productAvailabilityRepository = productAvailabilityRepository;
     }
 
@@ -202,13 +196,7 @@ public class WishlistItemService {
                     }
 
                     // Get product image
-                    List<ProductMedia> mediaList = productMediaRepository.findByProductIdAndIsActiveOrderBySortOrderAsc(
-                        wishlistItem.getProduct().getId(),
-                        true
-                    );
-                    if (!mediaList.isEmpty()) {
-                        productDto.mediaUrl = mediaList.get(0).getMediaUrl();
-                    }
+                    productDto.mediaUrl = wishlistItem.getProduct().getMainImageUrl();
 
                     // Get product availability
                     Optional<ProductAvailability> availabilityOpt = productAvailabilityRepository.findByProductIdAndCountryId(
