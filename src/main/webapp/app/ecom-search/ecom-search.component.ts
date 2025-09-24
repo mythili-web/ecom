@@ -24,6 +24,15 @@ export class EcomSearchComponent implements OnInit {
   priceMax: number | null = null;
   categoryId: number | null = null;
   inStockOnly = false;
+  // Rating filters (PLP-style)
+  ratingOptions: Array<{ label: string; value: string }> = [
+    { label: '1 & above', value: '1.0' },
+    { label: '2 & above', value: '2.0' },
+    { label: '3 & above', value: '3.0' },
+    { label: '4 & above', value: '4.0' },
+    { label: '5 & above', value: '5.0' },
+  ];
+  selectedRatings: Set<string> = new Set();
 
   constructor(private route: ActivatedRoute, private router: Router, private searchService: SearchService) {}
 
@@ -126,6 +135,36 @@ export class EcomSearchComponent implements OnInit {
     this.inStockOnly = false;
     this.page = 0;
     this.updateUrlAndSearch();
+  }
+
+  // PLP-style filter helpers
+  toggleRating(value: string): void {
+    if (this.selectedRatings.has(value)) {
+      this.selectedRatings.delete(value);
+    } else {
+      this.selectedRatings.add(value);
+    }
+    // apply immediately for search
+    this.applyFilters();
+  }
+
+  // Called when user clicks the Apply button inside filters (keeps existing applyFilters behaviour)
+  onFilterApply(): void {
+    this.applyFilters();
+  }
+
+  // Called by CLEAR ALL in the PLP sidebar
+  onClearFilters(): void {
+    this.selectedRatings.clear();
+    this.clearFilters();
+  }
+
+  anyFilterApplied(): boolean {
+    if (this.priceMin !== null || this.priceMax !== null) return true;
+    if (this.selectedRatings && this.selectedRatings.size > 0) return true;
+    if (this.inStockOnly) return true;
+    if (this.categoryId !== null) return true;
+    return false;
   }
 
   getPriceDisplay(product: SearchProduct): string {
