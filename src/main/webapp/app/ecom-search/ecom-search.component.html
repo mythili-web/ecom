@@ -97,13 +97,13 @@
                   <div class="product-card card h-100" (click)="navigateToProduct(product.id)">
                     <div class="card-img-container">
                       <img
-                        src="content/images/placeholder-product.png"
+                        [src]="product.mediaUrl || 'content/images/placeholder-product.png'"
                         [alt]="product.name"
                         class="card-img-top"
                         onerror="this.src='content/images/placeholder-product.png'"
                       />
-                      <div class="product-badges" *ngIf="product.isFeatured">
-                        <span class="badge bg-warning">Featured</span>
+                      <div class="product-badges">
+                        <!-- Featured badge removed as it's not in ProductPLPDTO -->
                       </div>
                     </div>
 
@@ -133,15 +133,11 @@
                       </div>
 
                       <div class="product-stock-status mb-2">
-                        <small class="text-success" *ngIf="product.stockStatus === 'IN_STOCK'">
+                        <small class="text-success" *ngIf="product.productAvailability">
                           <fa-icon icon="check-circle" class="me-1"></fa-icon>
                           In Stock
                         </small>
-                        <small class="text-warning" *ngIf="product.stockStatus === 'LOW_STOCK'">
-                          <fa-icon icon="exclamation-triangle" class="me-1"></fa-icon>
-                          Low Stock
-                        </small>
-                        <small class="text-danger" *ngIf="product.stockStatus === 'OUT_OF_STOCK'">
+                        <small class="text-danger" *ngIf="!product.productAvailability">
                           <fa-icon icon="times-circle" class="me-1"></fa-icon>
                           Out of Stock
                         </small>

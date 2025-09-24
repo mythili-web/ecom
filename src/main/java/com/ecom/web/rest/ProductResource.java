@@ -242,14 +242,55 @@ public class ProductResource {
      * @return the result of the search.
      */
     @GetMapping("/_search/products")
-    public ResponseEntity<List<ProductDTO>> searchProducts(
+    public ResponseEntity<Object> searchProducts(
         @RequestParam String query,
-        @org.springdoc.api.annotations.ParameterObject Pageable pageable
+        @org.springdoc.api.annotations.ParameterObject Pageable pageable,
+        @RequestParam(required = true, name = "countryId") Long countryId
     ) {
         log.debug("REST request to search for a page of Products for query {}", query);
-        Page<ProductDTO> page = productService.search(query, pageable);
-        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
-        return ResponseEntity.ok().headers(headers).body(page.getContent());
+        Page<ProductDTO> searchResults = productService.search(query, pageable);
+
+        Page<ProductPLPDTO> plpPage = searchResults.map(productDTO -> {
+            ProductPLPDTO dto = new ProductPLPDTO();
+            dto.id = productDTO.getId();
+            dto.name = productDTO.getName();
+
+            // Check product availability using ProductAvailability table
+            Optional<ProductAvailability> availabilityOpt = productAvailabilityRepository.findByProductIdAndCountryId(
+                productDTO.getId(),
+                countryId
+            );
+            dto.productAvailability = availabilityOpt.map(ProductAvailability::getIsAvailable).orElse(false);
+
+            dto.totalReviews = productDTO.getTotalReviews();
+
+            // Get price
+            Optional<ProductPrice> priceOpt = productPriceRepository.findActiveByProductIdAndCountryId(productDTO.getId(), countryId);
+            if (priceOpt.isPresent()) {
+                ProductPrice price = priceOpt.get();
+                dto.basePrice = price.getBasePrice() != null ? price.getBasePrice().doubleValue() : null;
+                dto.discountPrice = price.getDiscountPrice() != null ? price.getDiscountPrice().doubleValue() : null;
+                dto.currency = price.getCurrency();
+            }
+
+            // Get main media
+            List<ProductMedia> mediaList = productMediaRepository.findMainByProductId(productDTO.getId());
+            if (!mediaList.isEmpty()) {
+                dto.mediaUrl = mediaList.get(0).getMediaUrl();
+            }
+
+            // Average rating
+            dto.averageRating = productDTO.getAverageRating();
+
+            return dto;
+        });
+
+        // build pagination headers and ApiResponseDTO
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), plpPage);
+        return AppHelperUtil.prepareSuccessResponse(
+            Constants.HTTP_OK,
+            new org.springframework.data.domain.PageImpl<>(plpPage.getContent(), pageable, plpPage.getTotalElements())
+        );
     }
 
     @GetMapping("/product/details")

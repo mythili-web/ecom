@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { SearchService, SearchProduct } from 'app/shared/search/search.service';
+import { SearchService, SearchProduct, SearchResult } from 'app/shared/search/search.service';
 
 @Component({
   selector: 'sys-ecom-search',
@@ -66,10 +66,10 @@ export class EcomSearchComponent implements OnInit {
     };
 
     this.searchService.searchProducts(filters).subscribe({
-      next: (response: SearchProduct[]) => {
-        this.products = response || [];
-        this.totalElements = response?.length || 0;
-        this.totalPages = Math.ceil((response?.length || 0) / this.size);
+      next: (result: SearchResult) => {
+        this.products = result.products || [];
+        this.totalElements = result.totalElements || 0;
+        this.totalPages = result.totalPages || 0;
         this.loading = false;
       },
       error: (error: any) => {
@@ -129,10 +129,10 @@ export class EcomSearchComponent implements OnInit {
   }
 
   getPriceDisplay(product: SearchProduct): string {
-    if (product.discountPrice && product.discountPrice < (product.price || 0)) {
-      return `₹${product.discountPrice} <del class="text-muted">₹${product.price}</del>`;
+    if (product.discountPrice && product.discountPrice < (product.basePrice || 0)) {
+      return `₹${product.discountPrice} <del class="text-muted">₹${product.basePrice}</del>`;
     }
-    return product.price ? `₹${product.price}` : 'Price not available';
+    return product.basePrice ? `₹${product.basePrice}` : 'Price not available';
   }
 
   getRatingStars(rating: number): number[] {
