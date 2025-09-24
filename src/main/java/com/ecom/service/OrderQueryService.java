@@ -8,6 +8,7 @@ import com.ecom.repository.PaymentRepository;
 import com.ecom.repository.search.OrderSearchRepository;
 import com.ecom.service.criteria.OrderCriteria;
 import com.ecom.service.dto.OrderAddressSummaryDTO;
+import com.ecom.service.dto.OrderItemWithDetailsDTO;
 import com.ecom.service.dto.OrderSummaryDTO;
 import com.ecom.service.dto.PaymentSummaryDTO;
 import com.ecom.service.mapper.OrderAddressSummaryMapper;
@@ -152,6 +153,133 @@ public class OrderQueryService extends QueryService<Order> {
         }
 
         return new PageImpl<>(orderDTOs, page, uniqueTotal);
+    }
+
+    /**
+     * Return a {@link Page} of {@link OrderItemWithDetailsDTO} which matches the criteria from the database.
+     * Each item includes order details, address, and payment information.
+     * @param criteria The object which holds all the filters, which the entities should match.
+     * @param page The page, which should be returned.
+     * @return the matching entities as item-wise DTOs.
+     */
+    @Transactional(readOnly = true)
+    public Page<OrderItemWithDetailsDTO> findItemsByCriteria(OrderCriteria criteria, Pageable page) {
+        log.debug("find items by criteria : {}, page: {}", criteria, page);
+        final Specification<Order> specification = createSpecification(criteria);
+        Page<Order> ordersPage = orderRepository.findAll(specification, page);
+
+        // Remove duplicates based on order ID
+        List<Order> uniqueOrders = ordersPage
+            .getContent()
+            .stream()
+            .collect(Collectors.toMap(Order::getId, order -> order, (existing, replacement) -> existing))
+            .values()
+            .stream()
+            .collect(Collectors.toList());
+
+        List<OrderSummaryDTO> orderDTOs = orderMapper.toDto(uniqueOrders);
+
+        // Filter items based on criteria if itemsStatus is specified
+        if (criteria != null && criteria.getItemsStatus() != null && criteria.getItemsStatus().getEquals() != null) {
+            for (OrderSummaryDTO orderDTO : orderDTOs) {
+                if (orderDTO.getItems() != null) {
+                    orderDTO.getItems().removeIf(item -> !criteria.getItemsStatus().getEquals().equals(item.getStatus()));
+                }
+            }
+            // Remove orders that have no items after filtering
+            orderDTOs.removeIf(orderDTO -> orderDTO.getItems() == null || orderDTO.getItems().isEmpty());
+        }
+
+        populatePayments(orderDTOs);
+        populateAddresses(orderDTOs);
+
+        // Transform to item-wise format
+        List<OrderItemWithDetailsDTO> itemDTOs = transformToItemWise(orderDTOs);
+
+        // Calculate total for pagination
+        long uniqueTotal = ordersPage.getTotalElements() > 0
+            ? orderRepository.findAll(specification).stream().map(Order::getId).distinct().count()
+            : 0;
+
+        // If itemsStatus filter is applied, we need to recalculate the total based on filtered results
+        if (criteria != null && criteria.getItemsStatus() != null && criteria.getItemsStatus().getEquals() != null) {
+            List<Order> allOrders = orderRepository.findAll(specification);
+            uniqueTotal =
+                allOrders
+                    .stream()
+                    .filter(order ->
+                        order.getItems() != null &&
+                        order.getItems().stream().anyMatch(item -> criteria.getItemsStatus().getEquals().equals(item.getStatus()))
+                    )
+                    .map(Order::getId)
+                    .distinct()
+                    .count();
+        }
+
+        return new PageImpl<>(itemDTOs, page, uniqueTotal);
+    }
+
+    /**
+     * Transform order-wise data to item-wise format.
+     */
+    private List<OrderItemWithDetailsDTO> transformToItemWise(List<OrderSummaryDTO> orderDTOs) {
+        return orderDTOs
+            .stream()
+            .filter(order -> order.getItems() != null && !order.getItems().isEmpty())
+            .flatMap(order ->
+                order
+                    .getItems()
+                    .stream()
+                    .map(item -> {
+                        OrderItemWithDetailsDTO itemDTO = new OrderItemWithDetailsDTO();
+
+                        // Copy item fields
+                        itemDTO.setId(item.getId());
+                        itemDTO.setQuantity(item.getQuantity());
+                        itemDTO.setUnitPrice(item.getUnitPrice());
+                        itemDTO.setTotalPrice(item.getTotalPrice());
+                        itemDTO.setDiscountAmount(item.getDiscountAmount());
+                        itemDTO.setTaxAmount(item.getTaxAmount());
+                        itemDTO.setProductName(item.getProductName());
+                        itemDTO.setProductSku(item.getProductSku());
+                        itemDTO.setProductMainImage(item.getProductMainImage());
+                        itemDTO.setProductThumbnail(item.getProductThumbnail());
+                        itemDTO.setVariantInfo(item.getVariantInfo());
+                        itemDTO.setStatus(item.getStatus());
+                        itemDTO.setCreatedDate(item.getCreatedDate());
+                        itemDTO.setModifiedDate(item.getModifiedDate());
+
+                        // Copy order fields
+                        itemDTO.setOrderId(order.getId());
+                        itemDTO.setOrderNumber(order.getOrderNumber());
+                        itemDTO.setOrderDate(order.getOrderDate());
+                        itemDTO.setOrderStatus(order.getStatus());
+                        itemDTO.setOrderTotalAmount(order.getTotalAmount());
+                        itemDTO.setOrderFinalAmount(order.getFinalAmount());
+                        itemDTO.setOrderCurrency(order.getCurrency());
+                        itemDTO.setOrderPaymentStatus(order.getPaymentStatus());
+                        itemDTO.setShippingMethod(order.getShippingMethod());
+                        itemDTO.setTrackingNumber(order.getTrackingNumber());
+                        itemDTO.setEstimatedDelivery(order.getEstimatedDelivery());
+                        itemDTO.setActualDelivery(order.getActualDelivery());
+                        itemDTO.setIsGift(order.getIsGift());
+                        itemDTO.setGiftMessage(order.getGiftMessage());
+                        itemDTO.setCouponCode(order.getCouponCode());
+
+                        // Set address (use first address if multiple exist)
+                        if (order.getAddresses() != null && !order.getAddresses().isEmpty()) {
+                            itemDTO.setAddress(order.getAddresses().iterator().next());
+                        }
+
+                        // Set payment (use first payment if multiple exist)
+                        if (order.getPayments() != null && !order.getPayments().isEmpty()) {
+                            itemDTO.setPayment(order.getPayments().iterator().next());
+                        }
+
+                        return itemDTO;
+                    })
+            )
+            .collect(Collectors.toList());
     }
 
     /**

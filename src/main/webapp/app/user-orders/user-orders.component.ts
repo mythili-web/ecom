@@ -10,6 +10,63 @@ import { ECOMMERCE_ROUTES, COMPANY_INFO } from 'app/config/ecom.constants';
 import { AccountService } from 'app/core/auth/account.service';
 import { OrderDetailsModalComponent } from './order-details-modal.component';
 
+interface OrderItemWithDetails {
+  id: number;
+  quantity: number;
+  unitPrice: number;
+  totalPrice: number;
+  discountAmount: number;
+  taxAmount: number;
+  productName: string;
+  productSku: string;
+  productMainImage?: string;
+  productThumbnail?: string;
+  variantInfo?: string;
+  status: string;
+  createdDate: string;
+  modifiedDate: string;
+  orderId: number;
+  orderNumber: string;
+  orderDate: string;
+  orderStatus: string;
+  orderTotalAmount: number;
+  orderFinalAmount: number;
+  orderCurrency: string;
+  orderPaymentStatus: string;
+  shippingMethod?: string;
+  trackingNumber?: string;
+  estimatedDelivery?: string;
+  actualDelivery?: string;
+  isGift: boolean;
+  giftMessage?: string;
+  couponCode?: string;
+  address: {
+    id: number;
+    type: string;
+    userAddress: {
+      id: number;
+      addressType: string;
+      addressLine1: string;
+      addressLine2?: string;
+      cityStr: string;
+      stateStr: string;
+      pincodeStr: string;
+      countryStr: string;
+      phoneNumberStr: string;
+      name: string;
+    };
+  };
+  payment: {
+    id: number;
+    gatewayTransactionId: string;
+    amount: number;
+    currency: string;
+    status: string;
+    paymentDate: string;
+    paymentType: string;
+  };
+}
+
 interface OrderFilters {
   status?: string;
   paymentStatus?: string;
@@ -37,7 +94,7 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
   readonly COMPANY_INFO = COMPANY_INFO;
 
   // Data
-  orders: IOrder[] = [];
+  orderItems: OrderItemWithDetails[] = [];
   loading = false;
   error: string | null = null;
 
@@ -147,10 +204,10 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
         next: response => {
           const data = this.extractResponseData(response);
           if (data && data.statusCode === 200) {
-            this.orders = data.output || [];
-            // For now, we'll assume the API returns all orders in one page
+            this.orderItems = data.output || [];
+            // For now, we'll assume the API returns all items in one page
             // In a real implementation, you'd need pagination metadata from the API
-            this.totalElements = this.orders.length;
+            this.totalElements = this.orderItems.length;
           } else {
             const errorMessage = data ? data.message : 'Failed to load orders';
             this.error = errorMessage;
@@ -249,21 +306,21 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
     return Array.from({ length: totalPages }, (_, i) => i);
   }
 
-  viewOrderDetails(order: IOrder): void {
+  viewOrderDetails(item: OrderItemWithDetails): void {
     const modalRef = this.modalService.open(OrderDetailsModalComponent, {
       size: 'lg',
       centered: true,
       backdrop: 'static',
     });
-    modalRef.componentInstance.order = order;
+    modalRef.componentInstance.orderItem = item;
   }
 
-  trackOrder(order: IOrder): void {
+  trackOrder(item: OrderItemWithDetails): void {
     // TODO: Navigate to order tracking page
-    console.log('Track order:', order);
+    console.log('Track order:', item);
   }
 
-  trackByOrderId(index: number, order: IOrder): any {
-    return order.id;
+  trackByOrderItemId(index: number, item: OrderItemWithDetails): any {
+    return item.id;
   }
 }
