@@ -47,7 +47,7 @@
 
       <!-- Search bar (desktop) -->
       <div class="col-md-5 d-none d-md-block">
-        <div class="search-bar">
+        <div class="search-bar position-relative">
           <form class="input-group" (ngSubmit)="onSearchSubmit($event)">
             <input
               #searchInput
@@ -55,7 +55,10 @@
               class="form-control"
               placeholder="Search products..."
               aria-label="Search products"
-              [(ngModel)]="searchQuery"
+              [value]="searchQuery"
+              (input)="onSearchInput($event)"
+              (focus)="showSuggestions = true"
+              (blur)="hideSuggestions()"
               name="searchQuery"
               autocomplete="off"
             />
@@ -63,6 +66,14 @@
               <fa-icon icon="search"></fa-icon>
             </button>
           </form>
+
+          <!-- Search Suggestions -->
+          <div class="search-suggestions" *ngIf="showSuggestions && searchSuggestions.length > 0">
+            <div class="suggestion-item" *ngFor="let suggestion of searchSuggestions" (click)="selectSuggestion(suggestion)">
+              <fa-icon icon="search" class="me-2"></fa-icon>
+              {{ suggestion }}
+            </div>
+          </div>
         </div>
       </div>
 

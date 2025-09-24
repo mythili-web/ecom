@@ -1,43 +1,14 @@
 <div class="search-page">
   <div class="container-fluid">
-    <!-- Search Header -->
+    <!-- Search Results Header -->
     <div class="search-header py-4 bg-light">
       <div class="container">
         <div class="row">
           <div class="col-12">
             <h1 class="h3 mb-3">Search Results</h1>
 
-            <!-- Search Input -->
-            <div class="search-input-container position-relative">
-              <div class="input-group input-group-lg">
-                <input
-                  type="text"
-                  class="form-control"
-                  placeholder="Search for products..."
-                  [value]="query"
-                  (input)="onSearchInput($event)"
-                  (keyup.enter)="onSearchSubmit()"
-                  (focus)="showSuggestions = true"
-                  (blur)="hideSuggestions()"
-                  autocomplete="off"
-                />
-                <button class="btn btn-primary" type="button" (click)="onSearchSubmit()">
-                  <fa-icon icon="search"></fa-icon>
-                  Search
-                </button>
-              </div>
-
-              <!-- Search Suggestions -->
-              <div class="search-suggestions" *ngIf="showSuggestions && searchSuggestions.length > 0">
-                <div class="suggestion-item" *ngFor="let suggestion of searchSuggestions" (click)="selectSuggestion(suggestion)">
-                  <fa-icon icon="search" class="me-2"></fa-icon>
-                  {{ suggestion }}
-                </div>
-              </div>
-            </div>
-
             <!-- Search Summary -->
-            <div class="search-summary mt-3" *ngIf="query">
+            <div class="search-summary" *ngIf="query">
               <span class="text-muted"> {{ totalElements }} results for "{{ query }}" </span>
             </div>
           </div>

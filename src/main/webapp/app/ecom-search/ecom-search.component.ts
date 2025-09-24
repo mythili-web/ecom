@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
 
 import { SearchService, SearchProduct } from 'app/shared/search/search.service';
 
@@ -26,12 +25,6 @@ export class EcomSearchComponent implements OnInit {
   categoryId: number | null = null;
   inStockOnly = false;
 
-  // Search suggestions
-  searchSuggestions: string[] = [];
-  showSuggestions = false;
-
-  private searchSubject = new Subject<string>();
-
   constructor(private route: ActivatedRoute, private router: Router, private searchService: SearchService) {}
 
   ngOnInit(): void {
@@ -49,45 +42,12 @@ export class EcomSearchComponent implements OnInit {
         this.performSearch();
       }
     });
-
-    // Setup debounced search for suggestions
-    this.searchSubject.pipe(debounceTime(300), distinctUntilChanged()).subscribe(query => {
-      if (query.length >= 2) {
-        this.loadSearchSuggestions(query);
-      } else {
-        this.searchSuggestions = [];
-        this.showSuggestions = false;
-      }
-    });
-  }
-
-  onSearchInput(event: any): void {
-    const query = event.target.value;
-    this.query = query;
-    this.searchSubject.next(query);
   }
 
   onSearchSubmit(): void {
     if (this.query.trim()) {
       this.updateUrlAndSearch();
     }
-  }
-
-  selectSuggestion(suggestion: string): void {
-    this.query = suggestion;
-    this.showSuggestions = false;
-    this.updateUrlAndSearch();
-  }
-
-  hideSuggestions(): void {
-    setTimeout(() => (this.showSuggestions = false), 200);
-  }
-
-  private loadSearchSuggestions(query: string): void {
-    this.searchService.getSearchSuggestions(query).subscribe(suggestions => {
-      this.searchSuggestions = suggestions;
-      this.showSuggestions = suggestions.length > 0;
-    });
   }
 
   private performSearch(): void {
