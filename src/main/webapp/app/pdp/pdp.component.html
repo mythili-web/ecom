@@ -156,7 +156,13 @@
       <div style="display: flex; gap: 12px; align-items: center">
         <button class="btn btn-primary" type="button" (click)="addToCart()">Add to Cart</button>
         <button class="btn btn-success" type="button">Buy Now</button>
-        <button class="btn btn-outline-secondary" type="button" style="display: flex; align-items: center; gap: 4px">
+        <button
+          *ngIf="accountService.isAuthenticated()"
+          class="btn btn-outline-secondary"
+          type="button"
+          style="display: flex; align-items: center; gap: 4px"
+          (click)="addToWishlist()"
+        >
           <span style="font-size: 1.2em">&#9825;</span> Wishlist
         </button>
       </div>

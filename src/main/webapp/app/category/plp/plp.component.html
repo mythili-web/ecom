@@ -78,29 +78,34 @@
       <div *ngIf="error" class="error">{{ error }}</div>
 
       <div class="plp-list">
-        <div *ngFor="let p of products" class="plp-card" (click)="navigateToPDP(p.id)" style="cursor: pointer">
-          <div class="card-media">
-            <img class="plp-thumb" [src]="p.mediaUrl" alt="{{ p.name }}" />
+        <div *ngFor="let p of products" class="plp-card card h-100 shadow-sm" (click)="navigateToPDP(p.id)" style="cursor: pointer">
+          <!-- image container moved above card-body to avoid top padding showing -->
+          <div class="card-img-container position-relative" style="height: 200px; overflow: hidden; margin: 0; border-radius: 8px 8px 0 0">
+            <img
+              [src]="p.mediaUrl || '/content/images/placeholder-product.png'"
+              [alt]="p.name"
+              style="width: 100%; height: 100%; object-fit: cover; display: block; margin: 0; line-height: 0"
+            />
           </div>
-
           <div class="card-body">
-            <h3 class="product-name">{{ p.name }}</h3>
+            <h5 class="product-name">{{ p.name }}</h5>
 
-            <div class="availability-status" *ngIf="!p.productAvailability">
-              <span class="out-of-stock">Out of Stock</span>
+            <div class="product-stock-status" *ngIf="p.productAvailability">
+              <small class="text-success">
+                <fa-icon icon="check-circle" class="me-1"></fa-icon>
+                In Stock
+              </small>
             </div>
-            <div class="availability-status" *ngIf="p.productAvailability">
-              <span class="in-stock">In Stock</span>
+            <div class="product-stock-status" *ngIf="!p.productAvailability">
+              <small class="text-danger">
+                <fa-icon icon="times-circle" class="me-1"></fa-icon>
+                Out of Stock
+              </small>
             </div>
 
-            <div class="price-row">
-              <div class="price-left">
-                <div class="currency-price">
-                  <span class="current">{{ p.discountPrice ? (p.discountPrice | currency) : (p.basePrice | currency) }}</span>
-                  <span class="base" *ngIf="p.discountPrice">{{ p.basePrice | currency }}</span>
-                </div>
-              </div>
-              <!-- delivery badge removed -->
+            <div class="currency-price">
+              <span class="current">{{ (p.discountPrice ? p.discountPrice : p.basePrice) | currency }}</span>
+              <span *ngIf="p.discountPrice" class="base">{{ p.basePrice | currency }}</span>
             </div>
 
             <div class="rating-block">

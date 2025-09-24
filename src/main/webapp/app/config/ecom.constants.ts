@@ -35,7 +35,7 @@ export const ECOMMERCE_ROUTES = {
   USER_ORDERS: '/user/orders',
   USER_ADDRESSES: '/user/addresses',
   USER_SETTINGS: '/user/settings',
-  WISHLIST: '/wishlist',
+  WISHLIST: '/user/wishlist',
   CONTACT: '/contact',
   ABOUT: '/about',
   FAQ: '/faq',
