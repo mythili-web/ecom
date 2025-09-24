@@ -1,11 +1,13 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Subject, take, takeUntil } from 'rxjs';
-import { Router } from '@angular/router';
+import { Router, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
 import { AccountService } from 'app/core/auth/account.service';
 import { Account } from 'app/core/auth/account.model';
 import { EcomLayoutService } from 'app/layouts/ecom-layout.service';
 import { UserCartService, AddCartItemRequest, CartDTO } from 'app/shared/cart/user-cart.service';
+import { UI_CONFIG } from 'app/config/ecom.constants';
 
 interface WishlistItem {
   id: number;
@@ -55,6 +57,29 @@ export class EcomWishlistComponent implements OnInit, OnDestroy {
           this.loading = false;
         }
       });
+
+    // Reload wishlist items when navigating back to this route
+    this.router.events
+      .pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        takeUntil(this.destroy$)
+      )
+      .subscribe((event: NavigationEnd) => {
+        if (event.url === '/user/wishlist') {
+          // Check if account is available and load items
+          this.accountService
+            .getAuthenticationState()
+            .pipe(take(1))
+            .subscribe(account => {
+              this.account = account;
+              if (account) {
+                this.loadWishlistItems();
+              } else {
+                this.loading = false;
+              }
+            });
+        }
+      });
   }
 
   ngOnDestroy(): void {
@@ -72,11 +97,13 @@ export class EcomWishlistComponent implements OnInit, OnDestroy {
           this.wishlistItems = response.output || [];
         } else {
           this.error = response.output || 'Failed to load wishlist items';
+          this.scheduleErrorClear();
         }
         this.loading = false;
       },
       error: (error: any) => {
         this.error = error.error?.output || 'Failed to load wishlist items';
+        this.scheduleErrorClear();
         this.loading = false;
       },
     });
@@ -90,10 +117,12 @@ export class EcomWishlistComponent implements OnInit, OnDestroy {
           this.wishlistItems = this.wishlistItems.filter(item => item.product.id !== productId);
         } else {
           this.error = response.output || 'Failed to remove item from wishlist';
+          this.scheduleErrorClear();
         }
       },
       error: (error: any) => {
         this.error = error.error?.output || 'Failed to remove item from wishlist';
+        this.scheduleErrorClear();
       },
     });
   }
@@ -224,6 +253,12 @@ export class EcomWishlistComponent implements OnInit, OnDestroy {
   private showInfoMessage(message: string): void {
     // TODO: Implement proper toast notification
     alert(message);
+  }
+
+  private scheduleErrorClear(): void {
+    setTimeout(() => {
+      this.error = '';
+    }, UI_CONFIG.ERROR_MESSAGE_TIMEOUT_SECONDS * 1000);
   }
 
   goToProduct(productId: number): void {
