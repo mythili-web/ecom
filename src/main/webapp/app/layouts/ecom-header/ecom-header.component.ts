@@ -360,10 +360,10 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   }
 
   private fetchWishlistCount(): void {
-    this.http.get('/api/user/wishlist-items').subscribe({
+    this.http.get('/api/user/wishlist-items/count').subscribe({
       next: (response: any) => {
-        if (response.statusCode === 200 && response.output) {
-          const count = Array.isArray(response.output) ? response.output.length : 0;
+        if (response.statusCode === 200 && response.output !== undefined) {
+          const count = typeof response.output === 'number' ? response.output : 0;
           this.ecomLayoutService.updateWishlistItemsCount(count);
         } else {
           this.ecomLayoutService.updateWishlistItemsCount(0);

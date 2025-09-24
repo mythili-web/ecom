@@ -23,4 +23,7 @@ public interface WishlistItemRepository extends JpaRepository<WishlistItem, Long
 
     @Query("SELECT wi FROM WishlistItem wi LEFT JOIN FETCH wi.product LEFT JOIN FETCH wi.wishlist WHERE wi.wishlist.id = :wishlistId")
     List<WishlistItem> findByWishlistId(@Param("wishlistId") Long wishlistId);
+
+    @Query("SELECT COUNT(wi) FROM WishlistItem wi WHERE wi.wishlist.user.id = :userId")
+    Long countByWishlistUserId(@Param("userId") Long userId);
 }

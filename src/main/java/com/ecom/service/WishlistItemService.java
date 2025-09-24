@@ -279,4 +279,16 @@ public class WishlistItemService {
             delete(existing.get().getId());
         }
     }
+
+    /**
+     * Get the count of wishlist items for a user.
+     *
+     * @param userId the id of the user.
+     * @return the count of wishlist items.
+     */
+    @Transactional(readOnly = true)
+    public Long getUserWishlistItemsCount(Long userId) {
+        log.debug("Request to get wishlist items count for user : {}", userId);
+        return wishlistItemRepository.countByWishlistUserId(userId);
+    }
 }
