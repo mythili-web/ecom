@@ -321,16 +321,8 @@ public class OrderService {
             oi.setTaxAmount(BigDecimal.ZERO);
             oi.setProductName(ci.getProduct() != null ? ci.getProduct().getName() : "Unknown Product");
             oi.setProductSku(ci.getProduct() != null ? ci.getProduct().getSku() : "UNKNOWN-SKU");
-
-            // Set product images from media map
-            if (ci.getProduct() != null && ci.getProduct().getId() != null) {
-                oi.setProductMainImage(ci.getProduct().getMainImageUrl());
-                oi.setProductThumbnail(ci.getProduct().getMainImageUrl()); // Using same image for both main and thumbnail
-            } else {
-                oi.setProductMainImage(null);
-                oi.setProductThumbnail(null);
-            }
-
+            oi.setProductMainImage(ci.getProduct().getMainImageUrl());
+            oi.setProductThumbnail(ci.getProduct().getMainImageUrl()); // Using same image for both main and thumbnail
             oi.setVariantInfo(ci.getVariantInfo());
             oi.setStatus(OrderItemStatus.PENDING);
             oi.setCreatedDate(Instant.now());

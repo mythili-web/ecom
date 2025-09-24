@@ -87,7 +87,8 @@
                       <div class="col-md-3">
                         <div class="product-image-container">
                           <img
-                            [src]="item.productMainImage || '/content/images/placeholder-product.png'"
+                            *ngIf="item.productMainImage"
+                            [src]="item.productMainImage"
                             [alt]="item.productName"
                             class="img-fluid rounded product-image"
                             onerror="this.src='/content/images/placeholder-product.png'"
