@@ -47,12 +47,32 @@
 
       <!-- Search bar (desktop) -->
       <div class="col-md-5 d-none d-md-block">
-        <div class="search-bar">
-          <div class="input-group">
-            <input type="text" class="form-control" placeholder="Search products..." aria-label="Search products" />
-            <button class="btn btn-primary" type="button" (click)="openSearch()">
+        <div class="search-bar position-relative">
+          <form class="input-group" (ngSubmit)="onSearchSubmit($event)">
+            <input
+              #searchInput
+              type="text"
+              class="form-control"
+              placeholder="Search products..."
+              aria-label="Search products"
+              [value]="searchQuery"
+              (input)="onSearchInput($event)"
+              (focus)="showSuggestions = true"
+              (blur)="hideSuggestions()"
+              name="searchQuery"
+              autocomplete="off"
+            />
+            <button class="btn btn-primary" type="submit">
               <fa-icon icon="search"></fa-icon>
             </button>
+          </form>
+
+          <!-- Search Suggestions -->
+          <div class="search-suggestions" *ngIf="showSuggestions && searchSuggestions.length > 0">
+            <div class="suggestion-item" *ngFor="let suggestion of searchSuggestions" (click)="selectSuggestion(suggestion)">
+              <fa-icon icon="search" class="me-2"></fa-icon>
+              {{ suggestion }}
+            </div>
           </div>
         </div>
       </div>
@@ -169,12 +189,21 @@
 
           <!-- Mobile search -->
           <div class="p-3 border-bottom">
-            <div class="input-group">
-              <input type="text" class="form-control" placeholder="Search products..." aria-label="Search products" />
-              <button class="btn btn-primary" type="button" (click)="openSearch()">
+            <form class="input-group" (ngSubmit)="onSearchSubmit($event)">
+              <input
+                #mobileSearchInput
+                type="text"
+                class="form-control"
+                placeholder="Search products..."
+                aria-label="Search products"
+                [(ngModel)]="searchQuery"
+                name="searchQuery"
+                autocomplete="off"
+              />
+              <button class="btn btn-primary" type="submit">
                 <fa-icon icon="search"></fa-icon>
               </button>
-            </div>
+            </form>
           </div>
 
           <!-- Mobile menu items -->

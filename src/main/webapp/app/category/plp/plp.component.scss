@@ -46,6 +46,26 @@
     align-items: center;
   }
 
+  .sort-control {
+    flex: 1;
+
+    select {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #e6e6ee;
+      border-radius: 4px;
+      background: #fff;
+      font-size: 14px;
+      color: #333;
+
+      &:focus {
+        outline: none;
+        border-color: #533f03;
+        box-shadow: 0 0 0 2px rgba(83, 63, 3, 0.2);
+      }
+    }
+  }
+
   .filters-box {
     background: #fff;
     border: 1px solid #e6e6ee;
@@ -272,6 +292,20 @@
     line-height: 1.1;
     height: 48px; /* allow two lines but reduce vertical space */
     overflow: hidden;
+  }
+
+  .availability-status {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 4px 0;
+  }
+
+  .in-stock {
+    color: #28a745;
+  }
+
+  .out-of-stock {
+    color: #dc3545;
   }
 
   .price-row {

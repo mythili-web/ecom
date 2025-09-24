@@ -80,6 +80,10 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
           loadChildren: () => import('./category/plp/plp.module').then(m => m.PlpModule),
         },
         {
+          path: 'search',
+          loadChildren: () => import('./ecom-search/ecom-search.module').then(m => m.EcomSearchModule),
+        },
+        {
           path: '',
           loadChildren: () => import(`./entities/entity-routing.module`).then(m => m.EntityRoutingModule),
         },
@@ -106,6 +110,10 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
         {
           path: 'vendor/orders',
           loadChildren: () => import('./ecom-vendor/vendor-orders/vendor-orders.module').then(m => m.VendorOrdersModule),
+        },
+        {
+          path: 'vendor/management',
+          loadChildren: () => import('./ecom-vendor/vendor-management/vendor-management.module').then(m => m.VendorManagementModule),
         },
         {
           path: 'vendor/forgot-password',
