@@ -90,11 +90,17 @@
           <div class="card-body">
             <h5 class="product-name">{{ p.name }}</h5>
 
-            <div class="availability-status" *ngIf="p.productAvailability">
-              <span class="in-stock">In Stock</span>
+            <div class="product-stock-status" *ngIf="p.productAvailability">
+              <small class="text-success">
+                <fa-icon icon="check-circle" class="me-1"></fa-icon>
+                In Stock
+              </small>
             </div>
-            <div class="availability-status" *ngIf="!p.productAvailability">
-              <span class="out-of-stock">Out of Stock</span>
+            <div class="product-stock-status" *ngIf="!p.productAvailability">
+              <small class="text-danger">
+                <fa-icon icon="times-circle" class="me-1"></fa-icon>
+                Out of Stock
+              </small>
             </div>
 
             <div class="currency-price">

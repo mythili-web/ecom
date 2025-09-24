@@ -330,17 +330,17 @@
   }
 
   .availability-status {
+    display: block; /* ensure it sits on its own line */
     font-size: 14px;
     font-weight: 500;
     margin: 6px 0 4px 0; /* a bit more top spacing to separate from title */
   }
 
-  .in-stock {
-    color: #28a745;
-  }
-
-  .out-of-stock {
-    color: #dc3545;
+  /* Use FontAwesome icons and small utility classes similar to ecom-search */
+  .product-stock-status small {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
 
   .price-row {
