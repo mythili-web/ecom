@@ -234,6 +234,19 @@ public class WishlistItemResource {
     }
 
     /**
+     * {@code GET  /user/wishlist-items/count} : get the count of wishlist items for the current user.
+     *
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the count of wishlist items in body.
+     */
+    @GetMapping("/user/wishlist-items/count")
+    public ResponseEntity<Object> getUserWishlistItemsCount() {
+        log.debug("REST request to get wishlist items count for current user");
+        var userProfile = appDataUtil.getCurrentUserProfile();
+        var count = wishlistItemService.getUserWishlistItemsCount(userProfile.getId());
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, count);
+    }
+
+    /**
      * {@code POST  /user/wishlist-items/add-product} : add a product to the current user's default wishlist.
      *
      * @param productId the id of the product to add.
