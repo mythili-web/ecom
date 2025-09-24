@@ -10,7 +10,6 @@ import com.ecom.domain.OrderHistory;
 import com.ecom.domain.OrderItem;
 import com.ecom.domain.Payment;
 import com.ecom.domain.PaymentMethodType;
-import com.ecom.domain.ProductMedia;
 import com.ecom.domain.UserAddress;
 import com.ecom.domain.UserProfile;
 import com.ecom.domain.enumeration.AddressType;
@@ -30,10 +29,8 @@ import com.ecom.repository.OrderItemRepository;
 import com.ecom.repository.OrderRepository;
 import com.ecom.repository.PaymentMethodTypeRepository;
 import com.ecom.repository.PaymentRepository;
-import com.ecom.repository.ProductMediaRepository;
 import com.ecom.repository.UserAddressRepository;
 import com.ecom.repository.search.OrderSearchRepository;
-import com.ecom.service.MailService;
 import com.ecom.service.dto.CheckoutRequestDTO;
 import com.ecom.service.dto.OrderDTO;
 import com.ecom.service.dto.OrderItemDTO;
@@ -43,10 +40,8 @@ import com.ecom.util.AppDataUtil;
 import com.ecom.web.rest.errors.BaseException;
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -85,7 +80,6 @@ public class OrderService {
     private final OrderItemRepository orderItemRepository;
     private final UserAddressRepository userAddressRepository;
     private final CountryRepository countryRepository;
-    private final ProductMediaRepository productMediaRepository;
 
     private final CartService cartService;
 
@@ -107,7 +101,6 @@ public class OrderService {
         OrderItemRepository orderItemRepository,
         UserAddressRepository userAddressRepository,
         CountryRepository countryRepository,
-        ProductMediaRepository productMediaRepository,
         CartService cartService,
         MailService mailService
     ) {
@@ -123,7 +116,6 @@ public class OrderService {
         this.orderItemRepository = orderItemRepository;
         this.userAddressRepository = userAddressRepository;
         this.countryRepository = countryRepository;
-        this.productMediaRepository = productMediaRepository;
         this.cartService = cartService;
         this.mailService = mailService;
     }
@@ -316,26 +308,6 @@ public class OrderService {
         BigDecimal total = BigDecimal.ZERO;
         BigDecimal discountAmount = BigDecimal.ZERO;
         BigDecimal taxAmount = BigDecimal.ZERO;
-        BigDecimal shippingAmount = BigDecimal.ZERO;
-
-        // Get all product IDs from cart items
-        List<Long> productIds = cartItems
-            .stream()
-            .filter(item -> item.getProduct() != null && item.getProduct().getId() != null)
-            .map(item -> item.getProduct().getId())
-            .distinct()
-            .collect(Collectors.toList());
-
-        // Fetch all main media for these products in a single query
-        Map<Long, String> productMediaMap = new java.util.HashMap<>();
-        if (!productIds.isEmpty()) {
-            List<ProductMedia> mediaList = productMediaRepository.findMainByProductIds(productIds);
-            for (ProductMedia media : mediaList) {
-                if (media.getProduct() != null && media.getIsMain() != null && media.getIsMain()) {
-                    productMediaMap.putIfAbsent(media.getProduct().getId(), media.getMediaUrl());
-                }
-            }
-        }
 
         Set<OrderItem> orderItems = new HashSet<>();
         for (CartItem ci : cartItems) {
@@ -352,9 +324,8 @@ public class OrderService {
 
             // Set product images from media map
             if (ci.getProduct() != null && ci.getProduct().getId() != null) {
-                String imageUrl = productMediaMap.get(ci.getProduct().getId());
-                oi.setProductMainImage(imageUrl);
-                oi.setProductThumbnail(imageUrl); // Using same image for both main and thumbnail
+                oi.setProductMainImage(ci.getProduct().getMainImageUrl());
+                oi.setProductThumbnail(ci.getProduct().getMainImageUrl()); // Using same image for both main and thumbnail
             } else {
                 oi.setProductMainImage(null);
                 oi.setProductThumbnail(null);

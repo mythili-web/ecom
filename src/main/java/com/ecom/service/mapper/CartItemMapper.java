@@ -31,6 +31,7 @@ public interface CartItemMapper extends EntityMapper<CartItemDTO, CartItem> {
     @Mapping(target = "description", source = "description")
     @Mapping(target = "shortDescription", source = "shortDescription")
     @Mapping(target = "sku", source = "sku")
+    @Mapping(target = "mainImageUrl", source = "mainImageUrl")
     @Mapping(target = "price", expression = "java(getProductPrice(product))")
     @Mapping(target = "discountPrice", expression = "java(getProductDiscountPrice(product))")
     @Mapping(target = "averageRating", source = "averageRating")
