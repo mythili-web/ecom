@@ -255,4 +255,25 @@ public class ProductService {
             return dto;
         });
     }
+
+    /**
+     * Reindex all products in Elasticsearch.
+     * This method should be called when setting up Elasticsearch with existing data.
+     */
+    @Transactional(readOnly = true)
+    public void reindexAllProducts() {
+        log.info("Starting reindexing of all products");
+        List<Product> products = productRepository.findAll();
+        log.info("Found {} products to reindex", products.size());
+
+        for (Product product : products) {
+            try {
+                productSearchRepository.index(product);
+                log.debug("Reindexed product: {}", product.getId());
+            } catch (Exception e) {
+                log.error("Failed to reindex product {}: {}", product.getId(), e.getMessage());
+            }
+        }
+        log.info("Completed reindexing of all products");
+    }
 }

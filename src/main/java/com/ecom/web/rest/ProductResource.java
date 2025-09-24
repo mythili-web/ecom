@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.StreamSupport;
+import javax.annotation.security.PermitAll;
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import org.slf4j.Logger;
@@ -33,6 +34,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.annotation.Secured;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -332,5 +335,17 @@ public class ProductResource {
             Constants.HTTP_OK,
             new org.springframework.data.domain.PageImpl<>(plpPage.getContent(), pageable, plpPage.getTotalElements())
         );
+    }
+
+    /**
+     * {@code POST /api/products/reindex} : Reindex all products in Elasticsearch.
+     *
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)}.
+     */
+    @PostMapping("/products/reindex")
+    public ResponseEntity<Void> reindexProducts() {
+        log.debug("REST request to reindex all products");
+        productService.reindexAllProducts();
+        return ResponseEntity.ok().build();
     }
 }

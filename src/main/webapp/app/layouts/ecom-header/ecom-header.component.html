@@ -48,12 +48,21 @@
       <!-- Search bar (desktop) -->
       <div class="col-md-5 d-none d-md-block">
         <div class="search-bar">
-          <div class="input-group">
-            <input type="text" class="form-control" placeholder="Search products..." aria-label="Search products" />
-            <button class="btn btn-primary" type="button" (click)="openSearch()">
+          <form class="input-group" (ngSubmit)="onSearchSubmit($event)">
+            <input
+              #searchInput
+              type="text"
+              class="form-control"
+              placeholder="Search products..."
+              aria-label="Search products"
+              [(ngModel)]="searchQuery"
+              name="searchQuery"
+              autocomplete="off"
+            />
+            <button class="btn btn-primary" type="submit">
               <fa-icon icon="search"></fa-icon>
             </button>
-          </div>
+          </form>
         </div>
       </div>
 
@@ -169,12 +178,21 @@
 
           <!-- Mobile search -->
           <div class="p-3 border-bottom">
-            <div class="input-group">
-              <input type="text" class="form-control" placeholder="Search products..." aria-label="Search products" />
-              <button class="btn btn-primary" type="button" (click)="openSearch()">
+            <form class="input-group" (ngSubmit)="onSearchSubmit($event)">
+              <input
+                #mobileSearchInput
+                type="text"
+                class="form-control"
+                placeholder="Search products..."
+                aria-label="Search products"
+                [(ngModel)]="searchQuery"
+                name="searchQuery"
+                autocomplete="off"
+              />
+              <button class="btn btn-primary" type="submit">
                 <fa-icon icon="search"></fa-icon>
               </button>
-            </div>
+            </form>
           </div>
 
           <!-- Mobile menu items -->

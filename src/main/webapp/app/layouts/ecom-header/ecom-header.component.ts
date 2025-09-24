@@ -33,6 +33,9 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   // Listener reference so we can remove it on destroy
   private storageListener: ((e: StorageEvent) => void) | null = null;
 
+  // Search functionality
+  searchQuery = '';
+
   // Constants
   readonly ROUTES = { ...ECOMMERCE_ROUTES, ...SIGN_UP_ROUTES };
   readonly COMPANY_INFO = COMPANY_INFO;
@@ -283,8 +286,24 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   }
 
   openSearch(): void {
-    // TODO: Implement search functionality
-    console.log('Search functionality to be implemented');
+    // Navigate to search page
+    this.router.navigate(['/search']);
+  }
+
+  onSearchSubmit(event?: Event): void {
+    if (event) {
+      event.preventDefault();
+    }
+
+    if (this.searchQuery.trim()) {
+      // Navigate to search page with query
+      this.router.navigate(['/search'], {
+        queryParams: { q: this.searchQuery.trim() },
+      });
+
+      // Close mobile menu if open
+      this.closeMobileMenu();
+    }
   }
 
   private isVendorRoute(): boolean {
