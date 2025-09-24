@@ -9,17 +9,18 @@ import { UserCartService, AddCartItemRequest, CartDTO } from 'app/shared/cart/us
 
 interface WishlistItem {
   id: number;
+  addedAt: string;
   product: {
     id: number;
     name: string;
-    price: number;
-    discountPrice?: number;
-    imageUrl?: string;
-    isActive?: boolean;
-    averageRating?: number;
+    productAvailability: boolean;
     totalReviews?: number;
+    basePrice: number;
+    discountPrice?: number;
+    currency?: string;
+    mediaUrl?: string;
+    averageRating?: number;
   };
-  addedAt: string;
 }
 
 @Component({

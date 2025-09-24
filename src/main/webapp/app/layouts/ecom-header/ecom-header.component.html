@@ -153,7 +153,10 @@
   </div>
 
   <!-- Navigation bar -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-light border-top" *ngIf="!isPaymentRoute">
+  <nav
+    class="navbar navbar-expand-lg navbar-light bg-light border-top"
+    *ngIf="!isPaymentRoute && mainNavigationItems && mainNavigationItems.length > 0"
+  >
     <div class="container">
       <!-- Desktop navigation -->
       <div class="navbar-collapse d-none d-lg-flex" id="mainNavigation">

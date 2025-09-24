@@ -96,6 +96,8 @@ public class ProductDTO implements Serializable {
     @Min(value = 0)
     private Integer totalSales;
 
+    private Boolean productAvailability;
+
     @NotNull
     private Instant createdDate;
 
@@ -327,6 +329,14 @@ public class ProductDTO implements Serializable {
         this.totalSales = totalSales;
     }
 
+    public Boolean getProductAvailability() {
+        return productAvailability;
+    }
+
+    public void setProductAvailability(Boolean productAvailability) {
+        this.productAvailability = productAvailability;
+    }
+
     public Instant getCreatedDate() {
         return createdDate;
     }
@@ -404,6 +414,7 @@ public class ProductDTO implements Serializable {
             ", averageRating=" + getAverageRating() +
             ", totalReviews=" + getTotalReviews() +
             ", totalSales=" + getTotalSales() +
+            ", productAvailability='" + getProductAvailability() + "'" +
             ", createdDate='" + getCreatedDate() + "'" +
             ", modifiedDate='" + getModifiedDate() + "'" +
             "}";

@@ -2,14 +2,18 @@ package com.ecom.service;
 
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
+import com.ecom.domain.ProductAvailability;
 import com.ecom.domain.ProductMedia;
 import com.ecom.domain.ProductPrice;
 import com.ecom.domain.WishlistItem;
+import com.ecom.repository.ProductAvailabilityRepository;
 import com.ecom.repository.ProductMediaRepository;
 import com.ecom.repository.ProductPriceRepository;
 import com.ecom.repository.WishlistItemRepository;
 import com.ecom.repository.search.WishlistItemSearchRepository;
+import com.ecom.service.dto.ProductPLPDTO;
 import com.ecom.service.dto.WishlistItemDTO;
+import com.ecom.service.dto.WishlistItemPLPDTO;
 import com.ecom.service.mapper.WishlistItemMapper;
 import java.util.List;
 import java.util.Optional;
@@ -39,18 +43,22 @@ public class WishlistItemService {
 
     private final ProductMediaRepository productMediaRepository;
 
+    private final ProductAvailabilityRepository productAvailabilityRepository;
+
     public WishlistItemService(
         WishlistItemRepository wishlistItemRepository,
         WishlistItemMapper wishlistItemMapper,
         WishlistItemSearchRepository wishlistItemSearchRepository,
         ProductPriceRepository productPriceRepository,
-        ProductMediaRepository productMediaRepository
+        ProductMediaRepository productMediaRepository,
+        ProductAvailabilityRepository productAvailabilityRepository
     ) {
         this.wishlistItemRepository = wishlistItemRepository;
         this.wishlistItemMapper = wishlistItemMapper;
         this.wishlistItemSearchRepository = wishlistItemSearchRepository;
         this.productPriceRepository = productPriceRepository;
         this.productMediaRepository = productMediaRepository;
+        this.productAvailabilityRepository = productAvailabilityRepository;
     }
 
     /**
@@ -164,32 +172,57 @@ public class WishlistItemService {
      * @return the list of wishlist items.
      */
     @Transactional(readOnly = true)
-    public List<WishlistItemDTO> getUserWishlistItems(Long userId, Long countryId) {
+    public List<WishlistItemPLPDTO> getUserWishlistItems(Long userId, Long countryId) {
         log.debug("Request to get all WishlistItems for user : {} with country : {}", userId, countryId);
-        List<WishlistItemDTO> dtos = wishlistItemRepository.findByWishlistUserId(userId).stream().map(wishlistItemMapper::toDto).toList();
+        List<WishlistItem> wishlistItems = wishlistItemRepository.findByWishlistUserId(userId);
 
-        // Enrich with country-specific prices and images
-        for (WishlistItemDTO dto : dtos) {
-            if (dto.getProduct() != null) {
-                Long productId = dto.getProduct().getId();
+        return wishlistItems
+            .stream()
+            .map(wishlistItem -> {
+                WishlistItemPLPDTO dto = new WishlistItemPLPDTO();
+                dto.setId(wishlistItem.getId());
+                dto.setAddedAt(wishlistItem.getAddedAt());
 
-                // Get country-specific price
-                Optional<ProductPrice> priceOpt = productPriceRepository.findActiveByProductIdAndCountryId(productId, countryId);
-                if (priceOpt.isPresent()) {
-                    ProductPrice price = priceOpt.get();
-                    dto.getProduct().setPrice(price.getBasePrice());
-                    dto.getProduct().setDiscountPrice(price.getDiscountPrice());
+                if (wishlistItem.getProduct() != null) {
+                    ProductPLPDTO productDto = new ProductPLPDTO();
+                    productDto.id = wishlistItem.getProduct().getId();
+                    productDto.name = wishlistItem.getProduct().getName();
+                    productDto.averageRating = wishlistItem.getProduct().getAverageRating();
+                    productDto.totalReviews = wishlistItem.getProduct().getTotalReviews();
+
+                    // Get country-specific price
+                    Optional<ProductPrice> priceOpt = productPriceRepository.findActiveByProductIdAndCountryId(
+                        wishlistItem.getProduct().getId(),
+                        countryId
+                    );
+                    if (priceOpt.isPresent()) {
+                        ProductPrice price = priceOpt.get();
+                        productDto.basePrice = price.getBasePrice().doubleValue();
+                        productDto.discountPrice = price.getDiscountPrice() != null ? price.getDiscountPrice().doubleValue() : null;
+                    }
+
+                    // Get product image
+                    List<ProductMedia> mediaList = productMediaRepository.findByProductIdAndIsActiveOrderBySortOrderAsc(
+                        wishlistItem.getProduct().getId(),
+                        true
+                    );
+                    if (!mediaList.isEmpty()) {
+                        productDto.mediaUrl = mediaList.get(0).getMediaUrl();
+                    }
+
+                    // Get product availability
+                    Optional<ProductAvailability> availabilityOpt = productAvailabilityRepository.findByProductIdAndCountryId(
+                        wishlistItem.getProduct().getId(),
+                        countryId
+                    );
+                    productDto.productAvailability = availabilityOpt.map(ProductAvailability::getIsAvailable).orElse(false);
+
+                    dto.setProduct(productDto);
                 }
 
-                // Get product image
-                List<ProductMedia> mediaList = productMediaRepository.findByProductIdAndIsActiveOrderBySortOrderAsc(productId, true);
-                if (!mediaList.isEmpty()) {
-                    dto.getProduct().setImageUrl(mediaList.get(0).getMediaUrl());
-                }
-            }
-        }
-
-        return dtos;
+                return dto;
+            })
+            .toList();
     }
 
     /**
