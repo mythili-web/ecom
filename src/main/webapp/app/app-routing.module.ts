@@ -76,6 +76,11 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
           canActivate: [UserRouteAccessService],
         },
         {
+          path: 'user/wishlist',
+          loadChildren: () => import('./ecom-wishlist/ecom-wishlist.module').then(m => m.EcomWishlistModule),
+          canActivate: [UserRouteAccessService],
+        },
+        {
           path: 'shop/category/:categoryId',
           loadChildren: () => import('./category/plp/plp.module').then(m => m.PlpModule),
         },

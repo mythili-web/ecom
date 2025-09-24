@@ -92,6 +92,10 @@ export class EcomLayoutService {
     return this.wishlistItemsCount$;
   }
 
+  public getCurrentWishlistItemsCount(): number {
+    return this.wishlistItemsCountSubject.value;
+  }
+
   public addToWishlist(productId: string): void {
     if (FEATURE_FLAGS.ENABLE_WISHLIST) {
       // TODO: Implement wishlist functionality

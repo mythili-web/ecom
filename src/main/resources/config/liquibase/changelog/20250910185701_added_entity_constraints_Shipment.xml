@@ -13,11 +13,5 @@
                                  constraintName="fk_shipment__shipping_method_id"
                                  referencedColumnNames="id"
                                  referencedTableName="shipping_method"/>
-
-        <addForeignKeyConstraint baseColumnNames="order_id"
-                                 baseTableName="shipment"
-                                 constraintName="fk_shipment__order_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="sys_order"/>
     </changeSet>
 </databaseChangeLog>

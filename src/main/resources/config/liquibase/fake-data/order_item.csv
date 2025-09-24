@@ -1,11 +1,11 @@
-id;quantity;unit_price;total_price;discount_amount;tax_amount;product_name;product_sku;product_main_image;product_thumbnail;variant_info
-1;12024;32637;38341;54520;72110;generating;Practical hacking;paradigms;Money;AI haptic regional
-2;24747;72949;956;11085;21046;Dollar SCSI Martinique;interfaces;Infrastructure auxiliary payment;killer client-driven;red Specialist
-3;81218;60229;44582;17114;8696;CSS;value-added fuchsia Up-sized;navigating reboot generating;override redundant improvement;turn-key microchip
-4;11127;60303;99558;6231;21266;incubate portals Cotton;Creative deposit orchestrate;edge;Investor Moldova Mill;haptic
-5;76639;80748;45154;48714;86694;Program driver;Illinois;Kids El;Officer;back-end synthesize
-6;3610;92966;66669;30647;87826;Borders Gloves Togo;matrix;Dam;program Chips asymmetric;EXE
-7;43486;49699;46649;30237;74515;Functionality Global;quantifying;Nebraska Fresh Legacy;Glen Virginia monitor;circuit
-8;93982;83944;22899;92539;24774;Steel;bifurcated blockchains;Bedfordshire Car;Louisiana;platforms
-9;50080;42013;97955;6088;71449;deg Nevada calculating;up Dynamic Steel;parsing white;Africa Ball;BEAC
-10;89869;80274;57608;58570;42459;Avon optical calculating;facilitate;Oregon Health Steel;Specialist primary Generic;violet
+id;quantity;unit_price;total_price;discount_amount;tax_amount;product_name;product_sku;product_main_image;product_thumbnail;variant_info;status
+1;12024;32637;38341;54520;72110;generating;Practical hacking;paradigms;Money;AI haptic regional;PENDING
+2;24747;72949;956;11085;21046;Dollar SCSI Martinique;interfaces;Infrastructure auxiliary payment;killer client-driven;red Specialist;PENDING
+3;81218;60229;44582;17114;8696;CSS;value-added fuchsia Up-sized;navigating reboot generating;override redundant improvement;turn-key microchip;PENDING
+4;11127;60303;99558;6231;21266;incubate portals Cotton;Creative deposit orchestrate;edge;Investor Moldova Mill;haptic;PENDING
+5;76639;80748;45154;48714;86694;Program driver;Illinois;Kids El;Officer;back-end synthesize;PENDING
+6;3610;92966;66669;30647;87826;Borders Gloves Togo;matrix;Dam;program Chips asymmetric;EXE;PENDING
+7;43486;49699;46649;30237;74515;Functionality Global;quantifying;Nebraska Fresh Legacy;Glen Virginia monitor;circuit;PENDING
+8;93982;83944;22899;92539;24774;Steel;bifurcated blockchains;Bedfordshire Car;Louisiana;platforms;PENDING
+9;50080;42013;97955;6088;71449;deg Nevada calculating;up Dynamic Steel;parsing white;Africa Ball;BEAC;PENDING
+10;89869;80274;57608;58570;42459;Avon optical calculating;facilitate;Oregon Health Steel;Specialist primary Generic;violet;PENDING

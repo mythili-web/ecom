@@ -6,6 +6,9 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 import javax.persistence.*;
 import javax.validation.constraints.*;
 import org.hibernate.annotations.Cache;
@@ -76,6 +79,12 @@ public class OrderItem implements Serializable {
     @Column(name = "status", nullable = false)
     private OrderItemStatus status;
 
+    @Column(name = "estimated_delivery")
+    private LocalDate estimatedDelivery;
+
+    @Column(name = "actual_delivery")
+    private LocalDate actualDelivery;
+
     @Column(name = "created_date")
     private Instant createdDate;
 
@@ -108,6 +117,11 @@ public class OrderItem implements Serializable {
     @ManyToOne
     @JsonIgnoreProperties(value = { "mediaAssociations", "createdBy", "modifiedBy", "product" }, allowSetters = true)
     private ProductVariant variant;
+
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "orderItem")
+    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+    @JsonIgnoreProperties(value = { "orderItem", "trackingUpdates", "deliveryAttempts", "shippingMethod" }, allowSetters = true)
+    private Set<Shipment> shipments = new HashSet<>();
 
     @ManyToOne
     @JsonIgnore
@@ -286,6 +300,32 @@ public class OrderItem implements Serializable {
         this.status = status;
     }
 
+    public LocalDate getEstimatedDelivery() {
+        return this.estimatedDelivery;
+    }
+
+    public OrderItem estimatedDelivery(LocalDate estimatedDelivery) {
+        this.setEstimatedDelivery(estimatedDelivery);
+        return this;
+    }
+
+    public void setEstimatedDelivery(LocalDate estimatedDelivery) {
+        this.estimatedDelivery = estimatedDelivery;
+    }
+
+    public LocalDate getActualDelivery() {
+        return this.actualDelivery;
+    }
+
+    public OrderItem actualDelivery(LocalDate actualDelivery) {
+        this.setActualDelivery(actualDelivery);
+        return this;
+    }
+
+    public void setActualDelivery(LocalDate actualDelivery) {
+        this.actualDelivery = actualDelivery;
+    }
+
     public Instant getCreatedDate() {
         return this.createdDate;
     }
@@ -335,6 +375,37 @@ public class OrderItem implements Serializable {
 
     public OrderItem variant(ProductVariant productVariant) {
         this.setVariant(productVariant);
+        return this;
+    }
+
+    public Set<Shipment> getShipments() {
+        return this.shipments;
+    }
+
+    public void setShipments(Set<Shipment> shipments) {
+        if (this.shipments != null) {
+            this.shipments.forEach(i -> i.setOrderItem(null));
+        }
+        if (shipments != null) {
+            shipments.forEach(i -> i.setOrderItem(this));
+        }
+        this.shipments = shipments;
+    }
+
+    public OrderItem shipments(Set<Shipment> shipments) {
+        this.setShipments(shipments);
+        return this;
+    }
+
+    public OrderItem addShipment(Shipment shipment) {
+        this.shipments.add(shipment);
+        shipment.setOrderItem(this);
+        return this;
+    }
+
+    public OrderItem removeShipment(Shipment shipment) {
+        this.shipments.remove(shipment);
+        shipment.setOrderItem(null);
         return this;
     }
 

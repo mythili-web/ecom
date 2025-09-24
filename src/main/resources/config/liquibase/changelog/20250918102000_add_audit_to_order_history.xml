@@ -20,7 +20,7 @@
         <preConditions onFail="MARK_RAN">
             <columnExists tableName="order_history" columnName="created_date"/>
             <sqlCheck expectedResult="0">
-                SELECT COUNT(*) FROM order_history WHERE created_date IS NULL AND event_date IS NOT NULL
+                SELECT COUNT(*) FROM order_history WHERE created_date IS NOT NULL
             </sqlCheck>
         </preConditions>
         <comment>Backfill created_date for existing rows from event_date</comment>

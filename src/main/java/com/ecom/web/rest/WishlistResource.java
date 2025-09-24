@@ -2,9 +2,12 @@ package com.ecom.web.rest;
 
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
+import com.ecom.config.Constants;
 import com.ecom.repository.WishlistRepository;
 import com.ecom.service.WishlistService;
 import com.ecom.service.dto.WishlistDTO;
+import com.ecom.util.AppDataUtil;
+import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -46,9 +49,12 @@ public class WishlistResource {
 
     private final WishlistRepository wishlistRepository;
 
-    public WishlistResource(WishlistService wishlistService, WishlistRepository wishlistRepository) {
+    private final AppDataUtil appDataUtil;
+
+    public WishlistResource(WishlistService wishlistService, WishlistRepository wishlistRepository, AppDataUtil appDataUtil) {
         this.wishlistService = wishlistService;
         this.wishlistRepository = wishlistRepository;
+        this.appDataUtil = appDataUtil;
     }
 
     /**
@@ -201,5 +207,100 @@ public class WishlistResource {
         Page<WishlistDTO> page = wishlistService.search(query, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    /**
+     * {@code GET  /user/wishlists} : get all the wishlists for the current user.
+     *
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of wishlists in body.
+     */
+    @GetMapping("/user/wishlists")
+    public ResponseEntity<Object> getUserWishlists() {
+        log.debug("REST request to get all wishlists for current user");
+        var userProfile = appDataUtil.getCurrentUserProfile();
+        var wishlists = wishlistService.getUserWishlists(userProfile.getId());
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, wishlists);
+    }
+
+    /**
+     * {@code POST  /user/wishlists} : Create a new wishlist for the current user.
+     *
+     * @param wishlistDTO the wishlistDTO to create.
+     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new wishlistDTO.
+     * @throws URISyntaxException if the Location URI syntax is incorrect.
+     */
+    @PostMapping("/user/wishlists")
+    public ResponseEntity<Object> createUserWishlist(@Valid @RequestBody WishlistDTO wishlistDTO) throws URISyntaxException {
+        log.debug("REST request to save Wishlist for current user : {}", wishlistDTO);
+        if (wishlistDTO.getId() != null) {
+            throw new BadRequestAlertException("A new wishlist cannot already have an ID", ENTITY_NAME, "idexists");
+        }
+        var userProfile = appDataUtil.getCurrentUserProfile();
+        var result = wishlistService.createUserWishlist(wishlistDTO, userProfile.getId());
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_CREATED, result);
+    }
+
+    /**
+     * {@code GET  /user/wishlists/:id} : get the "id" wishlist for the current user.
+     *
+     * @param id the id of the wishlistDTO to retrieve.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the wishlistDTO, or with status {@code 404 (Not Found)}.
+     */
+    @GetMapping("/user/wishlists/{id}")
+    public ResponseEntity<Object> getUserWishlist(@PathVariable Long id) {
+        log.debug("REST request to get Wishlist : {} for current user", id);
+        var userProfile = appDataUtil.getCurrentUserProfile();
+        Optional<WishlistDTO> wishlistDTO = wishlistService.getUserWishlist(userProfile.getId(), id);
+        if (wishlistDTO.isPresent()) {
+            return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, wishlistDTO.get());
+        } else {
+            return AppHelperUtil.prepareErrorResponse(Constants.HTTP_NOT_FOUND, Constants.NO_DATA_FOUND_MSG);
+        }
+    }
+
+    /**
+     * {@code PUT  /user/wishlists/:id} : Updates an existing wishlist for the current user.
+     *
+     * @param id the id of the wishlistDTO to save.
+     * @param wishlistDTO the wishlistDTO to update.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated wishlistDTO,
+     * or with status {@code 400 (Bad Request)} if the wishlistDTO is not valid,
+     * or with status {@code 404 (Not Found)} if the wishlistDTO is not found.
+     * @throws URISyntaxException if the Location URI syntax is incorrect.
+     */
+    @PutMapping("/user/wishlists/{id}")
+    public ResponseEntity<Object> updateUserWishlist(
+        @PathVariable(value = "id", required = false) final Long id,
+        @Valid @RequestBody WishlistDTO wishlistDTO
+    ) throws URISyntaxException {
+        log.debug("REST request to update Wishlist : {} for current user", id);
+        if (wishlistDTO.getId() == null) {
+            throw new BadRequestAlertException("Invalid id", ENTITY_NAME, "idnull");
+        }
+        if (!Objects.equals(id, wishlistDTO.getId())) {
+            throw new BadRequestAlertException("Invalid ID", ENTITY_NAME, "idinvalid");
+        }
+
+        var userProfile = appDataUtil.getCurrentUserProfile();
+        Optional<WishlistDTO> result = wishlistService.updateUserWishlist(wishlistDTO, userProfile.getId());
+        if (result.isPresent()) {
+            return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, result.get());
+        } else {
+            return AppHelperUtil.prepareErrorResponse(Constants.HTTP_NOT_FOUND, Constants.NO_DATA_FOUND_MSG);
+        }
+    }
+
+    /**
+     * {@code DELETE  /user/wishlists/:id} : delete the "id" wishlist for the current user.
+     *
+     * @param id the id of the wishlistDTO to delete.
+     * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
+     */
+    @DeleteMapping("/user/wishlists/{id}")
+    public ResponseEntity<Object> deleteUserWishlist(@PathVariable Long id) {
+        log.debug("REST request to delete Wishlist : {} for current user", id);
+        var userProfile = appDataUtil.getCurrentUserProfile();
+        wishlistService.deleteUserWishlist(userProfile.getId(), id);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, Constants.SUCCESS_MSG);
     }
 }

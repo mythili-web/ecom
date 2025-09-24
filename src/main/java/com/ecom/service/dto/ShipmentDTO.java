@@ -81,7 +81,14 @@ public class ShipmentDTO implements Serializable {
 
     private ShippingMethodDTO shippingMethod;
 
-    private OrderDTO order;
+    private OrderItemDTO orderItem;
+
+    @NotNull
+    @Min(value = 1)
+    private Integer quantity;
+
+    @Min(value = 0)
+    private Integer shippedQuantity;
 
     public Long getId() {
         return id;
@@ -283,12 +290,28 @@ public class ShipmentDTO implements Serializable {
         this.shippingMethod = shippingMethod;
     }
 
-    public OrderDTO getOrder() {
-        return order;
+    public OrderItemDTO getOrderItem() {
+        return orderItem;
     }
 
-    public void setOrder(OrderDTO order) {
-        this.order = order;
+    public void setOrderItem(OrderItemDTO orderItem) {
+        this.orderItem = orderItem;
+    }
+
+    public Integer getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
+    }
+
+    public Integer getShippedQuantity() {
+        return shippedQuantity;
+    }
+
+    public void setShippedQuantity(Integer shippedQuantity) {
+        this.shippedQuantity = shippedQuantity;
     }
 
     @Override
@@ -341,7 +364,9 @@ public class ShipmentDTO implements Serializable {
             ", createdAt='" + getCreatedAt() + "'" +
             ", updatedAt='" + getUpdatedAt() + "'" +
             ", shippingMethod=" + getShippingMethod() +
-            ", order=" + getOrder() +
+            ", orderItem=" + getOrderItem() +
+            ", quantity=" + getQuantity() +
+            ", shippedQuantity=" + getShippedQuantity() +
             "}";
     }
 }

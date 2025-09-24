@@ -28,10 +28,59 @@ public interface WishlistItemMapper extends EntityMapper<WishlistItemDTO, Wishli
     @Named("productId")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
+    @Mapping(target = "name", source = "name")
+    @Mapping(target = "sku", source = "sku")
+    @Mapping(target = "shortDescription", source = "shortDescription")
+    @Mapping(target = "price", expression = "java(getProductPrice(product))")
+    @Mapping(target = "discountPrice", expression = "java(getProductDiscountPrice(product))")
+    @Mapping(target = "imageUrl", expression = "java(getProductImageUrl(product))")
+    @Mapping(target = "averageRating", source = "averageRating")
+    @Mapping(target = "totalReviews", source = "totalReviews")
     ProductDTO toDtoProductId(Product product);
 
     @Named("wishlistId")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
+    @Mapping(target = "name", source = "name")
+    @Mapping(target = "isDefault", source = "isDefault")
     WishlistDTO toDtoWishlistId(Wishlist wishlist);
+
+    default java.math.BigDecimal getProductPrice(Product product) {
+        if (product != null && product.getPrices() != null) {
+            return product
+                .getPrices()
+                .stream()
+                .filter(price -> Boolean.TRUE.equals(price.getIsActive()))
+                .findFirst()
+                .map(com.ecom.domain.ProductPrice::getBasePrice)
+                .orElse(null);
+        }
+        return null;
+    }
+
+    default java.math.BigDecimal getProductDiscountPrice(Product product) {
+        if (product != null && product.getPrices() != null) {
+            return product
+                .getPrices()
+                .stream()
+                .filter(price -> Boolean.TRUE.equals(price.getIsActive()))
+                .findFirst()
+                .map(com.ecom.domain.ProductPrice::getDiscountPrice)
+                .orElse(null);
+        }
+        return null;
+    }
+
+    default String getProductImageUrl(Product product) {
+        if (product != null && product.getMedia() != null) {
+            return product
+                .getMedia()
+                .stream()
+                .filter(media -> Boolean.TRUE.equals(media.getIsActive()))
+                .findFirst()
+                .map(com.ecom.domain.ProductMedia::getMediaUrl)
+                .orElse(null);
+        }
+        return null;
+    }
 }

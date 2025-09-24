@@ -28,6 +28,9 @@ export class SignUpComponent implements OnInit {
   emailAvailable: boolean | null = null;
   otpFieldsFrozen = false; // Add this flag to freeze fields
   showChangeEmailBtn = false; // Add this flag to show Change Email button
+  isSendingOtp = false;
+  isVerifyingOtp = false;
+  isCreatingAccount = false;
 
   constructor(private fb: FormBuilder, private authService: AuthService, private router: Router, private accountService: AccountService) {
     this.signUpForm = this.fb.group(
@@ -87,10 +90,11 @@ export class SignUpComponent implements OnInit {
 
   sendOtp() {
     if (this.signUpForm.get(SIGN_UP_FORM.EMAIL)!.valid && this.emailAvailable === true) {
-      this.sendOtpBtnDisabled = true;
+      this.isSendingOtp = true;
       const email = this.signUpForm.get(SIGN_UP_FORM.EMAIL)!.value;
       this.authService.sendOtpToEmail(email, OTP_PURPOSES.REGISTRATION).subscribe(
         (res: any) => {
+          this.isSendingOtp = false;
           if (res && res.output && res.output.id != null) {
             this.otpId = res.output.id;
             localStorage.setItem(LOCAL_STORAGE_KEYS.OTP_ID, String(res.output.id));
@@ -100,7 +104,6 @@ export class SignUpComponent implements OnInit {
           } else {
             this.errorMessages[SIGN_UP_FORM.EMAIL] = SIGN_UP_MESSAGES.OTP_SEND_FAIL;
             this.successMessages[SIGN_UP_FORM.EMAIL] = '';
-            this.sendOtpBtnDisabled = false;
           }
           if (this.emailMsgTimeout) {
             clearTimeout(this.emailMsgTimeout);
@@ -111,9 +114,9 @@ export class SignUpComponent implements OnInit {
           }, 7000);
         },
         (err: any) => {
+          this.isSendingOtp = false;
           this.errorMessages[SIGN_UP_FORM.EMAIL] = SIGN_UP_MESSAGES.OTP_SEND_FAIL;
           this.successMessages[SIGN_UP_FORM.EMAIL] = '';
-          this.sendOtpBtnDisabled = false;
           if (this.emailMsgTimeout) {
             clearTimeout(this.emailMsgTimeout);
           }
@@ -148,10 +151,12 @@ export class SignUpComponent implements OnInit {
 
   verifyOtp() {
     if (this.signUpForm.get('otp')!.valid) {
+      this.isVerifyingOtp = true;
       const otpId = localStorage.getItem(LOCAL_STORAGE_KEYS.OTP_ID);
       const email = this.signUpForm.get('email')!.value;
       const otp = this.signUpForm.get('otp')!.value;
       if (!otpId) {
+        this.isVerifyingOtp = false;
         this.errorMessages[MESSAGE_KEYS.OTP] = SIGN_UP_MESSAGES.OTP_SESSION_EXPIRED;
         this.successMessages['otp'] = '';
         if (this.otpMsgTimeout) {
@@ -166,6 +171,7 @@ export class SignUpComponent implements OnInit {
       const payload = { id: otpId, email, otp };
       this.authService.verifyEmailOtp(payload).subscribe(
         (res: any) => {
+          this.isVerifyingOtp = false;
           if (res && res.statusCode === 200) {
             localStorage.removeItem(LOCAL_STORAGE_KEYS.OTP_ID);
             this.otpVerified = true;
@@ -188,6 +194,7 @@ export class SignUpComponent implements OnInit {
           }, 7000);
         },
         (err: any) => {
+          this.isVerifyingOtp = false;
           this.errorMessages[MESSAGE_KEYS.OTP] = 'OTP verification failed.';
           this.successMessages[MESSAGE_KEYS.OTP] = '';
           if (this.otpMsgTimeout) {
@@ -235,6 +242,7 @@ export class SignUpComponent implements OnInit {
 
   onSubmit() {
     if (this.signUpForm.valid && this.otpVerified) {
+      this.isCreatingAccount = true;
       const payload = {
         firstName: this.signUpForm.get('firstName')!.value,
         lastName: this.signUpForm.get('lastName')!.value,
@@ -243,12 +251,14 @@ export class SignUpComponent implements OnInit {
       };
       this.authService.registerUser(payload).subscribe(
         (res: any) => {
+          this.isCreatingAccount = false;
           // Success response
           this.showSuccessPopup = true;
           this.popupCountdown = 5;
           this.startPopupCountdown();
         },
         (err: any) => {
+          this.isCreatingAccount = false;
           // User-friendly error message from constant
           this.errorMessages['submit'] = ERROR_MESSAGES.GENERIC;
           setTimeout(() => {

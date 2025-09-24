@@ -372,14 +372,9 @@ public class OrderService {
         order.setTotalAmount(total);
         order.setDiscountAmount(discountAmount);
         order.setTaxAmount(taxAmount);
-        order.setShippingAmount(shippingAmount);
-        order.setFinalAmount(total.add(shippingAmount).subtract(discountAmount).add(taxAmount));
+        order.setFinalAmount(total.subtract(discountAmount).add(taxAmount));
 
         // Set additional fields
-        order.setShippingMethod(null);
-        order.setTrackingNumber(null);
-        order.setEstimatedDelivery(null);
-        order.setActualDelivery(null);
         order.setNotes(null);
         order.setIsGift(Boolean.FALSE);
         order.setGiftMessage(null);

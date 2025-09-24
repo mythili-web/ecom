@@ -91,7 +91,11 @@ public class ShipmentCriteria implements Serializable, Criteria {
 
     private LongFilter shippingMethodId;
 
-    private LongFilter orderId;
+    private LongFilter orderItemId;
+
+    private IntegerFilter quantity;
+
+    private IntegerFilter shippedQuantity;
 
     private Boolean distinct;
 
@@ -124,7 +128,9 @@ public class ShipmentCriteria implements Serializable, Criteria {
         this.trackingUpdatesId = other.trackingUpdatesId == null ? null : other.trackingUpdatesId.copy();
         this.deliveryAttemptsId = other.deliveryAttemptsId == null ? null : other.deliveryAttemptsId.copy();
         this.shippingMethodId = other.shippingMethodId == null ? null : other.shippingMethodId.copy();
-        this.orderId = other.orderId == null ? null : other.orderId.copy();
+        this.orderItemId = other.orderItemId == null ? null : other.orderItemId.copy();
+        this.quantity = other.quantity == null ? null : other.quantity.copy();
+        this.shippedQuantity = other.shippedQuantity == null ? null : other.shippedQuantity.copy();
         this.distinct = other.distinct;
     }
 
@@ -523,19 +529,49 @@ public class ShipmentCriteria implements Serializable, Criteria {
         this.shippingMethodId = shippingMethodId;
     }
 
-    public LongFilter getOrderId() {
-        return orderId;
+    public LongFilter getOrderItemId() {
+        return orderItemId;
     }
 
-    public LongFilter orderId() {
-        if (orderId == null) {
-            orderId = new LongFilter();
+    public LongFilter orderItemId() {
+        if (orderItemId == null) {
+            orderItemId = new LongFilter();
         }
-        return orderId;
+        return orderItemId;
     }
 
-    public void setOrderId(LongFilter orderId) {
-        this.orderId = orderId;
+    public void setOrderItemId(LongFilter orderItemId) {
+        this.orderItemId = orderItemId;
+    }
+
+    public IntegerFilter getQuantity() {
+        return quantity;
+    }
+
+    public IntegerFilter quantity() {
+        if (quantity == null) {
+            quantity = new IntegerFilter();
+        }
+        return quantity;
+    }
+
+    public void setQuantity(IntegerFilter quantity) {
+        this.quantity = quantity;
+    }
+
+    public IntegerFilter getShippedQuantity() {
+        return shippedQuantity;
+    }
+
+    public IntegerFilter shippedQuantity() {
+        if (shippedQuantity == null) {
+            shippedQuantity = new IntegerFilter();
+        }
+        return shippedQuantity;
+    }
+
+    public void setShippedQuantity(IntegerFilter shippedQuantity) {
+        this.shippedQuantity = shippedQuantity;
     }
 
     public Boolean getDistinct() {
@@ -582,7 +618,9 @@ public class ShipmentCriteria implements Serializable, Criteria {
             Objects.equals(trackingUpdatesId, that.trackingUpdatesId) &&
             Objects.equals(deliveryAttemptsId, that.deliveryAttemptsId) &&
             Objects.equals(shippingMethodId, that.shippingMethodId) &&
-            Objects.equals(orderId, that.orderId) &&
+            Objects.equals(orderItemId, that.orderItemId) &&
+            Objects.equals(quantity, that.quantity) &&
+            Objects.equals(shippedQuantity, that.shippedQuantity) &&
             Objects.equals(distinct, that.distinct)
         );
     }
@@ -616,7 +654,9 @@ public class ShipmentCriteria implements Serializable, Criteria {
             trackingUpdatesId,
             deliveryAttemptsId,
             shippingMethodId,
-            orderId,
+            orderItemId,
+            quantity,
+            shippedQuantity,
             distinct
         );
     }
@@ -651,7 +691,9 @@ public class ShipmentCriteria implements Serializable, Criteria {
             (trackingUpdatesId != null ? "trackingUpdatesId=" + trackingUpdatesId + ", " : "") +
             (deliveryAttemptsId != null ? "deliveryAttemptsId=" + deliveryAttemptsId + ", " : "") +
             (shippingMethodId != null ? "shippingMethodId=" + shippingMethodId + ", " : "") +
-            (orderId != null ? "orderId=" + orderId + ", " : "") +
+            (orderItemId != null ? "orderItemId=" + orderItemId + ", " : "") +
+            (quantity != null ? "quantity=" + quantity + ", " : "") +
+            (shippedQuantity != null ? "shippedQuantity=" + shippedQuantity + ", " : "") +
             (distinct != null ? "distinct=" + distinct + ", " : "") +
             "}";
     }

@@ -76,6 +76,7 @@
     <include file="config/liquibase/changelog/20250910185601_added_entity_ShippingRate.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910185701_added_entity_Shipment.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910185801_added_entity_ShipmentTracking.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250924075513_update_shipment_for_order_item_wise.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910185901_added_entity_DeliveryAttempt.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910190001_added_entity_GiftCard.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910190101_added_entity_GiftCardTransaction.xml" relativeToChangelogFile="false"/>
@@ -168,4 +169,7 @@
     <include file="config/liquibase/changelog/20250918102000_add_audit_to_order_history.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250918090000_add_orderitem_status_and_column.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250918090500_add_order_created_modified_dates.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250924000001_remove_shipping_fields_from_order.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250924000002_remove_delivery_date_fields_from_order.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250924080000_add_delivery_date_fields_to_order_item.xml" relativeToChangelogFile="false"/>
 </databaseChangeLog>

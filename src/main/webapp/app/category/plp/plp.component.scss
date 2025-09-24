@@ -230,13 +230,14 @@
   .plp-list {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px 18px; /* tighter grid gap to reduce whitespace */
+    gap: 14px 16px; /* slightly tighter grid gap to reduce whitespace */
   }
 
   .plp-card {
     background: #fff;
     border-radius: 10px;
-    padding: 12px 12px 14px; /* reduced padding to shrink white space */
+    /* remove padding so image can span full card width; we'll add padding to card-body */
+    padding: 0;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     display: flex;
     flex-direction: column;
@@ -248,6 +249,40 @@
       transform: translateY(-5px);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
+  }
+
+  /* move card padding inside card-body to allow image to be full-bleed */
+  .plp-card .card-body {
+    padding: 12px;
+  }
+
+  .card-img-container {
+    border-radius: 10px 10px 0 0;
+    background-color: #f8f9fa;
+    width: 100%;
+    flex-shrink: 0; /* prevent image container from shrinking */
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  .card-img-top {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    line-height: 0;
+    margin: 0;
+  }
+
+  /* generic image reset to avoid inline-image whitespace */
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    line-height: 0;
+    margin: 0;
+    padding: 0;
   }
 
   .card-media {
@@ -281,7 +316,7 @@
   .card-body {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px; /* reduce vertical spacing between sections */
   }
 
   .product-name {
@@ -295,17 +330,17 @@
   }
 
   .availability-status {
+    display: block; /* ensure it sits on its own line */
     font-size: 14px;
     font-weight: 500;
-    margin: 4px 0;
+    margin: 4px 0 2px 0; /* tightened spacing */
   }
 
-  .in-stock {
-    color: #28a745;
-  }
-
-  .out-of-stock {
-    color: #dc3545;
+  /* Use FontAwesome icons and small utility classes similar to ecom-search */
+  .product-stock-status small {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
 
   .price-row {
@@ -319,6 +354,7 @@
     flex-direction: row;
     align-items: baseline;
     gap: 12px;
+    margin-top: 0; /* keep it close to availability */
   }
 
   .current {
@@ -343,19 +379,19 @@
   /* delivery badge removed */
 
   .rating-chip {
-    min-width: 64px;
-    height: 34px;
-    border-radius: 20px;
-    background: #16a34a; /* darker green */
+    min-width: 36px;
+    height: 22px;
+    border-radius: 14px;
+    background: #28a745; /* same green as in-stock */
     color: white;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    /* remove top margin so pill and reviews align in the same line */
     margin-top: 0;
-    padding: 0 12px;
-    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.05) inset;
+    padding: 0 6px;
+    box-shadow: none;
+    font-size: 12px;
   }
 
   .rating-value {
@@ -366,8 +402,8 @@
     /* star inside the pill (filled) */
     content: '\2605'; /* filled star */
     display: inline-block;
-    margin-right: 8px;
-    font-size: 14px;
+    margin-right: 4px;
+    font-size: 10px;
     line-height: 1;
     color: #fff;
     opacity: 0.98;
@@ -389,8 +425,8 @@
     align-items: center;
     gap: 6px;
     line-height: 1;
-    /* match pill height to vertically center the reviews text */
-    height: 34px;
+    /* match reduced pill height */
+    height: 22px;
   }
 
   /* small grey hollow star placed immediately before the reviews text */

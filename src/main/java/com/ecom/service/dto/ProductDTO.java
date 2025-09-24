@@ -84,6 +84,8 @@ public class ProductDTO implements Serializable {
 
     private String tags;
 
+    private String imageUrl;
+
     @DecimalMin(value = "0")
     @DecimalMax(value = "5")
     private Double averageRating;
@@ -93,6 +95,8 @@ public class ProductDTO implements Serializable {
 
     @Min(value = 0)
     private Integer totalSales;
+
+    private Boolean productAvailability;
 
     @NotNull
     private Instant createdDate;
@@ -293,6 +297,14 @@ public class ProductDTO implements Serializable {
         this.tags = tags;
     }
 
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
     public Double getAverageRating() {
         return averageRating;
     }
@@ -315,6 +327,14 @@ public class ProductDTO implements Serializable {
 
     public void setTotalSales(Integer totalSales) {
         this.totalSales = totalSales;
+    }
+
+    public Boolean getProductAvailability() {
+        return productAvailability;
+    }
+
+    public void setProductAvailability(Boolean productAvailability) {
+        this.productAvailability = productAvailability;
     }
 
     public Instant getCreatedDate() {
@@ -390,9 +410,11 @@ public class ProductDTO implements Serializable {
             ", metaDescription='" + getMetaDescription() + "'" +
             ", metaKeywords='" + getMetaKeywords() + "'" +
             ", tags='" + getTags() + "'" +
+            ", imageUrl='" + getImageUrl() + "'" +
             ", averageRating=" + getAverageRating() +
             ", totalReviews=" + getTotalReviews() +
             ", totalSales=" + getTotalSales() +
+            ", productAvailability='" + getProductAvailability() + "'" +
             ", createdDate='" + getCreatedDate() + "'" +
             ", modifiedDate='" + getModifiedDate() + "'" +
             "}";
