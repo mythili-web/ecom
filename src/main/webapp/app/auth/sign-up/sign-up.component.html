@@ -202,9 +202,11 @@
     </div>
   </div>
 </ng-container>
-<div *ngIf="showSuccessPopup" class="popup-overlay">
-  <div class="popup-content">
-    <h4>Account created successfully!</h4>
-    <p>Redirecting to Sign In page in {{ popupCountdown }} seconds...</p>
+<ng-container *ngIf="showSuccessPopup">
+  <div class="card signup-card shadow-sm">
+    <div class="card-body text-center">
+      <h4>Account created successfully!</h4>
+      <p>Redirecting to Sign In page in {{ popupCountdown }} seconds...</p>
+    </div>
   </div>
-</div>
+</ng-container>
