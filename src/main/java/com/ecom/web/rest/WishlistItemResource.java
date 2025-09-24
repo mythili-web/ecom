@@ -2,9 +2,13 @@ package com.ecom.web.rest;
 
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
+import com.ecom.config.Constants;
 import com.ecom.repository.WishlistItemRepository;
 import com.ecom.service.WishlistItemService;
+import com.ecom.service.WishlistService;
 import com.ecom.service.dto.WishlistItemDTO;
+import com.ecom.util.AppDataUtil;
+import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -46,9 +50,20 @@ public class WishlistItemResource {
 
     private final WishlistItemRepository wishlistItemRepository;
 
-    public WishlistItemResource(WishlistItemService wishlistItemService, WishlistItemRepository wishlistItemRepository) {
+    private final AppDataUtil appDataUtil;
+
+    private final WishlistService wishlistService;
+
+    public WishlistItemResource(
+        WishlistItemService wishlistItemService,
+        WishlistItemRepository wishlistItemRepository,
+        AppDataUtil appDataUtil,
+        WishlistService wishlistService
+    ) {
         this.wishlistItemService = wishlistItemService;
         this.wishlistItemRepository = wishlistItemRepository;
+        this.appDataUtil = appDataUtil;
+        this.wishlistService = wishlistService;
     }
 
     /**
@@ -202,5 +217,56 @@ public class WishlistItemResource {
         Page<WishlistItemDTO> page = wishlistItemService.search(query, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    /**
+     * {@code GET  /user/wishlist-items} : get all the wishlist items for the current user.
+     *
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of wishlist items in body.
+     */
+    @GetMapping("/user/wishlist-items")
+    public ResponseEntity<Object> getUserWishlistItems() {
+        log.debug("REST request to get all wishlist items for current user");
+        var userProfile = appDataUtil.getCurrentUserProfile();
+        var wishlistItems = wishlistItemService.getUserWishlistItems(userProfile.getId());
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, wishlistItems);
+    }
+
+    /**
+     * {@code POST  /user/wishlist-items/add-product} : add a product to the current user's default wishlist.
+     *
+     * @param productId the id of the product to add.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the wishlist item in body.
+     */
+    @PostMapping("/user/wishlist-items/add-product")
+    public ResponseEntity<Object> addProductToUserWishlist(@RequestParam Long productId) {
+        log.debug("REST request to add product {} to current user's wishlist", productId);
+        var userProfile = appDataUtil.getCurrentUserProfile();
+
+        // Check if product is already in wishlist
+        if (wishlistItemService.isProductInUserWishlist(userProfile.getId(), productId)) {
+            return AppHelperUtil.prepareErrorResponse(Constants.HTTP_BAD_REQUEST, "Product already in wishlist");
+        }
+
+        // Get or create default wishlist
+        var defaultWishlist = wishlistService.getOrCreateDefaultWishlist(userProfile.getId());
+
+        // Add product to wishlist
+        var wishlistItem = wishlistItemService.addProductToUserWishlist(userProfile.getId(), productId, defaultWishlist.getId());
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, wishlistItem);
+    }
+
+    /**
+     * {@code DELETE  /user/wishlist-items/remove-product/{productId}} : remove a product from the current user's wishlist.
+     *
+     * @param productId the id of the product to remove.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)}.
+     */
+    @DeleteMapping("/user/wishlist-items/remove-product/{productId}")
+    public ResponseEntity<Object> removeProductFromUserWishlist(@PathVariable Long productId) {
+        log.debug("REST request to remove product {} from current user's wishlist", productId);
+        var userProfile = appDataUtil.getCurrentUserProfile();
+        wishlistItemService.removeProductFromUserWishlist(userProfile.getId(), productId);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, Constants.SUCCESS_MSG);
     }
 }

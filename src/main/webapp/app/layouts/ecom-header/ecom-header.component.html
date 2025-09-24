@@ -128,7 +128,7 @@
           </ng-template>
 
           <!-- Wishlist -->
-          <button class="btn btn-link text-dark p-2 position-relative me-2" (click)="goToWishlist()">
+          <button *ngIf="account" class="btn btn-link text-dark p-2 position-relative me-2" (click)="goToWishlist()">
             <fa-icon icon="heart" size="lg"></fa-icon>
             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" *ngIf="wishlistItemsCount > 0">
               {{ wishlistItemsCount }}

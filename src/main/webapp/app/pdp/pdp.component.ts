@@ -38,7 +38,7 @@ export class PdpComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private http: HttpClient,
-    private accountService: AccountService,
+    public accountService: AccountService,
     private ecomLayoutService: EcomLayoutService,
     private userCartService: UserCartService
   ) {}
@@ -218,6 +218,39 @@ export class PdpComponent implements OnInit {
     // Show same success message as authenticated flow
     this.showSuccessMessage('Product added to cart successfully!');
     console.log('Product added to guest cart');
+  }
+
+  addToWishlist(): void {
+    if (!this.product) {
+      return;
+    }
+
+    if (!this.accountService.isAuthenticated()) {
+      this.showErrorMessage('Please login to add items to wishlist');
+      return;
+    }
+
+    this.http.post(`/api/user/wishlist-items/add-product?productId=${this.product.id}`, {}).subscribe({
+      next: (response: any) => {
+        if (response.statusCode === 200) {
+          this.showSuccessMessage('Product added to wishlist successfully!');
+          // Update wishlist count in header
+          const currentCount = this.ecomLayoutService.getCurrentWishlistItemsCount();
+          this.ecomLayoutService.updateWishlistItemsCount(currentCount + 1);
+          console.log('Product added to wishlist successfully:', response);
+        } else {
+          this.showErrorMessage(response.output || 'Failed to add product to wishlist');
+        }
+      },
+      error: (error: any) => {
+        if (error.status === 400 && error.error?.output === 'Product already in wishlist') {
+          this.showInfoMessage('Product already in your wishlist');
+        } else {
+          this.showErrorMessage(error.error?.output || 'Failed to add product to wishlist');
+          console.error('Error adding product to wishlist:', error);
+        }
+      },
+    });
   }
 
   private getGuestCart(): any[] {

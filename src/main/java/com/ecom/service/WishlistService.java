@@ -7,6 +7,7 @@ import com.ecom.repository.WishlistRepository;
 import com.ecom.repository.search.WishlistSearchRepository;
 import com.ecom.service.dto.WishlistDTO;
 import com.ecom.service.mapper.WishlistMapper;
+import java.util.List;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -141,5 +142,97 @@ public class WishlistService {
     public Page<WishlistDTO> search(String query, Pageable pageable) {
         log.debug("Request to search for a page of Wishlists for query {}", query);
         return wishlistSearchRepository.search(query, pageable).map(wishlistMapper::toDto);
+    }
+
+    /**
+     * Get all wishlists for a specific user.
+     *
+     * @param userId the id of the user.
+     * @return the list of wishlists.
+     */
+    @Transactional(readOnly = true)
+    public List<WishlistDTO> getUserWishlists(Long userId) {
+        log.debug("Request to get all Wishlists for user : {}", userId);
+        return wishlistRepository.findByUserId(userId).stream().map(wishlistMapper::toDto).toList();
+    }
+
+    /**
+     * Get one wishlist by id for a specific user.
+     *
+     * @param userId the id of the user.
+     * @param wishlistId the id of the wishlist.
+     * @return the entity.
+     */
+    @Transactional(readOnly = true)
+    public Optional<WishlistDTO> getUserWishlist(Long userId, Long wishlistId) {
+        log.debug("Request to get Wishlist : {} for user : {}", wishlistId, userId);
+        return wishlistRepository.findByUserIdAndId(userId, wishlistId).map(wishlistMapper::toDto);
+    }
+
+    /**
+     * Create a wishlist for a specific user.
+     *
+     * @param wishlistDTO the entity to save.
+     * @param userId the id of the user.
+     * @return the persisted entity.
+     */
+    public WishlistDTO createUserWishlist(WishlistDTO wishlistDTO, Long userId) {
+        log.debug("Request to create Wishlist : {} for user : {}", wishlistDTO, userId);
+        // Set the user for the wishlist
+        wishlistDTO.setUser(new com.ecom.service.dto.UserProfileDTO());
+        wishlistDTO.getUser().setId(userId);
+        return save(wishlistDTO);
+    }
+
+    /**
+     * Update a wishlist for a specific user.
+     *
+     * @param wishlistDTO the entity to update.
+     * @param userId the id of the user.
+     * @return the persisted entity.
+     */
+    public Optional<WishlistDTO> updateUserWishlist(WishlistDTO wishlistDTO, Long userId) {
+        log.debug("Request to update Wishlist : {} for user : {}", wishlistDTO, userId);
+        Optional<Wishlist> existingWishlist = wishlistRepository.findByUserIdAndId(userId, wishlistDTO.getId());
+        if (existingWishlist.isPresent()) {
+            return partialUpdate(wishlistDTO);
+        }
+        return Optional.empty();
+    }
+
+    /**
+     * Delete a wishlist for a specific user.
+     *
+     * @param userId the id of the user.
+     * @param wishlistId the id of the wishlist.
+     */
+    public void deleteUserWishlist(Long userId, Long wishlistId) {
+        log.debug("Request to delete Wishlist : {} for user : {}", wishlistId, userId);
+        Optional<Wishlist> wishlist = wishlistRepository.findByUserIdAndId(userId, wishlistId);
+        if (wishlist.isPresent()) {
+            delete(wishlistId);
+        }
+    }
+
+    /**
+     * Get or create default wishlist for a specific user.
+     *
+     * @param userId the id of the user.
+     * @return the default wishlist.
+     */
+    public WishlistDTO getOrCreateDefaultWishlist(Long userId) {
+        log.debug("Request to get or create default wishlist for user : {}", userId);
+        Optional<Wishlist> existingDefault = wishlistRepository.findByUserIdAndIsDefaultTrue(userId);
+        if (existingDefault.isPresent()) {
+            return wishlistMapper.toDto(existingDefault.get());
+        }
+
+        // Create default wishlist
+        WishlistDTO defaultWishlist = new WishlistDTO();
+        defaultWishlist.setName("My Wishlist");
+        defaultWishlist.setIsDefault(true);
+        defaultWishlist.setIsPublic(false);
+        defaultWishlist.setCreatedAt(java.time.Instant.now());
+        return createUserWishlist(defaultWishlist, userId);
     }
 }

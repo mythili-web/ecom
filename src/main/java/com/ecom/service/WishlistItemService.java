@@ -7,6 +7,7 @@ import com.ecom.repository.WishlistItemRepository;
 import com.ecom.repository.search.WishlistItemSearchRepository;
 import com.ecom.service.dto.WishlistItemDTO;
 import com.ecom.service.mapper.WishlistItemMapper;
+import java.util.List;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -141,5 +142,72 @@ public class WishlistItemService {
     public Page<WishlistItemDTO> search(String query, Pageable pageable) {
         log.debug("Request to search for a page of WishlistItems for query {}", query);
         return wishlistItemSearchRepository.search(query, pageable).map(wishlistItemMapper::toDto);
+    }
+
+    /**
+     * Get all wishlist items for a specific user.
+     *
+     * @param userId the id of the user.
+     * @return the list of wishlist items.
+     */
+    @Transactional(readOnly = true)
+    public List<WishlistItemDTO> getUserWishlistItems(Long userId) {
+        log.debug("Request to get all WishlistItems for user : {}", userId);
+        return wishlistItemRepository.findByWishlistUserId(userId).stream().map(wishlistItemMapper::toDto).toList();
+    }
+
+    /**
+     * Check if product is already in user's wishlist.
+     *
+     * @param userId the id of the user.
+     * @param productId the id of the product.
+     * @return true if product is in wishlist.
+     */
+    @Transactional(readOnly = true)
+    public boolean isProductInUserWishlist(Long userId, Long productId) {
+        log.debug("Request to check if product {} is in wishlist for user : {}", productId, userId);
+        return wishlistItemRepository.findByWishlistUserIdAndProductId(userId, productId).isPresent();
+    }
+
+    /**
+     * Add product to user's default wishlist.
+     *
+     * @param userId the id of the user.
+     * @param productId the id of the product.
+     * @param wishlistId the id of the wishlist.
+     * @return the created wishlist item.
+     */
+    public WishlistItemDTO addProductToUserWishlist(Long userId, Long productId, Long wishlistId) {
+        log.debug("Request to add product {} to wishlist {} for user : {}", productId, wishlistId, userId);
+
+        // Check if already exists
+        Optional<WishlistItem> existing = wishlistItemRepository.findByWishlistUserIdAndProductId(userId, productId);
+        if (existing.isPresent()) {
+            return wishlistItemMapper.toDto(existing.get());
+        }
+
+        // Create new wishlist item
+        WishlistItemDTO wishlistItemDTO = new WishlistItemDTO();
+        wishlistItemDTO.setAddedAt(java.time.Instant.now());
+        wishlistItemDTO.setProduct(new com.ecom.service.dto.ProductDTO());
+        wishlistItemDTO.getProduct().setId(productId);
+        wishlistItemDTO.setWishlist(new com.ecom.service.dto.WishlistDTO());
+        wishlistItemDTO.getWishlist().setId(wishlistId);
+
+        return save(wishlistItemDTO);
+    }
+
+    /**
+     * Remove product from user's wishlist.
+     *
+     * @param userId the id of the user.
+     * @param productId the id of the product.
+     */
+    public void removeProductFromUserWishlist(Long userId, Long productId) {
+        log.debug("Request to remove product {} from wishlist for user : {}", productId, userId);
+        Optional<WishlistItem> existing = wishlistItemRepository.findByWishlistUserIdAndProductId(userId, productId);
+        if (existing.isPresent()) {
+            delete(existing.get().getId());
+        }
     }
 }

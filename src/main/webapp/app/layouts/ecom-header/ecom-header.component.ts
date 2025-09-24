@@ -94,6 +94,9 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
                 console.error('Failed to refresh cart after login:', err);
               }
             );
+
+          // Fetch wishlist count for authenticated user
+          this.fetchWishlistCount();
         } else {
           // When user logs out or is unauthenticated, or in vendor route, hydrate guest cart from localStorage and listen for changes
           try {
@@ -244,6 +247,11 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
         this.showSuggestions = false;
       }
     });
+
+    // Fetch initial wishlist count if user is authenticated
+    if (this.accountService.isAuthenticated() && !this.isVendorRoute()) {
+      this.fetchWishlistCount();
+    }
   }
 
   ngOnDestroy(): void {
@@ -349,5 +357,22 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
 
   private isVendorRoute(): boolean {
     return window.location.pathname.startsWith(VENDOR_ROUTE_PREFIX);
+  }
+
+  private fetchWishlistCount(): void {
+    this.http.get('/api/user/wishlist-items').subscribe({
+      next: (response: any) => {
+        if (response.statusCode === 200 && response.output) {
+          const count = Array.isArray(response.output) ? response.output.length : 0;
+          this.ecomLayoutService.updateWishlistItemsCount(count);
+        } else {
+          this.ecomLayoutService.updateWishlistItemsCount(0);
+        }
+      },
+      error: (error: any) => {
+        console.error('Failed to fetch wishlist count:', error);
+        this.ecomLayoutService.updateWishlistItemsCount(0);
+      },
+    });
   }
 }
