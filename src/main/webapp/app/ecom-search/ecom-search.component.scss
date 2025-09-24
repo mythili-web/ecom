@@ -109,17 +109,27 @@
 
   .sort-label {
     font-weight: 600;
-    color: #495057;
+    color: #6b7280; /* match PLP gray-500 */
     margin-right: 8px;
     white-space: nowrap; /* keep 'Sort by :' on one line */
+    font-size: 14px; /* match PLP font size */
   }
 
   .sort-control select {
-    border-radius: 6px;
-    padding: 6px 10px;
+    border-radius: 4px; /* match PLP border-radius */
+    padding: 8px 12px; /* match PLP padding */
     box-sizing: border-box;
     width: 100%;
     max-width: 240px; /* prevents overflow beyond card */
+    font-size: 14px; /* match PLP font size */
+    color: #333; /* match PLP color */
+    border: 1px solid #e6e6ee; /* match PLP border */
+
+    &:focus {
+      outline: none;
+      border-color: #533f03;
+      box-shadow: 0 0 0 2px rgba(83, 63, 3, 0.2);
+    }
   }
 
   /* ensure control container doesn't force overflow */
@@ -139,12 +149,25 @@
 
   .filters-header {
     display: flex;
-    align-items: center;
+    align-items: baseline; /* match PLP align-items */
     justify-content: space-between;
+    margin-bottom: 12px; /* match PLP margin-bottom */
+
+    h3 {
+      margin: 0;
+      font-size: 16px; /* match PLP font-size */
+      color: #111827; /* match PLP color */
+    }
+  }
+
+  .filters-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* match PLP gap */
   }
 
   .filters-body {
-    margin-top: 10px;
+    margin-top: 10px; /* keep existing, but ensure filter-group margin is correct */
   }
 
   .filter-group {
@@ -152,26 +175,66 @@
       font-weight: 600;
       color: #495057;
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 8px; /* match PLP margin-top for price-range */
     }
 
     .price-range {
       display: flex;
-      gap: 8px;
+      gap: 6px; /* match PLP gap */
 
       .price-input {
-        flex: 1;
+        flex: 1 1 0;
+        max-width: calc(50% - 6px); /* match PLP max-width calculation */
+        box-sizing: border-box;
+        padding: 8px 10px; /* match PLP padding */
+        border: 1px solid #e6e6ee; /* match PLP border */
+        border-radius: 6px; /* match PLP border-radius */
+        background: #fff;
+        font-size: 14px; /* match PLP font size */
       }
     }
 
+    .filter-actions {
+      margin-top: 8px; /* match PLP margin-top */
+      position: relative;
+      z-index: 2; /* ensure visible above sibling content */
+      width: 100%;
+      display: flex;
+      justify-content: stretch;
+    }
+
     .apply-btn {
-      background: #4a3910; /* match supplied image golden-brown */
+      background: #533f03; /* match PLP primary theme color */
       border: none;
       color: #fff;
-      padding: 10px 12px;
-      border-radius: 6px;
+      padding: 10px 12px; /* match PLP padding */
+      border-radius: 6px; /* match PLP border-radius */
       width: 100%;
-      font-weight: 700;
+      font-weight: 700; /* match PLP font-weight */
+      cursor: pointer;
+      transition: background 120ms ease, transform 80ms ease;
+
+      &:hover {
+        background: #422b01; /* match PLP hover color */
+      }
+
+      &:active {
+        transform: translateY(1px);
+      }
+    }
+
+    .rating-filters {
+      display: flex;
+      flex-direction: column;
+      gap: 10px; /* match PLP gap */
+      padding-left: 6px; /* match PLP padding-left */
+    }
+
+    .form-check {
+      display: flex;
+      align-items: center;
+      gap: 8px; /* match PLP gap */
+      color: #6b7280; /* match PLP color */
     }
   }
 }
