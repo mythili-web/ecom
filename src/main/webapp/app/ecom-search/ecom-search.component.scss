@@ -19,6 +19,14 @@
   margin-top: 1rem;
 }
 
+/* Search header styling when inside search-main */
+.search-main .search-header {
+  border-bottom: 1px solid #dee2e6;
+  margin-bottom: 1rem;
+  background: #f8f9fa;
+  padding: 1rem 0;
+}
+
 /* Make the left sidebar column flush with the page edge like PLP on large screens */
 @media (min-width: 992px) {
   /* Mirror PLP: fixed sidebar width + main area flex */
