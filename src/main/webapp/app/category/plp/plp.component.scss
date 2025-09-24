@@ -316,7 +316,7 @@
   .card-body {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px; /* reduce vertical spacing between sections */
   }
 
   .product-name {
@@ -333,7 +333,7 @@
     display: block; /* ensure it sits on its own line */
     font-size: 14px;
     font-weight: 500;
-    margin: 6px 0 4px 0; /* a bit more top spacing to separate from title */
+    margin: 4px 0 2px 0; /* tightened spacing */
   }
 
   /* Use FontAwesome icons and small utility classes similar to ecom-search */
@@ -354,6 +354,7 @@
     flex-direction: row;
     align-items: baseline;
     gap: 12px;
+    margin-top: 0; /* keep it close to availability */
   }
 
   .current {
@@ -378,9 +379,9 @@
   /* delivery badge removed */
 
   .rating-chip {
-    min-width: 48px;
-    height: 26px;
-    border-radius: 16px;
+    min-width: 36px;
+    height: 22px;
+    border-radius: 14px;
     background: #28a745; /* same green as in-stock */
     color: white;
     display: inline-flex;
@@ -388,9 +389,9 @@
     justify-content: center;
     font-weight: 700;
     margin-top: 0;
-    padding: 0 8px;
+    padding: 0 6px;
     box-shadow: none;
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .rating-value {
@@ -401,15 +402,15 @@
     /* star inside the pill (filled) */
     content: '\2605'; /* filled star */
     display: inline-block;
-    margin-right: 6px;
-    font-size: 12px;
+    margin-right: 4px;
+    font-size: 10px;
     line-height: 1;
     color: #fff;
     opacity: 0.98;
   }
 
   .rating-block {
-    margin-top: 8px;
+    margin-top: 6px;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -425,7 +426,7 @@
     gap: 6px;
     line-height: 1;
     /* match reduced pill height */
-    height: 26px;
+    height: 22px;
   }
 
   /* small grey hollow star placed immediately before the reviews text */
