@@ -69,16 +69,6 @@ interface OrderItemWithDetails {
 
 interface OrderFilters {
   status?: string;
-  paymentStatus?: string;
-  orderDateFrom?: string;
-  orderDateTo?: string;
-}
-
-interface OrderFilters {
-  status?: string;
-  paymentStatus?: string;
-  orderDateFrom?: string;
-  orderDateTo?: string;
 }
 
 @Component({
@@ -108,9 +98,6 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
   filters = {
     search: '',
     status: '',
-    paymentStatus: '',
-    orderDateFrom: '',
-    orderDateTo: '',
   };
 
   // Order status options
@@ -123,16 +110,6 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
     { value: 'DELIVERED', label: 'Delivered' },
     { value: 'CANCELLED', label: 'Cancelled' },
     { value: 'RETURNED', label: 'Returned' },
-  ];
-
-  // Payment status options
-  paymentStatuses = [
-    { value: '', label: 'All Payment Statuses' },
-    { value: 'PENDING', label: 'Pending' },
-    { value: 'COMPLETED', label: 'Completed' },
-    { value: 'FAILED', label: 'Failed' },
-    { value: 'REFUNDED', label: 'Refunded' },
-    { value: 'CANCELLED', label: 'Cancelled' },
   ];
 
   constructor(private http: HttpClient, private accountService: AccountService, private modalService: NgbModal) {}
@@ -189,18 +166,6 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
       params = params.set('status.equals', this.filters.status);
     }
 
-    if (this.filters.paymentStatus) {
-      params = params.set('paymentStatus.equals', this.filters.paymentStatus);
-    }
-
-    if (this.filters.orderDateFrom) {
-      params = params.set('orderDate.greaterThanOrEqual', this.filters.orderDateFrom);
-    }
-
-    if (this.filters.orderDateTo) {
-      params = params.set('orderDate.lessThanOrEqual', this.filters.orderDateTo);
-    }
-
     this.http
       .get<ApiResponseDTO>(`/api/user/orders`, { params })
       .pipe(takeUntil(this.destroy$))
@@ -241,26 +206,17 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
     this.filters = {
       search: '',
       status: '',
-      paymentStatus: '',
-      orderDateFrom: '',
-      orderDateTo: '',
     };
     this.currentPage = 0;
     this.loadOrders();
   }
 
   anyFilterApplied(): boolean {
-    return !!(this.filters.status || this.filters.paymentStatus || this.filters.orderDateFrom || this.filters.orderDateTo);
+    return !!this.filters.status;
   }
 
   setStatusFilter(status: string): void {
     this.filters.status = status;
-    this.currentPage = 0;
-    this.loadOrders();
-  }
-
-  setPaymentStatusFilter(status: string): void {
-    this.filters.paymentStatus = status;
     this.currentPage = 0;
     this.loadOrders();
   }
@@ -274,17 +230,6 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
       DELIVERED: 'badge-success',
       CANCELLED: 'badge-danger',
       RETURNED: 'badge-secondary',
-    };
-    return `badge ${statusClasses[status] || 'badge-secondary'}`;
-  }
-
-  getPaymentStatusBadgeClass(status: string): string {
-    const statusClasses: { [key: string]: string } = {
-      PENDING: 'badge-warning',
-      COMPLETED: 'badge-success',
-      FAILED: 'badge-danger',
-      REFUNDED: 'badge-info',
-      CANCELLED: 'badge-secondary',
     };
     return `badge ${statusClasses[status] || 'badge-secondary'}`;
   }

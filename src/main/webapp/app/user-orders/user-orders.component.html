@@ -23,28 +23,6 @@
             </div>
           </div>
         </div>
-        <div class="filter-group">
-          <label>Payment Status</label>
-          <div class="status-filters">
-            <div *ngFor="let status of paymentStatuses" class="status-option" [class.active]="filters.paymentStatus === status.value">
-              <button
-                type="button"
-                class="status-btn"
-                (click)="setPaymentStatusFilter(status.value)"
-                [class.selected]="filters.paymentStatus === status.value"
-              >
-                {{ status.label }}
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="filter-group">
-          <label>Order Date Range</label>
-          <div class="date-range">
-            <input type="date" class="date-input" [(ngModel)]="filters.orderDateFrom" (change)="applyFilters()" placeholder="From" />
-            <input type="date" class="date-input" [(ngModel)]="filters.orderDateTo" (change)="applyFilters()" placeholder="To" />
-          </div>
-        </div>
       </div>
     </div>
   </div>
