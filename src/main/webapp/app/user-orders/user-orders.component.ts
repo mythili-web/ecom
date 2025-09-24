@@ -90,9 +90,9 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
 
   // Pagination
   totalElements = 0;
-  pageSize = 10;
+  size = 10;
   pageSizeOptions = [5, 10, 25, 50];
-  currentPage = 0;
+  page = 0;
 
   // Filters
   filters = {
@@ -152,7 +152,7 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  loadOrders(page = 0, size = this.pageSize): void {
+  loadOrders(page = 0, size = this.size): void {
     this.loading = true;
     this.error = null;
 
@@ -192,13 +192,13 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
   }
 
   onPageChange(page: number, size: number): void {
-    this.currentPage = page;
-    this.pageSize = size;
+    this.page = page;
+    this.size = size;
     this.loadOrders(page, size);
   }
 
   applyFilters(): void {
-    this.currentPage = 0;
+    this.page = 0;
     this.loadOrders();
   }
 
@@ -207,7 +207,7 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
       search: '',
       status: '',
     };
-    this.currentPage = 0;
+    this.page = 0;
     this.loadOrders();
   }
 
@@ -217,7 +217,7 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
 
   setStatusFilter(status: string): void {
     this.filters.status = status;
-    this.currentPage = 0;
+    this.page = 0;
     this.loadOrders();
   }
 
@@ -264,12 +264,18 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
   }
 
   getTotalPages(): number {
-    return Math.ceil(this.totalElements / this.pageSize);
+    return Math.ceil(this.totalElements / this.size);
   }
 
   getPageNumbers(): number[] {
-    const totalPages = this.getTotalPages();
-    return Array.from({ length: totalPages }, (_, i) => i);
+    const totalPages = Math.ceil(this.totalElements / this.size);
+    const startPage = Math.max(0, this.page - 2);
+    const endPage = Math.min(totalPages - 1, this.page + 2);
+    const pages: number[] = [];
+    for (let i = startPage; i <= endPage; i++) {
+      pages.push(i);
+    }
+    return pages;
   }
 
   viewOrderDetails(item: OrderItemWithDetails): void {

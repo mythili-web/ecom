@@ -273,11 +273,12 @@
         background-color: #e9ecef;
         border-color: #adb5bd;
       }
+    }
 
-      &.active {
-        background-color: $primary;
-        border-color: $primary;
-      }
+    .page-link.active {
+      background-color: white !important;
+      border-color: $primary !important;
+      color: $primary !important;
     }
   }
 
