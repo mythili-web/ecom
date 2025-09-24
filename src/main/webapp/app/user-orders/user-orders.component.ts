@@ -244,6 +244,22 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
     this.loadOrders();
   }
 
+  anyFilterApplied(): boolean {
+    return !!(this.filters.status || this.filters.paymentStatus || this.filters.orderDateFrom || this.filters.orderDateTo);
+  }
+
+  setStatusFilter(status: string): void {
+    this.filters.status = status;
+    this.currentPage = 0;
+    this.loadOrders();
+  }
+
+  setPaymentStatusFilter(status: string): void {
+    this.filters.paymentStatus = status;
+    this.currentPage = 0;
+    this.loadOrders();
+  }
+
   getStatusBadgeClass(status: string): string {
     const statusClasses: { [key: string]: string } = {
       PENDING: 'badge-warning',

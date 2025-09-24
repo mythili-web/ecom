@@ -1,84 +1,74 @@
-<div class="user-orders-container">
-  <div class="container-fluid py-4">
-    <!-- Page Header -->
-    <div class="row mb-4">
-      <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center">
-          <div>
-            <h1 class="h3 mb-1">My Orders</h1>
-            <p class="text-muted mb-0">View and manage your order history</p>
-          </div>
-          <div class="d-flex gap-2">
-            <button type="button" class="btn btn-outline-primary" (click)="clearFilters()" [disabled]="loading">
-              <fa-icon icon="filter" class="me-1"></fa-icon>
-              Clear Filters
-            </button>
-          </div>
+<div class="user-orders-page">
+  <div class="user-orders-sidebar">
+    <div class="filters-box">
+      <div class="filters-header">
+        <h3>Filter Orders</h3>
+        <div class="filters-header-actions">
+          <button *ngIf="anyFilterApplied()" class="clear-all" (click)="clearFilters()">CLEAR ALL</button>
         </div>
       </div>
-    </div>
-
-    <!-- Filters Section -->
-    <div class="row mb-2">
-      <div class="col-12">
-        <div class="card shadow-sm">
-          <div class="card-header">
-            <h5 class="mb-0">
-              <fa-icon icon="filter" class="me-2"></fa-icon>
-              Filter Orders
-            </h5>
-          </div>
-          <div class="card-body">
-            <div class="row g-3">
-              <div class="col-md-3">
-                <label for="statusFilter" class="form-label">Order Status</label>
-                <select id="statusFilter" class="form-select" [(ngModel)]="filters.status" (change)="applyFilters()">
-                  <option *ngFor="let status of orderStatuses" [value]="status.value">
-                    {{ status.label }}
-                  </option>
-                </select>
-              </div>
-              <div class="col-md-3">
-                <label for="paymentStatusFilter" class="form-label">Payment Status</label>
-                <select id="paymentStatusFilter" class="form-select" [(ngModel)]="filters.paymentStatus" (change)="applyFilters()">
-                  <option *ngFor="let status of paymentStatuses" [value]="status.value">
-                    {{ status.label }}
-                  </option>
-                </select>
-              </div>
-              <div class="col-md-3">
-                <label for="dateFromFilter" class="form-label">Order Date From</label>
-                <input type="date" id="dateFromFilter" class="form-control" [(ngModel)]="filters.orderDateFrom" (change)="applyFilters()" />
-              </div>
-              <div class="col-md-3">
-                <label for="dateToFilter" class="form-label">Order Date To</label>
-                <input type="date" id="dateToFilter" class="form-control" [(ngModel)]="filters.orderDateTo" (change)="applyFilters()" />
-              </div>
+      <div class="filters-body">
+        <div class="filter-group">
+          <label>Order Status</label>
+          <div class="status-filters">
+            <div *ngFor="let status of orderStatuses" class="status-option" [class.active]="filters.status === status.value">
+              <button
+                type="button"
+                class="status-btn"
+                (click)="setStatusFilter(status.value)"
+                [class.selected]="filters.status === status.value"
+              >
+                {{ status.label }}
+              </button>
             </div>
           </div>
         </div>
+        <div class="filter-group">
+          <label>Payment Status</label>
+          <div class="status-filters">
+            <div *ngFor="let status of paymentStatuses" class="status-option" [class.active]="filters.paymentStatus === status.value">
+              <button
+                type="button"
+                class="status-btn"
+                (click)="setPaymentStatusFilter(status.value)"
+                [class.selected]="filters.paymentStatus === status.value"
+              >
+                {{ status.label }}
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Order Date Range</label>
+          <div class="date-range">
+            <input type="date" class="date-input" [(ngModel)]="filters.orderDateFrom" (change)="applyFilters()" placeholder="From" />
+            <input type="date" class="date-input" [(ngModel)]="filters.orderDateTo" (change)="applyFilters()" placeholder="To" />
+          </div>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <div class="user-orders-main">
+    <!-- Page Header -->
+    <div class="page-header mb-4">
+      <h1 class="h3 mb-1">My Orders</h1>
+      <p class="text-muted mb-0">View and manage your order history</p>
     </div>
 
     <!-- Loading State -->
-    <div *ngIf="loading" class="row">
-      <div class="col-12">
-        <div class="text-center py-5">
-          <div class="ecom-inline-loading">
-            <div class="spinner"></div>
-            <span class="text">Loading your orders...</span>
-          </div>
-        </div>
+    <div class="no-orders" *ngIf="loading">
+      <div class="ecom-inline-loading">
+        <div class="spinner"></div>
+        <span class="text">Loading your orders...</span>
       </div>
     </div>
 
     <!-- Error State -->
-    <div *ngIf="error && !loading" class="row">
-      <div class="col-12">
-        <div class="alert alert-danger" role="alert">
-          <fa-icon icon="exclamation-triangle" class="me-2"></fa-icon>
-          {{ error }}
-        </div>
+    <div *ngIf="error && !loading" class="error-message">
+      <div class="alert alert-danger" role="alert">
+        <fa-icon icon="exclamation-triangle" class="me-2"></fa-icon>
+        {{ error }}
       </div>
     </div>
 
