@@ -5,11 +5,12 @@
       <div class="container">
         <div class="row">
           <div class="col-12">
-            <h1 class="h3 mb-3">Search Results</h1>
-
-            <!-- Search Summary -->
-            <div class="search-summary" *ngIf="query">
-              <span class="text-muted"> {{ totalElements }} results for "{{ query }}" </span>
+            <div class="d-flex align-items-center mb-3">
+              <h1 class="h3 mb-0 me-3">Search Results:</h1>
+              <!-- Search Summary -->
+              <div class="search-summary" *ngIf="query">
+                <span class="text-muted">{{ totalElements }} results for "{{ query }}"</span>
+              </div>
             </div>
           </div>
         </div>

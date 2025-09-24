@@ -28,20 +28,19 @@ export class EcomSearchComponent implements OnInit {
   constructor(private route: ActivatedRoute, private router: Router, private searchService: SearchService) {}
 
   ngOnInit(): void {
-    // Get search query from URL params
-    this.route.queryParams.subscribe(params => {
-      this.query = params['q'] || '';
-      this.page = +params['page'] || 0;
-      this.sort = params['sort'] || 'name,asc';
-      this.priceMin = params['priceMin'] ? +params['priceMin'] : null;
-      this.priceMax = params['priceMax'] ? +params['priceMax'] : null;
-      this.categoryId = params['categoryId'] ? +params['categoryId'] : null;
-      this.inStockOnly = params['inStockOnly'] === 'true';
+    // Get initial search query from URL params (similar to PLP component approach)
+    const params = this.route.snapshot.queryParams;
+    this.query = params['q'] || '';
+    this.page = +params['page'] || 0;
+    this.sort = params['sort'] || 'name,asc';
+    this.priceMin = params['priceMin'] ? +params['priceMin'] : null;
+    this.priceMax = params['priceMax'] ? +params['priceMax'] : null;
+    this.categoryId = params['categoryId'] ? +params['categoryId'] : null;
+    this.inStockOnly = params['inStockOnly'] === 'true';
 
-      if (this.query) {
-        this.performSearch();
-      }
-    });
+    if (this.query) {
+      this.performSearch();
+    }
   }
 
   onSearchSubmit(): void {
@@ -98,6 +97,7 @@ export class EcomSearchComponent implements OnInit {
       queryParamsHandling: 'merge',
     });
 
+    // Perform search directly instead of relying on queryParams subscription
     this.performSearch();
   }
 
