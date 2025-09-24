@@ -106,6 +106,7 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
 
   // Filters
   filters = {
+    search: '',
     status: '',
     paymentStatus: '',
     orderDateFrom: '',
@@ -181,6 +182,9 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
     let params = new HttpParams().set('page', page.toString()).set('size', size.toString()).set('sort', 'orderDate,desc');
 
     // Add filter parameters
+    if (this.filters.search) {
+      params = params.set('search', this.filters.search);
+    }
     if (this.filters.status) {
       params = params.set('status.equals', this.filters.status);
     }
@@ -235,6 +239,7 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
 
   clearFilters(): void {
     this.filters = {
+      search: '',
       status: '',
       paymentStatus: '',
       orderDateFrom: '',

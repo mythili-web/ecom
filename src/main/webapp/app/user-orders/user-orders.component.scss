@@ -1,3 +1,6 @@
+@import '~bootstrap/scss/functions';
+@import 'content/scss/bootstrap-variables';
+
 .user-orders-page {
   display: flex;
   min-height: 100vh;
@@ -50,7 +53,7 @@
         .clear-all {
           background: none;
           border: none;
-          color: #007bff;
+          color: $primary;
           font-size: 0.875rem;
           font-weight: 500;
           cursor: pointer;
@@ -102,13 +105,13 @@
 
               &:hover {
                 background: #f8f9fa;
-                border-color: #007bff;
+                border-color: $primary;
               }
 
               &.selected {
-                background: #007bff;
+                background: $primary;
                 color: white;
-                border-color: #007bff;
+                border-color: $primary;
               }
             }
           }
@@ -127,8 +130,8 @@
 
             &:focus {
               outline: none;
-              border-color: #007bff;
-              box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+              border-color: $primary;
+              box-shadow: 0 0 0 2px rgba($primary, 0.25);
             }
           }
         }
@@ -142,6 +145,45 @@
     background: #fff;
     border-radius: 8px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  }
+
+  .search-bar {
+    .search-input-wrapper {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .search-input {
+      flex: 1 1 auto;
+      padding: 12px 16px;
+      border: 1px solid #e6e6ee;
+      border-right: none;
+      border-top-left-radius: 6px;
+      border-bottom-left-radius: 6px;
+      font-size: 1rem;
+      background: #fff;
+    }
+
+    .search-btn {
+      padding: 10px 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-top-right-radius: 6px;
+      border-bottom-right-radius: 6px;
+      border: 1px solid $primary;
+      background: $primary;
+      color: #fff;
+      margin: 0; /* remove any gap */
+    }
+
+    .search-btn:hover,
+    .search-btn:focus {
+      background: darken($primary, 7%);
+      border-color: darken($primary, 7%);
+      color: #fff;
+    }
   }
 
   .error-message {
@@ -223,36 +265,18 @@
 
   .pagination {
     .page-link {
-      color: #007bff;
+      color: $primary;
       border-color: #dee2e6;
 
       &:hover {
-        color: #0056b3;
+        color: darken($primary, 15%);
         background-color: #e9ecef;
         border-color: #adb5bd;
       }
 
       &.active {
-        background-color: #007bff;
-        border-color: #007bff;
-      }
-    }
-  }
-
-  .pagination {
-    .page-link {
-      color: #007bff;
-      border-color: #dee2e6;
-
-      &:hover {
-        color: #0056b3;
-        background-color: #e9ecef;
-        border-color: #adb5bd;
-      }
-
-      &.active {
-        background-color: #007bff;
-        border-color: #007bff;
+        background-color: $primary;
+        border-color: $primary;
       }
     }
   }

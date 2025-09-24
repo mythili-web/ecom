@@ -50,6 +50,23 @@
   </div>
 
   <div class="user-orders-main">
+    <!-- Top Search Bar -->
+    <div class="search-bar mb-3">
+      <div class="search-input-wrapper">
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search your orders here"
+          [(ngModel)]="filters.search"
+          (keyup.enter)="applyFilters()"
+        />
+        <button class="btn btn-primary search-btn" (click)="applyFilters()">
+          <fa-icon icon="search" class="me-2"></fa-icon>
+          Search Orders
+        </button>
+      </div>
+    </div>
+
     <!-- Loading State -->
     <div class="no-orders" *ngIf="loading">
       <div class="ecom-inline-loading">
