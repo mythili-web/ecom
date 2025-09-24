@@ -2,12 +2,14 @@ package com.ecom.util;
 
 import com.ecom.config.Constants;
 import com.ecom.domain.Cart;
+import com.ecom.domain.Country;
 import com.ecom.domain.Product;
 import com.ecom.domain.ProductPrice;
 import com.ecom.domain.User;
 import com.ecom.domain.UserProfile;
 import com.ecom.domain.enumeration.RoleCode;
 import com.ecom.repository.CartRepository;
+import com.ecom.repository.CountryRepository;
 import com.ecom.repository.ProductPriceRepository;
 import com.ecom.repository.ProductRepository;
 import com.ecom.repository.UserProfileRepository;
@@ -50,6 +52,9 @@ public class AppDataUtil {
 
     @Autowired
     private ProductPriceRepository productPriceRepository;
+
+    @Autowired
+    private CountryRepository countryRepository;
 
     // user & user profile related utility methods start here
 
@@ -105,6 +110,33 @@ public class AppDataUtil {
             .findByUserAndIsActiveTrue(userProfile)
             .stream()
             .anyMatch(userRole -> userRole.getRole() != null && roleCode.name().equals(userRole.getRole().getCode()));
+    }
+
+    /**
+     * Return current user's country ID. If user has no country set, try to get from countryCode.
+     * If no country found, return default country ID (England = 1).
+     *
+     * @return current user's country ID
+     */
+    public Long getCurrentUserCountryId() {
+        UserProfile userProfile = getCurrentUserProfile();
+
+        // First try to get from the country relationship
+        if (userProfile.getCountry() != null) {
+            return userProfile.getCountry().getId();
+        }
+
+        // If no country relationship, try to get from countryCode
+        if (userProfile.getCountryCode() != null) {
+            Optional<Country> countryOpt = countryRepository.findByCodeIgnoreCase(userProfile.getCountryCode());
+            if (countryOpt.isPresent()) {
+                return countryOpt.get().getId();
+            }
+        }
+
+        // Default to England (id = 1) if no country found
+        log.warn("No country found for user {}, defaulting to England (id=1)", getCurrentUserLogin());
+        return 1L;
     }
 
     // user & user profile related utility methods end here

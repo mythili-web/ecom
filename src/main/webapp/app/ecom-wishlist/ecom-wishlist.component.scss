@@ -1,0 +1,91 @@
+/* Ecom Wishlist Component Styles */
+
+.card-img-container {
+  border-radius: 8px 8px 0 0;
+  background-color: #f8f9fa;
+}
+
+.card {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.wishlist-card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.card-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.4;
+  min-height: 2.8em;
+}
+
+.btn {
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.badge {
+  font-weight: 600;
+  border-radius: 20px;
+}
+
+.alert {
+  border-radius: 8px;
+  border: none;
+}
+
+/* Loading spinner customization */
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .card-img-container {
+    height: 150px;
+  }
+
+  .h3 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Animation for card hover */
+.card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+/* Custom scrollbar for better UX */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+
+  &:hover {
+    background: #a8a8a8;
+  }
+}

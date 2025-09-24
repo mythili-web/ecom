@@ -2,7 +2,11 @@ package com.ecom.service;
 
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
+import com.ecom.domain.ProductMedia;
+import com.ecom.domain.ProductPrice;
 import com.ecom.domain.WishlistItem;
+import com.ecom.repository.ProductMediaRepository;
+import com.ecom.repository.ProductPriceRepository;
 import com.ecom.repository.WishlistItemRepository;
 import com.ecom.repository.search.WishlistItemSearchRepository;
 import com.ecom.service.dto.WishlistItemDTO;
@@ -31,14 +35,22 @@ public class WishlistItemService {
 
     private final WishlistItemSearchRepository wishlistItemSearchRepository;
 
+    private final ProductPriceRepository productPriceRepository;
+
+    private final ProductMediaRepository productMediaRepository;
+
     public WishlistItemService(
         WishlistItemRepository wishlistItemRepository,
         WishlistItemMapper wishlistItemMapper,
-        WishlistItemSearchRepository wishlistItemSearchRepository
+        WishlistItemSearchRepository wishlistItemSearchRepository,
+        ProductPriceRepository productPriceRepository,
+        ProductMediaRepository productMediaRepository
     ) {
         this.wishlistItemRepository = wishlistItemRepository;
         this.wishlistItemMapper = wishlistItemMapper;
         this.wishlistItemSearchRepository = wishlistItemSearchRepository;
+        this.productPriceRepository = productPriceRepository;
+        this.productMediaRepository = productMediaRepository;
     }
 
     /**
@@ -145,15 +157,39 @@ public class WishlistItemService {
     }
 
     /**
-     * Get all wishlist items for a specific user.
+     * Get all wishlist items for a specific user with country-specific prices and images.
      *
      * @param userId the id of the user.
+     * @param countryId the id of the country for pricing.
      * @return the list of wishlist items.
      */
     @Transactional(readOnly = true)
-    public List<WishlistItemDTO> getUserWishlistItems(Long userId) {
-        log.debug("Request to get all WishlistItems for user : {}", userId);
-        return wishlistItemRepository.findByWishlistUserId(userId).stream().map(wishlistItemMapper::toDto).toList();
+    public List<WishlistItemDTO> getUserWishlistItems(Long userId, Long countryId) {
+        log.debug("Request to get all WishlistItems for user : {} with country : {}", userId, countryId);
+        List<WishlistItemDTO> dtos = wishlistItemRepository.findByWishlistUserId(userId).stream().map(wishlistItemMapper::toDto).toList();
+
+        // Enrich with country-specific prices and images
+        for (WishlistItemDTO dto : dtos) {
+            if (dto.getProduct() != null) {
+                Long productId = dto.getProduct().getId();
+
+                // Get country-specific price
+                Optional<ProductPrice> priceOpt = productPriceRepository.findActiveByProductIdAndCountryId(productId, countryId);
+                if (priceOpt.isPresent()) {
+                    ProductPrice price = priceOpt.get();
+                    dto.getProduct().setPrice(price.getBasePrice());
+                    dto.getProduct().setDiscountPrice(price.getDiscountPrice());
+                }
+
+                // Get product image
+                List<ProductMedia> mediaList = productMediaRepository.findByProductIdAndIsActiveOrderBySortOrderAsc(productId, true);
+                if (!mediaList.isEmpty()) {
+                    dto.getProduct().setImageUrl(mediaList.get(0).getMediaUrl());
+                }
+            }
+        }
+
+        return dtos;
     }
 
     /**

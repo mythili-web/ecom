@@ -228,7 +228,8 @@ public class WishlistItemResource {
     public ResponseEntity<Object> getUserWishlistItems() {
         log.debug("REST request to get all wishlist items for current user");
         var userProfile = appDataUtil.getCurrentUserProfile();
-        var wishlistItems = wishlistItemService.getUserWishlistItems(userProfile.getId());
+        var countryId = appDataUtil.getCurrentUserCountryId();
+        var wishlistItems = wishlistItemService.getUserWishlistItems(userProfile.getId(), countryId);
         return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, wishlistItems);
     }
 
