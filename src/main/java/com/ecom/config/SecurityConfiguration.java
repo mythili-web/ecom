@@ -99,6 +99,7 @@ public class SecurityConfiguration {
             .antMatchers("/api/check-email").permitAll()
             .antMatchers("/api/auth/register-user").permitAll()
             .antMatchers("/api/products/plp").permitAll()
+            .antMatchers("/api/_search/**").permitAll()
             .antMatchers("/api/admin/**").hasAuthority(AuthoritiesConstants.ADMIN)
             .antMatchers("/api/**").authenticated()
             .antMatchers("/websocket/**").authenticated()

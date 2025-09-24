@@ -5,14 +5,17 @@ import static org.elasticsearch.index.query.QueryBuilders.queryStringQuery;
 import com.ecom.domain.Product;
 import com.ecom.repository.ProductRepository;
 import java.util.List;
-import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import org.elasticsearch.search.sort.FieldSortBuilder;
 import org.elasticsearch.search.sort.SortBuilder;
+import org.elasticsearch.search.sort.SortBuilders;
+import org.elasticsearch.search.sort.SortOrder;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.elasticsearch.core.ElasticsearchRestTemplate;
 import org.springframework.data.elasticsearch.core.SearchHit;
 import org.springframework.data.elasticsearch.core.SearchHits;
@@ -50,8 +53,36 @@ class ProductSearchRepositoryInternalImpl implements ProductSearchRepositoryInte
 
     @Override
     public Page<Product> search(String query, Pageable pageable) {
-        NativeSearchQuery nativeSearchQuery = new NativeSearchQuery(queryStringQuery(query));
-        return search(nativeSearchQuery.setPageable(pageable));
+        NativeSearchQueryBuilder queryBuilder = new NativeSearchQueryBuilder().withQuery(queryStringQuery(query));
+
+        // Handle sorting for text fields by using keyword subfields
+        if (pageable.getSort().isSorted()) {
+            for (Sort.Order order : pageable.getSort()) {
+                String fieldName = order.getProperty();
+                // Map text fields to their keyword subfields for sorting
+                if (
+                    "name".equals(fieldName) ||
+                    "description".equals(fieldName) ||
+                    "shortDescription".equals(fieldName) ||
+                    "sku".equals(fieldName) ||
+                    "barcode".equals(fieldName) ||
+                    "tags".equals(fieldName) ||
+                    "metaTitle".equals(fieldName) ||
+                    "metaDescription".equals(fieldName) ||
+                    "metaKeywords".equals(fieldName)
+                ) {
+                    fieldName = fieldName + ".keyword";
+                }
+
+                SortOrder sortOrder = order.getDirection().isAscending() ? SortOrder.ASC : SortOrder.DESC;
+                queryBuilder.withSort(SortBuilders.fieldSort(fieldName).order(sortOrder));
+            }
+        }
+
+        // Set pagination manually (without the original pageable that has the problematic sort)
+        queryBuilder.withPageable(PageRequest.of(pageable.getPageNumber(), pageable.getPageSize()));
+
+        return search(queryBuilder.build());
     }
 
     @Override

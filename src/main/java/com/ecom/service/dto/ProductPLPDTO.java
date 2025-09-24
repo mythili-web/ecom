@@ -6,7 +6,7 @@ public class ProductPLPDTO {
 
     public Long id;
     public String name;
-    public String stockStatus;
+    public Boolean productAvailability;
     public Integer totalReviews;
     public Double basePrice;
     public Double discountPrice;

@@ -3,13 +3,25 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PLP_CONSTANTS } from './plp.constants';
 
+interface PlpProduct {
+  id: number;
+  name: string;
+  productAvailability: boolean;
+  totalReviews?: number;
+  basePrice?: number;
+  discountPrice?: number;
+  currency?: string;
+  mediaUrl?: string;
+  averageRating?: number;
+}
+
 @Component({
   selector: 'app-plp',
   templateUrl: './plp.component.html',
   styleUrls: ['./plp.component.scss'],
 })
 export class PlpComponent implements OnInit {
-  products: any[] = [];
+  products: PlpProduct[] = [];
   loading = false;
   error = '';
   page = 0;
@@ -53,47 +65,51 @@ export class PlpComponent implements OnInit {
       params = params.set('categoryId.equals', this.categoryId);
     }
     params = params.set('countryId', this.countryId || '');
-    params = params.set('page', String(this.page));
-    params = params.set('size', String(this.size));
-    params = params.set('sort', this.sort);
-    if (this.priceMin !== null) {
-      params = params.set('price.greaterThanOrEqual', String(this.priceMin));
-    }
-    if (this.priceMax !== null) {
-      params = params.set('price.lessThanOrEqual', String(this.priceMax));
-    }
-    // If user selected rating checkboxes, use them. Otherwise, fall back to ratingMin numeric filter
-    if (this.selectedRatings.size > 0) {
-      // Determine whether selected ratings are numeric thresholds (e.g. '4.0') or special tokens (e.g. 'm-trusted')
-      const values = Array.from(this.selectedRatings);
-      const numericVals: number[] = [];
-      const nonNumeric: string[] = [];
-      for (const v of values) {
-        const n = Number(v);
-        if (!Number.isNaN(n)) {
-          numericVals.push(n);
-        } else {
-          nonNumeric.push(v);
-        }
-      }
 
-      if (numericVals.length > 0 && nonNumeric.length === 0) {
-        // If all selected values are numeric thresholds, use greaterThanOrEqual with the smallest threshold
-        const minThreshold = Math.min(...numericVals);
-        params = params.set('averageRating.greaterThanOrEqual', String(minThreshold));
-      } else if (numericVals.length > 0 && nonNumeric.length > 0) {
-        // Mixed selection: include numeric thresholds as 'greaterThanOrEqual' using min, and also send non-numeric tokens as a separate filter if needed
-        const minThreshold = Math.min(...numericVals);
-        params = params.set('averageRating.greaterThanOrEqual', String(minThreshold));
-        // Send non-numeric tokens as an 'in' filter (backend may ignore unknown tokens)
-        params = params.set('averageRating.in', nonNumeric.join(','));
-      } else {
-        // No numeric selections - send as 'in' for non-numeric tokens
-        params = params.set('averageRating.in', values.join(','));
-      }
-    } else if (this.ratingMin !== null) {
-      params = params.set('averageRating.greaterThanOrEqual', String(this.ratingMin));
-    }
+    // Since we're doing client-side filtering, we need to fetch all products
+    // Set a large page size to get all products, or remove pagination params
+    params = params.set('page', '0');
+    params = params.set('size', '1000'); // Large number to get all products
+    params = params.set('sort', this.sort);
+    // Note: Price and rating filtering is now done client-side since backend filtering is not working
+    // if (this.priceMin !== null) {
+    //   params = params.set('basePrice.greaterThanOrEqual', String(this.priceMin));
+    // }
+    // if (this.priceMax !== null) {
+    //   params = params.set('basePrice.lessThanOrEqual', String(this.priceMax));
+    // }
+    // If user selected rating checkboxes, use them. Otherwise, fall back to ratingMin numeric filter
+    // if (this.selectedRatings.size > 0) {
+    //   // Determine whether selected ratings are numeric thresholds (e.g. '4.0') or special tokens (e.g. 'm-trusted')
+    //   const values = Array.from(this.selectedRatings);
+    //   const numericVals: number[] = [];
+    //   const nonNumeric: string[] = [];
+    //   for (const v of values) {
+    //     const n = Number(v);
+    //     if (!Number.isNaN(n)) {
+    //       numericVals.push(n);
+    //     } else {
+    //       nonNumeric.push(v);
+    //     }
+    //   }
+
+    //   if (numericVals.length > 0 && nonNumeric.length === 0) {
+    //     // If all selected values are numeric thresholds, use greaterThanOrEqual with the smallest threshold
+    //     const minThreshold = Math.min(...numericVals);
+    //     params = params.set('averageRating.greaterThanOrEqual', String(minThreshold));
+    //   } else if (numericVals.length > 0 && nonNumeric.length > 0) {
+    //     // Mixed selection: include numeric thresholds as 'greaterThanOrEqual' using min, and also send non-numeric tokens as a separate filter if needed
+    //     const minThreshold = Math.min(...numericVals);
+    //     params = params.set('averageRating.greaterThanOrEqual', String(minThreshold));
+    //     // Send non-numeric tokens as an 'in' filter (backend may ignore unknown tokens)
+    //     params = params.set('averageRating.in', nonNumeric.join(','));
+    //   } else {
+    //     // No numeric selections - send as 'in' for non-numeric tokens
+    //     params = params.set('averageRating.in', values.join(','));
+    //   }
+    // } else if (this.ratingMin !== null) {
+    //   params = params.set('averageRating.greaterThanOrEqual', String(this.ratingMin));
+    // }
     return params;
   }
 
@@ -118,15 +134,70 @@ export class PlpComponent implements OnInit {
           // ApiResponseDTO contains output inside .output
           const out = res.body.output;
           // If backend returns Page-like structure, pull content or handle direct list
-          this.products = out.content || out;
-          this.totalElements = out.totalElements || this.products.length;
+          let allProducts = out.content || out;
+
+          // Apply client-side filtering since backend filtering is not working
+          if (this.priceMin !== null || this.priceMax !== null) {
+            allProducts = allProducts.filter((product: PlpProduct) => {
+              const price = product.basePrice || 0;
+              const minCheck = this.priceMin === null || price >= this.priceMin;
+              const maxCheck = this.priceMax === null || price <= this.priceMax;
+              return minCheck && maxCheck;
+            });
+          }
+
+          // Apply client-side rating filtering
+          if (this.selectedRatings.size > 0) {
+            allProducts = allProducts.filter((product: PlpProduct) => {
+              const rating = product.averageRating || 0;
+              return Array.from(this.selectedRatings).some(ratingFilter => {
+                const filterValue = parseFloat(ratingFilter);
+                return !isNaN(filterValue) && rating >= filterValue;
+              });
+            });
+          }
+
+          // Apply client-side sorting
+          if (this.sort) {
+            const [sortField, sortDirection] = this.sort.split(',');
+            allProducts = allProducts.sort((a: any, b: any) => {
+              let aValue: any, bValue: any;
+
+              if (sortField === 'name') {
+                aValue = a.name || '';
+                bValue = b.name || '';
+              } else if (sortField === 'productPrice.basePrice') {
+                aValue = a.basePrice || 0;
+                bValue = b.basePrice || 0;
+              } else if (sortField === 'averageRating') {
+                aValue = a.averageRating || 0;
+                bValue = b.averageRating || 0;
+              } else {
+                return 0;
+              }
+
+              if (sortDirection === 'asc') {
+                return aValue > bValue ? 1 : aValue < bValue ? -1 : 0;
+              } else {
+                return aValue < bValue ? 1 : aValue > bValue ? -1 : 0;
+              }
+            });
+          }
+
+          // Apply pagination to filtered and sorted results
+          const startIndex = this.page * this.size;
+          const endIndex = startIndex + this.size;
+          this.products = allProducts.slice(startIndex, endIndex);
+          this.totalElements = allProducts.length;
         } else {
           this.error = res.body?.message || 'Error fetching products';
+          this.autoHideError();
         }
         this.loading = false;
       },
-      error: err => {
+      error: (err: any) => {
         this.error = 'Error fetching products';
+        this.autoHideError();
         this.loading = false;
       },
     });
@@ -144,6 +215,12 @@ export class PlpComponent implements OnInit {
     // clear checkbox-based rating selections
     this.selectedRatings.clear();
     this.loadPage(0);
+  }
+
+  autoHideError(): void {
+    setTimeout(() => {
+      this.error = '';
+    }, 7000); // Hide error after 7 seconds
   }
   anyFilterApplied(): boolean {
     if (this.priceMin !== null || this.priceMax !== null) {
@@ -166,5 +243,16 @@ export class PlpComponent implements OnInit {
 
   navigateToPDP(productId: number): void {
     this.router.navigate(['/product', productId]);
+  }
+
+  getPageNumbers(): number[] {
+    const totalPages = Math.ceil(this.totalElements / this.size);
+    const startPage = Math.max(0, this.page - 2);
+    const endPage = Math.min(totalPages - 1, this.page + 2);
+    const pages: number[] = [];
+    for (let i = startPage; i <= endPage; i++) {
+      pages.push(i);
+    }
+    return pages;
   }
 }

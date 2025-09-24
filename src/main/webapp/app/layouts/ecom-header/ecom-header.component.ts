@@ -4,7 +4,7 @@ import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { AUTH_ROUTES } from 'app/config/ecom.constants';
 import { TranslateService } from '@ngx-translate/core';
-import { Subject } from 'rxjs';
+import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
 
@@ -16,6 +16,7 @@ import { ECOMMERCE_ROUTES, COMPANY_INFO, VENDOR_ROUTE_PREFIX } from 'app/config/
 import { SIGN_UP_ROUTES } from 'app/auth/sign-up/sign-up.constants';
 import { EcomLayoutService } from '../ecom-layout.service';
 import { UserCartService, CartDTO } from 'app/shared/cart/user-cart.service';
+import { SearchService } from 'app/shared/search/search.service';
 
 @Component({
   selector: 'sys-ecom-header',
@@ -32,6 +33,12 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
   // Listener reference so we can remove it on destroy
   private storageListener: ((e: StorageEvent) => void) | null = null;
+
+  // Search functionality
+  searchQuery = '';
+  searchSuggestions: string[] = [];
+  showSuggestions = false;
+  private searchSubject = new Subject<string>();
 
   // Constants
   readonly ROUTES = { ...ECOMMERCE_ROUTES, ...SIGN_UP_ROUTES };
@@ -58,7 +65,8 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
     private ecomLayoutService: EcomLayoutService,
     private userCartService: UserCartService,
     private http: HttpClient,
-    private stateStorageService: StateStorageService
+    private stateStorageService: StateStorageService,
+    private searchService: SearchService
   ) {}
 
   ngOnInit(): void {
@@ -226,6 +234,16 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
 
     // Check initial route
     this.isPaymentRoute = this.router.url.includes('/checkout/payment');
+
+    // Setup debounced search for suggestions
+    this.searchSubject.pipe(debounceTime(300), distinctUntilChanged()).subscribe(query => {
+      if (query.length >= 2) {
+        this.loadSearchSuggestions(query);
+      } else {
+        this.searchSuggestions = [];
+        this.showSuggestions = false;
+      }
+    });
   }
 
   ngOnDestroy(): void {
@@ -283,8 +301,50 @@ export class EcomHeaderComponent implements OnInit, OnDestroy {
   }
 
   openSearch(): void {
-    // TODO: Implement search functionality
-    console.log('Search functionality to be implemented');
+    // Navigate to search page
+    this.router.navigate(['/search']);
+  }
+
+  onSearchSubmit(event?: Event): void {
+    if (event) {
+      event.preventDefault();
+    }
+
+    if (this.searchQuery.trim()) {
+      // Navigate to search page with query
+      this.router.navigate(['/search'], {
+        queryParams: { q: this.searchQuery.trim() },
+      });
+
+      // Close mobile menu if open
+      this.closeMobileMenu();
+
+      // Hide suggestions
+      this.showSuggestions = false;
+    }
+  }
+
+  onSearchInput(event: any): void {
+    const query = event.target.value;
+    this.searchQuery = query;
+    this.searchSubject.next(query);
+  }
+
+  selectSuggestion(suggestion: string): void {
+    this.searchQuery = suggestion;
+    this.showSuggestions = false;
+    this.onSearchSubmit();
+  }
+
+  hideSuggestions(): void {
+    setTimeout(() => (this.showSuggestions = false), 200);
+  }
+
+  private loadSearchSuggestions(query: string): void {
+    this.searchService.getSearchSuggestions(query).subscribe(suggestions => {
+      this.searchSuggestions = suggestions;
+      this.showSuggestions = suggestions.length > 0;
+    });
   }
 
   private isVendorRoute(): boolean {

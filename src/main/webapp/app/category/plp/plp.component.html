@@ -6,8 +6,8 @@
         <select [(ngModel)]="sort" (change)="onFilterApply()">
           <option value="name,asc">Name A-Z</option>
           <option value="name,desc">Name Z-A</option>
-          <option value="basePrice,asc">Price Low-High</option>
-          <option value="basePrice,desc">Price High-Low</option>
+          <option value="productPrice.basePrice,asc">Price Low-High</option>
+          <option value="productPrice.basePrice,desc">Price High-Low</option>
           <option value="averageRating,desc">Ratings</option>
         </select>
       </div>
@@ -56,35 +56,42 @@
     </div>
 
     <!-- Centered loading state -->
-    <div class="ecom-loading-container" *ngIf="loading">
-      <div class="ecom-loading-cart">
-        <div class="wheel left"></div>
-        <div class="wheel right"></div>
+    <div class="app-loading" *ngIf="loading">
+      <div class="ecom-loading-container">
+        <div class="ecom-loading-cart">
+          <div class="wheel left"></div>
+          <div class="wheel right"></div>
+        </div>
+        <div class="ecom-loading-dots">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+        <div class="ecom-loading-text">Loading products...</div>
       </div>
-      <div class="ecom-loading-dots">
-        <div></div>
-        <div></div>
-        <div></div>
-      </div>
-      <div class="ecom-loading-text">Loading products...</div>
     </div>
 
     <!-- Product results (only show when not loading and we have products) -->
     <div *ngIf="!loading && products.length > 0">
       <div class="plp-header"></div>
 
-      <div *ngIf="loading">Loading products...</div>
       <div *ngIf="error" class="error">{{ error }}</div>
 
       <div class="plp-list">
         <div *ngFor="let p of products" class="plp-card" (click)="navigateToPDP(p.id)" style="cursor: pointer">
           <div class="card-media">
             <img class="plp-thumb" [src]="p.mediaUrl" alt="{{ p.name }}" />
-            <div class="more-count" *ngIf="p.extraImagesCount &gt; 0">+{{ p.extraImagesCount }} More</div>
           </div>
 
           <div class="card-body">
             <h3 class="product-name">{{ p.name }}</h3>
+
+            <div class="availability-status" *ngIf="!p.productAvailability">
+              <span class="out-of-stock">Out of Stock</span>
+            </div>
+            <div class="availability-status" *ngIf="p.productAvailability">
+              <span class="in-stock">In Stock</span>
+            </div>
 
             <div class="price-row">
               <div class="price-left">
@@ -106,10 +113,20 @@
         </div>
       </div>
 
-      <div class="plp-footer" *ngIf="!loading && products.length > 0">
-        <button (click)="loadPage(page - 1)" [disabled]="page <= 0">Prev</button>
-        <span>Page {{ page + 1 }}</span>
-        <button (click)="loadPage(page + 1)" [disabled]="(page + 1) * size >= totalElements">Next</button>
+      <div class="plp-footer d-flex justify-content-center mt-4" *ngIf="!loading && products.length > 0">
+        <nav aria-label="Products pagination">
+          <ul class="pagination">
+            <li class="page-item" [class.disabled]="page === 0">
+              <button class="page-link" (click)="loadPage(page - 1)" [disabled]="page === 0">Previous</button>
+            </li>
+            <li class="page-item" *ngFor="let pageNum of getPageNumbers()" [class.active]="pageNum === page">
+              <button class="page-link" (click)="loadPage(pageNum)">{{ pageNum + 1 }}</button>
+            </li>
+            <li class="page-item" [class.disabled]="(page + 1) * size >= totalElements">
+              <button class="page-link" (click)="loadPage(page + 1)" [disabled]="(page + 1) * size >= totalElements">Next</button>
+            </li>
+          </ul>
+        </nav>
       </div>
     </div>
   </div>
