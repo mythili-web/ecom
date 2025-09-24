@@ -13,6 +13,7 @@ import com.ecom.service.OrderService;
 import com.ecom.service.criteria.OrderCriteria;
 import com.ecom.service.dto.CheckoutRequestDTO;
 import com.ecom.service.dto.OrderDTO;
+import com.ecom.service.dto.OrderItemWithDetailsDTO;
 import com.ecom.service.dto.OrderSummaryDTO;
 import com.ecom.service.mapper.OrderSummaryMapper;
 import com.ecom.util.AppDataUtil;
@@ -292,17 +293,18 @@ public class OrderResource {
     }
 
     /**
-     * {@code GET  /user/orders} : Get all orders for the current authenticated user.
+     * {@code GET  /user/orders} : Get all order items for the current authenticated user.
      * Authentication required. Uses current user's profile from AppDataUtil.
      * Supports pagination and filtering by status, payment status, order date, etc.
+     * Returns data in item-wise format where each item includes order, address, and payment details.
      *
      * @param criteria the criteria which the requested entities should match (status, paymentStatus, orderDate, etc.)
      * @param pageable the pagination information
-     * @return success response with paginated list of user's OrderDTOs
+     * @return success response with paginated list of user's order items with details
      */
     @GetMapping("/user/orders")
     public ResponseEntity<Object> getUserOrders(OrderCriteria criteria, @org.springdoc.api.annotations.ParameterObject Pageable pageable) {
-        log.debug("REST request to get orders for current user with criteria: {}", criteria);
+        log.debug("REST request to get order items for current user with criteria: {}", criteria);
 
         // Get current user profile using AppDataUtil
         Optional<UserProfile> userProfileOpt = Optional.ofNullable(appDataUtil.getCurrentUserProfile());
@@ -313,7 +315,7 @@ public class OrderResource {
         }
 
         UserProfile userProfile = userProfileOpt.get();
-        log.debug("Fetching orders for user profile ID: {}", userProfile.getId());
+        log.debug("Fetching order items for user profile ID: {}", userProfile.getId());
 
         // Set customer ID filter to current user's profile ID
         if (criteria.getCustomerId() == null) {
@@ -321,16 +323,16 @@ public class OrderResource {
         }
         criteria.getCustomerId().setEquals(userProfile.getId());
 
-        // Fetch orders using OrderQueryService with criteria and pagination
-        Page<OrderSummaryDTO> ordersPage = orderQueryService.findByCriteria(criteria, pageable);
+        // Fetch order items using OrderQueryService with criteria and pagination
+        Page<OrderItemWithDetailsDTO> itemsPage = orderQueryService.findItemsByCriteria(criteria, pageable);
 
         // Get the content as list
-        List<OrderSummaryDTO> orderSummaries = ordersPage.getContent();
+        List<OrderItemWithDetailsDTO> orderItems = itemsPage.getContent();
 
         // Generate pagination headers
-        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), ordersPage);
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), itemsPage);
 
-        return ResponseEntity.ok().headers(headers).body(AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, orderSummaries));
+        return ResponseEntity.ok().headers(headers).body(AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, orderItems));
     }
 
     /**

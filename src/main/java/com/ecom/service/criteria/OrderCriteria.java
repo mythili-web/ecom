@@ -145,21 +145,11 @@ public class OrderCriteria implements Serializable, Criteria {
 
     private BigDecimalFilter taxAmount;
 
-    private BigDecimalFilter shippingAmount;
-
     private BigDecimalFilter finalAmount;
 
     private StringFilter currency;
 
     private PaymentStatusFilter paymentStatus;
-
-    private StringFilter shippingMethod;
-
-    private StringFilter trackingNumber;
-
-    private LocalDateFilter estimatedDelivery;
-
-    private LocalDateFilter actualDelivery;
 
     private CustomerTypeFilter customerType;
 
@@ -187,8 +177,6 @@ public class OrderCriteria implements Serializable, Criteria {
 
     private LongFilter orderHistoryId;
 
-    private LongFilter shipmentsId;
-
     private LongFilter deliveryAttemptsId;
 
     private LongFilter supportTicketsId;
@@ -210,14 +198,9 @@ public class OrderCriteria implements Serializable, Criteria {
         this.totalAmount = other.totalAmount == null ? null : other.totalAmount.copy();
         this.discountAmount = other.discountAmount == null ? null : other.discountAmount.copy();
         this.taxAmount = other.taxAmount == null ? null : other.taxAmount.copy();
-        this.shippingAmount = other.shippingAmount == null ? null : other.shippingAmount.copy();
         this.finalAmount = other.finalAmount == null ? null : other.finalAmount.copy();
         this.currency = other.currency == null ? null : other.currency.copy();
         this.paymentStatus = other.paymentStatus == null ? null : other.paymentStatus.copy();
-        this.shippingMethod = other.shippingMethod == null ? null : other.shippingMethod.copy();
-        this.trackingNumber = other.trackingNumber == null ? null : other.trackingNumber.copy();
-        this.estimatedDelivery = other.estimatedDelivery == null ? null : other.estimatedDelivery.copy();
-        this.actualDelivery = other.actualDelivery == null ? null : other.actualDelivery.copy();
         this.customerType = other.customerType == null ? null : other.customerType.copy();
         this.isGift = other.isGift == null ? null : other.isGift.copy();
         this.giftMessage = other.giftMessage == null ? null : other.giftMessage.copy();
@@ -231,7 +214,6 @@ public class OrderCriteria implements Serializable, Criteria {
         this.returnOrdersId = other.returnOrdersId == null ? null : other.returnOrdersId.copy();
         this.adjustmentsId = other.adjustmentsId == null ? null : other.adjustmentsId.copy();
         this.orderHistoryId = other.orderHistoryId == null ? null : other.orderHistoryId.copy();
-        this.shipmentsId = other.shipmentsId == null ? null : other.shipmentsId.copy();
         this.deliveryAttemptsId = other.deliveryAttemptsId == null ? null : other.deliveryAttemptsId.copy();
         this.supportTicketsId = other.supportTicketsId == null ? null : other.supportTicketsId.copy();
         this.customerId = other.customerId == null ? null : other.customerId.copy();
@@ -364,21 +346,6 @@ public class OrderCriteria implements Serializable, Criteria {
         this.taxAmount = taxAmount;
     }
 
-    public BigDecimalFilter getShippingAmount() {
-        return shippingAmount;
-    }
-
-    public BigDecimalFilter shippingAmount() {
-        if (shippingAmount == null) {
-            shippingAmount = new BigDecimalFilter();
-        }
-        return shippingAmount;
-    }
-
-    public void setShippingAmount(BigDecimalFilter shippingAmount) {
-        this.shippingAmount = shippingAmount;
-    }
-
     public BigDecimalFilter getFinalAmount() {
         return finalAmount;
     }
@@ -422,66 +389,6 @@ public class OrderCriteria implements Serializable, Criteria {
 
     public void setPaymentStatus(PaymentStatusFilter paymentStatus) {
         this.paymentStatus = paymentStatus;
-    }
-
-    public StringFilter getShippingMethod() {
-        return shippingMethod;
-    }
-
-    public StringFilter shippingMethod() {
-        if (shippingMethod == null) {
-            shippingMethod = new StringFilter();
-        }
-        return shippingMethod;
-    }
-
-    public void setShippingMethod(StringFilter shippingMethod) {
-        this.shippingMethod = shippingMethod;
-    }
-
-    public StringFilter getTrackingNumber() {
-        return trackingNumber;
-    }
-
-    public StringFilter trackingNumber() {
-        if (trackingNumber == null) {
-            trackingNumber = new StringFilter();
-        }
-        return trackingNumber;
-    }
-
-    public void setTrackingNumber(StringFilter trackingNumber) {
-        this.trackingNumber = trackingNumber;
-    }
-
-    public LocalDateFilter getEstimatedDelivery() {
-        return estimatedDelivery;
-    }
-
-    public LocalDateFilter estimatedDelivery() {
-        if (estimatedDelivery == null) {
-            estimatedDelivery = new LocalDateFilter();
-        }
-        return estimatedDelivery;
-    }
-
-    public void setEstimatedDelivery(LocalDateFilter estimatedDelivery) {
-        this.estimatedDelivery = estimatedDelivery;
-    }
-
-    public LocalDateFilter getActualDelivery() {
-        return actualDelivery;
-    }
-
-    public LocalDateFilter actualDelivery() {
-        if (actualDelivery == null) {
-            actualDelivery = new LocalDateFilter();
-        }
-        return actualDelivery;
-    }
-
-    public void setActualDelivery(LocalDateFilter actualDelivery) {
-        this.actualDelivery = actualDelivery;
     }
 
     public CustomerTypeFilter getCustomerType() {
@@ -679,21 +586,6 @@ public class OrderCriteria implements Serializable, Criteria {
         this.orderHistoryId = orderHistoryId;
     }
 
-    public LongFilter getShipmentsId() {
-        return shipmentsId;
-    }
-
-    public LongFilter shipmentsId() {
-        if (shipmentsId == null) {
-            shipmentsId = new LongFilter();
-        }
-        return shipmentsId;
-    }
-
-    public void setShipmentsId(LongFilter shipmentsId) {
-        this.shipmentsId = shipmentsId;
-    }
-
     public LongFilter getDeliveryAttemptsId() {
         return deliveryAttemptsId;
     }
@@ -780,14 +672,9 @@ public class OrderCriteria implements Serializable, Criteria {
             Objects.equals(totalAmount, that.totalAmount) &&
             Objects.equals(discountAmount, that.discountAmount) &&
             Objects.equals(taxAmount, that.taxAmount) &&
-            Objects.equals(shippingAmount, that.shippingAmount) &&
             Objects.equals(finalAmount, that.finalAmount) &&
             Objects.equals(currency, that.currency) &&
             Objects.equals(paymentStatus, that.paymentStatus) &&
-            Objects.equals(shippingMethod, that.shippingMethod) &&
-            Objects.equals(trackingNumber, that.trackingNumber) &&
-            Objects.equals(estimatedDelivery, that.estimatedDelivery) &&
-            Objects.equals(actualDelivery, that.actualDelivery) &&
             Objects.equals(customerType, that.customerType) &&
             Objects.equals(isGift, that.isGift) &&
             Objects.equals(giftMessage, that.giftMessage) &&
@@ -801,7 +688,6 @@ public class OrderCriteria implements Serializable, Criteria {
             Objects.equals(returnOrdersId, that.returnOrdersId) &&
             Objects.equals(adjustmentsId, that.adjustmentsId) &&
             Objects.equals(orderHistoryId, that.orderHistoryId) &&
-            Objects.equals(shipmentsId, that.shipmentsId) &&
             Objects.equals(deliveryAttemptsId, that.deliveryAttemptsId) &&
             Objects.equals(supportTicketsId, that.supportTicketsId) &&
             Objects.equals(customerId, that.customerId) &&
@@ -821,14 +707,9 @@ public class OrderCriteria implements Serializable, Criteria {
             totalAmount,
             discountAmount,
             taxAmount,
-            shippingAmount,
             finalAmount,
             currency,
             paymentStatus,
-            shippingMethod,
-            trackingNumber,
-            estimatedDelivery,
-            actualDelivery,
             customerType,
             isGift,
             giftMessage,
@@ -842,7 +723,6 @@ public class OrderCriteria implements Serializable, Criteria {
             returnOrdersId,
             adjustmentsId,
             orderHistoryId,
-            shipmentsId,
             deliveryAttemptsId,
             supportTicketsId,
             customerId,
@@ -862,14 +742,9 @@ public class OrderCriteria implements Serializable, Criteria {
             (totalAmount != null ? "totalAmount=" + totalAmount + ", " : "") +
             (discountAmount != null ? "discountAmount=" + discountAmount + ", " : "") +
             (taxAmount != null ? "taxAmount=" + taxAmount + ", " : "") +
-            (shippingAmount != null ? "shippingAmount=" + shippingAmount + ", " : "") +
             (finalAmount != null ? "finalAmount=" + finalAmount + ", " : "") +
             (currency != null ? "currency=" + currency + ", " : "") +
             (paymentStatus != null ? "paymentStatus=" + paymentStatus + ", " : "") +
-            (shippingMethod != null ? "shippingMethod=" + shippingMethod + ", " : "") +
-            (trackingNumber != null ? "trackingNumber=" + trackingNumber + ", " : "") +
-            (estimatedDelivery != null ? "estimatedDelivery=" + estimatedDelivery + ", " : "") +
-            (actualDelivery != null ? "actualDelivery=" + actualDelivery + ", " : "") +
             (customerType != null ? "customerType=" + customerType + ", " : "") +
             (isGift != null ? "isGift=" + isGift + ", " : "") +
             (giftMessage != null ? "giftMessage=" + giftMessage + ", " : "") +
@@ -883,7 +758,6 @@ public class OrderCriteria implements Serializable, Criteria {
             (returnOrdersId != null ? "returnOrdersId=" + returnOrdersId + ", " : "") +
             (adjustmentsId != null ? "adjustmentsId=" + adjustmentsId + ", " : "") +
             (orderHistoryId != null ? "orderHistoryId=" + orderHistoryId + ", " : "") +
-            (shipmentsId != null ? "shipmentsId=" + shipmentsId + ", " : "") +
             (deliveryAttemptsId != null ? "deliveryAttemptsId=" + deliveryAttemptsId + ", " : "") +
             (supportTicketsId != null ? "supportTicketsId=" + supportTicketsId + ", " : "") +
             (customerId != null ? "customerId=" + customerId + ", " : "") +

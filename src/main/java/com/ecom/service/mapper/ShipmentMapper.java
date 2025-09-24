@@ -1,9 +1,9 @@
 package com.ecom.service.mapper;
 
-import com.ecom.domain.Order;
+import com.ecom.domain.OrderItem;
 import com.ecom.domain.Shipment;
 import com.ecom.domain.ShippingMethod;
-import com.ecom.service.dto.OrderDTO;
+import com.ecom.service.dto.OrderItemDTO;
 import com.ecom.service.dto.ShipmentDTO;
 import com.ecom.service.dto.ShippingMethodDTO;
 import org.mapstruct.*;
@@ -14,7 +14,7 @@ import org.mapstruct.*;
 @Mapper(componentModel = "spring")
 public interface ShipmentMapper extends EntityMapper<ShipmentDTO, Shipment> {
     @Mapping(target = "shippingMethod", source = "shippingMethod", qualifiedByName = "shippingMethodId")
-    @Mapping(target = "order", source = "order", qualifiedByName = "orderId")
+    @Mapping(target = "orderItem", source = "orderItem", qualifiedByName = "orderItemId")
     ShipmentDTO toDto(Shipment s);
 
     @Named("shippingMethodId")
@@ -22,8 +22,8 @@ public interface ShipmentMapper extends EntityMapper<ShipmentDTO, Shipment> {
     @Mapping(target = "id", source = "id")
     ShippingMethodDTO toDtoShippingMethodId(ShippingMethod shippingMethod);
 
-    @Named("orderId")
+    @Named("orderItemId")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    OrderDTO toDtoOrderId(Order order);
+    OrderItemDTO toDtoOrderItemId(OrderItem orderItem);
 }

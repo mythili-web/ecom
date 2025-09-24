@@ -10,18 +10,65 @@ import { ECOMMERCE_ROUTES, COMPANY_INFO } from 'app/config/ecom.constants';
 import { AccountService } from 'app/core/auth/account.service';
 import { OrderDetailsModalComponent } from './order-details-modal.component';
 
-interface OrderFilters {
-  status?: string;
-  paymentStatus?: string;
-  orderDateFrom?: string;
-  orderDateTo?: string;
+interface OrderItemWithDetails {
+  id: number;
+  quantity: number;
+  unitPrice: number;
+  totalPrice: number;
+  discountAmount: number;
+  taxAmount: number;
+  productName: string;
+  productSku: string;
+  productMainImage?: string;
+  productThumbnail?: string;
+  variantInfo?: string;
+  status: string;
+  createdDate: string;
+  modifiedDate: string;
+  orderId: number;
+  orderNumber: string;
+  orderDate: string;
+  orderStatus: string;
+  orderTotalAmount: number;
+  orderFinalAmount: number;
+  orderCurrency: string;
+  orderPaymentStatus: string;
+  shippingMethod?: string;
+  trackingNumber?: string;
+  estimatedDelivery?: string;
+  actualDelivery?: string;
+  isGift: boolean;
+  giftMessage?: string;
+  couponCode?: string;
+  address: {
+    id: number;
+    type: string;
+    userAddress: {
+      id: number;
+      addressType: string;
+      addressLine1: string;
+      addressLine2?: string;
+      cityStr: string;
+      stateStr: string;
+      pincodeStr: string;
+      countryStr: string;
+      phoneNumberStr: string;
+      name: string;
+    };
+  };
+  payment: {
+    id: number;
+    gatewayTransactionId: string;
+    amount: number;
+    currency: string;
+    status: string;
+    paymentDate: string;
+    paymentType: string;
+  };
 }
 
 interface OrderFilters {
   status?: string;
-  paymentStatus?: string;
-  orderDateFrom?: string;
-  orderDateTo?: string;
 }
 
 @Component({
@@ -37,22 +84,20 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
   readonly COMPANY_INFO = COMPANY_INFO;
 
   // Data
-  orders: IOrder[] = [];
+  orderItems: OrderItemWithDetails[] = [];
   loading = false;
   error: string | null = null;
 
   // Pagination
   totalElements = 0;
-  pageSize = 10;
+  size = 10;
   pageSizeOptions = [5, 10, 25, 50];
-  currentPage = 0;
+  page = 0;
 
   // Filters
   filters = {
+    search: '',
     status: '',
-    paymentStatus: '',
-    orderDateFrom: '',
-    orderDateTo: '',
   };
 
   // Order status options
@@ -65,16 +110,6 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
     { value: 'DELIVERED', label: 'Delivered' },
     { value: 'CANCELLED', label: 'Cancelled' },
     { value: 'RETURNED', label: 'Returned' },
-  ];
-
-  // Payment status options
-  paymentStatuses = [
-    { value: '', label: 'All Payment Statuses' },
-    { value: 'PENDING', label: 'Pending' },
-    { value: 'COMPLETED', label: 'Completed' },
-    { value: 'FAILED', label: 'Failed' },
-    { value: 'REFUNDED', label: 'Refunded' },
-    { value: 'CANCELLED', label: 'Cancelled' },
   ];
 
   constructor(private http: HttpClient, private accountService: AccountService, private modalService: NgbModal) {}
@@ -117,27 +152,18 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  loadOrders(page = 0, size = this.pageSize): void {
+  loadOrders(page = 0, size = this.size): void {
     this.loading = true;
     this.error = null;
 
     let params = new HttpParams().set('page', page.toString()).set('size', size.toString()).set('sort', 'orderDate,desc');
 
     // Add filter parameters
+    if (this.filters.search) {
+      params = params.set('search', this.filters.search);
+    }
     if (this.filters.status) {
       params = params.set('status.equals', this.filters.status);
-    }
-
-    if (this.filters.paymentStatus) {
-      params = params.set('paymentStatus.equals', this.filters.paymentStatus);
-    }
-
-    if (this.filters.orderDateFrom) {
-      params = params.set('orderDate.greaterThanOrEqual', this.filters.orderDateFrom);
-    }
-
-    if (this.filters.orderDateTo) {
-      params = params.set('orderDate.lessThanOrEqual', this.filters.orderDateTo);
     }
 
     this.http
@@ -147,10 +173,10 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
         next: response => {
           const data = this.extractResponseData(response);
           if (data && data.statusCode === 200) {
-            this.orders = data.output || [];
-            // For now, we'll assume the API returns all orders in one page
+            this.orderItems = data.output || [];
+            // For now, we'll assume the API returns all items in one page
             // In a real implementation, you'd need pagination metadata from the API
-            this.totalElements = this.orders.length;
+            this.totalElements = this.orderItems.length;
           } else {
             const errorMessage = data ? data.message : 'Failed to load orders';
             this.error = errorMessage;
@@ -166,24 +192,32 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
   }
 
   onPageChange(page: number, size: number): void {
-    this.currentPage = page;
-    this.pageSize = size;
+    this.page = page;
+    this.size = size;
     this.loadOrders(page, size);
   }
 
   applyFilters(): void {
-    this.currentPage = 0;
+    this.page = 0;
     this.loadOrders();
   }
 
   clearFilters(): void {
     this.filters = {
+      search: '',
       status: '',
-      paymentStatus: '',
-      orderDateFrom: '',
-      orderDateTo: '',
     };
-    this.currentPage = 0;
+    this.page = 0;
+    this.loadOrders();
+  }
+
+  anyFilterApplied(): boolean {
+    return !!this.filters.status;
+  }
+
+  setStatusFilter(status: string): void {
+    this.filters.status = status;
+    this.page = 0;
     this.loadOrders();
   }
 
@@ -196,17 +230,6 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
       DELIVERED: 'badge-success',
       CANCELLED: 'badge-danger',
       RETURNED: 'badge-secondary',
-    };
-    return `badge ${statusClasses[status] || 'badge-secondary'}`;
-  }
-
-  getPaymentStatusBadgeClass(status: string): string {
-    const statusClasses: { [key: string]: string } = {
-      PENDING: 'badge-warning',
-      COMPLETED: 'badge-success',
-      FAILED: 'badge-danger',
-      REFUNDED: 'badge-info',
-      CANCELLED: 'badge-secondary',
     };
     return `badge ${statusClasses[status] || 'badge-secondary'}`;
   }
@@ -241,29 +264,35 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
   }
 
   getTotalPages(): number {
-    return Math.ceil(this.totalElements / this.pageSize);
+    return Math.ceil(this.totalElements / this.size);
   }
 
   getPageNumbers(): number[] {
-    const totalPages = this.getTotalPages();
-    return Array.from({ length: totalPages }, (_, i) => i);
+    const totalPages = Math.ceil(this.totalElements / this.size);
+    const startPage = Math.max(0, this.page - 2);
+    const endPage = Math.min(totalPages - 1, this.page + 2);
+    const pages: number[] = [];
+    for (let i = startPage; i <= endPage; i++) {
+      pages.push(i);
+    }
+    return pages;
   }
 
-  viewOrderDetails(order: IOrder): void {
+  viewOrderDetails(item: OrderItemWithDetails): void {
     const modalRef = this.modalService.open(OrderDetailsModalComponent, {
       size: 'lg',
       centered: true,
       backdrop: 'static',
     });
-    modalRef.componentInstance.order = order;
+    modalRef.componentInstance.orderItem = item;
   }
 
-  trackOrder(order: IOrder): void {
+  trackOrder(item: OrderItemWithDetails): void {
     // TODO: Navigate to order tracking page
-    console.log('Track order:', order);
+    console.log('Track order:', item);
   }
 
-  trackByOrderId(index: number, order: IOrder): any {
-    return order.id;
+  trackByOrderItemId(index: number, item: OrderItemWithDetails): any {
+    return item.id;
   }
 }

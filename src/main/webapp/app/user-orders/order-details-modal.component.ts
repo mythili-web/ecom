@@ -1,133 +1,237 @@
 import { Component, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { IOrder, IOrderItem } from 'app/entities/order/order.model';
+
+interface OrderItemWithDetails {
+  id: number;
+  quantity: number;
+  unitPrice: number;
+  totalPrice: number;
+  discountAmount: number;
+  taxAmount: number;
+  productName: string;
+  productSku: string;
+  productMainImage?: string;
+  productThumbnail?: string;
+  variantInfo?: string;
+  status: string;
+  createdDate: string;
+  modifiedDate: string;
+  orderId: number;
+  orderNumber: string;
+  orderDate: string;
+  orderStatus: string;
+  orderTotalAmount: number;
+  orderFinalAmount: number;
+  orderCurrency: string;
+  orderPaymentStatus: string;
+  shippingMethod?: string;
+  trackingNumber?: string;
+  estimatedDelivery?: string;
+  actualDelivery?: string;
+  isGift: boolean;
+  giftMessage?: string;
+  couponCode?: string;
+  address: {
+    id: number;
+    type: string;
+    userAddress: {
+      id: number;
+      addressType: string;
+      addressLine1: string;
+      addressLine2?: string;
+      cityStr: string;
+      stateStr: string;
+      pincodeStr: string;
+      countryStr: string;
+      phoneNumberStr: string;
+      name: string;
+    };
+  };
+  payment: {
+    id: number;
+    gatewayTransactionId: string;
+    amount: number;
+    currency: string;
+    status: string;
+    paymentDate: string;
+    paymentType: string;
+  };
+}
 
 @Component({
   selector: 'sys-order-details-modal',
   template: `
     <div class="modal-header card-header form-header">
-      <h4 class="modal-title">Order Details</h4>
+      <h4 class="modal-title">Order Details - {{ orderItem.productName }}</h4>
       <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss()"></button>
     </div>
-    <div class="modal-body" *ngIf="order">
+    <div class="modal-body" *ngIf="orderItem">
+      <!-- Product Information -->
       <div class="row mb-4">
-        <div class="col-md-6">
+        <div class="col-12">
+          <h5 class="text-primary mb-3">Product Information</h5>
+          <div class="row g-3">
+            <div class="col-md-3">
+              <img
+                [src]="orderItem.productMainImage || '/content/images/placeholder-product.png'"
+                [alt]="orderItem.productName"
+                class="img-fluid rounded"
+                style="max-width: 100%; height: 120px; object-fit: cover;"
+                onerror="this.src='/content/images/placeholder-product.png'"
+              />
+            </div>
+            <div class="col-md-9">
+              <h6 class="mb-2">{{ orderItem.productName }}</h6>
+              <div class="row g-2">
+                <div class="col-sm-6">
+                  <small class="text-muted d-block">SKU</small>
+                  <strong>{{ orderItem.productSku }}</strong>
+                </div>
+                <div class="col-sm-6" *ngIf="orderItem.variantInfo">
+                  <small class="text-muted d-block">Variant</small>
+                  <strong>{{ orderItem.variantInfo }}</strong>
+                </div>
+                <div class="col-sm-6">
+                  <small class="text-muted d-block">Quantity</small>
+                  <strong>{{ orderItem.quantity }}</strong>
+                </div>
+                <div class="col-sm-6">
+                  <small class="text-muted d-block">Unit Price</small>
+                  <strong>{{ formatCurrency(orderItem.unitPrice, orderItem.orderCurrency) }}</strong>
+                </div>
+                <div class="col-sm-6">
+                  <small class="text-muted d-block">Total Price</small>
+                  <strong class="text-success">{{ formatCurrency(orderItem.totalPrice, orderItem.orderCurrency) }}</strong>
+                </div>
+                <div class="col-sm-6" *ngIf="orderItem.discountAmount > 0">
+                  <small class="text-muted d-block">Discount</small>
+                  <strong class="text-danger">-{{ formatCurrency(orderItem.discountAmount, orderItem.orderCurrency) }}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Information -->
+      <div class="row mb-4">
+        <div class="col-12">
           <h5 class="text-primary mb-3">Order Information</h5>
           <div class="row g-2">
-            <div class="col-sm-6">
+            <div class="col-md-6">
               <small class="text-muted d-block">Order Number</small>
-              <strong>{{ order.orderNumber }}</strong>
+              <strong>{{ orderItem.orderNumber }}</strong>
             </div>
-            <div class="col-sm-6">
+            <div class="col-md-6">
               <small class="text-muted d-block">Order Date</small>
-              <strong>{{ formatDate(order.orderDate) }}</strong>
+              <strong>{{ formatDate(orderItem.orderDate) }}</strong>
             </div>
-            <div class="col-sm-6">
-              <small class="text-muted d-block">Status</small>
-              <strong>{{ order.status }}</strong>
+            <div class="col-md-6">
+              <small class="text-muted d-block">Order Status</small>
+              <span class="badge" [ngClass]="getStatusBadgeClass(orderItem.orderStatus)">{{ orderItem.orderStatus }}</span>
             </div>
-            <div class="col-sm-6">
+            <div class="col-md-6">
               <small class="text-muted d-block">Payment Status</small>
-              <strong>{{ order.paymentStatus }}</strong>
+              <span class="badge" [ngClass]="getPaymentStatusBadgeClass(orderItem.orderPaymentStatus)">{{
+                orderItem.orderPaymentStatus
+              }}</span>
             </div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <h5 class="text-primary mb-3">Order Summary</h5>
-          <div class="row g-2">
-            <div class="col-sm-6">
-              <small class="text-muted d-block">Total Amount</small>
-              <strong class="text-success">{{ formatCurrency(order.totalAmount, order.currency) }}</strong>
+            <div class="col-md-6">
+              <small class="text-muted d-block">Order Total</small>
+              <strong class="text-success">{{ formatCurrency(orderItem.orderTotalAmount, orderItem.orderCurrency) }}</strong>
             </div>
-            <div class="col-sm-6">
-              <small class="text-muted d-block">Final Amount</small>
-              <strong class="text-success">{{ formatCurrency(order.finalAmount, order.currency) }}</strong>
+            <div class="col-md-6">
+              <small class="text-muted d-block">Order Final Amount</small>
+              <strong class="text-success">{{ formatCurrency(orderItem.orderFinalAmount, orderItem.orderCurrency) }}</strong>
             </div>
-            <div class="col-sm-6" *ngIf="order.discountAmount && order.discountAmount > 0">
-              <small class="text-muted d-block">Discount</small>
-              <strong class="text-danger">-{{ formatCurrency(order.discountAmount, order.currency) }}</strong>
-            </div>
-            <div class="col-sm-6" *ngIf="order.shippingAmount && order.shippingAmount > 0">
-              <small class="text-muted d-block">Shipping</small>
-              <strong>{{ formatCurrency(order.shippingAmount, order.currency) }}</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="row mb-4" *ngIf="order.trackingNumber || order.estimatedDelivery">
-        <div class="col-12">
-          <h5 class="text-primary mb-3">Shipping Information</h5>
-          <div class="row g-2">
-            <div class="col-md-6" *ngIf="order.trackingNumber">
+            <div class="col-md-6" *ngIf="orderItem.trackingNumber">
               <small class="text-muted d-block">Tracking Number</small>
-              <strong>{{ order.trackingNumber }}</strong>
+              <strong>{{ orderItem.trackingNumber }}</strong>
             </div>
-            <div class="col-md-6" *ngIf="order.estimatedDelivery">
+            <div class="col-md-6" *ngIf="orderItem.estimatedDelivery">
               <small class="text-muted d-block">Estimated Delivery</small>
-              <strong>{{ formatDate(order.estimatedDelivery) }}</strong>
+              <strong>{{ formatDate(orderItem.estimatedDelivery) }}</strong>
             </div>
-            <div class="col-md-6" *ngIf="order.actualDelivery">
+            <div class="col-md-6" *ngIf="orderItem.actualDelivery">
               <small class="text-muted d-block">Actual Delivery</small>
-              <strong>{{ formatDate(order.actualDelivery) }}</strong>
+              <strong>{{ formatDate(orderItem.actualDelivery) }}</strong>
+            </div>
+            <div class="col-md-6" *ngIf="orderItem.couponCode">
+              <small class="text-muted d-block">Coupon Code</small>
+              <strong>{{ orderItem.couponCode }}</strong>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="row">
+      <!-- Shipping Address -->
+      <div class="row mb-4" *ngIf="orderItem.address">
         <div class="col-12">
-          <h5 class="text-primary mb-3">Order Items</h5>
-          <div class="table-responsive">
-            <table class="table table-hover">
-              <thead class="table-light">
-                <tr>
-                  <th>Product</th>
-                  <th class="text-center">Quantity</th>
-                  <th class="text-end">Unit Price</th>
-                  <th class="text-end">Total</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let item of order.items">
-                  <td>
-                    <div class="d-flex align-items-center">
-                      <img
-                        *ngIf="item.productMainImage"
-                        [src]="item.productMainImage"
-                        [alt]="item.productName"
-                        class="rounded me-3"
-                        style="width: 50px; height: 50px; object-fit: cover;"
-                      />
-                      <div>
-                        <strong>{{ item.productName }}</strong>
-                        <br />
-                        <small class="text-muted">{{ item.productSku }}</small>
-                      </div>
-                    </div>
-                  </td>
-                  <td class="text-center">{{ item.quantity }}</td>
-                  <td class="text-end">{{ formatCurrency(item.unitPrice, order.currency) }}</td>
-                  <td class="text-end">
-                    <strong>{{ formatCurrency(item.totalPrice, order.currency) }}</strong>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <h5 class="text-primary mb-3">Shipping Address</h5>
+          <div class="border rounded p-3 bg-light">
+            <div class="fw-semibold mb-2">{{ orderItem.address.userAddress.name }}</div>
+            <div>{{ orderItem.address.userAddress.addressLine1 }}</div>
+            <div *ngIf="orderItem.address.userAddress.addressLine2">{{ orderItem.address.userAddress.addressLine2 }}</div>
+            <div>
+              {{ orderItem.address.userAddress.cityStr }}, {{ orderItem.address.userAddress.stateStr }}
+              {{ orderItem.address.userAddress.pincodeStr }}
+            </div>
+            <div>{{ orderItem.address.userAddress.countryStr }}</div>
+            <div class="mt-2">
+              <i class="fas fa-phone me-1"></i>
+              {{ orderItem.address.userAddress.phoneNumberStr }}
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="row" *ngIf="order.notes">
+      <!-- Payment Information -->
+      <div class="row mb-4" *ngIf="orderItem.payment">
         <div class="col-12">
-          <h5 class="text-primary mb-3">Notes</h5>
-          <p class="mb-0">{{ order.notes }}</p>
+          <h5 class="text-primary mb-3">Payment Information</h5>
+          <div class="border rounded p-3 bg-light">
+            <div class="row g-2">
+              <div class="col-md-6">
+                <small class="text-muted d-block">Payment Type</small>
+                <strong>{{ orderItem.payment.paymentType }}</strong>
+              </div>
+              <div class="col-md-6">
+                <small class="text-muted d-block">Amount</small>
+                <strong>{{ formatCurrency(orderItem.payment.amount, orderItem.payment.currency) }}</strong>
+              </div>
+              <div class="col-md-6">
+                <small class="text-muted d-block">Transaction ID</small>
+                <strong>{{ orderItem.payment.gatewayTransactionId }}</strong>
+              </div>
+              <div class="col-md-6">
+                <small class="text-muted d-block">Payment Date</small>
+                <strong>{{ formatDate(orderItem.payment.paymentDate) }}</strong>
+              </div>
+              <div class="col-md-6">
+                <small class="text-muted d-block">Payment Status</small>
+                <span class="badge" [ngClass]="getPaymentStatusBadgeClass(orderItem.payment.status)">{{ orderItem.payment.status }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gift Information -->
+      <div class="row mb-4" *ngIf="orderItem.isGift && orderItem.giftMessage">
+        <div class="col-12">
+          <h5 class="text-primary mb-3">Gift Information</h5>
+          <div class="border rounded p-3 bg-light">
+            <div class="mb-2">
+              <small class="text-muted d-block">Gift Message</small>
+              <em>{{ orderItem.giftMessage }}</em>
+            </div>
+          </div>
         </div>
       </div>
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" (click)="activeModal.dismiss()">Close</button>
-      <button type="button" class="btn btn-primary" (click)="activeModal.close()" *ngIf="order.trackingNumber">Track Order</button>
+      <button type="button" class="btn btn-primary" (click)="activeModal.close()" *ngIf="orderItem.trackingNumber">Track Order</button>
     </div>
   `,
   styles: [
@@ -158,7 +262,7 @@ import { IOrder, IOrderItem } from 'app/entities/order/order.model';
   ],
 })
 export class OrderDetailsModalComponent {
-  @Input() order!: IOrder;
+  @Input() orderItem!: OrderItemWithDetails;
 
   constructor(public activeModal: NgbActiveModal) {}
 

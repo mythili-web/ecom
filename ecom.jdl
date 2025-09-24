@@ -582,14 +582,9 @@ entity Order {
   totalAmount BigDecimal required min(0)
   discountAmount BigDecimal min(0)
   taxAmount BigDecimal min(0)
-  shippingAmount BigDecimal min(0)
   finalAmount BigDecimal required min(0)
   currency String required maxlength(3)
   paymentStatus PaymentStatus required
-  shippingMethod String maxlength(100)
-  trackingNumber String maxlength(100)
-  estimatedDelivery LocalDate
-  actualDelivery LocalDate
   notes TextBlob
   customerType CustomerType required
   isGift Boolean
@@ -615,6 +610,8 @@ entity OrderItem {
   productThumbnail String // Product thumbnail URL snapshot
   variantInfo String // JSON for variant details
   status OrderItemStatus required
+  estimatedDelivery LocalDate
+  actualDelivery LocalDate
   // Audit columns
   createdDate Instant
   modifiedDate Instant
@@ -1179,6 +1176,9 @@ entity Shipment {
   failureReason String maxlength(500)
   returnToSender Boolean
   notes TextBlob
+  // Order Item reference for item-wise shipment tracking
+  quantity Integer required min(1) // Quantity of this order item being shipped
+  shippedQuantity Integer min(0) // Actual quantity shipped (for partial shipments)
   createdAt Instant
   updatedAt Instant
 }
@@ -1851,6 +1851,9 @@ relationship OneToMany {
   Order{orderHistory} to OrderHistory{order}
   OrderAdjustment{adjustmentHistory} to OrderAdjustmentHistory{orderAdjustment}
 
+  // Order Item Shipment Relationships
+  OrderItem{shipments} to Shipment{orderItem}
+
   ReturnOrder{items} to ReturnOrderItem{returnOrder}
 
   // Review & Rating Relationships
@@ -1902,7 +1905,6 @@ relationship OneToMany {
 
   Country{shippingMethods} to ShippingMethod{country}
   ShippingMethod{rates} to ShippingRate{shippingMethod}
-  Order{shipments} to Shipment{order}
   Shipment{trackingUpdates} to ShipmentTracking{shipment}
   Order{deliveryAttempts} to DeliveryAttempt{order}
   Shipment{deliveryAttempts} to DeliveryAttempt{shipment}

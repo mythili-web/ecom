@@ -86,10 +86,6 @@ class OrderResourceIT {
     private static final BigDecimal UPDATED_TAX_AMOUNT = new BigDecimal(1);
     private static final BigDecimal SMALLER_TAX_AMOUNT = new BigDecimal(0 - 1);
 
-    private static final BigDecimal DEFAULT_SHIPPING_AMOUNT = new BigDecimal(0);
-    private static final BigDecimal UPDATED_SHIPPING_AMOUNT = new BigDecimal(1);
-    private static final BigDecimal SMALLER_SHIPPING_AMOUNT = new BigDecimal(0 - 1);
-
     private static final BigDecimal DEFAULT_FINAL_AMOUNT = new BigDecimal(0);
     private static final BigDecimal UPDATED_FINAL_AMOUNT = new BigDecimal(1);
     private static final BigDecimal SMALLER_FINAL_AMOUNT = new BigDecimal(0 - 1);
@@ -99,20 +95,6 @@ class OrderResourceIT {
 
     private static final PaymentStatus DEFAULT_PAYMENT_STATUS = PaymentStatus.PENDING;
     private static final PaymentStatus UPDATED_PAYMENT_STATUS = PaymentStatus.PROCESSING;
-
-    private static final String DEFAULT_SHIPPING_METHOD = "AAAAAAAAAA";
-    private static final String UPDATED_SHIPPING_METHOD = "BBBBBBBBBB";
-
-    private static final String DEFAULT_TRACKING_NUMBER = "AAAAAAAAAA";
-    private static final String UPDATED_TRACKING_NUMBER = "BBBBBBBBBB";
-
-    private static final LocalDate DEFAULT_ESTIMATED_DELIVERY = LocalDate.ofEpochDay(0L);
-    private static final LocalDate UPDATED_ESTIMATED_DELIVERY = LocalDate.now(ZoneId.systemDefault());
-    private static final LocalDate SMALLER_ESTIMATED_DELIVERY = LocalDate.ofEpochDay(-1L);
-
-    private static final LocalDate DEFAULT_ACTUAL_DELIVERY = LocalDate.ofEpochDay(0L);
-    private static final LocalDate UPDATED_ACTUAL_DELIVERY = LocalDate.now(ZoneId.systemDefault());
-    private static final LocalDate SMALLER_ACTUAL_DELIVERY = LocalDate.ofEpochDay(-1L);
 
     private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
     private static final Instant UPDATED_CREATED_DATE = Instant.now().truncatedTo(ChronoUnit.MILLIS);
@@ -182,14 +164,9 @@ class OrderResourceIT {
             .totalAmount(DEFAULT_TOTAL_AMOUNT)
             .discountAmount(DEFAULT_DISCOUNT_AMOUNT)
             .taxAmount(DEFAULT_TAX_AMOUNT)
-            .shippingAmount(DEFAULT_SHIPPING_AMOUNT)
             .finalAmount(DEFAULT_FINAL_AMOUNT)
             .currency(DEFAULT_CURRENCY)
             .paymentStatus(DEFAULT_PAYMENT_STATUS)
-            .shippingMethod(DEFAULT_SHIPPING_METHOD)
-            .trackingNumber(DEFAULT_TRACKING_NUMBER)
-            .estimatedDelivery(DEFAULT_ESTIMATED_DELIVERY)
-            .actualDelivery(DEFAULT_ACTUAL_DELIVERY)
             .notes(DEFAULT_NOTES)
             .customerType(DEFAULT_CUSTOMER_TYPE)
             .isGift(DEFAULT_IS_GIFT)
@@ -217,14 +194,9 @@ class OrderResourceIT {
             .totalAmount(UPDATED_TOTAL_AMOUNT)
             .discountAmount(UPDATED_DISCOUNT_AMOUNT)
             .taxAmount(UPDATED_TAX_AMOUNT)
-            .shippingAmount(UPDATED_SHIPPING_AMOUNT)
             .finalAmount(UPDATED_FINAL_AMOUNT)
             .currency(UPDATED_CURRENCY)
             .paymentStatus(UPDATED_PAYMENT_STATUS)
-            .shippingMethod(UPDATED_SHIPPING_METHOD)
-            .trackingNumber(UPDATED_TRACKING_NUMBER)
-            .estimatedDelivery(UPDATED_ESTIMATED_DELIVERY)
-            .actualDelivery(UPDATED_ACTUAL_DELIVERY)
             .notes(UPDATED_NOTES)
             .customerType(UPDATED_CUSTOMER_TYPE)
             .isGift(UPDATED_IS_GIFT)
@@ -276,14 +248,9 @@ class OrderResourceIT {
         assertThat(testOrder.getTotalAmount()).isEqualByComparingTo(DEFAULT_TOTAL_AMOUNT);
         assertThat(testOrder.getDiscountAmount()).isEqualByComparingTo(DEFAULT_DISCOUNT_AMOUNT);
         assertThat(testOrder.getTaxAmount()).isEqualByComparingTo(DEFAULT_TAX_AMOUNT);
-        assertThat(testOrder.getShippingAmount()).isEqualByComparingTo(DEFAULT_SHIPPING_AMOUNT);
         assertThat(testOrder.getFinalAmount()).isEqualByComparingTo(DEFAULT_FINAL_AMOUNT);
         assertThat(testOrder.getCurrency()).isEqualTo(DEFAULT_CURRENCY);
         assertThat(testOrder.getPaymentStatus()).isEqualTo(DEFAULT_PAYMENT_STATUS);
-        assertThat(testOrder.getShippingMethod()).isEqualTo(DEFAULT_SHIPPING_METHOD);
-        assertThat(testOrder.getTrackingNumber()).isEqualTo(DEFAULT_TRACKING_NUMBER);
-        assertThat(testOrder.getEstimatedDelivery()).isEqualTo(DEFAULT_ESTIMATED_DELIVERY);
-        assertThat(testOrder.getActualDelivery()).isEqualTo(DEFAULT_ACTUAL_DELIVERY);
         assertThat(testOrder.getNotes()).isEqualTo(DEFAULT_NOTES);
         assertThat(testOrder.getCustomerType()).isEqualTo(DEFAULT_CUSTOMER_TYPE);
         assertThat(testOrder.getIsGift()).isEqualTo(DEFAULT_IS_GIFT);
@@ -502,14 +469,9 @@ class OrderResourceIT {
             .andExpect(jsonPath("$.[*].totalAmount").value(hasItem(sameNumber(DEFAULT_TOTAL_AMOUNT))))
             .andExpect(jsonPath("$.[*].discountAmount").value(hasItem(sameNumber(DEFAULT_DISCOUNT_AMOUNT))))
             .andExpect(jsonPath("$.[*].taxAmount").value(hasItem(sameNumber(DEFAULT_TAX_AMOUNT))))
-            .andExpect(jsonPath("$.[*].shippingAmount").value(hasItem(sameNumber(DEFAULT_SHIPPING_AMOUNT))))
             .andExpect(jsonPath("$.[*].finalAmount").value(hasItem(sameNumber(DEFAULT_FINAL_AMOUNT))))
             .andExpect(jsonPath("$.[*].currency").value(hasItem(DEFAULT_CURRENCY)))
             .andExpect(jsonPath("$.[*].paymentStatus").value(hasItem(DEFAULT_PAYMENT_STATUS.toString())))
-            .andExpect(jsonPath("$.[*].shippingMethod").value(hasItem(DEFAULT_SHIPPING_METHOD)))
-            .andExpect(jsonPath("$.[*].trackingNumber").value(hasItem(DEFAULT_TRACKING_NUMBER)))
-            .andExpect(jsonPath("$.[*].estimatedDelivery").value(hasItem(DEFAULT_ESTIMATED_DELIVERY.toString())))
-            .andExpect(jsonPath("$.[*].actualDelivery").value(hasItem(DEFAULT_ACTUAL_DELIVERY.toString())))
             .andExpect(jsonPath("$.[*].notes").value(hasItem(DEFAULT_NOTES.toString())))
             .andExpect(jsonPath("$.[*].customerType").value(hasItem(DEFAULT_CUSTOMER_TYPE.toString())))
             .andExpect(jsonPath("$.[*].isGift").value(hasItem(DEFAULT_IS_GIFT.booleanValue())))
@@ -538,14 +500,9 @@ class OrderResourceIT {
             .andExpect(jsonPath("$.totalAmount").value(sameNumber(DEFAULT_TOTAL_AMOUNT)))
             .andExpect(jsonPath("$.discountAmount").value(sameNumber(DEFAULT_DISCOUNT_AMOUNT)))
             .andExpect(jsonPath("$.taxAmount").value(sameNumber(DEFAULT_TAX_AMOUNT)))
-            .andExpect(jsonPath("$.shippingAmount").value(sameNumber(DEFAULT_SHIPPING_AMOUNT)))
             .andExpect(jsonPath("$.finalAmount").value(sameNumber(DEFAULT_FINAL_AMOUNT)))
             .andExpect(jsonPath("$.currency").value(DEFAULT_CURRENCY))
             .andExpect(jsonPath("$.paymentStatus").value(DEFAULT_PAYMENT_STATUS.toString()))
-            .andExpect(jsonPath("$.shippingMethod").value(DEFAULT_SHIPPING_METHOD))
-            .andExpect(jsonPath("$.trackingNumber").value(DEFAULT_TRACKING_NUMBER))
-            .andExpect(jsonPath("$.estimatedDelivery").value(DEFAULT_ESTIMATED_DELIVERY.toString()))
-            .andExpect(jsonPath("$.actualDelivery").value(DEFAULT_ACTUAL_DELIVERY.toString()))
             .andExpect(jsonPath("$.notes").value(DEFAULT_NOTES.toString()))
             .andExpect(jsonPath("$.customerType").value(DEFAULT_CUSTOMER_TYPE.toString()))
             .andExpect(jsonPath("$.isGift").value(DEFAULT_IS_GIFT.booleanValue()))
@@ -992,97 +949,6 @@ class OrderResourceIT {
 
     @Test
     @Transactional
-    void getAllOrdersByShippingAmountIsEqualToSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where shippingAmount equals to DEFAULT_SHIPPING_AMOUNT
-        defaultOrderShouldBeFound("shippingAmount.equals=" + DEFAULT_SHIPPING_AMOUNT);
-
-        // Get all the orderList where shippingAmount equals to UPDATED_SHIPPING_AMOUNT
-        defaultOrderShouldNotBeFound("shippingAmount.equals=" + UPDATED_SHIPPING_AMOUNT);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByShippingAmountIsInShouldWork() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where shippingAmount in DEFAULT_SHIPPING_AMOUNT or UPDATED_SHIPPING_AMOUNT
-        defaultOrderShouldBeFound("shippingAmount.in=" + DEFAULT_SHIPPING_AMOUNT + "," + UPDATED_SHIPPING_AMOUNT);
-
-        // Get all the orderList where shippingAmount equals to UPDATED_SHIPPING_AMOUNT
-        defaultOrderShouldNotBeFound("shippingAmount.in=" + UPDATED_SHIPPING_AMOUNT);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByShippingAmountIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where shippingAmount is not null
-        defaultOrderShouldBeFound("shippingAmount.specified=true");
-
-        // Get all the orderList where shippingAmount is null
-        defaultOrderShouldNotBeFound("shippingAmount.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByShippingAmountIsGreaterThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where shippingAmount is greater than or equal to DEFAULT_SHIPPING_AMOUNT
-        defaultOrderShouldBeFound("shippingAmount.greaterThanOrEqual=" + DEFAULT_SHIPPING_AMOUNT);
-
-        // Get all the orderList where shippingAmount is greater than or equal to UPDATED_SHIPPING_AMOUNT
-        defaultOrderShouldNotBeFound("shippingAmount.greaterThanOrEqual=" + UPDATED_SHIPPING_AMOUNT);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByShippingAmountIsLessThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where shippingAmount is less than or equal to DEFAULT_SHIPPING_AMOUNT
-        defaultOrderShouldBeFound("shippingAmount.lessThanOrEqual=" + DEFAULT_SHIPPING_AMOUNT);
-
-        // Get all the orderList where shippingAmount is less than or equal to SMALLER_SHIPPING_AMOUNT
-        defaultOrderShouldNotBeFound("shippingAmount.lessThanOrEqual=" + SMALLER_SHIPPING_AMOUNT);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByShippingAmountIsLessThanSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where shippingAmount is less than DEFAULT_SHIPPING_AMOUNT
-        defaultOrderShouldNotBeFound("shippingAmount.lessThan=" + DEFAULT_SHIPPING_AMOUNT);
-
-        // Get all the orderList where shippingAmount is less than UPDATED_SHIPPING_AMOUNT
-        defaultOrderShouldBeFound("shippingAmount.lessThan=" + UPDATED_SHIPPING_AMOUNT);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByShippingAmountIsGreaterThanSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where shippingAmount is greater than DEFAULT_SHIPPING_AMOUNT
-        defaultOrderShouldNotBeFound("shippingAmount.greaterThan=" + DEFAULT_SHIPPING_AMOUNT);
-
-        // Get all the orderList where shippingAmount is greater than SMALLER_SHIPPING_AMOUNT
-        defaultOrderShouldBeFound("shippingAmount.greaterThan=" + SMALLER_SHIPPING_AMOUNT);
-    }
-
-    @Test
-    @Transactional
     void getAllOrdersByFinalAmountIsEqualToSomething() throws Exception {
         // Initialize the database
         orderRepository.saveAndFlush(order);
@@ -1274,318 +1140,6 @@ class OrderResourceIT {
 
         // Get all the orderList where paymentStatus is null
         defaultOrderShouldNotBeFound("paymentStatus.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByShippingMethodIsEqualToSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where shippingMethod equals to DEFAULT_SHIPPING_METHOD
-        defaultOrderShouldBeFound("shippingMethod.equals=" + DEFAULT_SHIPPING_METHOD);
-
-        // Get all the orderList where shippingMethod equals to UPDATED_SHIPPING_METHOD
-        defaultOrderShouldNotBeFound("shippingMethod.equals=" + UPDATED_SHIPPING_METHOD);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByShippingMethodIsInShouldWork() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where shippingMethod in DEFAULT_SHIPPING_METHOD or UPDATED_SHIPPING_METHOD
-        defaultOrderShouldBeFound("shippingMethod.in=" + DEFAULT_SHIPPING_METHOD + "," + UPDATED_SHIPPING_METHOD);
-
-        // Get all the orderList where shippingMethod equals to UPDATED_SHIPPING_METHOD
-        defaultOrderShouldNotBeFound("shippingMethod.in=" + UPDATED_SHIPPING_METHOD);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByShippingMethodIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where shippingMethod is not null
-        defaultOrderShouldBeFound("shippingMethod.specified=true");
-
-        // Get all the orderList where shippingMethod is null
-        defaultOrderShouldNotBeFound("shippingMethod.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByShippingMethodContainsSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where shippingMethod contains DEFAULT_SHIPPING_METHOD
-        defaultOrderShouldBeFound("shippingMethod.contains=" + DEFAULT_SHIPPING_METHOD);
-
-        // Get all the orderList where shippingMethod contains UPDATED_SHIPPING_METHOD
-        defaultOrderShouldNotBeFound("shippingMethod.contains=" + UPDATED_SHIPPING_METHOD);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByShippingMethodNotContainsSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where shippingMethod does not contain DEFAULT_SHIPPING_METHOD
-        defaultOrderShouldNotBeFound("shippingMethod.doesNotContain=" + DEFAULT_SHIPPING_METHOD);
-
-        // Get all the orderList where shippingMethod does not contain UPDATED_SHIPPING_METHOD
-        defaultOrderShouldBeFound("shippingMethod.doesNotContain=" + UPDATED_SHIPPING_METHOD);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByTrackingNumberIsEqualToSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where trackingNumber equals to DEFAULT_TRACKING_NUMBER
-        defaultOrderShouldBeFound("trackingNumber.equals=" + DEFAULT_TRACKING_NUMBER);
-
-        // Get all the orderList where trackingNumber equals to UPDATED_TRACKING_NUMBER
-        defaultOrderShouldNotBeFound("trackingNumber.equals=" + UPDATED_TRACKING_NUMBER);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByTrackingNumberIsInShouldWork() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where trackingNumber in DEFAULT_TRACKING_NUMBER or UPDATED_TRACKING_NUMBER
-        defaultOrderShouldBeFound("trackingNumber.in=" + DEFAULT_TRACKING_NUMBER + "," + UPDATED_TRACKING_NUMBER);
-
-        // Get all the orderList where trackingNumber equals to UPDATED_TRACKING_NUMBER
-        defaultOrderShouldNotBeFound("trackingNumber.in=" + UPDATED_TRACKING_NUMBER);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByTrackingNumberIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where trackingNumber is not null
-        defaultOrderShouldBeFound("trackingNumber.specified=true");
-
-        // Get all the orderList where trackingNumber is null
-        defaultOrderShouldNotBeFound("trackingNumber.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByTrackingNumberContainsSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where trackingNumber contains DEFAULT_TRACKING_NUMBER
-        defaultOrderShouldBeFound("trackingNumber.contains=" + DEFAULT_TRACKING_NUMBER);
-
-        // Get all the orderList where trackingNumber contains UPDATED_TRACKING_NUMBER
-        defaultOrderShouldNotBeFound("trackingNumber.contains=" + UPDATED_TRACKING_NUMBER);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByTrackingNumberNotContainsSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where trackingNumber does not contain DEFAULT_TRACKING_NUMBER
-        defaultOrderShouldNotBeFound("trackingNumber.doesNotContain=" + DEFAULT_TRACKING_NUMBER);
-
-        // Get all the orderList where trackingNumber does not contain UPDATED_TRACKING_NUMBER
-        defaultOrderShouldBeFound("trackingNumber.doesNotContain=" + UPDATED_TRACKING_NUMBER);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByEstimatedDeliveryIsEqualToSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where estimatedDelivery equals to DEFAULT_ESTIMATED_DELIVERY
-        defaultOrderShouldBeFound("estimatedDelivery.equals=" + DEFAULT_ESTIMATED_DELIVERY);
-
-        // Get all the orderList where estimatedDelivery equals to UPDATED_ESTIMATED_DELIVERY
-        defaultOrderShouldNotBeFound("estimatedDelivery.equals=" + UPDATED_ESTIMATED_DELIVERY);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByEstimatedDeliveryIsInShouldWork() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where estimatedDelivery in DEFAULT_ESTIMATED_DELIVERY or UPDATED_ESTIMATED_DELIVERY
-        defaultOrderShouldBeFound("estimatedDelivery.in=" + DEFAULT_ESTIMATED_DELIVERY + "," + UPDATED_ESTIMATED_DELIVERY);
-
-        // Get all the orderList where estimatedDelivery equals to UPDATED_ESTIMATED_DELIVERY
-        defaultOrderShouldNotBeFound("estimatedDelivery.in=" + UPDATED_ESTIMATED_DELIVERY);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByEstimatedDeliveryIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where estimatedDelivery is not null
-        defaultOrderShouldBeFound("estimatedDelivery.specified=true");
-
-        // Get all the orderList where estimatedDelivery is null
-        defaultOrderShouldNotBeFound("estimatedDelivery.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByEstimatedDeliveryIsGreaterThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where estimatedDelivery is greater than or equal to DEFAULT_ESTIMATED_DELIVERY
-        defaultOrderShouldBeFound("estimatedDelivery.greaterThanOrEqual=" + DEFAULT_ESTIMATED_DELIVERY);
-
-        // Get all the orderList where estimatedDelivery is greater than or equal to UPDATED_ESTIMATED_DELIVERY
-        defaultOrderShouldNotBeFound("estimatedDelivery.greaterThanOrEqual=" + UPDATED_ESTIMATED_DELIVERY);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByEstimatedDeliveryIsLessThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where estimatedDelivery is less than or equal to DEFAULT_ESTIMATED_DELIVERY
-        defaultOrderShouldBeFound("estimatedDelivery.lessThanOrEqual=" + DEFAULT_ESTIMATED_DELIVERY);
-
-        // Get all the orderList where estimatedDelivery is less than or equal to SMALLER_ESTIMATED_DELIVERY
-        defaultOrderShouldNotBeFound("estimatedDelivery.lessThanOrEqual=" + SMALLER_ESTIMATED_DELIVERY);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByEstimatedDeliveryIsLessThanSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where estimatedDelivery is less than DEFAULT_ESTIMATED_DELIVERY
-        defaultOrderShouldNotBeFound("estimatedDelivery.lessThan=" + DEFAULT_ESTIMATED_DELIVERY);
-
-        // Get all the orderList where estimatedDelivery is less than UPDATED_ESTIMATED_DELIVERY
-        defaultOrderShouldBeFound("estimatedDelivery.lessThan=" + UPDATED_ESTIMATED_DELIVERY);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByEstimatedDeliveryIsGreaterThanSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where estimatedDelivery is greater than DEFAULT_ESTIMATED_DELIVERY
-        defaultOrderShouldNotBeFound("estimatedDelivery.greaterThan=" + DEFAULT_ESTIMATED_DELIVERY);
-
-        // Get all the orderList where estimatedDelivery is greater than SMALLER_ESTIMATED_DELIVERY
-        defaultOrderShouldBeFound("estimatedDelivery.greaterThan=" + SMALLER_ESTIMATED_DELIVERY);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByActualDeliveryIsEqualToSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where actualDelivery equals to DEFAULT_ACTUAL_DELIVERY
-        defaultOrderShouldBeFound("actualDelivery.equals=" + DEFAULT_ACTUAL_DELIVERY);
-
-        // Get all the orderList where actualDelivery equals to UPDATED_ACTUAL_DELIVERY
-        defaultOrderShouldNotBeFound("actualDelivery.equals=" + UPDATED_ACTUAL_DELIVERY);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByActualDeliveryIsInShouldWork() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where actualDelivery in DEFAULT_ACTUAL_DELIVERY or UPDATED_ACTUAL_DELIVERY
-        defaultOrderShouldBeFound("actualDelivery.in=" + DEFAULT_ACTUAL_DELIVERY + "," + UPDATED_ACTUAL_DELIVERY);
-
-        // Get all the orderList where actualDelivery equals to UPDATED_ACTUAL_DELIVERY
-        defaultOrderShouldNotBeFound("actualDelivery.in=" + UPDATED_ACTUAL_DELIVERY);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByActualDeliveryIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where actualDelivery is not null
-        defaultOrderShouldBeFound("actualDelivery.specified=true");
-
-        // Get all the orderList where actualDelivery is null
-        defaultOrderShouldNotBeFound("actualDelivery.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByActualDeliveryIsGreaterThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where actualDelivery is greater than or equal to DEFAULT_ACTUAL_DELIVERY
-        defaultOrderShouldBeFound("actualDelivery.greaterThanOrEqual=" + DEFAULT_ACTUAL_DELIVERY);
-
-        // Get all the orderList where actualDelivery is greater than or equal to UPDATED_ACTUAL_DELIVERY
-        defaultOrderShouldNotBeFound("actualDelivery.greaterThanOrEqual=" + UPDATED_ACTUAL_DELIVERY);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByActualDeliveryIsLessThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where actualDelivery is less than or equal to DEFAULT_ACTUAL_DELIVERY
-        defaultOrderShouldBeFound("actualDelivery.lessThanOrEqual=" + DEFAULT_ACTUAL_DELIVERY);
-
-        // Get all the orderList where actualDelivery is less than or equal to SMALLER_ACTUAL_DELIVERY
-        defaultOrderShouldNotBeFound("actualDelivery.lessThanOrEqual=" + SMALLER_ACTUAL_DELIVERY);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByActualDeliveryIsLessThanSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where actualDelivery is less than DEFAULT_ACTUAL_DELIVERY
-        defaultOrderShouldNotBeFound("actualDelivery.lessThan=" + DEFAULT_ACTUAL_DELIVERY);
-
-        // Get all the orderList where actualDelivery is less than UPDATED_ACTUAL_DELIVERY
-        defaultOrderShouldBeFound("actualDelivery.lessThan=" + UPDATED_ACTUAL_DELIVERY);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrdersByActualDeliveryIsGreaterThanSomething() throws Exception {
-        // Initialize the database
-        orderRepository.saveAndFlush(order);
-
-        // Get all the orderList where actualDelivery is greater than DEFAULT_ACTUAL_DELIVERY
-        defaultOrderShouldNotBeFound("actualDelivery.greaterThan=" + DEFAULT_ACTUAL_DELIVERY);
-
-        // Get all the orderList where actualDelivery is greater than SMALLER_ACTUAL_DELIVERY
-        defaultOrderShouldBeFound("actualDelivery.greaterThan=" + SMALLER_ACTUAL_DELIVERY);
     }
 
     @Test
@@ -2079,29 +1633,6 @@ class OrderResourceIT {
 
     @Test
     @Transactional
-    void getAllOrdersByShipmentsIsEqualToSomething() throws Exception {
-        Shipment shipments;
-        if (TestUtil.findAll(em, Shipment.class).isEmpty()) {
-            orderRepository.saveAndFlush(order);
-            shipments = ShipmentResourceIT.createEntity(em);
-        } else {
-            shipments = TestUtil.findAll(em, Shipment.class).get(0);
-        }
-        em.persist(shipments);
-        em.flush();
-        order.addShipments(shipments);
-        orderRepository.saveAndFlush(order);
-        Long shipmentsId = shipments.getId();
-
-        // Get all the orderList where shipments equals to shipmentsId
-        defaultOrderShouldBeFound("shipmentsId.equals=" + shipmentsId);
-
-        // Get all the orderList where shipments equals to (shipmentsId + 1)
-        defaultOrderShouldNotBeFound("shipmentsId.equals=" + (shipmentsId + 1));
-    }
-
-    @Test
-    @Transactional
     void getAllOrdersByDeliveryAttemptsIsEqualToSomething() throws Exception {
         DeliveryAttempt deliveryAttempts;
         if (TestUtil.findAll(em, DeliveryAttempt.class).isEmpty()) {
@@ -2184,14 +1715,9 @@ class OrderResourceIT {
             .andExpect(jsonPath("$.[*].totalAmount").value(hasItem(sameNumber(DEFAULT_TOTAL_AMOUNT))))
             .andExpect(jsonPath("$.[*].discountAmount").value(hasItem(sameNumber(DEFAULT_DISCOUNT_AMOUNT))))
             .andExpect(jsonPath("$.[*].taxAmount").value(hasItem(sameNumber(DEFAULT_TAX_AMOUNT))))
-            .andExpect(jsonPath("$.[*].shippingAmount").value(hasItem(sameNumber(DEFAULT_SHIPPING_AMOUNT))))
             .andExpect(jsonPath("$.[*].finalAmount").value(hasItem(sameNumber(DEFAULT_FINAL_AMOUNT))))
             .andExpect(jsonPath("$.[*].currency").value(hasItem(DEFAULT_CURRENCY)))
             .andExpect(jsonPath("$.[*].paymentStatus").value(hasItem(DEFAULT_PAYMENT_STATUS.toString())))
-            .andExpect(jsonPath("$.[*].shippingMethod").value(hasItem(DEFAULT_SHIPPING_METHOD)))
-            .andExpect(jsonPath("$.[*].trackingNumber").value(hasItem(DEFAULT_TRACKING_NUMBER)))
-            .andExpect(jsonPath("$.[*].estimatedDelivery").value(hasItem(DEFAULT_ESTIMATED_DELIVERY.toString())))
-            .andExpect(jsonPath("$.[*].actualDelivery").value(hasItem(DEFAULT_ACTUAL_DELIVERY.toString())))
             .andExpect(jsonPath("$.[*].notes").value(hasItem(DEFAULT_NOTES.toString())))
             .andExpect(jsonPath("$.[*].customerType").value(hasItem(DEFAULT_CUSTOMER_TYPE.toString())))
             .andExpect(jsonPath("$.[*].isGift").value(hasItem(DEFAULT_IS_GIFT.booleanValue())))
@@ -2256,14 +1782,9 @@ class OrderResourceIT {
             .totalAmount(UPDATED_TOTAL_AMOUNT)
             .discountAmount(UPDATED_DISCOUNT_AMOUNT)
             .taxAmount(UPDATED_TAX_AMOUNT)
-            .shippingAmount(UPDATED_SHIPPING_AMOUNT)
             .finalAmount(UPDATED_FINAL_AMOUNT)
             .currency(UPDATED_CURRENCY)
             .paymentStatus(UPDATED_PAYMENT_STATUS)
-            .shippingMethod(UPDATED_SHIPPING_METHOD)
-            .trackingNumber(UPDATED_TRACKING_NUMBER)
-            .estimatedDelivery(UPDATED_ESTIMATED_DELIVERY)
-            .actualDelivery(UPDATED_ACTUAL_DELIVERY)
             .notes(UPDATED_NOTES)
             .customerType(UPDATED_CUSTOMER_TYPE)
             .isGift(UPDATED_IS_GIFT)
@@ -2292,14 +1813,9 @@ class OrderResourceIT {
         assertThat(testOrder.getTotalAmount()).isEqualByComparingTo(UPDATED_TOTAL_AMOUNT);
         assertThat(testOrder.getDiscountAmount()).isEqualByComparingTo(UPDATED_DISCOUNT_AMOUNT);
         assertThat(testOrder.getTaxAmount()).isEqualByComparingTo(UPDATED_TAX_AMOUNT);
-        assertThat(testOrder.getShippingAmount()).isEqualByComparingTo(UPDATED_SHIPPING_AMOUNT);
         assertThat(testOrder.getFinalAmount()).isEqualByComparingTo(UPDATED_FINAL_AMOUNT);
         assertThat(testOrder.getCurrency()).isEqualTo(UPDATED_CURRENCY);
         assertThat(testOrder.getPaymentStatus()).isEqualTo(UPDATED_PAYMENT_STATUS);
-        assertThat(testOrder.getShippingMethod()).isEqualTo(UPDATED_SHIPPING_METHOD);
-        assertThat(testOrder.getTrackingNumber()).isEqualTo(UPDATED_TRACKING_NUMBER);
-        assertThat(testOrder.getEstimatedDelivery()).isEqualTo(UPDATED_ESTIMATED_DELIVERY);
-        assertThat(testOrder.getActualDelivery()).isEqualTo(UPDATED_ACTUAL_DELIVERY);
         assertThat(testOrder.getNotes()).isEqualTo(UPDATED_NOTES);
         assertThat(testOrder.getCustomerType()).isEqualTo(UPDATED_CUSTOMER_TYPE);
         assertThat(testOrder.getIsGift()).isEqualTo(UPDATED_IS_GIFT);
@@ -2321,14 +1837,9 @@ class OrderResourceIT {
                 assertThat(testOrderSearch.getTotalAmount()).isEqualByComparingTo(UPDATED_TOTAL_AMOUNT);
                 assertThat(testOrderSearch.getDiscountAmount()).isEqualByComparingTo(UPDATED_DISCOUNT_AMOUNT);
                 assertThat(testOrderSearch.getTaxAmount()).isEqualByComparingTo(UPDATED_TAX_AMOUNT);
-                assertThat(testOrderSearch.getShippingAmount()).isEqualByComparingTo(UPDATED_SHIPPING_AMOUNT);
                 assertThat(testOrderSearch.getFinalAmount()).isEqualByComparingTo(UPDATED_FINAL_AMOUNT);
                 assertThat(testOrderSearch.getCurrency()).isEqualTo(UPDATED_CURRENCY);
                 assertThat(testOrderSearch.getPaymentStatus()).isEqualTo(UPDATED_PAYMENT_STATUS);
-                assertThat(testOrderSearch.getShippingMethod()).isEqualTo(UPDATED_SHIPPING_METHOD);
-                assertThat(testOrderSearch.getTrackingNumber()).isEqualTo(UPDATED_TRACKING_NUMBER);
-                assertThat(testOrderSearch.getEstimatedDelivery()).isEqualTo(UPDATED_ESTIMATED_DELIVERY);
-                assertThat(testOrderSearch.getActualDelivery()).isEqualTo(UPDATED_ACTUAL_DELIVERY);
                 assertThat(testOrderSearch.getNotes()).isEqualTo(UPDATED_NOTES);
                 assertThat(testOrderSearch.getCustomerType()).isEqualTo(UPDATED_CUSTOMER_TYPE);
                 assertThat(testOrderSearch.getIsGift()).isEqualTo(UPDATED_IS_GIFT);
@@ -2432,12 +1943,9 @@ class OrderResourceIT {
             .totalAmount(UPDATED_TOTAL_AMOUNT)
             .discountAmount(UPDATED_DISCOUNT_AMOUNT)
             .taxAmount(UPDATED_TAX_AMOUNT)
-            .shippingAmount(UPDATED_SHIPPING_AMOUNT)
             .finalAmount(UPDATED_FINAL_AMOUNT)
             .currency(UPDATED_CURRENCY)
             .paymentStatus(UPDATED_PAYMENT_STATUS)
-            .trackingNumber(UPDATED_TRACKING_NUMBER)
-            .actualDelivery(UPDATED_ACTUAL_DELIVERY)
             .couponCode(UPDATED_COUPON_CODE)
             .source(UPDATED_SOURCE);
 
@@ -2459,14 +1967,9 @@ class OrderResourceIT {
         assertThat(testOrder.getTotalAmount()).isEqualByComparingTo(UPDATED_TOTAL_AMOUNT);
         assertThat(testOrder.getDiscountAmount()).isEqualByComparingTo(UPDATED_DISCOUNT_AMOUNT);
         assertThat(testOrder.getTaxAmount()).isEqualByComparingTo(UPDATED_TAX_AMOUNT);
-        assertThat(testOrder.getShippingAmount()).isEqualByComparingTo(UPDATED_SHIPPING_AMOUNT);
         assertThat(testOrder.getFinalAmount()).isEqualByComparingTo(UPDATED_FINAL_AMOUNT);
         assertThat(testOrder.getCurrency()).isEqualTo(UPDATED_CURRENCY);
         assertThat(testOrder.getPaymentStatus()).isEqualTo(UPDATED_PAYMENT_STATUS);
-        assertThat(testOrder.getShippingMethod()).isEqualTo(DEFAULT_SHIPPING_METHOD);
-        assertThat(testOrder.getTrackingNumber()).isEqualTo(UPDATED_TRACKING_NUMBER);
-        assertThat(testOrder.getEstimatedDelivery()).isEqualTo(DEFAULT_ESTIMATED_DELIVERY);
-        assertThat(testOrder.getActualDelivery()).isEqualTo(UPDATED_ACTUAL_DELIVERY);
         assertThat(testOrder.getNotes()).isEqualTo(DEFAULT_NOTES);
         assertThat(testOrder.getCustomerType()).isEqualTo(DEFAULT_CUSTOMER_TYPE);
         assertThat(testOrder.getIsGift()).isEqualTo(DEFAULT_IS_GIFT);
@@ -2496,14 +1999,9 @@ class OrderResourceIT {
             .totalAmount(UPDATED_TOTAL_AMOUNT)
             .discountAmount(UPDATED_DISCOUNT_AMOUNT)
             .taxAmount(UPDATED_TAX_AMOUNT)
-            .shippingAmount(UPDATED_SHIPPING_AMOUNT)
             .finalAmount(UPDATED_FINAL_AMOUNT)
             .currency(UPDATED_CURRENCY)
             .paymentStatus(UPDATED_PAYMENT_STATUS)
-            .shippingMethod(UPDATED_SHIPPING_METHOD)
-            .trackingNumber(UPDATED_TRACKING_NUMBER)
-            .estimatedDelivery(UPDATED_ESTIMATED_DELIVERY)
-            .actualDelivery(UPDATED_ACTUAL_DELIVERY)
             .notes(UPDATED_NOTES)
             .customerType(UPDATED_CUSTOMER_TYPE)
             .isGift(UPDATED_IS_GIFT)
@@ -2531,14 +2029,9 @@ class OrderResourceIT {
         assertThat(testOrder.getTotalAmount()).isEqualByComparingTo(UPDATED_TOTAL_AMOUNT);
         assertThat(testOrder.getDiscountAmount()).isEqualByComparingTo(UPDATED_DISCOUNT_AMOUNT);
         assertThat(testOrder.getTaxAmount()).isEqualByComparingTo(UPDATED_TAX_AMOUNT);
-        assertThat(testOrder.getShippingAmount()).isEqualByComparingTo(UPDATED_SHIPPING_AMOUNT);
         assertThat(testOrder.getFinalAmount()).isEqualByComparingTo(UPDATED_FINAL_AMOUNT);
         assertThat(testOrder.getCurrency()).isEqualTo(UPDATED_CURRENCY);
         assertThat(testOrder.getPaymentStatus()).isEqualTo(UPDATED_PAYMENT_STATUS);
-        assertThat(testOrder.getShippingMethod()).isEqualTo(UPDATED_SHIPPING_METHOD);
-        assertThat(testOrder.getTrackingNumber()).isEqualTo(UPDATED_TRACKING_NUMBER);
-        assertThat(testOrder.getEstimatedDelivery()).isEqualTo(UPDATED_ESTIMATED_DELIVERY);
-        assertThat(testOrder.getActualDelivery()).isEqualTo(UPDATED_ACTUAL_DELIVERY);
         assertThat(testOrder.getNotes()).isEqualTo(UPDATED_NOTES);
         assertThat(testOrder.getCustomerType()).isEqualTo(UPDATED_CUSTOMER_TYPE);
         assertThat(testOrder.getIsGift()).isEqualTo(UPDATED_IS_GIFT);
@@ -2666,14 +2159,9 @@ class OrderResourceIT {
             .andExpect(jsonPath("$.[*].totalAmount").value(hasItem(sameNumber(DEFAULT_TOTAL_AMOUNT))))
             .andExpect(jsonPath("$.[*].discountAmount").value(hasItem(sameNumber(DEFAULT_DISCOUNT_AMOUNT))))
             .andExpect(jsonPath("$.[*].taxAmount").value(hasItem(sameNumber(DEFAULT_TAX_AMOUNT))))
-            .andExpect(jsonPath("$.[*].shippingAmount").value(hasItem(sameNumber(DEFAULT_SHIPPING_AMOUNT))))
             .andExpect(jsonPath("$.[*].finalAmount").value(hasItem(sameNumber(DEFAULT_FINAL_AMOUNT))))
             .andExpect(jsonPath("$.[*].currency").value(hasItem(DEFAULT_CURRENCY)))
             .andExpect(jsonPath("$.[*].paymentStatus").value(hasItem(DEFAULT_PAYMENT_STATUS.toString())))
-            .andExpect(jsonPath("$.[*].shippingMethod").value(hasItem(DEFAULT_SHIPPING_METHOD)))
-            .andExpect(jsonPath("$.[*].trackingNumber").value(hasItem(DEFAULT_TRACKING_NUMBER)))
-            .andExpect(jsonPath("$.[*].estimatedDelivery").value(hasItem(DEFAULT_ESTIMATED_DELIVERY.toString())))
-            .andExpect(jsonPath("$.[*].actualDelivery").value(hasItem(DEFAULT_ACTUAL_DELIVERY.toString())))
             .andExpect(jsonPath("$.[*].notes").value(hasItem(DEFAULT_NOTES.toString())))
             .andExpect(jsonPath("$.[*].customerType").value(hasItem(DEFAULT_CUSTOMER_TYPE.toString())))
             .andExpect(jsonPath("$.[*].isGift").value(hasItem(DEFAULT_IS_GIFT.booleanValue())))

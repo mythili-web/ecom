@@ -135,23 +135,18 @@ public class Shipment implements Serializable {
     @JsonIgnoreProperties(value = { "rates", "country" }, allowSetters = true)
     private ShippingMethod shippingMethod;
 
-    @ManyToOne
-    @JsonIgnoreProperties(
-        value = {
-            "items",
-            "addresses",
-            "payments",
-            "returnOrders",
-            "adjustments",
-            "orderHistories",
-            "shipments",
-            "deliveryAttempts",
-            "supportTickets",
-            "customer",
-        },
-        allowSetters = true
-    )
-    private Order order;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(value = { "order", "product", "shipments" }, allowSetters = true)
+    private OrderItem orderItem;
+
+    @NotNull
+    @Min(value = 1)
+    @Column(name = "quantity", nullable = false)
+    private Integer quantity;
+
+    @Min(value = 0)
+    @Column(name = "shipped_quantity")
+    private Integer shippedQuantity;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -542,16 +537,42 @@ public class Shipment implements Serializable {
         return this;
     }
 
-    public Order getOrder() {
-        return this.order;
+    public OrderItem getOrderItem() {
+        return this.orderItem;
     }
 
-    public void setOrder(Order order) {
-        this.order = order;
+    public void setOrderItem(OrderItem orderItem) {
+        this.orderItem = orderItem;
     }
 
-    public Shipment order(Order order) {
-        this.setOrder(order);
+    public Shipment orderItem(OrderItem orderItem) {
+        this.setOrderItem(orderItem);
+        return this;
+    }
+
+    public Integer getQuantity() {
+        return this.quantity;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
+    }
+
+    public Shipment quantity(Integer quantity) {
+        this.setQuantity(quantity);
+        return this;
+    }
+
+    public Integer getShippedQuantity() {
+        return this.shippedQuantity;
+    }
+
+    public void setShippedQuantity(Integer shippedQuantity) {
+        this.shippedQuantity = shippedQuantity;
+    }
+
+    public Shipment shippedQuantity(Integer shippedQuantity) {
+        this.setShippedQuantity(shippedQuantity);
         return this;
     }
 
@@ -602,6 +623,8 @@ public class Shipment implements Serializable {
             ", notes='" + getNotes() + "'" +
             ", createdAt='" + getCreatedAt() + "'" +
             ", updatedAt='" + getUpdatedAt() + "'" +
+            ", quantity=" + getQuantity() +
+            ", shippedQuantity=" + getShippedQuantity() +
             "}";
     }
 }

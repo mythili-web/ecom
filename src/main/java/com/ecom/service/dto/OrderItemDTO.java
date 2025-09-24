@@ -4,6 +4,7 @@ import com.ecom.domain.enumeration.OrderItemStatus;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.Objects;
 import javax.validation.constraints.*;
 
@@ -48,6 +49,10 @@ public class OrderItemDTO implements Serializable {
     private String variantInfo;
 
     private OrderItemStatus status;
+
+    private LocalDate estimatedDelivery;
+
+    private LocalDate actualDelivery;
 
     private Instant createdDate;
 
@@ -153,6 +158,22 @@ public class OrderItemDTO implements Serializable {
 
     public void setStatus(OrderItemStatus status) {
         this.status = status;
+    }
+
+    public LocalDate getEstimatedDelivery() {
+        return estimatedDelivery;
+    }
+
+    public void setEstimatedDelivery(LocalDate estimatedDelivery) {
+        this.estimatedDelivery = estimatedDelivery;
+    }
+
+    public LocalDate getActualDelivery() {
+        return actualDelivery;
+    }
+
+    public void setActualDelivery(LocalDate actualDelivery) {
+        this.actualDelivery = actualDelivery;
     }
 
     public Instant getCreatedDate() {

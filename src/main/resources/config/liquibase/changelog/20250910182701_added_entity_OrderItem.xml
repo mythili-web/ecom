@@ -101,6 +101,7 @@
             <column name="product_main_image" type="string"/>
             <column name="product_thumbnail" type="string"/>
             <column name="variant_info" type="string"/>
+            <column name="status" type="string"/>
             <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
         </loadData>
     </changeSet>
