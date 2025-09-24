@@ -378,19 +378,19 @@
   /* delivery badge removed */
 
   .rating-chip {
-    min-width: 64px;
-    height: 34px;
-    border-radius: 20px;
-    background: #16a34a; /* darker green */
+    min-width: 48px;
+    height: 26px;
+    border-radius: 16px;
+    background: #28a745; /* same green as in-stock */
     color: white;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    /* remove top margin so pill and reviews align in the same line */
     margin-top: 0;
-    padding: 0 12px;
-    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.05) inset;
+    padding: 0 8px;
+    box-shadow: none;
+    font-size: 13px;
   }
 
   .rating-value {
@@ -401,8 +401,8 @@
     /* star inside the pill (filled) */
     content: '\2605'; /* filled star */
     display: inline-block;
-    margin-right: 8px;
-    font-size: 14px;
+    margin-right: 6px;
+    font-size: 12px;
     line-height: 1;
     color: #fff;
     opacity: 0.98;
@@ -424,8 +424,8 @@
     align-items: center;
     gap: 6px;
     line-height: 1;
-    /* match pill height to vertically center the reviews text */
-    height: 34px;
+    /* match reduced pill height */
+    height: 26px;
   }
 
   /* small grey hollow star placed immediately before the reviews text */
