@@ -11,11 +11,16 @@
         Remove order_id and add order_item_id, quantity, shipped_quantity.
     -->
     <changeSet id="20250924075513-1" author="jhipster">
-        <!-- Drop foreign key constraint for order_id -->
+        <!-- Drop foreign key constraint for order_id (only if it exists) -->
+        <preConditions onFail="MARK_RAN">
+            <foreignKeyConstraintExists foreignKeyName="fk_shipment__order_id" />
+        </preConditions>
         <dropForeignKeyConstraint
             baseTableName="shipment"
             constraintName="fk_shipment__order_id"/>
+    </changeSet>
 
+    <changeSet id="20250924075513-2" author="jhipster">
         <!-- Drop order_id column -->
         <dropColumn tableName="shipment" columnName="order_id"/>
 
@@ -28,7 +33,7 @@
 
         <!-- Add quantity column -->
         <addColumn tableName="shipment">
-            <column name="quantity" type="integer">
+            <column name="quantity" type="integer" defaultValue="1">
                 <constraints nullable="false" />
             </column>
         </addColumn>
@@ -42,7 +47,7 @@
     </changeSet>
 
     <!-- Add foreign key constraint for order_item_id -->
-    <changeSet id="20250924075513-2" author="jhipster">
+    <changeSet id="20250924075513-3" author="jhipster">
         <addForeignKeyConstraint baseColumnNames="order_item_id"
                                  baseTableName="shipment"
                                  constraintName="fk_shipment__order_item_id"

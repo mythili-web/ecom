@@ -4,20 +4,23 @@ import static com.ecom.web.rest.TestUtil.sameNumber;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 import static org.hamcrest.Matchers.hasItem;
-import static org.mockito.Mockito.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.ecom.IntegrationTest;
 import com.ecom.domain.DeliveryAttempt;
-import com.ecom.domain.Order;
 import com.ecom.domain.Shipment;
 import com.ecom.domain.ShipmentTracking;
 import com.ecom.domain.ShippingMethod;
 import com.ecom.domain.enumeration.ShipmentStatus;
 import com.ecom.repository.ShipmentRepository;
 import com.ecom.repository.search.ShipmentSearchRepository;
-import com.ecom.service.criteria.ShipmentCriteria;
 import com.ecom.service.dto.ShipmentDTO;
 import com.ecom.service.mapper.ShipmentMapper;
 import java.math.BigDecimal;
@@ -25,7 +28,6 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
-import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
@@ -38,14 +40,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.Base64Utils;
 
 /**
  * Integration tests for the {@link ShipmentResource} REST controller.
@@ -1964,29 +1962,6 @@ class ShipmentResourceIT {
 
         // Get all the shipmentList where shippingMethod equals to (shippingMethodId + 1)
         defaultShipmentShouldNotBeFound("shippingMethodId.equals=" + (shippingMethodId + 1));
-    }
-
-    @Test
-    @Transactional
-    void getAllShipmentsByOrderIsEqualToSomething() throws Exception {
-        Order order;
-        if (TestUtil.findAll(em, Order.class).isEmpty()) {
-            shipmentRepository.saveAndFlush(shipment);
-            order = OrderResourceIT.createEntity(em);
-        } else {
-            order = TestUtil.findAll(em, Order.class).get(0);
-        }
-        em.persist(order);
-        em.flush();
-        shipment.setOrder(order);
-        shipmentRepository.saveAndFlush(shipment);
-        Long orderId = order.getId();
-
-        // Get all the shipmentList where order equals to orderId
-        defaultShipmentShouldBeFound("orderId.equals=" + orderId);
-
-        // Get all the shipmentList where order equals to (orderId + 1)
-        defaultShipmentShouldNotBeFound("orderId.equals=" + (orderId + 1));
     }
 
     /**
