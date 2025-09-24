@@ -34,6 +34,8 @@ public interface WishlistItemMapper extends EntityMapper<WishlistItemDTO, Wishli
     @Mapping(target = "price", expression = "java(getProductPrice(product))")
     @Mapping(target = "discountPrice", expression = "java(getProductDiscountPrice(product))")
     @Mapping(target = "imageUrl", expression = "java(getProductImageUrl(product))")
+    @Mapping(target = "averageRating", source = "averageRating")
+    @Mapping(target = "totalReviews", source = "totalReviews")
     ProductDTO toDtoProductId(Product product);
 
     @Named("wishlistId")

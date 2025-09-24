@@ -13,7 +13,11 @@ interface WishlistItem {
     id: number;
     name: string;
     price: number;
+    discountPrice?: number;
     imageUrl?: string;
+    isActive?: boolean;
+    averageRating?: number;
+    totalReviews?: number;
   };
   addedAt: string;
 }
@@ -219,10 +223,6 @@ export class EcomWishlistComponent implements OnInit, OnDestroy {
   private showInfoMessage(message: string): void {
     // TODO: Implement proper toast notification
     alert(message);
-  }
-
-  onCardHover(event: Event, isHovering: boolean): void {
-    // Hover effects are handled by CSS classes
   }
 
   goToProduct(productId: number): void {
