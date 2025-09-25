@@ -101,9 +101,27 @@
                   <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
                 </div>
               </th>
+              <th scope="col" sysSortBy="createdBy.login">
+                <div class="d-flex">
+                  <span>Created By</span>
+                  <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+                </div>
+              </th>
               <th scope="col" sysSortBy="createdDate">
                 <div class="d-flex">
                   <span>Created Date</span>
+                  <fa-icon class="p-1" icon="sort"></fa-icon>
+                </div>
+              </th>
+              <th scope="col" sysSortBy="modifiedBy.login">
+                <div class="d-flex">
+                  <span>Modified By</span>
+                  <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+                </div>
+              </th>
+              <th scope="col" sysSortBy="modifiedDate">
+                <div class="d-flex">
+                  <span>Modified Date</span>
                   <fa-icon class="p-1" icon="sort"></fa-icon>
                 </div>
               </th>
@@ -118,7 +136,10 @@
               <td>{{ category.isActive ? 'Yes' : 'No' }}</td>
               <td>{{ category.categoryType }}</td>
               <td>{{ category.parent?.name || 'N/A' }}</td>
+              <td>{{ category.createdBy?.login || 'N/A' }}</td>
               <td>{{ category.createdDate | formatMediumDatetime }}</td>
+              <td>{{ category.modifiedBy?.login || 'N/A' }}</td>
+              <td>{{ category.modifiedDate | formatMediumDatetime }}</td>
               <td class="text-end">
                 <div class="btn-group">
                   <button type="button" (click)="edit(category)" class="btn btn-primary btn-sm">
