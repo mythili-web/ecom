@@ -26,7 +26,7 @@
     <div *ngIf="!showForm" class="list-view">
       <div class="d-flex justify-content-between align-items-center mb-3">
         <form name="searchForm" class="d-flex align-items-center flex-grow-1 me-3">
-          <div class="input-group w-100">
+          <div class="input-group w-100 position-relative">
             <label class="visually-hidden" for="currentSearch">Search for Category</label>
             <input
               type="text"
@@ -36,22 +36,22 @@
               name="currentSearch"
               placeholder="Search categories..."
             />
+            <fa-icon *ngIf="currentSearch" icon="times" class="clear-icon" (click)="search('')"></fa-icon>
             <button class="btn btn-info" (click)="search(currentSearch)">
               <fa-icon icon="search"></fa-icon>
             </button>
-            <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
-              <fa-icon icon="trash-alt"></fa-icon>
-            </button>
           </div>
         </form>
-        <button class="btn btn-primary" (click)="createNew()">
-          <fa-icon icon="plus"></fa-icon>
-          <span class="ms-1">Create New Category</span>
-        </button>
-        <button class="btn btn-info ms-2" (click)="load()">
-          <fa-icon icon="sync"></fa-icon>
-          <span class="ms-1">Refresh</span>
-        </button>
+        <div class="d-flex align-items-center action-buttons">
+          <button class="btn btn-primary me-2" (click)="createNew()">
+            <fa-icon icon="plus"></fa-icon>
+            <span class="ms-1">Create New Category</span>
+          </button>
+          <button class="btn btn-info" (click)="load()">
+            <fa-icon icon="sync"></fa-icon>
+            <span class="ms-1">Refresh</span>
+          </button>
+        </div>
       </div>
 
       <div class="alert alert-warning" *ngIf="categories?.length === 0">
@@ -76,7 +76,7 @@
               </th>
               <th scope="col" sysSortBy="isActive">
                 <div class="d-flex">
-                  <span>Is Active</span>
+                  <span>Active</span>
                   <fa-icon class="p-1" icon="sort"></fa-icon>
                 </div>
               </th>
@@ -132,14 +132,15 @@
               <td>{{ category.createdDate | formatMediumDatetime }}</td>
               <td>{{ category.modifiedBy?.login || 'N/A' }}</td>
               <td>{{ category.modifiedDate | formatMediumDatetime }}</td>
-              <td class="text-end">
-                <div class="btn-group">
-                  <button type="button" (click)="edit(category)" class="btn btn-primary btn-sm" title="Edit">
-                    <fa-icon icon="pencil-alt"></fa-icon>
+              <td class="actions-column">
+                <div class="dropdown">
+                  <button class="dropdown-toggle btn-dots" (click)="toggleDropdown(category.id)" type="button">
+                    <span class="dots">⋮</span>
                   </button>
-                  <button type="button" (click)="delete(category)" class="btn btn-danger btn-sm" title="Delete">
-                    <fa-icon icon="times"></fa-icon>
-                  </button>
+                  <div class="dropdown-menu" [class.show]="openDropdownId === category.id">
+                    <button class="dropdown-item" (click)="edit(category)">Edit</button>
+                    <button class="dropdown-item text-danger" (click)="delete(category)">Delete</button>
+                  </div>
                 </div>
               </td>
             </tr>

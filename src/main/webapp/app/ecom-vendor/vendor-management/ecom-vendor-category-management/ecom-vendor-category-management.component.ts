@@ -44,6 +44,7 @@ export class EcomVendorCategoryManagementComponent implements OnInit {
 
   // UI state
   showForm = false;
+  openDropdownId: number | null = null;
 
   // Form control getters for template convenience
   get name() {
@@ -150,6 +151,10 @@ export class EcomVendorCategoryManagementComponent implements OnInit {
         this.load();
       }
     });
+  }
+
+  toggleDropdown(categoryId: number): void {
+    this.openDropdownId = this.openDropdownId === categoryId ? null : categoryId;
   }
 
   // Form methods
