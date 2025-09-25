@@ -48,6 +48,10 @@
           <fa-icon icon="plus"></fa-icon>
           <span class="ms-1">Create New Category</span>
         </button>
+        <button class="btn btn-info ms-2" (click)="load()">
+          <fa-icon icon="sync"></fa-icon>
+          <span class="ms-1">Refresh</span>
+        </button>
       </div>
 
       <div class="alert alert-warning" *ngIf="categories?.length === 0">
