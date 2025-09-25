@@ -5,6 +5,7 @@ export const ECOM_VENDOR_SIGNIN_ROUTES = {
   SIGN_IN: `${VENDOR_ROUTE_PREFIX}/signin`,
   SIGN_UP: `${VENDOR_ROUTE_PREFIX}/signup`,
   VENDOR_MANAGEMENT: `${VENDOR_ROUTE_PREFIX}/management`,
+  DASHBOARD: `${VENDOR_ROUTE_PREFIX}/management/dashboard`,
   USER_MANAGEMENT: `${VENDOR_ROUTE_PREFIX}/usermanagement`,
   FORGOT_PASSWORD: `${VENDOR_ROUTE_PREFIX}/forgot-password`,
 };

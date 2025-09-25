@@ -28,7 +28,7 @@ export class VendorSidebarComponent implements OnInit, OnDestroy {
     {
       label: 'Dashboard',
       icon: 'tachometer-alt',
-      route: '/vendor/dashboard',
+      route: `${VENDOR_ROUTE_PREFIX}/management/dashboard`,
       children: [],
     },
     {

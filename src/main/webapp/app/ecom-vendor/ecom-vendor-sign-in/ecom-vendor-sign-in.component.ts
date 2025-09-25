@@ -60,8 +60,8 @@ export class EcomVendorSignInComponent implements OnInit {
           this.loading = false;
           // Load account details after successful login
           this.accountService.identity().subscribe(() => {
-            // On success, navigate to vendor management
-            this.router.navigate([ECOM_VENDOR_SIGNIN_ROUTES.VENDOR_MANAGEMENT]);
+            // On success, navigate to vendor dashboard
+            this.router.navigate([ECOM_VENDOR_SIGNIN_ROUTES.DASHBOARD]);
           });
         },
         error: error => {
