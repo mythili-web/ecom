@@ -58,12 +58,6 @@
         <table class="table table-striped" aria-describedby="page-heading">
           <thead>
             <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="load()">
-              <th scope="col" sysSortBy="id">
-                <div class="d-flex">
-                  <span>ID</span>
-                  <fa-icon class="p-1" icon="sort"></fa-icon>
-                </div>
-              </th>
               <th scope="col" sysSortBy="name">
                 <div class="d-flex">
                   <span>Name</span>
@@ -125,7 +119,6 @@
           </thead>
           <tbody>
             <tr *ngFor="let category of categories; trackBy: trackId">
-              <td>{{ category.id }}</td>
               <td>{{ category.name }}</td>
               <td>{{ category.description }}</td>
               <td>{{ category.isActive ? 'Yes' : 'No' }}</td>

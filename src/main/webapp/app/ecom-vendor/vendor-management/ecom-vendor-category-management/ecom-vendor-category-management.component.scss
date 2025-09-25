@@ -14,7 +14,7 @@
 
 .vendor-main-content {
   flex: 1;
-  padding: 1rem 0.5rem 2rem 0.5rem;
+  padding: 0.5rem 0 2rem 0;
   overflow-y: auto;
 }
 
@@ -26,7 +26,7 @@
 .list-view {
   background: white;
   border-radius: 8px;
-  padding: 2rem;
+  padding: 1rem;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
@@ -150,12 +150,12 @@
   }
 
   .vendor-main-content {
-    padding: 1rem;
+    padding: 0.5rem 0.25rem 1rem 0.25rem;
   }
 
   .list-view,
   .form-view {
-    padding: 1rem;
+    padding: 0.5rem;
   }
 
   .d-flex.justify-content-between {
