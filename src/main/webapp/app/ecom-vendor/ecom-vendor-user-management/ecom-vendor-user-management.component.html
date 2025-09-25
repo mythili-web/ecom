@@ -32,9 +32,9 @@
         </thead>
         <tbody>
           <tr *ngFor="let request of vendorRequests$ | async">
-            <td>{{ request.name }}</td>
-            <td>{{ request.companyName }}</td>
-            <td>{{ request.email }}</td>
+            <td [title]="request.name">{{ request.name }}</td>
+            <td [title]="request.companyName">{{ request.companyName }}</td>
+            <td [title]="request.email">{{ request.email }}</td>
             <td>{{ request.phone }}</td>
             <td>{{ request.isActive ? 'Active' : 'Inactive' }}</td>
             <td>{{ request.joinedDate | date: 'short' }}</td>
@@ -70,9 +70,9 @@
         </thead>
         <tbody>
           <tr *ngFor="let vendor of approvedVendors$ | async">
-            <td>{{ vendor.name }}</td>
-            <td>{{ vendor.companyName }}</td>
-            <td>{{ vendor.email }}</td>
+            <td [title]="vendor.name">{{ vendor.name }}</td>
+            <td [title]="vendor.companyName">{{ vendor.companyName }}</td>
+            <td [title]="vendor.email">{{ vendor.email }}</td>
             <td>{{ vendor.phone }}</td>
             <td>{{ vendor.isActive ? 'Active' : 'Inactive' }}</td>
             <td>{{ vendor.joinedDate | date: 'short' }}</td>
@@ -97,9 +97,9 @@
         </thead>
         <tbody>
           <tr *ngFor="let vendor of inactiveVendors$ | async">
-            <td>{{ vendor.name }}</td>
-            <td>{{ vendor.companyName }}</td>
-            <td>{{ vendor.email }}</td>
+            <td [title]="vendor.name">{{ vendor.name }}</td>
+            <td [title]="vendor.companyName">{{ vendor.companyName }}</td>
+            <td [title]="vendor.email">{{ vendor.email }}</td>
             <td>{{ vendor.phone }}</td>
             <td>{{ vendor.isActive ? 'Active' : 'Inactive' }}</td>
             <td>{{ vendor.joinedDate | date: 'short' }}</td>
