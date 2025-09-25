@@ -41,7 +41,10 @@ export class VendorSidebarComponent implements OnInit, OnDestroy {
       label: 'Category Management',
       icon: 'tags',
       route: '/vendor/categories',
-      children: [],
+      children: [
+        { label: 'List', route: '/vendor/categories', icon: 'list', children: [] },
+        { label: 'Create', route: '/vendor/categories/create', icon: 'plus', children: [] },
+      ],
     },
     {
       label: 'Inventory Management',
