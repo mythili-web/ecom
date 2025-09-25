@@ -74,7 +74,7 @@ export class CategoryFormService {
         validators: [Validators.required, Validators.maxLength(100)],
       }),
       description: new FormControl(categoryRawValue.description, {
-        validators: [Validators.maxLength(500)],
+        validators: [Validators.required, Validators.maxLength(500)],
       }),
       slug: new FormControl(categoryRawValue.slug, {
         validators: [Validators.required, Validators.maxLength(100)],

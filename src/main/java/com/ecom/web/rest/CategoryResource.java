@@ -1,9 +1,12 @@
 package com.ecom.web.rest;
 
+import com.ecom.config.Constants;
 import com.ecom.repository.CategoryRepository;
 import com.ecom.service.CategoryService;
 import com.ecom.service.dto.CategoryDTO;
+import com.ecom.service.dto.CreateCategoryRequestDTO;
 import com.ecom.service.dto.HomeCategoryDTO;
+import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -19,6 +22,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -217,6 +221,21 @@ public class CategoryResource {
     @GetMapping("/categories/home")
     public ResponseEntity<Object> getHomeCategories() {
         List<HomeCategoryDTO> output = categoryService.getHomeCategories();
-        return com.ecom.util.AppHelperUtil.prepareSuccessResponse(com.ecom.config.Constants.HTTP_OK, output);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, output);
+    }
+
+    /**
+     * {@code POST  /categories/admin} : Create a new category with admin privileges.
+     *
+     * @param requestDTO the request DTO containing category details.
+     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new categoryDTO.
+     */
+    @PostMapping("/categories/admin")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Object> createCategoryAdmin(@Valid @RequestBody CreateCategoryRequestDTO requestDTO) {
+        log.debug("REST request to create Category by admin : {}", requestDTO);
+
+        CategoryDTO result = categoryService.createCategory(requestDTO);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_CREATED, result);
     }
 }

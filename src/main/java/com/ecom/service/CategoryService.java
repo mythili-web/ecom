@@ -1,12 +1,16 @@
 package com.ecom.service;
 
 import com.ecom.domain.Category;
+import com.ecom.domain.User;
 import com.ecom.repository.CategoryRepository;
 import com.ecom.repository.search.CategorySearchRepository;
 import com.ecom.service.dto.CategoryDTO;
+import com.ecom.service.dto.CreateCategoryRequestDTO;
 import com.ecom.service.dto.HomeCategoryDTO;
 import com.ecom.service.dto.SubCategoryDTO;
 import com.ecom.service.mapper.CategoryMapper;
+import com.ecom.util.AppDataUtil;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import org.slf4j.Logger;
@@ -31,14 +35,18 @@ public class CategoryService {
 
     private final CategorySearchRepository categorySearchRepository;
 
+    private final AppDataUtil appDataUtil;
+
     public CategoryService(
         CategoryRepository categoryRepository,
         CategoryMapper categoryMapper,
-        CategorySearchRepository categorySearchRepository
+        CategorySearchRepository categorySearchRepository,
+        AppDataUtil appDataUtil
     ) {
         this.categoryRepository = categoryRepository;
         this.categoryMapper = categoryMapper;
         this.categorySearchRepository = categorySearchRepository;
+        this.appDataUtil = appDataUtil;
     }
 
     /**
@@ -176,6 +184,45 @@ public class CategoryService {
             dto.setSubcategories(subcategories);
             result.add(dto);
         }
+        return result;
+    }
+
+    /**
+     * Create a new category with current user information.
+     *
+     * @param requestDTO the request DTO containing category details.
+     * @return the persisted category DTO.
+     */
+    public CategoryDTO createCategory(CreateCategoryRequestDTO requestDTO) {
+        log.debug("Request to create Category : {}", requestDTO);
+
+        // Get current user profile, if not found get current user
+        User currentUser = appDataUtil.getCurrentUserProfile().getUser();
+
+        // Create Category entity
+        Category category = new Category();
+        category.setName(requestDTO.getName());
+        category.setDescription(requestDTO.getDescription());
+        category.setImage(requestDTO.getImage());
+        category.setIsActive(requestDTO.getIsActive());
+        category.setCategoryType(requestDTO.getCategoryType());
+        category.setCreatedDate(Instant.now());
+        category.setCreatedBy(currentUser);
+
+        // Set parent category if provided
+        Optional
+            .ofNullable(requestDTO.getParentCategoryId())
+            .ifPresent(parentId -> {
+                Optional<Category> parentOpt = categoryRepository.findById(parentId);
+                parentOpt.ifPresent(parentCategory -> category.setParent(parentCategory));
+            });
+
+        // Generate slug from name (simple implementation)
+        category.setSlug(requestDTO.getName().toLowerCase().replaceAll("\\s+", "-"));
+
+        Category savedCategory = categoryRepository.save(category);
+        CategoryDTO result = categoryMapper.toDto(savedCategory);
+        categorySearchRepository.index(savedCategory);
         return result;
     }
 }

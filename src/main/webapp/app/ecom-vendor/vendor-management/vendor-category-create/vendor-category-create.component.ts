@@ -7,6 +7,7 @@ import { finalize, map } from 'rxjs/operators';
 import { CategoryType } from 'app/entities/enumerations/category-type.model';
 import { Router } from '@angular/router';
 import { VENDOR_CATEGORY_ROUTES } from 'app/ecom-vendor/ecom-vendor.constants';
+import { AlertService } from 'app/core/util/alert.service';
 
 @Component({
   selector: 'ecom-vendor-category-create',
@@ -50,7 +51,12 @@ export class VendorCategoryCreateComponent implements OnInit {
 
   compareCategory = (o1: ICategory | null, o2: ICategory | null): boolean => this.categoryService.compareCategory(o1, o2);
 
-  constructor(protected categoryService: CategoryService, protected categoryFormService: CategoryFormService, protected router: Router) {}
+  constructor(
+    protected categoryService: CategoryService,
+    protected categoryFormService: CategoryFormService,
+    protected router: Router,
+    protected alertService: AlertService
+  ) {}
 
   ngOnInit(): void {
     // initialize parent categories dropdown
@@ -68,6 +74,16 @@ export class VendorCategoryCreateComponent implements OnInit {
     // set defaults: isActive true
     this.editForm.controls.isActive.setValue(true);
 
+    // Remove required validator for slug since it's not in the form
+    this.editForm.get('slug')?.clearValidators();
+    this.editForm.get('slug')?.updateValueAndValidity();
+
+    // Remove required validators for audit fields since they are set by backend
+    this.editForm.get('createdBy')?.clearValidators();
+    this.editForm.get('createdBy')?.updateValueAndValidity();
+    this.editForm.get('modifiedBy')?.clearValidators();
+    this.editForm.get('modifiedBy')?.updateValueAndValidity();
+
     // debug category types
     console.log('CategoryType enum:', CategoryType);
     console.log('CategoryType keys:', Object.keys(CategoryType));
@@ -79,14 +95,16 @@ export class VendorCategoryCreateComponent implements OnInit {
     const category = this.categoryFormService.getCategory(this.editForm);
     const toCreate = { ...category, id: null } as any;
     this.categoryService
-      .create(toCreate)
+      .createAdmin(toCreate)
       .pipe(finalize(() => (this.isSaving = false)))
       .subscribe({ next: () => this.onSaveSuccess(), error: () => this.onSaveError() });
   }
 
   protected onSaveSuccess(): void {
-    // navigate to vendor category list after create
-    this.router.navigateByUrl(VENDOR_CATEGORY_ROUTES.LIST);
+    this.alertService.addAlert({ type: 'success', message: 'Category created successfully!' });
+    this.editForm.reset();
+    // Reset isActive to true as default
+    this.editForm.controls.isActive.setValue(true);
   }
 
   protected onSaveError(): void {

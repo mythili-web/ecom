@@ -6,6 +6,7 @@
     <div class="card-body">
       <form [formGroup]="editForm" (ngSubmit)="save()" novalidate class="sign-up-form">
         <sys-alert-error></sys-alert-error>
+        <sys-alert></sys-alert>
 
         <div class="form-row">
           <div class="form-group col-md-6">
@@ -68,6 +69,9 @@
             *ngIf="editForm.get('description')?.invalid && (editForm.get('description')?.dirty || editForm.get('description')?.touched)"
             class="error-message animated shake"
           >
+            <span *ngIf="editForm.get('description')?.errors?.required" sysTranslate="entity.validation.required"
+              >This field is required.</span
+            >
             <span
               *ngIf="editForm.get('description')?.errors?.maxlength"
               sysTranslate="entity.validation.maxlength"
