@@ -30,7 +30,6 @@
 }
 .form-group {
   margin-bottom: 0.75rem;
-  flex: 1;
 }
 
 label {
@@ -49,6 +48,8 @@ textarea.form-control {
   border-radius: 8px;
   font-size: 16px;
   transition: border-color 0.2s;
+  background-color: #fff;
+  color: #333;
 }
 input.form-control.invalid,
 select.form-control.invalid,
@@ -142,6 +143,18 @@ textarea.form-control.invalid {
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
+  background-color: #fff;
+  color: #333;
+  cursor: pointer;
+  -webkit-appearance: menulist;
+  -moz-appearance: menulist;
+  appearance: menulist;
+}
+
+:host ::ng-deep select.form-control option {
+  background-color: #fff;
+  color: #333;
+  padding: 8px;
 }
 
 /* ensure labels and form text don't overflow */

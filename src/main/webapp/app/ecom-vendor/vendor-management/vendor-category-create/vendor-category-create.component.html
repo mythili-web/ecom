@@ -91,7 +91,7 @@
                   editForm.get('categoryType')?.invalid && (editForm.get('categoryType')?.dirty || editForm.get('categoryType')?.touched)
               }"
             >
-              <option [ngValue]="null">{{ 'ecomApp.CategoryType.null' | translate }}</option>
+              <option [ngValue]="null">Select Category Type...</option>
               <option *ngFor="let categoryType of categoryTypeValues" [value]="categoryType">
                 {{ 'ecomApp.CategoryType.' + categoryType | translate }}
               </option>
@@ -109,7 +109,7 @@
           </div>
 
           <div class="form-group col-md-6">
-            <label sysTranslate="ecomApp.category.parent" for="field_parent">Parent</label>
+            <label sysTranslate="ecomApp.category.parent" for="field_parent">Parent Category</label>
             <select
               class="form-control"
               id="field_parent"
@@ -121,7 +121,7 @@
                 invalid: editForm.get('parent')?.invalid && (editForm.get('parent')?.dirty || editForm.get('parent')?.touched)
               }"
             >
-              <option [ngValue]="null"></option>
+              <option [ngValue]="null">Select Parent Category...</option>
               <option [ngValue]="categoryOption" *ngFor="let categoryOption of categoriesSharedCollection">
                 {{ categoryOption.name }}
               </option>

@@ -57,10 +57,21 @@ export class VendorCategoryCreateComponent implements OnInit {
     this.categoryService
       .query()
       .pipe(map((res: HttpResponse<ICategory[]>) => res.body ?? []))
-      .subscribe((categories: ICategory[]) => (this.categoriesSharedCollection = categories));
+      .subscribe({
+        next: (categories: ICategory[]) => {
+          this.categoriesSharedCollection = categories;
+          console.log('Loaded categories:', categories);
+        },
+        error: error => console.error('Error loading categories:', error),
+      });
 
     // set defaults: isActive true
     this.editForm.controls.isActive.setValue(true);
+
+    // debug category types
+    console.log('CategoryType enum:', CategoryType);
+    console.log('CategoryType keys:', Object.keys(CategoryType));
+    console.log('categoryTypeValues:', this.categoryTypeValues);
   }
 
   save(): void {
