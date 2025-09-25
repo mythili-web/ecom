@@ -1,29 +1,40 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
-import { catchError, tap } from 'rxjs/operators';
+import { BehaviorSubject, Observable, throwError } from 'rxjs';
+import { catchError, map, tap, finalize, switchMap } from 'rxjs/operators';
 import { LocalStorageService, SessionStorageService } from 'ngx-webstorage';
 
 interface VendorRequest {
-  id: number;
+  userId: number;
   name: string;
+  companyName: string;
   email: string;
-  status: string;
-  // Add other fields as needed
+  phone: string;
+  isActive: boolean;
+  joinedDate: string;
+  lastActiveDate: string | null;
 }
 
 interface ApprovedVendor {
-  id: number;
+  userId: number;
   name: string;
+  companyName: string;
   email: string;
-  // Add other fields as needed
+  phone: string;
+  isActive: boolean;
+  joinedDate: string;
+  lastActiveDate: string | null;
 }
 
 interface InactiveVendor {
-  id: number;
+  userId: number;
   name: string;
+  companyName: string;
   email: string;
-  // Add other fields as needed
+  phone: string;
+  isActive: boolean;
+  joinedDate: string;
+  lastActiveDate: string | null;
 }
 
 @Component({
@@ -34,9 +45,9 @@ interface InactiveVendor {
 export class EcomVendorUserManagementComponent implements OnInit {
   activeTab: 'request' | 'approved' | 'inactive' = 'request';
 
-  vendorRequests$: Observable<VendorRequest[]> | null = null;
-  approvedVendors$: Observable<ApprovedVendor[]> | null = null;
-  inactiveVendors$: Observable<InactiveVendor[]> | null = null;
+  vendorRequests$: BehaviorSubject<VendorRequest[]> = new BehaviorSubject<VendorRequest[]>([]);
+  approvedVendors$: BehaviorSubject<ApprovedVendor[]> = new BehaviorSubject<ApprovedVendor[]>([]);
+  inactiveVendors$: BehaviorSubject<InactiveVendor[]> = new BehaviorSubject<InactiveVendor[]>([]);
 
   errorMessage: string = '';
   isLoading: boolean = false;
@@ -52,32 +63,73 @@ export class EcomVendorUserManagementComponent implements OnInit {
   }
 
   setActiveTab(tab: 'request' | 'approved' | 'inactive'): void {
+    console.log('Switching to tab:', tab);
     this.activeTab = tab;
     this.errorMessage = '';
     this.loadData();
   }
 
   private loadData(): void {
-    this.errorMessage = '';
+    console.log('Loading data for tab:', this.activeTab);
     this.isLoading = true;
+    this.errorMessage = '';
 
     switch (this.activeTab) {
       case 'request':
-        this.vendorRequests$ = this.makeAuthenticatedRequest<VendorRequest[]>('/api/admin/vendor-role-requests');
+        console.log('Making request to /api/admin/vendor-role-requests');
+        this.makeAuthenticatedRequest<VendorRequest[]>('/api/admin/vendor-role-requests').subscribe({
+          next: data => {
+            console.log('Received data for requests:', data);
+            this.vendorRequests$.next(data);
+            this.isLoading = false;
+          },
+          error: error => {
+            console.error('Error loading vendor requests:', error);
+            this.errorMessage = 'Failed to load vendor requests';
+            this.isLoading = false;
+          },
+        });
         break;
       case 'approved':
-        this.approvedVendors$ = this.makeAuthenticatedRequest<ApprovedVendor[]>('/api/admin/approved-vendors');
+        console.log('Making request to /api/admin/approved-vendors');
+        this.makeAuthenticatedRequest<ApprovedVendor[]>('/api/admin/approved-vendors').subscribe({
+          next: data => {
+            console.log('Received data for approved vendors:', data);
+            this.approvedVendors$.next(data);
+            this.isLoading = false;
+          },
+          error: error => {
+            console.error('Error loading approved vendors:', error);
+            this.errorMessage = 'Failed to load approved vendors';
+            this.isLoading = false;
+          },
+        });
         break;
       case 'inactive':
-        this.inactiveVendors$ = this.makeAuthenticatedRequest<InactiveVendor[]>('/api/admin/inactive-vendors');
+        console.log('Making request to /api/admin/inactive-vendors');
+        this.makeAuthenticatedRequest<InactiveVendor[]>('/api/admin/inactive-vendors').subscribe({
+          next: data => {
+            console.log('Received data for inactive vendors:', data);
+            this.inactiveVendors$.next(data);
+            this.isLoading = false;
+          },
+          error: error => {
+            console.error('Error loading inactive vendors:', error);
+            this.errorMessage = 'Failed to load inactive vendors';
+            this.isLoading = false;
+          },
+        });
         break;
     }
   }
 
   private makeAuthenticatedRequest<T>(url: string): Observable<T> {
     const token = this.localStorageService.retrieve('authenticationToken') ?? this.sessionStorageService.retrieve('authenticationToken');
+    console.log('Token retrieved:', token ? 'Present' : 'Not found');
+    console.log('Making authenticated request to:', url);
 
     if (!token) {
+      console.error('No authentication token found');
       this.errorMessage = 'Authentication required. Please log in as an administrator.';
       this.isLoading = false;
       return throwError(() => new Error('No authentication token found'));
@@ -88,19 +140,16 @@ export class EcomVendorUserManagementComponent implements OnInit {
       'Content-Type': 'application/json',
     });
 
-    return this.http.get<T>(url, { headers }).pipe(
-      tap(() => (this.isLoading = false)),
-      catchError(error => {
-        this.isLoading = false;
-        if (error.status === 401) {
-          this.errorMessage = 'Unauthorized access. Please ensure you are logged in as an administrator with proper permissions.';
-        } else if (error.status === 403) {
-          this.errorMessage = 'Forbidden access. You do not have permission to access this resource.';
-        } else {
-          this.errorMessage = `Error loading data: ${error.message || 'Unknown error'}`;
+    return this.http.get<any>(url, { headers }).pipe(
+      tap(response => console.log('Raw API response:', response)),
+      map(response => {
+        // Handle the nested response structure
+        if (response && response.output && response.output.content) {
+          return response.output.content;
         }
-        return throwError(() => error);
-      })
+        return response;
+      }),
+      tap(data => console.log('Processed data:', data))
     );
   }
 
