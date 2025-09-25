@@ -117,6 +117,18 @@ public class CategoryService {
     }
 
     /**
+     * Get all the categories with details.
+     *
+     * @param pageable the pagination information.
+     * @return the list of entities.
+     */
+    @Transactional(readOnly = true)
+    public Page<CategoryDTO> findAllWithDetails(Pageable pageable) {
+        log.debug("Request to get all Categories with details");
+        return categoryRepository.findAllWithDetails(pageable).map(categoryMapper::toDto);
+    }
+
+    /**
      * Get one category by id.
      *
      * @param id the id of the entity.

@@ -85,6 +85,13 @@ export class CategoryService {
       .pipe(map(res => this.convertResponseArrayFromServer(res)));
   }
 
+  exists(req?: any): Observable<EntityArrayResponseType> {
+    const options = createRequestOption(req);
+    return this.http
+      .get<RestCategory[]>(`${this.resourceUrl}/exists`, { params: options, observe: 'response' })
+      .pipe(map(res => this.convertResponseArrayFromServer(res)));
+  }
+
   getCategoryIdentifier(category: Pick<ICategory, 'id'>): number {
     return category.id;
   }

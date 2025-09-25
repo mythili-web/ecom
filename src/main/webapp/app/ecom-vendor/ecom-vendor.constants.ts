@@ -77,6 +77,6 @@ export const ECOM_VENDOR_SIGNUP_MESSAGES = {
 };
 
 export const VENDOR_CATEGORY_ROUTES = {
-  LIST: `${VENDOR_ROUTE_PREFIX}/management/categories`,
+  LIST: `${VENDOR_ROUTE_PREFIX}/management/category/list`,
   CREATE: `${VENDOR_ROUTE_PREFIX}/management/category/create`,
 };

@@ -244,17 +244,41 @@ public class CategoryResource {
     }
 
     /**
-     * {@code GET  /categories/exists} : Check if category name exists (case insensitive).
+     * {@code GET  /categories/admin} : Get all categories for admin users (for editing purposes).
      *
-     * @param name the category name to check.
-     * @return true if exists, false otherwise.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of categories in body.
+     */
+    @GetMapping("/categories/admin")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<List<CategoryDTO>> getAllCategoriesForAdmin() {
+        log.debug("REST request to get all Categories for admin");
+        this.appDataUtil.getCurrentUser();
+        Page<CategoryDTO> page = categoryService.findAll(Pageable.unpaged());
+        return ResponseEntity.ok(page.getContent());
+    }
+
+    /**
+     * {@code GET  /categories/exists} : Check if category name exists or get all categories with pagination.
+     *
+     * @param name the category name to check (optional).
+     * @param pageable the pagination information.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and boolean if name provided, or list of categories.
      */
     @GetMapping("/categories/exists")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Boolean> checkCategoryNameExists(@RequestParam String name) {
-        log.debug("REST request to check if category name exists: {}", name);
+    public ResponseEntity<?> checkCategoryNameExistsOrGetAll(
+        @RequestParam(value = "name", required = false) Optional<String> name,
+        @org.springdoc.api.annotations.ParameterObject Pageable pageable
+    ) {
+        log.debug("REST request to check if category name exists or get all: {}", name);
         this.appDataUtil.getCurrentUser();
-        boolean exists = categoryRepository.existsByNameIgnoreCase(name);
-        return ResponseEntity.ok(exists);
+        if (name.isPresent() && !name.get().trim().isEmpty()) {
+            boolean exists = categoryRepository.existsByNameIgnoreCase(name.get());
+            return ResponseEntity.ok(exists);
+        } else {
+            Page<CategoryDTO> page = categoryService.findAllWithDetails(pageable);
+            HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
+            return ResponseEntity.ok().headers(headers).body(page.getContent());
+        }
     }
 }

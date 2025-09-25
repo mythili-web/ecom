@@ -1,0 +1,24 @@
+// Styles follow global.scss standards
+
+.vendor-fullpage-container {
+  overflow-x: auto;
+}
+
+.table-container {
+  overflow-x: auto;
+  /* keep pagination inside the scrollable area so scrollbar appears after pagination */
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-entities td {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Force a sensible minimum width so wide tables trigger horizontal scrolling.
+   Adjust the min-width if your dataset requires more columns. This mirrors
+   default JHipster behaviour where tables can scroll horizontally. */
+.table-container table {
+  min-width: 1200px;
+}

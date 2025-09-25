@@ -21,9 +21,9 @@ export interface ICategory {
   status?: StatusType | null;
   createdDate?: dayjs.Dayjs | null;
   modifiedDate?: dayjs.Dayjs | null;
-  createdBy?: Pick<IUser, 'id'> | null;
-  modifiedBy?: Pick<IUser, 'id'> | null;
-  parent?: Pick<ICategory, 'id'> | null;
+  createdBy?: Pick<IUser, 'id' | 'login'> | null;
+  modifiedBy?: Pick<IUser, 'id' | 'login'> | null;
+  parent?: Pick<ICategory, 'id' | 'name'> | null;
 }
 
 export type NewCategory = Omit<ICategory, 'id'> & { id: null };
