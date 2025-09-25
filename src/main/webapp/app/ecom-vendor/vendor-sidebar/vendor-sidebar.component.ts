@@ -90,6 +90,12 @@ export class VendorSidebarComponent implements OnInit, OnDestroy {
       ],
     },
     {
+      label: 'User Management',
+      icon: 'users',
+      route: '/vendor/usermanagement',
+      children: [],
+    },
+    {
       label: 'Sign Out',
       icon: 'sign-out-alt',
       route: '',

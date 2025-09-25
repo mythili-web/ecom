@@ -7,6 +7,8 @@ import com.ecom.security.AuthoritiesConstants;
 import com.ecom.service.MailService;
 import com.ecom.service.UserService;
 import com.ecom.service.dto.AdminUserDTO;
+import com.ecom.service.dto.VendorUserDTO;
+import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
 import com.ecom.web.rest.errors.EmailAlreadyUsedException;
 import com.ecom.web.rest.errors.LoginAlreadyUsedException;
@@ -188,6 +190,54 @@ public class UserResource {
     }
 
     /**
+     * {@code GET /admin/vendor-role-requests} : get all vendor role request users with pagination.
+     * <p>
+     * Only accessible for administrators.
+     *
+     * @param pageable the pagination information.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body vendor role request users.
+     */
+    @GetMapping("/vendor-role-requests")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
+    public ResponseEntity<Object> getVendorRoleRequests(@org.springdoc.api.annotations.ParameterObject Pageable pageable) {
+        log.debug("REST request to get vendor role requests");
+        final Page<VendorUserDTO> page = userService.getVendorRoleRequests(pageable);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, page);
+    }
+
+    /**
+     * {@code GET /admin/approved-vendors} : get all approved vendor users with pagination.
+     * <p>
+     * Only accessible for administrators.
+     *
+     * @param pageable the pagination information.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body approved vendor users.
+     */
+    @GetMapping("/approved-vendors")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
+    public ResponseEntity<Object> getApprovedVendors(@org.springdoc.api.annotations.ParameterObject Pageable pageable) {
+        log.debug("REST request to get approved vendors");
+        final Page<VendorUserDTO> page = userService.getApprovedVendors(pageable);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, page);
+    }
+
+    /**
+     * {@code GET /admin/inactive-vendors} : get all inactive vendor users with pagination.
+     * <p>
+     * Only accessible for administrators.
+     *
+     * @param pageable the pagination information.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body inactive vendor users.
+     */
+    @GetMapping("/inactive-vendors")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
+    public ResponseEntity<Object> getInactiveVendors(@org.springdoc.api.annotations.ParameterObject Pageable pageable) {
+        log.debug("REST request to get inactive vendors");
+        final Page<VendorUserDTO> page = userService.getInactiveVendors(pageable);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, page);
+    }
+
+    /**
      * {@code GET /admin/users/:login} : get the "login" user.
      *
      * @param login the login of the user to find.
@@ -198,6 +248,34 @@ public class UserResource {
     public ResponseEntity<AdminUserDTO> getUser(@PathVariable @Pattern(regexp = Constants.LOGIN_REGEX) String login) {
         log.debug("REST request to get User : {}", login);
         return ResponseUtil.wrapOrNotFound(userService.getUserWithAuthoritiesByLogin(login).map(AdminUserDTO::new));
+    }
+
+    /**
+     * {@code POST /admin/approve-vendor/:userId} : approve vendor request.
+     *
+     * @param userId the id of the user to approve as vendor.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and success message.
+     */
+    @PostMapping("/approve-vendor/{userId}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
+    public ResponseEntity<Object> approveVendor(@PathVariable Long userId) {
+        log.debug("REST request to approve vendor for userId: {}", userId);
+        userService.approveVendor(userId);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, "Vendor approved successfully");
+    }
+
+    /**
+     * {@code POST /admin/reject-vendor/:userId} : reject vendor request.
+     *
+     * @param userId the id of the user to reject as vendor.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and success message.
+     */
+    @PostMapping("/reject-vendor/{userId}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
+    public ResponseEntity<Object> rejectVendor(@PathVariable Long userId) {
+        log.debug("REST request to reject vendor for userId: {}", userId);
+        userService.rejectVendor(userId);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, "Vendor request rejected successfully");
     }
 
     /**

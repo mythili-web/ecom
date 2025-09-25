@@ -121,6 +121,17 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
           loadChildren: () => import('./ecom-vendor/vendor-management/vendor-management.module').then(m => m.VendorManagementModule),
         },
         {
+          path: 'vendor/usermanagement',
+          data: {
+            authorities: [Authority.ADMIN],
+          },
+          canActivate: [UserRouteAccessService],
+          loadChildren: () =>
+            import('./ecom-vendor/ecom-vendor-user-management/ecom-vendor-user-management.module').then(
+              m => m.EcomVendorUserManagementModule
+            ),
+        },
+        {
           path: 'vendor/forgot-password',
           loadChildren: () => import('./auth/ecom-forgot-password/ecom-forgot-password.module').then(m => m.EcomForgotPasswordModule),
         },

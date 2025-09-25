@@ -2,8 +2,11 @@ package com.ecom.repository;
 
 import com.ecom.domain.UserProfile;
 import com.ecom.domain.UserRole;
+import com.ecom.domain.enumeration.RoleCode;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.*;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -31,4 +34,9 @@ public interface UserRoleRepository extends JpaRepository<UserRole, Long> {
     List<UserRole> findByRevokedByIsCurrentUser();
 
     List<UserRole> findByUserAndIsActiveTrue(UserProfile user);
+
+    @Query(
+        "select userRole from UserRole userRole where userRole.user = :user and userRole.role.code = :roleCode and userRole.isActive = false"
+    )
+    Optional<UserRole> findByUserAndRoleCodeAndIsActiveIsFalse(@Param("user") UserProfile user, @Param("roleCode") String roleCode);
 }
