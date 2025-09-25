@@ -1,0 +1,52 @@
+<div class="vendor-fullpage-container">
+  <div class="vendor-page-header">
+    <h2>Create Category</h2>
+  </div>
+
+  <div class="vendor-page-body">
+    <form [formGroup]="editForm" (ngSubmit)="save()" novalidate>
+      <sys-alert-error></sys-alert-error>
+
+      <div class="form-row">
+        <label class="form-label" for="field_name">Name</label>
+        <input id="field_name" type="text" class="form-control" formControlName="name" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="field_description">Description</label>
+        <input id="field_description" type="text" class="form-control" formControlName="description" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="field_image">Image</label>
+        <input id="field_image" type="text" class="form-control" formControlName="image" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="field_isActive">Is Active</label>
+        <input id="field_isActive" type="checkbox" class="form-check" formControlName="isActive" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="field_categoryType">Category Type</label>
+        <select id="field_categoryType" class="form-control" formControlName="categoryType">
+          <option [ngValue]="null">Select</option>
+          <option *ngFor="let ct of categoryTypeValues" [value]="ct">{{ ct }}</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="field_parent">Parent Category (optional)</label>
+        <select id="field_parent" class="form-control" formControlName="parent">
+          <option [ngValue]="null">None</option>
+          <option *ngFor="let c of categoriesSharedCollection" [ngValue]="c">{{ c.name }}</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="editForm.invalid || isSaving">Save</button>
+      </div>
+    </form>
+  </div>
+</div>

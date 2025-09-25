@@ -5,6 +5,7 @@ import { IconProp } from '@fortawesome/fontawesome-svg-core';
 import { SidebarService } from './sidebar.service';
 import { LoginService } from 'app/login/login.service';
 import { VENDOR_ROUTE_PREFIX } from 'app/config/ecom.constants';
+import { VENDOR_CATEGORY_ROUTES } from 'app/ecom-vendor/ecom-vendor.constants';
 
 interface MenuItem {
   label: string;
@@ -40,10 +41,10 @@ export class VendorSidebarComponent implements OnInit, OnDestroy {
     {
       label: 'Category Management',
       icon: 'tags',
-      route: '/vendor/categories',
+      route: VENDOR_CATEGORY_ROUTES.LIST,
       children: [
-        { label: 'List', route: '/vendor/categories', icon: 'list', children: [] },
-        { label: 'Create', route: '/vendor/categories/create', icon: 'plus', children: [] },
+        { label: 'List', route: VENDOR_CATEGORY_ROUTES.LIST, icon: 'list', children: [] },
+        { label: 'Create', route: VENDOR_CATEGORY_ROUTES.CREATE, icon: 'plus', children: [] },
       ],
     },
     {

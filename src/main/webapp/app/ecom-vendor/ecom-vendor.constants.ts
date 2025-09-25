@@ -75,3 +75,8 @@ export const ECOM_VENDOR_SIGNUP_MESSAGES = {
   SIGNUP_FAILED: 'Sign up failed. Please try again.',
   SIGNUP_SUCCESS: 'Account created successfully. Please sign in.',
 };
+
+export const VENDOR_CATEGORY_ROUTES = {
+  LIST: `${VENDOR_ROUTE_PREFIX}/management/categories`,
+  CREATE: `${VENDOR_ROUTE_PREFIX}/management/category/create`,
+};
