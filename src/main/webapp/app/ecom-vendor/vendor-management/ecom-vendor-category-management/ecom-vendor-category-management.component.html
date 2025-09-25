@@ -2,21 +2,28 @@
   <!-- Header with navigation -->
   <div class="vendor-header-bar">
     <div class="d-flex justify-content-between align-items-center">
-      <div class="d-flex align-items-center">
-        <button class="btn btn-outline-secondary me-2" (click)="goBack()">
-          <fa-icon icon="arrow-left"></fa-icon>
-          <span class="ms-1">Back</span>
-        </button>
+      <!-- Left: Home button -->
+      <div class="header-left d-flex align-items-center">
         <button class="btn btn-outline-primary" (click)="goHome()">
           <fa-icon icon="home"></fa-icon>
           <span class="ms-1">Home</span>
         </button>
       </div>
-      <h2 class="mb-0" data-cy="CategoryHeading">
-        <span>Category Management</span>
-      </h2>
-      <div></div>
-      <!-- Spacer for flex layout -->
+
+      <!-- Center: Title -->
+      <div class="header-center d-flex justify-content-center align-items-center flex-grow-1">
+        <h2 class="mb-0 text-center" data-cy="CategoryHeading">
+          <span>Category Management</span>
+        </h2>
+      </div>
+
+      <!-- Right: Back button -->
+      <div class="header-right d-flex align-items-center">
+        <button class="btn btn-outline-secondary" (click)="goBack()">
+          <fa-icon icon="arrow-left"></fa-icon>
+          <span class="ms-1">Back</span>
+        </button>
+      </div>
     </div>
   </div>
 

@@ -8,8 +8,15 @@
 .vendor-header-bar {
   background: white;
   border-bottom: 1px solid #dee2e6;
-  padding: 1rem 1.5rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem 1rem; /* reduced vertical padding to make header shorter */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+
+  /* Slightly reduce title size for denser header */
+  h2 {
+    font-size: 1.125rem; /* from default ~1.5rem to 1.125rem */
+    margin: 0;
+    line-height: 1.25;
+  }
 }
 
 .vendor-main-content {
