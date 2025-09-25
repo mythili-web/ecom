@@ -153,6 +153,42 @@
   padding-right: 3.75rem; /* space for clear icon + some breathing room */
 }
 
+/* Make the input-group and its controls take full height so adjacent action buttons can match */
+.input-group.h-100 {
+  height: 100%;
+}
+
+.input-group.h-100 .form-control.h-100 {
+  height: 100%;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Ensure the search button (input-group .btn) matches the input height */
+.input-group.h-100 .btn {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.75rem;
+}
+
+/* Action buttons on the right should match the height of the search input */
+.action-buttons {
+  display: flex;
+  align-items: stretch; /* let children be full height */
+
+  .btn {
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .me-2 {
+    margin-inline-end: 0.5rem;
+  }
+}
+
 /* Ensure action buttons have the same height as form controls */
 .action-buttons {
   .btn {

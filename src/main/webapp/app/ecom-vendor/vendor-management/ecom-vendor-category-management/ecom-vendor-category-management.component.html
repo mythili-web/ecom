@@ -24,13 +24,13 @@
   <div class="vendor-main-content">
     <!-- List View -->
     <div *ngIf="!showForm" class="list-view">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <form name="searchForm" class="d-flex align-items-center flex-grow-1 me-3">
-          <div class="input-group w-100 position-relative">
+      <div class="d-flex justify-content-between align-items-stretch mb-3">
+        <form name="searchForm" class="d-flex align-items-stretch flex-grow-1 me-3">
+          <div class="input-group w-100 position-relative h-100">
             <label class="visually-hidden" for="currentSearch">Search for Category</label>
             <input
               type="text"
-              class="form-control"
+              class="form-control h-100"
               [(ngModel)]="currentSearch"
               id="currentSearch"
               name="currentSearch"
