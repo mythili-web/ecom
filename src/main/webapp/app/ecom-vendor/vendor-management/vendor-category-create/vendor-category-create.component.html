@@ -1,51 +1,146 @@
 <div class="vendor-fullpage-container">
-  <div class="vendor-page-header">
-    <h2>Create Category</h2>
+  <div class="vendor-page-header form-header">
+    <h2 sysTranslate="ecomApp.category.home.createLabel">Create Category</h2>
   </div>
 
   <div class="vendor-page-body">
     <form [formGroup]="editForm" (ngSubmit)="save()" novalidate>
       <sys-alert-error></sys-alert-error>
 
-      <div class="form-row">
-        <label class="form-label" for="field_name">Name</label>
-        <input id="field_name" type="text" class="form-control" formControlName="name" />
+      <div class="row mb-3">
+        <label class="form-label" sysTranslate="ecomApp.category.name" for="field_name">Name</label>
+        <input
+          id="field_name"
+          type="text"
+          class="form-control"
+          name="name"
+          data-cy="name"
+          formControlName="name"
+          [class.is-invalid]="name?.invalid && (name?.dirty || name?.touched)"
+        />
+        <div *ngIf="editForm.get('name')!.invalid && (editForm.get('name')!.dirty || editForm.get('name')!.touched)">
+          <small class="form-text text-danger" *ngIf="editForm.get('name')?.errors?.required" sysTranslate="entity.validation.required"
+            >This field is required.</small
+          >
+          <small
+            class="form-text text-danger"
+            *ngIf="editForm.get('name')?.errors?.maxlength"
+            sysTranslate="entity.validation.maxlength"
+            [translateValues]="{ max: 100 }"
+            >This field cannot be longer than 100 characters.</small
+          >
+        </div>
       </div>
 
-      <div class="form-row">
-        <label class="form-label" for="field_description">Description</label>
-        <input id="field_description" type="text" class="form-control" formControlName="description" />
+      <div class="row mb-3">
+        <label class="form-label" sysTranslate="ecomApp.category.description" for="field_description">Description</label>
+        <input
+          id="field_description"
+          type="text"
+          class="form-control"
+          name="description"
+          data-cy="description"
+          formControlName="description"
+          [class.is-invalid]="description?.invalid && (description?.dirty || description?.touched)"
+        />
+        <div *ngIf="editForm.get('description')!.invalid && (editForm.get('description')!.dirty || editForm.get('description')!.touched)">
+          <small
+            class="form-text text-danger"
+            *ngIf="editForm.get('description')?.errors?.maxlength"
+            sysTranslate="entity.validation.maxlength"
+            [translateValues]="{ max: 500 }"
+            >This field cannot be longer than 500 characters.</small
+          >
+        </div>
       </div>
 
-      <div class="form-row">
-        <label class="form-label" for="field_image">Image</label>
-        <input id="field_image" type="text" class="form-control" formControlName="image" />
+      <div class="row mb-3">
+        <label class="form-label" sysTranslate="ecomApp.category.image" for="field_image">Image</label>
+        <input
+          id="field_image"
+          type="text"
+          class="form-control"
+          name="image"
+          data-cy="image"
+          formControlName="image"
+          [class.is-invalid]="image?.invalid && (image?.dirty || image?.touched)"
+        />
       </div>
 
-      <div class="form-row">
-        <label class="form-label" for="field_isActive">Is Active</label>
-        <input id="field_isActive" type="checkbox" class="form-check" formControlName="isActive" />
+      <div class="row mb-3">
+        <label class="form-label" sysTranslate="ecomApp.category.isActive" for="field_isActive">Is Active</label>
+        <input
+          id="field_isActive"
+          type="checkbox"
+          class="form-check"
+          name="isActive"
+          data-cy="isActive"
+          formControlName="isActive"
+          [class.is-invalid]="isActiveControl?.invalid && (isActiveControl?.dirty || isActiveControl?.touched)"
+        />
+        <div *ngIf="editForm.get('isActive')!.invalid && (editForm.get('isActive')!.dirty || editForm.get('isActive')!.touched)">
+          <small class="form-text text-danger" *ngIf="editForm.get('isActive')?.errors?.required" sysTranslate="entity.validation.required"
+            >This field is required.</small
+          >
+        </div>
       </div>
 
-      <div class="form-row">
-        <label class="form-label" for="field_categoryType">Category Type</label>
-        <select id="field_categoryType" class="form-control" formControlName="categoryType">
-          <option [ngValue]="null">Select</option>
-          <option *ngFor="let ct of categoryTypeValues" [value]="ct">{{ ct }}</option>
+      <div class="row mb-3">
+        <label class="form-label" sysTranslate="ecomApp.category.categoryType" for="field_categoryType">Category Type</label>
+        <select
+          class="form-control"
+          name="categoryType"
+          formControlName="categoryType"
+          id="field_categoryType"
+          data-cy="categoryType"
+          [class.is-invalid]="categoryTypeControl?.invalid && (categoryTypeControl?.dirty || categoryTypeControl?.touched)"
+        >
+          <option [ngValue]="null">{{ 'ecomApp.CategoryType.null' | translate }}</option>
+          <option *ngFor="let categoryType of categoryTypeValues" [value]="categoryType">
+            {{ 'ecomApp.CategoryType.' + categoryType | translate }}
+          </option>
+        </select>
+        <div
+          *ngIf="editForm.get('categoryType')!.invalid && (editForm.get('categoryType')!.dirty || editForm.get('categoryType')!.touched)"
+        >
+          <small
+            class="form-text text-danger"
+            *ngIf="editForm.get('categoryType')?.errors?.required"
+            sysTranslate="entity.validation.required"
+            >This field is required.</small
+          >
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="form-label" sysTranslate="ecomApp.category.parent" for="field_parent">Parent</label>
+        <select
+          class="form-control"
+          id="field_parent"
+          data-cy="parent"
+          name="parent"
+          formControlName="parent"
+          [compareWith]="compareCategory"
+          [class.is-invalid]="parentControl?.invalid && (parentControl?.dirty || parentControl?.touched)"
+        >
+          <option [ngValue]="null"></option>
+          <option [ngValue]="categoryOption" *ngFor="let categoryOption of categoriesSharedCollection">{{ categoryOption.name }}</option>
         </select>
       </div>
 
-      <div class="form-row">
-        <label class="form-label" for="field_parent">Parent Category (optional)</label>
-        <select id="field_parent" class="form-control" formControlName="parent">
-          <option [ngValue]="null">None</option>
-          <option *ngFor="let c of categoriesSharedCollection" [ngValue]="c">{{ c.name }}</option>
-        </select>
+      <div *ngIf="saveErrorMessage" class="error-message animated shake">
+        <div class="alert-danger" role="alert">{{ saveErrorMessage }}</div>
       </div>
 
       <div class="form-actions">
         <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
-        <button type="submit" class="btn btn-primary" [disabled]="editForm.invalid || isSaving">Save</button>
+        <button type="submit" class="btn btn-primary" [disabled]="isSaving || editForm.invalid">
+          <div class="ecom-inline-loading" *ngIf="isSaving">
+            <div class="spinner ecom-spinner-sm"></div>
+            <span class="text">Saving...</span>
+          </div>
+          <span *ngIf="!isSaving">Save</span>
+        </button>
       </div>
     </form>
   </div>

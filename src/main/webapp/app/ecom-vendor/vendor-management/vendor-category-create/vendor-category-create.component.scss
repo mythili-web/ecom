@@ -10,12 +10,36 @@
 .vendor-page-body {
   background: transparent;
 }
-
-.form-row {
-  margin-bottom: 1rem;
-}
-
 .form-actions {
   display: flex;
   gap: 0.5rem;
+}
+
+/* prefer using bootstrap utility classes (row, mb-3) and global form styles */
+
+/*
+  The global stylesheet contains a rule like `.ng-invalid:not(form)` which forces
+  an early red border on controls even before the user interacts with them.
+  That causes required fields to look invalid on initial load. To match the
+  sign-up component UX we neutralize that global rule inside this component
+  and rely on `.is-invalid` to show invalid state only when the control is
+  dirty/touched or the form is submitted.
+*/
+:host ::ng-deep .ng-invalid:not(form) {
+  /* remove the global left-border and any box-shadow for invalid controls */
+  border-left: none !important;
+  box-shadow: none !important;
+}
+
+/* show the invalid state only when the template sets .is-invalid */
+:host ::ng-deep .form-control.is-invalid {
+  border-color: #e74c3c !important;
+  box-shadow: 0 0 0 0.2rem rgba(231, 76, 60, 0.1) !important;
+}
+
+/* checkbox / form-check invalid visual */
+:host ::ng-deep .form-check.is-invalid {
+  outline: 1px solid rgba(231, 76, 60, 0.15);
+  border-radius: 4px;
+  padding: 4px;
 }

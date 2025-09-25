@@ -5,6 +5,8 @@ import { ICategory } from 'app/entities/category/category.model';
 import { HttpResponse } from '@angular/common/http';
 import { finalize, map } from 'rxjs/operators';
 import { CategoryType } from 'app/entities/enumerations/category-type.model';
+import { Router } from '@angular/router';
+import { VENDOR_CATEGORY_ROUTES } from 'app/ecom-vendor/ecom-vendor.constants';
 
 @Component({
   selector: 'ecom-vendor-category-create',
@@ -19,8 +21,36 @@ export class VendorCategoryCreateComponent implements OnInit {
   categoryTypeValues = Object.keys(CategoryType);
 
   categoriesSharedCollection: ICategory[] = [];
+  saveErrorMessage?: string;
 
-  constructor(protected categoryService: CategoryService, protected categoryFormService: CategoryFormService) {}
+  // Form control getters for template convenience (used for validation classes)
+  get name() {
+    return this.editForm.get('name');
+  }
+
+  get description() {
+    return this.editForm.get('description');
+  }
+
+  get image() {
+    return this.editForm.get('image');
+  }
+
+  get isActiveControl() {
+    return this.editForm.get('isActive');
+  }
+
+  get categoryTypeControl() {
+    return this.editForm.get('categoryType');
+  }
+
+  get parentControl() {
+    return this.editForm.get('parent');
+  }
+
+  compareCategory = (o1: ICategory | null, o2: ICategory | null): boolean => this.categoryService.compareCategory(o1, o2);
+
+  constructor(protected categoryService: CategoryService, protected categoryFormService: CategoryFormService, protected router: Router) {}
 
   ngOnInit(): void {
     // initialize parent categories dropdown
@@ -44,8 +74,8 @@ export class VendorCategoryCreateComponent implements OnInit {
   }
 
   protected onSaveSuccess(): void {
-    // navigate back to list after create
-    window.history.back();
+    // navigate to vendor category list after create
+    this.router.navigateByUrl(VENDOR_CATEGORY_ROUTES.LIST);
   }
 
   protected onSaveError(): void {
@@ -53,7 +83,7 @@ export class VendorCategoryCreateComponent implements OnInit {
   }
 
   cancel(): void {
-    // Use browser history to go back; keep behavior consistent with minimal navigation assumptions
-    history.back();
+    // Navigate explicitly to vendor category list
+    this.router.navigateByUrl(VENDOR_CATEGORY_ROUTES.LIST);
   }
 }
