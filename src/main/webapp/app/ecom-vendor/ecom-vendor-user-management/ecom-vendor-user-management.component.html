@@ -1,0 +1,98 @@
+<div class="user-management-container">
+  <div class="header">
+    <h2>User Management</h2>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-button" [class.active]="activeTab === 'request'" (click)="setActiveTab('request')">Request</button>
+    <button class="tab-button" [class.active]="activeTab === 'approved'" (click)="setActiveTab('approved')">Approved</button>
+    <button class="tab-button" [class.active]="activeTab === 'inactive'" (click)="setActiveTab('inactive')">Inactive</button>
+  </div>
+
+  <div class="tab-content">
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="error-message">
+      <div class="error-alert"><strong>Error:</strong> {{ errorMessage }}</div>
+    </div>
+
+    <!-- Request Tab -->
+    <div *ngIf="activeTab === 'request'" class="data-table-container">
+      <div *ngIf="isLoading" class="loading">Loading vendor requests...</div>
+      <table class="data-table" *ngIf="vendorRequests$ | async as requests; else noData">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let request of requests">
+            <td>{{ request.id }}</td>
+            <td>{{ request.name }}</td>
+            <td>{{ request.email }}</td>
+            <td>{{ request.status }}</td>
+            <td class="actions-column">
+              <button class="action-btn approve-btn" (click)="approveRequest(request)">Approve</button>
+              <button class="action-btn reject-btn" (click)="rejectRequest(request)">Reject</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Approved Tab -->
+    <div *ngIf="activeTab === 'approved'" class="data-table-container">
+      <div *ngIf="isLoading" class="loading">Loading approved vendors...</div>
+      <table class="data-table" *ngIf="approvedVendors$ | async as vendors; else noData">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let vendor of vendors">
+            <td>{{ vendor.id }}</td>
+            <td>{{ vendor.name }}</td>
+            <td>{{ vendor.email }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Inactive Tab -->
+    <div *ngIf="activeTab === 'inactive'" class="data-table-container">
+      <div *ngIf="isLoading" class="loading">Loading inactive vendors...</div>
+      <table class="data-table" *ngIf="inactiveVendors$ | async as vendors; else noData">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let vendor of vendors">
+            <td>{{ vendor.id }}</td>
+            <td>{{ vendor.name }}</td>
+            <td>{{ vendor.email }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- No Data Template -->
+    <ng-template #noData>
+      <div class="no-data" *ngIf="!isLoading && !errorMessage">No data available</div>
+    </ng-template>
+
+    <!-- Loading Template -->
+    <ng-template #loading>
+      <div class="loading">Loading...</div>
+    </ng-template>
+  </div>
+</div>

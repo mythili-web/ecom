@@ -10,6 +10,7 @@ import com.ecom.security.AuthoritiesConstants;
 import com.ecom.security.SecurityUtils;
 import com.ecom.service.dto.AdminUserDTO;
 import com.ecom.service.dto.UserDTO;
+import com.ecom.service.dto.VendorUserDTO;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.HashSet;
@@ -295,6 +296,21 @@ public class UserService {
     @Transactional(readOnly = true)
     public Page<UserDTO> getAllPublicUsers(Pageable pageable) {
         return userRepository.findAllByIdNotNullAndActivatedIsTrue(pageable).map(UserDTO::new);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<VendorUserDTO> getVendorRoleRequests(Pageable pageable) {
+        return userRepository.findVendorRoleRequests(pageable);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<VendorUserDTO> getApprovedVendors(Pageable pageable) {
+        return userRepository.findApprovedVendors(pageable);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<VendorUserDTO> getInactiveVendors(Pageable pageable) {
+        return userRepository.findInactiveVendors(pageable);
     }
 
     @Transactional(readOnly = true)

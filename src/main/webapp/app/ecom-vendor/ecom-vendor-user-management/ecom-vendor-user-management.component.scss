@@ -1,0 +1,142 @@
+.user-management-container {
+  padding: 2rem;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+
+  .header {
+    margin-bottom: 2rem;
+
+    h2 {
+      color: #212529;
+      font-weight: 300;
+      margin: 0;
+      font-size: 2rem;
+    }
+  }
+
+  .tabs {
+    display: flex;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #dee2e6;
+
+    .tab-button {
+      background: none;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 400;
+      color: #6c757d;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+
+      &:hover {
+        color: #495057;
+      }
+
+      &.active {
+        color: #007bff;
+        border-bottom-color: #007bff;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .tab-content {
+    background: #ffffff;
+    border-radius: 0.6rem;
+    box-shadow: 0 2px 6px rgba(33, 37, 41, 0.06), 0 1px 3px rgba(33, 37, 41, 0.04);
+    overflow: hidden;
+
+    .error-message {
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .data-table-container {
+      padding: 1.5rem;
+
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: inherit;
+
+        thead {
+          th {
+            background: linear-gradient(180deg, #e9f2ff 0%, #d6ecff 100%);
+            color: #18324a;
+            padding: 1rem 1.25rem;
+            text-align: left;
+            font-weight: 400;
+            border-bottom: 1px solid #dee2e6;
+          }
+        }
+
+        tbody {
+          tr {
+            &:hover {
+              background-color: #f8f9fa;
+            }
+
+            td {
+              padding: 1rem 1.25rem;
+              border-bottom: 1px solid #dee2e6;
+              color: #212529;
+            }
+          }
+        }
+
+        .actions-column {
+          .action-btn {
+            font-family: inherit;
+            font-weight: 400;
+            padding: 0.375rem 0.75rem;
+            border: 1px solid transparent;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            margin-right: 0.5rem;
+            transition: all 0.2s ease;
+
+            &.approve-btn {
+              background-color: #28a745;
+              color: #ffffff;
+              border-color: #28a745;
+
+              &:hover {
+                background-color: #218838;
+                border-color: #1e7e34;
+              }
+            }
+
+            &.reject-btn {
+              background-color: #dc3545;
+              color: #ffffff;
+              border-color: #dc3545;
+
+              &:hover {
+                background-color: #c82333;
+                border-color: #bd2130;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .loading {
+      padding: 2rem;
+      text-align: center;
+      color: #6c757d;
+      font-weight: 400;
+    }
+
+    .no-data {
+      padding: 2rem;
+      text-align: center;
+      color: #6c757d;
+      font-weight: 400;
+      font-style: italic;
+    }
+  }
+}

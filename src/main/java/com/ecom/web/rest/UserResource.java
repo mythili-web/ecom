@@ -7,6 +7,8 @@ import com.ecom.security.AuthoritiesConstants;
 import com.ecom.service.MailService;
 import com.ecom.service.UserService;
 import com.ecom.service.dto.AdminUserDTO;
+import com.ecom.service.dto.VendorUserDTO;
+import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
 import com.ecom.web.rest.errors.EmailAlreadyUsedException;
 import com.ecom.web.rest.errors.LoginAlreadyUsedException;
@@ -185,6 +187,54 @@ public class UserResource {
 
     private boolean onlyContainsAllowedProperties(Pageable pageable) {
         return pageable.getSort().stream().map(Sort.Order::getProperty).allMatch(ALLOWED_ORDERED_PROPERTIES::contains);
+    }
+
+    /**
+     * {@code GET /admin/vendor-role-requests} : get all vendor role request users with pagination.
+     * <p>
+     * Only accessible for administrators.
+     *
+     * @param pageable the pagination information.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body vendor role request users.
+     */
+    @GetMapping("/vendor-role-requests")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
+    public ResponseEntity<Object> getVendorRoleRequests(@org.springdoc.api.annotations.ParameterObject Pageable pageable) {
+        log.debug("REST request to get vendor role requests");
+        final Page<VendorUserDTO> page = userService.getVendorRoleRequests(pageable);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, page);
+    }
+
+    /**
+     * {@code GET /admin/approved-vendors} : get all approved vendor users with pagination.
+     * <p>
+     * Only accessible for administrators.
+     *
+     * @param pageable the pagination information.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body approved vendor users.
+     */
+    @GetMapping("/approved-vendors")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
+    public ResponseEntity<Object> getApprovedVendors(@org.springdoc.api.annotations.ParameterObject Pageable pageable) {
+        log.debug("REST request to get approved vendors");
+        final Page<VendorUserDTO> page = userService.getApprovedVendors(pageable);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, page);
+    }
+
+    /**
+     * {@code GET /admin/inactive-vendors} : get all inactive vendor users with pagination.
+     * <p>
+     * Only accessible for administrators.
+     *
+     * @param pageable the pagination information.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body inactive vendor users.
+     */
+    @GetMapping("/inactive-vendors")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
+    public ResponseEntity<Object> getInactiveVendors(@org.springdoc.api.annotations.ParameterObject Pageable pageable) {
+        log.debug("REST request to get inactive vendors");
+        final Page<VendorUserDTO> page = userService.getInactiveVendors(pageable);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, page);
     }
 
     /**
