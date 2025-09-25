@@ -25,18 +25,7 @@
     <!-- List View -->
     <div *ngIf="!showForm" class="list-view">
       <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3>Categories</h3>
-        <button class="btn btn-primary" (click)="createNew()">
-          <fa-icon icon="plus"></fa-icon>
-          <span class="ms-1">Create New Category</span>
-        </button>
-      </div>
-
-      <sys-alert-error></sys-alert-error>
-      <sys-alert></sys-alert>
-
-      <form name="searchForm" class="row row-cols-sm-auto align-items-center mb-3">
-        <div class="col-sm-12">
+        <form name="searchForm" class="d-flex align-items-center flex-grow-1 me-3">
           <div class="input-group w-100">
             <label class="visually-hidden" for="currentSearch">Search for Category</label>
             <input
@@ -54,8 +43,12 @@
               <fa-icon icon="trash-alt"></fa-icon>
             </button>
           </div>
-        </div>
-      </form>
+        </form>
+        <button class="btn btn-primary" (click)="createNew()">
+          <fa-icon icon="plus"></fa-icon>
+          <span class="ms-1">Create New Category</span>
+        </button>
+      </div>
 
       <div class="alert alert-warning" *ngIf="categories?.length === 0">
         <span>No Categories found</span>
@@ -125,7 +118,9 @@
                   <fa-icon class="p-1" icon="sort"></fa-icon>
                 </div>
               </th>
-              <th scope="col"></th>
+              <th scope="col">
+                <span>Actions</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -142,13 +137,11 @@
               <td>{{ category.modifiedDate | formatMediumDatetime }}</td>
               <td class="text-end">
                 <div class="btn-group">
-                  <button type="button" (click)="edit(category)" class="btn btn-primary btn-sm">
+                  <button type="button" (click)="edit(category)" class="btn btn-primary btn-sm" title="Edit">
                     <fa-icon icon="pencil-alt"></fa-icon>
-                    <span class="d-none d-md-inline ms-1">Edit</span>
                   </button>
-                  <button type="button" (click)="delete(category)" class="btn btn-danger btn-sm">
+                  <button type="button" (click)="delete(category)" class="btn btn-danger btn-sm" title="Delete">
                     <fa-icon icon="times"></fa-icon>
-                    <span class="d-none d-md-inline ms-1">Delete</span>
                   </button>
                 </div>
               </td>
