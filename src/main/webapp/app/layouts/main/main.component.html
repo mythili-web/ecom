@@ -1,7 +1,7 @@
 <!-- JHipster Navbar (dev only) -->
 <!--<sys-navbar *ngIf="isDevProfile"></sys-navbar> -->
 
-<!-- <sys-page-ribbon *ngIf="isDevProfile"></sys-page-ribbon> -->
+<sys-page-ribbon *ngIf="isDevProfile"></sys-page-ribbon>
 
 <!-- E-commerce Header -->
 <sys-ecom-header *ngIf="!isVendorRoute"></sys-ecom-header>
@@ -12,9 +12,13 @@
 <!-- Vendor Layout Container -->
 <div class="vendor-layout" *ngIf="isVendorRoute">
   <!-- Vendor Sidebar -->
-  <app-vendor-sidebar *ngIf="account"></app-vendor-sidebar>
+  <app-vendor-sidebar *ngIf="account" [isVisible]="!isCategoryManagementRoute"></app-vendor-sidebar>
 
-  <div class="main-content" [class.with-sidebar]="isVendorRoute && account" [class.sidebar-collapsed]="isSidebarCollapsed">
+  <div
+    class="main-content"
+    [class.with-sidebar]="isVendorRoute && account && !isCategoryManagementRoute"
+    [class.sidebar-collapsed]="isSidebarCollapsed"
+  >
     <router-outlet></router-outlet>
   </div>
 </div>

@@ -11,9 +11,9 @@ import org.mapstruct.*;
  */
 @Mapper(componentModel = "spring")
 public interface CategoryMapper extends EntityMapper<CategoryDTO, Category> {
-    @Mapping(target = "createdBy", source = "createdBy", qualifiedByName = "userId")
-    @Mapping(target = "modifiedBy", source = "modifiedBy", qualifiedByName = "userId")
-    @Mapping(target = "parent", source = "parent", qualifiedByName = "categoryId")
+    @Mapping(target = "createdBy", source = "createdBy", qualifiedByName = "userLogin")
+    @Mapping(target = "modifiedBy", source = "modifiedBy", qualifiedByName = "userLogin")
+    @Mapping(target = "parent", source = "parent", qualifiedByName = "categoryName")
     CategoryDTO toDto(Category s);
 
     @Named("categoryId")
@@ -21,8 +21,20 @@ public interface CategoryMapper extends EntityMapper<CategoryDTO, Category> {
     @Mapping(target = "id", source = "id")
     CategoryDTO toDtoCategoryId(Category category);
 
+    @Named("categoryName")
+    @BeanMapping(ignoreByDefault = true)
+    @Mapping(target = "id", source = "id")
+    @Mapping(target = "name", source = "name")
+    CategoryDTO toDtoCategoryName(Category category);
+
     @Named("userId")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
     UserDTO toDtoUserId(User user);
+
+    @Named("userLogin")
+    @BeanMapping(ignoreByDefault = true)
+    @Mapping(target = "id", source = "id")
+    @Mapping(target = "login", source = "login")
+    UserDTO toDtoUserLogin(User user);
 }

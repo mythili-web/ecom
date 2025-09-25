@@ -24,14 +24,23 @@ export class UserRouteAccessService implements CanActivate {
           if (isDevMode()) {
             console.error('User has not any of required authorities: ', authorities);
           }
-          this.router.navigate(['accessdenied']);
+          // For vendor routes, redirect to vendor signin
+          if (state.url.startsWith('/vendor')) {
+            this.router.navigate(['/vendor/signin']);
+          } else {
+            this.router.navigate(['accessdenied']);
+          }
           return false;
         }
 
         this.stateStorageService.storeUrl(state.url);
         // Redirect unauthenticated users to the signin page so they can sign in
         // and be returned to the originally requested URL afterwards.
-        this.router.navigate([ECOMMERCE_ROUTES.SIGNIN]);
+        if (state.url.startsWith('/vendor')) {
+          this.router.navigate(['/vendor/signin']);
+        } else {
+          this.router.navigate([ECOMMERCE_ROUTES.SIGNIN]);
+        }
         return false;
       })
     );

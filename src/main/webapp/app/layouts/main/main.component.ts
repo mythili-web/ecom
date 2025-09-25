@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, RendererFactory2, Renderer2 } from '@angular/core';
+import { Component, OnInit, OnDestroy, RendererFactory2, Renderer2, ChangeDetectorRef } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Router, ActivatedRouteSnapshot, NavigationEnd } from '@angular/router';
 import { TranslateService, LangChangeEvent } from '@ngx-translate/core';
@@ -23,6 +23,7 @@ export class MainComponent implements OnInit, OnDestroy {
   isDevProfile = false;
   isVendorRoute = false;
   isSidebarCollapsed = false;
+  isCategoryManagementRoute = false;
 
   constructor(
     private accountService: AccountService,
@@ -31,7 +32,8 @@ export class MainComponent implements OnInit, OnDestroy {
     private translateService: TranslateService,
     rootRenderer: RendererFactory2,
     private profileService: ProfileService,
-    private sidebarService: SidebarService
+    private sidebarService: SidebarService,
+    private changeDetectorRef: ChangeDetectorRef
   ) {
     this.renderer = rootRenderer.createRenderer(document.querySelector('html'), null);
   }
@@ -49,6 +51,7 @@ export class MainComponent implements OnInit, OnDestroy {
 
     // Set initial vendor route state based on current URL
     this.isVendorRoute = this.router.url.startsWith(VENDOR_ROUTE_PREFIX);
+    this.isCategoryManagementRoute = this.router.url.startsWith(`${VENDOR_ROUTE_PREFIX}/management/category`);
 
     this.profileService.getProfileInfo().subscribe(profileInfo => {
       this.isDevProfile = profileInfo.activeProfiles?.includes('dev') ?? false;
@@ -58,6 +61,9 @@ export class MainComponent implements OnInit, OnDestroy {
       if (event instanceof NavigationEnd) {
         this.updateTitle();
         this.isVendorRoute = event.url.startsWith(VENDOR_ROUTE_PREFIX);
+        this.isCategoryManagementRoute = event.url.startsWith(`${VENDOR_ROUTE_PREFIX}/management/category`);
+        // Force change detection to update sidebar visibility immediately
+        this.changeDetectorRef.detectChanges();
       }
     });
 

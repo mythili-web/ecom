@@ -1,9 +1,13 @@
 package com.ecom.web.rest;
 
+import com.ecom.config.Constants;
 import com.ecom.repository.CategoryRepository;
 import com.ecom.service.CategoryService;
 import com.ecom.service.dto.CategoryDTO;
+import com.ecom.service.dto.CreateCategoryRequestDTO;
 import com.ecom.service.dto.HomeCategoryDTO;
+import com.ecom.util.AppDataUtil;
+import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -19,6 +23,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -52,9 +57,12 @@ public class CategoryResource {
 
     private final CategoryRepository categoryRepository;
 
-    public CategoryResource(CategoryService categoryService, CategoryRepository categoryRepository) {
+    private final AppDataUtil appDataUtil;
+
+    public CategoryResource(CategoryService categoryService, CategoryRepository categoryRepository, AppDataUtil appDataUtil) {
         this.categoryService = categoryService;
         this.categoryRepository = categoryRepository;
+        this.appDataUtil = appDataUtil;
     }
 
     /**
@@ -217,6 +225,60 @@ public class CategoryResource {
     @GetMapping("/categories/home")
     public ResponseEntity<Object> getHomeCategories() {
         List<HomeCategoryDTO> output = categoryService.getHomeCategories();
-        return com.ecom.util.AppHelperUtil.prepareSuccessResponse(com.ecom.config.Constants.HTTP_OK, output);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, output);
+    }
+
+    /**
+     * {@code POST  /categories/admin} : Create a new category with admin privileges.
+     *
+     * @param requestDTO the request DTO containing category details.
+     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new categoryDTO.
+     */
+    @PostMapping("/categories/admin")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Object> createCategoryAdmin(@Valid @RequestBody CreateCategoryRequestDTO requestDTO) {
+        log.debug("REST request to create Category by admin : {}", requestDTO);
+
+        CategoryDTO result = categoryService.createCategory(requestDTO);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_CREATED, result);
+    }
+
+    /**
+     * {@code GET  /categories/admin} : Get all categories for admin users (for editing purposes).
+     *
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of categories in body.
+     */
+    @GetMapping("/categories/admin")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<List<CategoryDTO>> getAllCategoriesForAdmin() {
+        log.debug("REST request to get all Categories for admin");
+        this.appDataUtil.getCurrentUser();
+        Page<CategoryDTO> page = categoryService.findAll(Pageable.unpaged());
+        return ResponseEntity.ok(page.getContent());
+    }
+
+    /**
+     * {@code GET  /categories/exists} : Check if category name exists or get all categories with pagination.
+     *
+     * @param name the category name to check (optional).
+     * @param pageable the pagination information.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and boolean if name provided, or list of categories.
+     */
+    @GetMapping("/categories/exists")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<?> checkCategoryNameExistsOrGetAll(
+        @RequestParam(value = "name", required = false) Optional<String> name,
+        @org.springdoc.api.annotations.ParameterObject Pageable pageable
+    ) {
+        log.debug("REST request to check if category name exists or get all: {}", name);
+        this.appDataUtil.getCurrentUser();
+        if (name.isPresent() && !name.get().trim().isEmpty()) {
+            boolean exists = categoryRepository.existsByNameIgnoreCase(name.get());
+            return ResponseEntity.ok(exists);
+        } else {
+            Page<CategoryDTO> page = categoryService.findAllWithDetails(pageable);
+            HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
+            return ResponseEntity.ok().headers(headers).body(page.getContent());
+        }
     }
 }

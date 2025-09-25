@@ -1,10 +1,11 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
 import { SidebarService } from './sidebar.service';
 import { LoginService } from 'app/login/login.service';
 import { VENDOR_ROUTE_PREFIX } from 'app/config/ecom.constants';
+import { VENDOR_CATEGORY_ROUTES } from 'app/ecom-vendor/ecom-vendor.constants';
 
 interface MenuItem {
   label: string;
@@ -19,8 +20,20 @@ interface MenuItem {
   selector: 'app-vendor-sidebar',
   templateUrl: './vendor-sidebar.component.html',
   styleUrls: ['./vendor-sidebar.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VendorSidebarComponent implements OnInit, OnDestroy {
+  private _isVisible = true;
+
+  @Input()
+  set isVisible(value: boolean) {
+    this._isVisible = value;
+  }
+
+  get isVisible(): boolean {
+    return this._isVisible;
+  }
+
   isCollapsed = false;
   private subscription: Subscription = new Subscription();
 
@@ -28,7 +41,7 @@ export class VendorSidebarComponent implements OnInit, OnDestroy {
     {
       label: 'Dashboard',
       icon: 'tachometer-alt',
-      route: '/vendor/dashboard',
+      route: `${VENDOR_ROUTE_PREFIX}/management/dashboard`,
       children: [],
     },
     {
@@ -40,7 +53,7 @@ export class VendorSidebarComponent implements OnInit, OnDestroy {
     {
       label: 'Category Management',
       icon: 'tags',
-      route: '/vendor/categories',
+      route: VENDOR_CATEGORY_ROUTES.MANAGEMENT,
       children: [],
     },
     {

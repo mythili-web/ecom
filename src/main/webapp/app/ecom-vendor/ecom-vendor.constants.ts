@@ -5,6 +5,7 @@ export const ECOM_VENDOR_SIGNIN_ROUTES = {
   SIGN_IN: `${VENDOR_ROUTE_PREFIX}/signin`,
   SIGN_UP: `${VENDOR_ROUTE_PREFIX}/signup`,
   VENDOR_MANAGEMENT: `${VENDOR_ROUTE_PREFIX}/management`,
+  DASHBOARD: `${VENDOR_ROUTE_PREFIX}/management/dashboard`,
   USER_MANAGEMENT: `${VENDOR_ROUTE_PREFIX}/usermanagement`,
   FORGOT_PASSWORD: `${VENDOR_ROUTE_PREFIX}/forgot-password`,
 };
@@ -73,4 +74,8 @@ export const ECOM_VENDOR_SIGNUP_MESSAGES = {
   OTP_SESSION_EXPIRED: 'OTP session expired. Please resend OTP.',
   SIGNUP_FAILED: 'Sign up failed. Please try again.',
   SIGNUP_SUCCESS: 'Account created successfully. Please sign in.',
+};
+
+export const VENDOR_CATEGORY_ROUTES = {
+  MANAGEMENT: `${VENDOR_ROUTE_PREFIX}/management/category`,
 };
