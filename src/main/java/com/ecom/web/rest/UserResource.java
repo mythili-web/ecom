@@ -265,6 +265,20 @@ public class UserResource {
     }
 
     /**
+     * {@code POST /admin/reject-vendor/:userId} : reject vendor request.
+     *
+     * @param userId the id of the user to reject as vendor.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and success message.
+     */
+    @PostMapping("/reject-vendor/{userId}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
+    public ResponseEntity<Object> rejectVendor(@PathVariable Long userId) {
+        log.debug("REST request to reject vendor for userId: {}", userId);
+        userService.rejectVendor(userId);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, "Vendor request rejected successfully");
+    }
+
+    /**
      * {@code DELETE /admin/users/:login} : delete the "login" User.
      *
      * @param login the login of the user to delete.

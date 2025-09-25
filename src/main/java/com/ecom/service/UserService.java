@@ -417,6 +417,73 @@ public class UserService {
     }
 
     /**
+     * Reject vendor request for the given userId.
+     *
+     * @param userId the user id to reject
+     */
+    public void rejectVendor(Long userId) {
+        log.debug("Rejecting vendor for userId: {}", userId);
+
+        // Get current user profile and user
+        UserProfile currentUserProfile = appDataUtil.getCurrentUserProfile();
+        User currentUser = currentUserProfile.getUser();
+
+        // Get User by id and activated=false
+        Optional<User> userOpt = userRepository.findByIdAndActivatedIsFalse(userId);
+        if (!userOpt.isPresent()) {
+            throw new BaseException(HttpStatus.NOT_FOUND, Constants.NO_DATA_FOUND_MSG);
+        }
+        User user = userOpt.get();
+
+        // Get UserProfile by id and isActive=false
+        Optional<UserProfile> userProfileOpt = userProfileRepository.findByUserIdAndIsActiveIsFalse(userId);
+        if (!userProfileOpt.isPresent()) {
+            throw new BaseException(HttpStatus.NOT_FOUND, Constants.NO_DATA_FOUND_MSG);
+        }
+        UserProfile userProfile = userProfileOpt.get();
+
+        // Get UserRole by userProfile and roleName=VENDOR and isActive=false
+        Optional<UserRole> userRoleOpt = userRoleRepository.findByUserAndRoleCodeAndIsActiveIsFalse(userProfile, RoleCode.VENDOR.name());
+        if (!userRoleOpt.isPresent()) {
+            throw new BaseException(HttpStatus.NOT_FOUND, Constants.NO_DATA_FOUND_MSG);
+        }
+        UserRole userRole = userRoleOpt.get();
+
+        // Get Vendor by userProfile and isActive=false and isVerified=false
+        Optional<Vendor> vendorOpt = vendorRepository.findByUserProfileAndIsActiveIsFalseAndIsVerifiedFalse(userProfile);
+        if (!vendorOpt.isPresent()) {
+            throw new BaseException(HttpStatus.NOT_FOUND, Constants.NO_DATA_FOUND_MSG);
+        }
+        Vendor vendor = vendorOpt.get();
+
+        // Update User
+        user.setActivated(false);
+        user.setLastModifiedBy(currentUser.getLogin());
+        user.setLastModifiedDate(Instant.now());
+        userRepository.save(user);
+
+        // Update UserProfile
+        userProfile.setIsActive(false);
+        userProfile.setModifiedDate(Instant.now());
+        userProfileRepository.save(userProfile);
+
+        // Update UserRole
+        userRole.setIsActive(false);
+        userRole.setModifiedBy(currentUser);
+        userRole.setModifiedDate(Instant.now());
+        userRoleRepository.save(userRole);
+
+        // Update Vendor
+        vendor.setIsActive(false);
+        vendor.setIsVerified(false);
+        vendor.setLastActiveDate(Instant.now());
+        vendorRepository.save(vendor);
+
+        // Clear caches
+        this.clearUserCaches(user);
+    }
+
+    /**
      * Not activated users should be automatically deleted after 3 days.
      * <p>
      * This is scheduled to get fired everyday, at 01:00 (am).

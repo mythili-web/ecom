@@ -224,8 +224,24 @@ export class EcomVendorUserManagementComponent implements OnInit {
   }
 
   rejectRequest(request: VendorRequest): void {
-    // Implement reject action
     console.log('Reject request:', request);
+    this.makeAuthenticatedPostRequest(`/api/admin/reject-vendor/${request.userId}`).subscribe({
+      next: () => {
+        console.log('Vendor rejected successfully');
+        this.successMessage = 'Vendor Request Rejected Successfully';
+        this.errorMessage = '';
+        this.loadData(); // Reload the data for the current tab
+        // Clear success message after 5 seconds
+        setTimeout(() => {
+          this.successMessage = '';
+        }, 5000);
+      },
+      error: error => {
+        console.error('Error rejecting vendor:', error);
+        this.errorMessage = 'Failed to reject vendor request.';
+        this.successMessage = '';
+      },
+    });
     this.openDropdownId = null; // Close dropdown after action
   }
 }

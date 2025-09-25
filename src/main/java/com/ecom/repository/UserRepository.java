@@ -49,6 +49,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
         "AND r.code = 'VENDOR' " +
         "AND v.isActive = false " +
         "AND v.isVerified = false " +
+        "AND v.lastActiveDate IS NULL " +
         "ORDER BY u.createdDate ASC"
     )
     Page<VendorUserDTO> findVendorRoleRequests(Pageable pageable);
