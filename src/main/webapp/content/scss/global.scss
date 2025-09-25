@@ -137,9 +137,17 @@ $form-header-color: #18324a !default;
   transition: box-shadow 120ms ease-in-out, border-color 120ms ease-in-out;
 }
 
-.form-control:focus {
-  border-color: $primary;
-  box-shadow: 0 0 0 0.15rem rgba($primary, 0.25);
+/* Dropdown option styling to match application theme */
+select.form-control option {
+  background-color: #fff !important;
+  color: #333 !important;
+  padding: 8px !important;
+}
+
+select.form-control option:hover,
+select.form-control option:focus {
+  background-color: #3e8acc !important;
+  color: white !important;
 }
 
 /* Make all text elements inherit the base font-family so component-level

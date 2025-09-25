@@ -151,12 +151,6 @@ textarea.form-control.invalid {
   appearance: menulist;
 }
 
-:host ::ng-deep select.form-control option {
-  background-color: #fff;
-  color: #333;
-  padding: 8px;
-}
-
 /* ensure labels and form text don't overflow */
 :host ::ng-deep .form-label {
   word-break: break-word;
