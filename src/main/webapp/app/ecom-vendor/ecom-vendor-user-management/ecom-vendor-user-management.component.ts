@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { catchError, map, tap, finalize, switchMap } from 'rxjs/operators';
@@ -51,6 +51,7 @@ export class EcomVendorUserManagementComponent implements OnInit {
 
   errorMessage: string = '';
   isLoading: boolean = false;
+  openDropdownId: number | null = null;
 
   constructor(
     private http: HttpClient,
@@ -153,13 +154,31 @@ export class EcomVendorUserManagementComponent implements OnInit {
     );
   }
 
+  toggleDropdown(request: VendorRequest): void {
+    this.openDropdownId = this.openDropdownId === request.userId ? null : request.userId;
+  }
+
+  isDropdownOpen(request: VendorRequest): boolean {
+    return this.openDropdownId === request.userId;
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: Event): void {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.dropdown')) {
+      this.openDropdownId = null;
+    }
+  }
+
   approveRequest(request: VendorRequest): void {
     // Implement approve action
     console.log('Approve request:', request);
+    this.openDropdownId = null; // Close dropdown after action
   }
 
   rejectRequest(request: VendorRequest): void {
     // Implement reject action
     console.log('Reject request:', request);
+    this.openDropdownId = null; // Close dropdown after action
   }
 }

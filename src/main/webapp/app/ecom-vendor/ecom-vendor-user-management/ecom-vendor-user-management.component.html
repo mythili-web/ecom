@@ -21,7 +21,6 @@
       <table class="data-table" *ngIf="(vendorRequests$ | async)?.length; else noData">
         <thead>
           <tr>
-            <th>ID</th>
             <th>Name</th>
             <th>Company</th>
             <th>Email</th>
@@ -33,7 +32,6 @@
         </thead>
         <tbody>
           <tr *ngFor="let request of vendorRequests$ | async">
-            <td>{{ request.userId }}</td>
             <td>{{ request.name }}</td>
             <td>{{ request.companyName }}</td>
             <td>{{ request.email }}</td>
@@ -41,8 +39,15 @@
             <td>{{ request.isActive ? 'Active' : 'Inactive' }}</td>
             <td>{{ request.joinedDate | date: 'short' }}</td>
             <td class="actions-column">
-              <button class="action-btn approve-btn" (click)="approveRequest(request)">Approve</button>
-              <button class="action-btn reject-btn" (click)="rejectRequest(request)">Reject</button>
+              <div class="dropdown">
+                <button class="dropdown-toggle btn-dots" (click)="toggleDropdown(request)" type="button">
+                  <span class="dots">⋮</span>
+                </button>
+                <div class="dropdown-menu" [class.show]="isDropdownOpen(request)">
+                  <button class="dropdown-item approve-btn" (click)="approveRequest(request)">Approve</button>
+                  <button class="dropdown-item reject-btn" (click)="rejectRequest(request)">Reject</button>
+                </div>
+              </div>
             </td>
           </tr>
         </tbody>
@@ -55,7 +60,6 @@
       <table class="data-table" *ngIf="(approvedVendors$ | async)?.length; else noData">
         <thead>
           <tr>
-            <th>ID</th>
             <th>Name</th>
             <th>Company</th>
             <th>Email</th>
@@ -66,7 +70,6 @@
         </thead>
         <tbody>
           <tr *ngFor="let vendor of approvedVendors$ | async">
-            <td>{{ vendor.userId }}</td>
             <td>{{ vendor.name }}</td>
             <td>{{ vendor.companyName }}</td>
             <td>{{ vendor.email }}</td>
@@ -84,7 +87,6 @@
       <table class="data-table" *ngIf="(inactiveVendors$ | async)?.length; else noData">
         <thead>
           <tr>
-            <th>ID</th>
             <th>Name</th>
             <th>Company</th>
             <th>Email</th>
@@ -95,7 +97,6 @@
         </thead>
         <tbody>
           <tr *ngFor="let vendor of inactiveVendors$ | async">
-            <td>{{ vendor.userId }}</td>
             <td>{{ vendor.name }}</td>
             <td>{{ vendor.companyName }}</td>
             <td>{{ vendor.email }}</td>
