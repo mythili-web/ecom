@@ -8,7 +8,6 @@ import org.springframework.stereotype.Repository;
 /**
  * Spring Data JPA repository for the Category entity.
  */
-@SuppressWarnings("unused")
 @Repository
 public interface CategoryRepository extends JpaRepository<Category, Long> {
     @Query("select category from Category category where category.createdBy.login = ?#{principal.username}")
@@ -16,4 +15,6 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
 
     @Query("select category from Category category where category.modifiedBy.login = ?#{principal.username}")
     List<Category> findByModifiedByIsCurrentUser();
+
+    boolean existsByNameIgnoreCase(String name);
 }

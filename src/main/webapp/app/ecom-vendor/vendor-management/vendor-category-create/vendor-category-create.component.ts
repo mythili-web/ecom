@@ -2,8 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { CategoryFormService } from 'app/entities/category/update/category-form.service';
 import { CategoryService } from 'app/entities/category/service/category.service';
 import { ICategory } from 'app/entities/category/category.model';
-import { HttpResponse } from '@angular/common/http';
-import { finalize, map } from 'rxjs/operators';
+import { HttpResponse, HttpClient } from '@angular/common/http';
+import { finalize, map, debounceTime, distinctUntilChanged, switchMap, catchError } from 'rxjs/operators';
+import { of } from 'rxjs';
 import { CategoryType } from 'app/entities/enumerations/category-type.model';
 import { Router } from '@angular/router';
 import { VENDOR_CATEGORY_ROUTES } from 'app/ecom-vendor/ecom-vendor.constants';
@@ -55,7 +56,8 @@ export class VendorCategoryCreateComponent implements OnInit {
     protected categoryService: CategoryService,
     protected categoryFormService: CategoryFormService,
     protected router: Router,
-    protected alertService: AlertService
+    protected alertService: AlertService,
+    protected http: HttpClient
   ) {}
 
   ngOnInit(): void {
@@ -88,6 +90,31 @@ export class VendorCategoryCreateComponent implements OnInit {
     console.log('CategoryType enum:', CategoryType);
     console.log('CategoryType keys:', Object.keys(CategoryType));
     console.log('categoryTypeValues:', this.categoryTypeValues);
+
+    // Setup name uniqueness validation
+    this.setupNameValidation();
+  }
+
+  private setupNameValidation(): void {
+    this.name?.valueChanges
+      .pipe(
+        debounceTime(500),
+        distinctUntilChanged(),
+        switchMap(name => {
+          if (!name || name.trim().length === 0) {
+            this.name?.setErrors({ ...this.name?.errors, nameExists: null });
+            return of(false);
+          }
+          return this.http.get<boolean>(`/api/categories/exists?name=${encodeURIComponent(name)}`).pipe(catchError(() => of(false)));
+        })
+      )
+      .subscribe(exists => {
+        if (exists) {
+          this.name?.setErrors({ ...this.name?.errors, nameExists: true });
+        } else {
+          this.name?.setErrors({ ...this.name?.errors, nameExists: null });
+        }
+      });
   }
 
   save(): void {

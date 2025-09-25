@@ -6,6 +6,7 @@ import com.ecom.service.CategoryService;
 import com.ecom.service.dto.CategoryDTO;
 import com.ecom.service.dto.CreateCategoryRequestDTO;
 import com.ecom.service.dto.HomeCategoryDTO;
+import com.ecom.util.AppDataUtil;
 import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
 import java.net.URI;
@@ -56,9 +57,12 @@ public class CategoryResource {
 
     private final CategoryRepository categoryRepository;
 
-    public CategoryResource(CategoryService categoryService, CategoryRepository categoryRepository) {
+    private final AppDataUtil appDataUtil;
+
+    public CategoryResource(CategoryService categoryService, CategoryRepository categoryRepository, AppDataUtil appDataUtil) {
         this.categoryService = categoryService;
         this.categoryRepository = categoryRepository;
+        this.appDataUtil = appDataUtil;
     }
 
     /**
@@ -237,5 +241,20 @@ public class CategoryResource {
 
         CategoryDTO result = categoryService.createCategory(requestDTO);
         return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_CREATED, result);
+    }
+
+    /**
+     * {@code GET  /categories/exists} : Check if category name exists (case insensitive).
+     *
+     * @param name the category name to check.
+     * @return true if exists, false otherwise.
+     */
+    @GetMapping("/categories/exists")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Boolean> checkCategoryNameExists(@RequestParam String name) {
+        log.debug("REST request to check if category name exists: {}", name);
+        this.appDataUtil.getCurrentUser();
+        boolean exists = categoryRepository.existsByNameIgnoreCase(name);
+        return ResponseEntity.ok(exists);
     }
 }

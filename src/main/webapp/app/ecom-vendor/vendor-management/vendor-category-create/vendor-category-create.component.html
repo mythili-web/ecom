@@ -1,7 +1,7 @@
 <div class="vendor-fullpage-container">
   <div class="card signup-card shadow-sm">
     <div class="card-header form-header text-center">
-      <h2 sysTranslate="ecomApp.category.home.createLabel">Create Category</h2>
+      <h4 sysTranslate="ecomApp.category.home.createLabel">Create Category</h4>
     </div>
     <div class="card-body">
       <form [formGroup]="editForm" (ngSubmit)="save()" novalidate class="sign-up-form">
@@ -33,6 +33,7 @@
                 [translateValues]="{ max: 100 }"
                 >This field cannot be longer than 100 characters.</span
               >
+              <span *ngIf="editForm.get('name')?.errors?.nameExists">Name already in use.</span>
             </div>
           </div>
 
