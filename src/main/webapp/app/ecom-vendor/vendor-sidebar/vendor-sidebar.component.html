@@ -47,7 +47,7 @@
                 class="submenu-link"
                 [routerLink]="child.route"
                 routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: false }"
+                [routerLinkActiveOptions]="{ exact: true }"
               >
                 <fa-icon [icon]="child.icon" class="submenu-icon"></fa-icon>
                 {{ child.label }}
@@ -74,7 +74,7 @@
                   class="sub-submenu-link"
                   [routerLink]="grandchild.route"
                   routerLinkActive="active"
-                  [routerLinkActiveOptions]="{ exact: false }"
+                  [routerLinkActiveOptions]="{ exact: true }"
                 >
                   <fa-icon [icon]="grandchild.icon" class="sub-submenu-icon"></fa-icon>
                   {{ grandchild.label }}
