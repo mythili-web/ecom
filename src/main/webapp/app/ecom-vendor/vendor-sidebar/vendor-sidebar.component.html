@@ -1,4 +1,4 @@
-<div class="vendor-sidebar" [class.collapsed]="isCollapsed">
+<div class="vendor-sidebar" [class.collapsed]="isCollapsed" *ngIf="isVisible">
   <div class="sidebar-header">
     <button class="toggle-btn" (click)="toggleSidebar()" [title]="isCollapsed ? 'Expand Menu' : 'Collapse Menu'">
       <fa-icon [icon]="isCollapsed ? 'angle-right' : 'angle-left'"></fa-icon>

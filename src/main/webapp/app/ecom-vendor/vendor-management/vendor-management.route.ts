@@ -1,8 +1,7 @@
 import { Route } from '@angular/router';
 import { VendorManagementComponent } from './vendor-management.component';
 import { EcomVendorDashboardComponent } from '../ecom-vendor-dashboard/ecom-vendor-dashboard.component';
-import { VendorCategoryCreateComponent } from './vendor-category-create/vendor-category-create.component';
-import { EcomVendorCategoryListComponent } from './ecom-vendor-category-list/ecom-vendor-category-list.component';
+import { EcomVendorCategoryManagementComponent } from './ecom-vendor-category-management/ecom-vendor-category-management.component';
 import { Authority } from 'app/config/authority.constants';
 import { UserRouteAccessService } from 'app/core/auth/user-route-access.service';
 
@@ -15,12 +14,8 @@ export const vendorManagementRoute: Route = {
       component: EcomVendorDashboardComponent,
     },
     {
-      path: 'category/list',
-      component: EcomVendorCategoryListComponent,
-    },
-    {
-      path: 'category/create',
-      component: VendorCategoryCreateComponent,
+      path: 'category',
+      component: EcomVendorCategoryManagementComponent,
       data: {
         authorities: [Authority.ADMIN],
       },

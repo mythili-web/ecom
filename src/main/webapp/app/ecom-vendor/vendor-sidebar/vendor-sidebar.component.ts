@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
@@ -20,8 +20,20 @@ interface MenuItem {
   selector: 'app-vendor-sidebar',
   templateUrl: './vendor-sidebar.component.html',
   styleUrls: ['./vendor-sidebar.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VendorSidebarComponent implements OnInit, OnDestroy {
+  private _isVisible = true;
+
+  @Input()
+  set isVisible(value: boolean) {
+    this._isVisible = value;
+  }
+
+  get isVisible(): boolean {
+    return this._isVisible;
+  }
+
   isCollapsed = false;
   private subscription: Subscription = new Subscription();
 
@@ -41,11 +53,8 @@ export class VendorSidebarComponent implements OnInit, OnDestroy {
     {
       label: 'Category Management',
       icon: 'tags',
-      route: VENDOR_CATEGORY_ROUTES.LIST,
-      children: [
-        { label: 'List', route: VENDOR_CATEGORY_ROUTES.LIST, icon: 'list', children: [] },
-        { label: 'Create', route: VENDOR_CATEGORY_ROUTES.CREATE, icon: 'plus', children: [] },
-      ],
+      route: VENDOR_CATEGORY_ROUTES.MANAGEMENT,
+      children: [],
     },
     {
       label: 'Inventory Management',

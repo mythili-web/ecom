@@ -1,0 +1,323 @@
+<div class="vendor-fullscreen-container">
+  <!-- Header with navigation -->
+  <div class="vendor-header-bar">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center">
+        <button class="btn btn-outline-secondary me-2" (click)="goBack()">
+          <fa-icon icon="arrow-left"></fa-icon>
+          <span class="ms-1">Back</span>
+        </button>
+        <button class="btn btn-outline-primary" (click)="goHome()">
+          <fa-icon icon="home"></fa-icon>
+          <span class="ms-1">Home</span>
+        </button>
+      </div>
+      <h2 class="mb-0" data-cy="CategoryHeading">
+        <span>Category Management</span>
+      </h2>
+      <div></div>
+      <!-- Spacer for flex layout -->
+    </div>
+  </div>
+
+  <!-- Main content area -->
+  <div class="vendor-main-content">
+    <!-- List View -->
+    <div *ngIf="!showForm" class="list-view">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Categories</h3>
+        <button class="btn btn-primary" (click)="createNew()">
+          <fa-icon icon="plus"></fa-icon>
+          <span class="ms-1">Create New Category</span>
+        </button>
+      </div>
+
+      <sys-alert-error></sys-alert-error>
+      <sys-alert></sys-alert>
+
+      <form name="searchForm" class="row row-cols-sm-auto align-items-center mb-3">
+        <div class="col-sm-12">
+          <div class="input-group w-100">
+            <label class="visually-hidden" for="currentSearch">Search for Category</label>
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="currentSearch"
+              id="currentSearch"
+              name="currentSearch"
+              placeholder="Search categories..."
+            />
+            <button class="btn btn-info" (click)="search(currentSearch)">
+              <fa-icon icon="search"></fa-icon>
+            </button>
+            <button class="btn btn-danger" (click)="search('')" *ngIf="currentSearch">
+              <fa-icon icon="trash-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div class="alert alert-warning" *ngIf="categories?.length === 0">
+        <span>No Categories found</span>
+      </div>
+
+      <div class="table-responsive table-entities" id="entities" *ngIf="categories && categories.length > 0">
+        <table class="table table-striped" aria-describedby="page-heading">
+          <thead>
+            <tr sysSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="load()">
+              <th scope="col" sysSortBy="id">
+                <div class="d-flex">
+                  <span>ID</span>
+                  <fa-icon class="p-1" icon="sort"></fa-icon>
+                </div>
+              </th>
+              <th scope="col" sysSortBy="name">
+                <div class="d-flex">
+                  <span>Name</span>
+                  <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+                </div>
+              </th>
+              <th scope="col" sysSortBy="description">
+                <div class="d-flex">
+                  <span>Description</span>
+                  <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+                </div>
+              </th>
+              <th scope="col" sysSortBy="isActive">
+                <div class="d-flex">
+                  <span>Is Active</span>
+                  <fa-icon class="p-1" icon="sort"></fa-icon>
+                </div>
+              </th>
+              <th scope="col" sysSortBy="categoryType">
+                <div class="d-flex">
+                  <span>Category Type</span>
+                  <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+                </div>
+              </th>
+              <th scope="col" sysSortBy="parent.name">
+                <div class="d-flex">
+                  <span>Parent Category</span>
+                  <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
+                </div>
+              </th>
+              <th scope="col" sysSortBy="createdDate">
+                <div class="d-flex">
+                  <span>Created Date</span>
+                  <fa-icon class="p-1" icon="sort"></fa-icon>
+                </div>
+              </th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let category of categories; trackBy: trackId">
+              <td>{{ category.id }}</td>
+              <td>{{ category.name }}</td>
+              <td>{{ category.description }}</td>
+              <td>{{ category.isActive ? 'Yes' : 'No' }}</td>
+              <td>{{ category.categoryType }}</td>
+              <td>{{ category.parent?.name || 'N/A' }}</td>
+              <td>{{ category.createdDate | formatMediumDatetime }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <button type="button" (click)="edit(category)" class="btn btn-primary btn-sm">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline ms-1">Edit</span>
+                  </button>
+                  <button type="button" (click)="delete(category)" class="btn btn-danger btn-sm">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline ms-1">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="categories && categories.length > 0">
+        <div class="d-flex justify-content-center">
+          <sys-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></sys-item-count>
+        </div>
+        <div class="d-flex justify-content-center">
+          <ngb-pagination
+            [collectionSize]="totalItems"
+            [page]="page"
+            [pageSize]="itemsPerPage"
+            [maxSize]="5"
+            [rotate]="true"
+            [boundaryLinks]="true"
+            (pageChange)="navigateToPage($event)"
+          ></ngb-pagination>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form View -->
+    <div *ngIf="showForm" class="form-view">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>{{ isEditMode ? 'Edit Category' : 'Create New Category' }}</h3>
+        <button class="btn btn-secondary" (click)="cancel()">
+          <fa-icon icon="times"></fa-icon>
+          <span class="ms-1">Cancel</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <form [formGroup]="editForm" (ngSubmit)="save()" novalidate>
+            <sys-alert-error></sys-alert-error>
+            <sys-alert></sys-alert>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label sysTranslate="ecomApp.category.name" for="field_name" class="form-label">Name *</label>
+                <input
+                  id="field_name"
+                  type="text"
+                  class="form-control"
+                  name="name"
+                  data-cy="name"
+                  formControlName="name"
+                  [ngClass]="{
+                    'is-invalid': editForm.get('name')?.invalid && (editForm.get('name')?.dirty || editForm.get('name')?.touched)
+                  }"
+                />
+                <div
+                  *ngIf="editForm.get('name')?.invalid && (editForm.get('name')?.dirty || editForm.get('name')?.touched)"
+                  class="invalid-feedback animated shake"
+                >
+                  <span *ngIf="editForm.get('name')?.errors?.required" sysTranslate="entity.validation.required"
+                    >This field is required.</span
+                  >
+                  <span
+                    *ngIf="editForm.get('name')?.errors?.maxlength"
+                    sysTranslate="entity.validation.maxlength"
+                    [translateValues]="{ max: 100 }"
+                    >This field cannot be longer than 100 characters.</span
+                  >
+                  <span *ngIf="editForm.get('name')?.errors?.nameExists">Name already in use.</span>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label sysTranslate="ecomApp.category.image" for="field_image" class="form-label">Image</label>
+                <input id="field_image" type="text" class="form-control" name="image" data-cy="image" formControlName="image" />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label sysTranslate="ecomApp.category.description" for="field_description" class="form-label">Description *</label>
+              <textarea
+                id="field_description"
+                class="form-control"
+                name="description"
+                data-cy="description"
+                formControlName="description"
+                rows="3"
+                [ngClass]="{
+                  'is-invalid':
+                    editForm.get('description')?.invalid && (editForm.get('description')?.dirty || editForm.get('description')?.touched)
+                }"
+              ></textarea>
+              <div
+                *ngIf="editForm.get('description')?.invalid && (editForm.get('description')?.dirty || editForm.get('description')?.touched)"
+                class="invalid-feedback animated shake"
+              >
+                <span *ngIf="editForm.get('description')?.errors?.required" sysTranslate="entity.validation.required"
+                  >This field is required.</span
+                >
+                <span
+                  *ngIf="editForm.get('description')?.errors?.maxlength"
+                  sysTranslate="entity.validation.maxlength"
+                  [translateValues]="{ max: 500 }"
+                  >This field cannot be longer than 500 characters.</span
+                >
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label sysTranslate="ecomApp.category.categoryType" for="field_categoryType" class="form-label">Category Type *</label>
+                <select
+                  class="form-control"
+                  name="categoryType"
+                  formControlName="categoryType"
+                  id="field_categoryType"
+                  data-cy="categoryType"
+                  [ngClass]="{
+                    'is-invalid':
+                      editForm.get('categoryType')?.invalid &&
+                      (editForm.get('categoryType')?.dirty || editForm.get('categoryType')?.touched)
+                  }"
+                >
+                  <option [ngValue]="null">Select Category Type...</option>
+                  <option *ngFor="let categoryType of categoryTypeValues" [value]="categoryType">
+                    {{ 'ecomApp.CategoryType.' + categoryType | translate }}
+                  </option>
+                </select>
+                <div
+                  *ngIf="
+                    editForm.get('categoryType')?.invalid && (editForm.get('categoryType')?.dirty || editForm.get('categoryType')?.touched)
+                  "
+                  class="invalid-feedback animated shake"
+                >
+                  <span *ngIf="editForm.get('categoryType')?.errors?.required" sysTranslate="entity.validation.required"
+                    >This field is required.</span
+                  >
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label sysTranslate="ecomApp.category.parent" for="field_parent" class="form-label">Parent Category</label>
+                <select
+                  class="form-control"
+                  id="field_parent"
+                  data-cy="parent"
+                  name="parent"
+                  formControlName="parent"
+                  [compareWith]="compareCategory"
+                >
+                  <option [ngValue]="null">Select Parent Category...</option>
+                  <option [ngValue]="categoryOption" *ngFor="let categoryOption of categoriesSharedCollection">
+                    {{ categoryOption.name }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="form-check">
+                <input
+                  id="field_isActive"
+                  type="checkbox"
+                  class="form-check-input"
+                  name="isActive"
+                  data-cy="isActive"
+                  formControlName="isActive"
+                />
+                <label class="form-check-label" sysTranslate="ecomApp.category.isActive" for="field_isActive">Is Active</label>
+              </div>
+            </div>
+
+            <div *ngIf="saveErrorMessage" class="alert alert-danger animated shake">
+              <div role="alert">{{ saveErrorMessage }}</div>
+            </div>
+
+            <div class="d-flex justify-content-end">
+              <button type="button" class="btn btn-secondary me-2" (click)="cancel()">Cancel</button>
+              <button type="submit" class="btn btn-primary" [disabled]="isSaving || editForm.invalid">
+                <div class="d-inline-flex align-items-center" *ngIf="isSaving">
+                  <div class="spinner-border spinner-border-sm me-1" role="status"></div>
+                  <span>Saving...</span>
+                </div>
+                <span *ngIf="!isSaving">{{ isEditMode ? 'Update' : 'Create' }}</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
