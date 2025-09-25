@@ -3,6 +3,11 @@
     <h3>User Management</h3>
   </div>
 
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="success">
+    {{ successMessage }}
+  </div>
+
   <div class="tabs">
     <button class="tab-button" [class.active]="activeTab === 'request'" (click)="setActiveTab('request')">Request</button>
     <button class="tab-button" [class.active]="activeTab === 'approved'" (click)="setActiveTab('approved')">Approved</button>

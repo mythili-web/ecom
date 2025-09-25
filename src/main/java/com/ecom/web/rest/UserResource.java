@@ -251,6 +251,20 @@ public class UserResource {
     }
 
     /**
+     * {@code POST /admin/approve-vendor/:userId} : approve vendor request.
+     *
+     * @param userId the id of the user to approve as vendor.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and success message.
+     */
+    @PostMapping("/approve-vendor/{userId}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
+    public ResponseEntity<Object> approveVendor(@PathVariable Long userId) {
+        log.debug("REST request to approve vendor for userId: {}", userId);
+        userService.approveVendor(userId);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, "Vendor approved successfully");
+    }
+
+    /**
      * {@code DELETE /admin/users/:login} : delete the "login" User.
      *
      * @param login the login of the user to delete.

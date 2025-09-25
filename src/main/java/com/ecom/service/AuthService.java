@@ -223,7 +223,8 @@ public class AuthService {
             vendor.setCompanyName(params.companyName);
             vendor.setEmail(params.email.toLowerCase());
             vendor.setPhone(params.phone);
-            vendor.setIsActive(false); // Deactivate by default
+            vendor.setIsActive(false);
+            vendor.setIsVerified(false);
             vendor.setJoinedDate(Instant.now());
             vendor.setUserProfile(userProfile);
 

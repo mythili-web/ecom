@@ -3,14 +3,23 @@ package com.ecom.service;
 import com.ecom.config.Constants;
 import com.ecom.domain.Authority;
 import com.ecom.domain.User;
+import com.ecom.domain.UserProfile;
+import com.ecom.domain.UserRole;
+import com.ecom.domain.Vendor;
+import com.ecom.domain.enumeration.RoleCode;
 import com.ecom.repository.AuthorityRepository;
+import com.ecom.repository.UserProfileRepository;
 import com.ecom.repository.UserRepository;
+import com.ecom.repository.UserRoleRepository;
+import com.ecom.repository.VendorRepository;
 import com.ecom.repository.search.UserSearchRepository;
 import com.ecom.security.AuthoritiesConstants;
 import com.ecom.security.SecurityUtils;
 import com.ecom.service.dto.AdminUserDTO;
 import com.ecom.service.dto.UserDTO;
 import com.ecom.service.dto.VendorUserDTO;
+import com.ecom.util.AppDataUtil;
+import com.ecom.web.rest.errors.BaseException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.HashSet;
@@ -21,9 +30,11 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.CacheManager;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -39,6 +50,9 @@ public class UserService {
 
     private final Logger log = LoggerFactory.getLogger(UserService.class);
 
+    @Autowired
+    private AppDataUtil appDataUtil;
+
     private final UserRepository userRepository;
 
     private final PasswordEncoder passwordEncoder;
@@ -49,18 +63,30 @@ public class UserService {
 
     private final CacheManager cacheManager;
 
+    private final UserProfileRepository userProfileRepository;
+
+    private final VendorRepository vendorRepository;
+
+    private final UserRoleRepository userRoleRepository;
+
     public UserService(
         UserRepository userRepository,
         PasswordEncoder passwordEncoder,
         UserSearchRepository userSearchRepository,
         AuthorityRepository authorityRepository,
-        CacheManager cacheManager
+        CacheManager cacheManager,
+        UserProfileRepository userProfileRepository,
+        VendorRepository vendorRepository,
+        UserRoleRepository userRoleRepository
     ) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.userSearchRepository = userSearchRepository;
         this.authorityRepository = authorityRepository;
         this.cacheManager = cacheManager;
+        this.userProfileRepository = userProfileRepository;
+        this.vendorRepository = vendorRepository;
+        this.userRoleRepository = userRoleRepository;
     }
 
     public Optional<User> activateRegistration(String key) {
@@ -321,6 +347,73 @@ public class UserService {
     @Transactional(readOnly = true)
     public Optional<User> getUserWithAuthorities() {
         return SecurityUtils.getCurrentUserLogin().flatMap(userRepository::findOneWithAuthoritiesByLogin);
+    }
+
+    /**
+     * Approve vendor request for the given userId.
+     *
+     * @param userId the user id to approve
+     */
+    public void approveVendor(Long userId) {
+        log.debug("Approving vendor for userId: {}", userId);
+
+        // Get current user profile and user
+        UserProfile currentUserProfile = appDataUtil.getCurrentUserProfile();
+        User currentUser = currentUserProfile.getUser();
+
+        // Get User by id and activated=false
+        Optional<User> userOpt = userRepository.findByIdAndActivatedIsFalse(userId);
+        if (!userOpt.isPresent()) {
+            throw new BaseException(HttpStatus.NOT_FOUND, Constants.NO_DATA_FOUND_MSG);
+        }
+        User user = userOpt.get();
+
+        // Get UserProfile by id and isActive=false
+        Optional<UserProfile> userProfileOpt = userProfileRepository.findByUserIdAndIsActiveIsFalse(userId);
+        if (!userProfileOpt.isPresent()) {
+            throw new BaseException(HttpStatus.NOT_FOUND, Constants.NO_DATA_FOUND_MSG);
+        }
+        UserProfile userProfile = userProfileOpt.get();
+
+        // Get UserRole by userProfile and roleName=VENDOR and isActive=false
+        Optional<UserRole> userRoleOpt = userRoleRepository.findByUserAndRoleCodeAndIsActiveIsFalse(userProfile, RoleCode.VENDOR.name());
+        if (!userRoleOpt.isPresent()) {
+            throw new BaseException(HttpStatus.NOT_FOUND, Constants.NO_DATA_FOUND_MSG);
+        }
+        UserRole userRole = userRoleOpt.get();
+
+        // Get Vendor by userProfile and isActive=false
+        Optional<Vendor> vendorOpt = vendorRepository.findByUserProfileAndIsActiveIsFalseAndIsVerifiedFalse(userProfile);
+        if (!vendorOpt.isPresent()) {
+            throw new BaseException(HttpStatus.NOT_FOUND, Constants.NO_DATA_FOUND_MSG);
+        }
+        Vendor vendor = vendorOpt.get();
+
+        // Update User
+        user.setActivated(true);
+        userRepository.save(user);
+
+        // Update UserProfile
+        userProfile.setIsActive(true);
+        userProfile.setModifiedBy(currentUser);
+        userProfile.setModifiedDate(Instant.now());
+        userProfileRepository.save(userProfile);
+
+        // Update UserRole
+        userRole.setIsActive(true);
+        userRole.setModifiedBy(currentUser);
+        userRole.setModifiedDate(Instant.now());
+        userRoleRepository.save(userRole);
+
+        // Update Vendor
+        vendor.setIsActive(true);
+        vendor.setIsVerified(true);
+        vendor.setVerificationDate(Instant.now());
+        vendor.setLastActiveDate(Instant.now());
+        vendorRepository.save(vendor);
+
+        // Clear caches
+        this.clearUserCaches(user);
     }
 
     /**

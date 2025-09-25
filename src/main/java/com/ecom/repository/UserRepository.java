@@ -48,7 +48,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
         "AND ur.isActive = false " +
         "AND r.code = 'VENDOR' " +
         "AND v.isActive = false " +
-        "AND v.lastActiveDate IS NULL " +
+        "AND v.isVerified = false " +
         "ORDER BY u.createdDate ASC"
     )
     Page<VendorUserDTO> findVendorRoleRequests(Pageable pageable);
@@ -65,7 +65,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
         "AND ur.isActive = true " +
         "AND r.code = 'VENDOR' " +
         "AND v.isActive = true " +
-        "AND v.lastActiveDate IS NOT NULL " +
+        "AND v.isVerified = true " +
         "ORDER BY u.createdDate DESC"
     )
     Page<VendorUserDTO> findApprovedVendors(Pageable pageable);
@@ -82,8 +82,11 @@ public interface UserRepository extends JpaRepository<User, Long> {
         "AND ur.isActive = false " +
         "AND r.code = 'VENDOR' " +
         "AND v.isActive = false " +
+        "AND v.isVerified = false " +
         "AND v.lastActiveDate IS NOT NULL " +
         "ORDER BY u.createdDate DESC"
     )
     Page<VendorUserDTO> findInactiveVendors(Pageable pageable);
+
+    Optional<User> findByIdAndActivatedIsFalse(Long id);
 }

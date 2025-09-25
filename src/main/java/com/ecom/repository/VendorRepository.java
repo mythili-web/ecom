@@ -14,4 +14,6 @@ import org.springframework.stereotype.Repository;
 public interface VendorRepository extends JpaRepository<Vendor, Long>, JpaSpecificationExecutor<Vendor> {
     Optional<Vendor> findByEmailIgnoreCase(String email);
     Optional<Vendor> findByUserProfile(UserProfile userProfile);
+
+    Optional<Vendor> findByUserProfileAndIsActiveIsFalseAndIsVerifiedFalse(UserProfile userProfile);
 }

@@ -49,4 +49,6 @@ public interface UserProfileRepository extends JpaRepository<UserProfile, Long> 
 
     @Query("select userProfile from UserProfile userProfile left join fetch userProfile.userRoles where userProfile.user.login = :login")
     Optional<UserProfile> findByUserLoginIgnoreCaseWithRoles(@Param("login") String login);
+
+    Optional<UserProfile> findByUserIdAndIsActiveIsFalse(Long id);
 }
