@@ -152,7 +152,7 @@ public class AppDataUtil {
     }
 
     public ProductPrice getProductPriceByProductIdAndCountryId(Long productId, Long countryId) {
-        Optional<ProductPrice> productPriceOpt = productPriceRepository.findActiveByProductIdAndCountryId(productId, countryId);
+        Optional<ProductPrice> productPriceOpt = productPriceRepository.findAvailableByProductIdAndCountryId(productId, countryId);
         if (!productPriceOpt.isPresent()) {
             log.error("No active product price found for productId: {} and countryId: {}", productId, countryId);
             throw new BaseException(HttpStatus.NOT_FOUND, Constants.NO_DATA_FOUND_MSG);

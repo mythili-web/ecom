@@ -1,7 +1,6 @@
 package com.ecom.service.dto;
 
 import com.ecom.domain.enumeration.ProductVisibility;
-import com.ecom.domain.enumeration.StockStatus;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -68,8 +67,6 @@ public class ProductDTO implements Serializable {
 
     @Min(value = 1)
     private Integer maximumQuantity;
-
-    private StockStatus stockStatus;
 
     private ProductVisibility visibility;
 
@@ -252,14 +249,6 @@ public class ProductDTO implements Serializable {
         this.maximumQuantity = maximumQuantity;
     }
 
-    public StockStatus getStockStatus() {
-        return stockStatus;
-    }
-
-    public void setStockStatus(StockStatus stockStatus) {
-        this.stockStatus = stockStatus;
-    }
-
     public ProductVisibility getVisibility() {
         return visibility;
     }
@@ -415,7 +404,6 @@ public class ProductDTO implements Serializable {
             ", trackQuantity='" + getTrackQuantity() + "'" +
             ", minimumQuantity=" + getMinimumQuantity() +
             ", maximumQuantity=" + getMaximumQuantity() +
-            ", stockStatus='" + getStockStatus() + "'" +
             ", visibility='" + getVisibility() + "'" +
             ", metaTitle='" + getMetaTitle() + "'" +
             ", metaDescription='" + getMetaDescription() + "'" +

@@ -3,10 +3,7 @@ package com.ecom.web.rest;
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
 import com.ecom.config.Constants;
-import com.ecom.domain.ProductAvailability;
-import com.ecom.domain.ProductPrice;
-import com.ecom.repository.ProductAvailabilityRepository;
-import com.ecom.repository.ProductPriceRepository;
+import com.ecom.domain.Country;
 import com.ecom.repository.ProductRepository;
 import com.ecom.service.ProductQueryService;
 import com.ecom.service.ProductService;
@@ -29,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
@@ -60,22 +58,10 @@ public class ProductResource {
 
     private final ProductQueryService productQueryService;
 
-    private final ProductPriceRepository productPriceRepository;
-
-    private final ProductAvailabilityRepository productAvailabilityRepository;
-
-    public ProductResource(
-        ProductService productService,
-        ProductRepository productRepository,
-        ProductQueryService productQueryService,
-        ProductPriceRepository productPriceRepository,
-        ProductAvailabilityRepository productAvailabilityRepository
-    ) {
+    public ProductResource(ProductService productService, ProductRepository productRepository, ProductQueryService productQueryService) {
         this.productService = productService;
         this.productRepository = productRepository;
         this.productQueryService = productQueryService;
-        this.productPriceRepository = productPriceRepository;
-        this.productAvailabilityRepository = productAvailabilityRepository;
     }
 
     /**
@@ -238,50 +224,23 @@ public class ProductResource {
     @GetMapping("/_search/products")
     public ResponseEntity<Object> searchProducts(
         @RequestParam String query,
-        @org.springdoc.api.annotations.ParameterObject Pageable pageable,
+        @org.springdoc.api.annotations.ParameterObject @org.springframework.data.web.PageableDefault(size = 20) Pageable pageable,
         @RequestParam(required = true, name = "countryId") Long countryId
     ) {
         log.debug("REST request to search for a page of Products for query {}", query);
-        Page<ProductDTO> searchResults = productService.search(query, pageable);
-
-        Page<ProductPLPDTO> plpPage = searchResults.map(productDTO -> {
-            ProductPLPDTO dto = new ProductPLPDTO();
-            dto.id = productDTO.getId();
-            dto.name = productDTO.getName();
-
-            // Check product availability using ProductAvailability table
-            Optional<ProductAvailability> availabilityOpt = productAvailabilityRepository.findByProductIdAndCountryId(
-                productDTO.getId(),
-                countryId
-            );
-            dto.productAvailability = availabilityOpt.map(ProductAvailability::getIsAvailable).orElse(false);
-
-            dto.totalReviews = productDTO.getTotalReviews();
-
-            // Get price
-            Optional<ProductPrice> priceOpt = productPriceRepository.findActiveByProductIdAndCountryId(productDTO.getId(), countryId);
-            if (priceOpt.isPresent()) {
-                ProductPrice price = priceOpt.get();
-                dto.basePrice = price.getBasePrice() != null ? price.getBasePrice().doubleValue() : null;
-                dto.discountPrice = price.getDiscountPrice() != null ? price.getDiscountPrice().doubleValue() : null;
-                dto.currency = price.getCurrency();
-            }
-
-            // Get main media
-            dto.mediaUrl = productDTO.getMainImageUrl();
-
-            // Average rating
-            dto.averageRating = productDTO.getAverageRating();
-
-            return dto;
-        });
+        Page<ProductPLPDTO> plpPage = productService.findSearchProductsPlp(query, pageable, countryId);
 
         // build pagination headers and ApiResponseDTO
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), plpPage);
-        return AppHelperUtil.prepareSuccessResponse(
-            Constants.HTTP_OK,
-            new org.springframework.data.domain.PageImpl<>(plpPage.getContent(), pageable, plpPage.getTotalElements())
-        );
+        return ResponseEntity
+            .ok()
+            .headers(headers)
+            .body(
+                AppHelperUtil.prepareSuccessResponse(
+                    Constants.HTTP_OK,
+                    new org.springframework.data.domain.PageImpl<>(plpPage.getContent(), pageable, plpPage.getTotalElements())
+                )
+            );
     }
 
     @GetMapping("/product/details")
@@ -304,7 +263,7 @@ public class ProductResource {
     @GetMapping("/products/plp")
     public ResponseEntity<Object> getProductsPlp(
         @org.springdoc.api.annotations.ParameterObject ProductCriteria criteria,
-        @org.springdoc.api.annotations.ParameterObject Pageable pageable,
+        @org.springdoc.api.annotations.ParameterObject @org.springframework.data.web.PageableDefault(size = 20) Pageable pageable,
         @RequestParam(required = false, name = "categoryId") Long categoryId,
         @RequestParam(required = true, name = "countryId") Long countryId
     ) {
@@ -322,48 +281,20 @@ public class ProductResource {
                 throw new BadRequestAlertException("categoryId is required", ENTITY_NAME, "categoryIdrequired");
             }
         }
-        Long categoryIdVal = criteria.getCategoryId().getEquals();
 
-        Page<ProductDTO> filteredProducts = productQueryService.findByCriteria(criteria, pageable);
-
-        Page<ProductPLPDTO> plpPage = filteredProducts.map(productDTO -> {
-            ProductPLPDTO dto = new ProductPLPDTO();
-            dto.id = productDTO.getId();
-            dto.name = productDTO.getName();
-
-            // Check product availability using ProductAvailability table
-            Optional<ProductAvailability> availabilityOpt = productAvailabilityRepository.findByProductIdAndCountryId(
-                productDTO.getId(),
-                countryId
-            );
-            dto.productAvailability = availabilityOpt.map(ProductAvailability::getIsAvailable).orElse(false);
-
-            dto.totalReviews = productDTO.getTotalReviews();
-
-            // Get price
-            Optional<ProductPrice> priceOpt = productPriceRepository.findActiveByProductIdAndCountryId(productDTO.getId(), countryId);
-            if (priceOpt.isPresent()) {
-                ProductPrice price = priceOpt.get();
-                dto.basePrice = price.getBasePrice() != null ? price.getBasePrice().doubleValue() : null;
-                dto.discountPrice = price.getDiscountPrice() != null ? price.getDiscountPrice().doubleValue() : null;
-                dto.currency = price.getCurrency();
-            }
-
-            // Get main media
-            dto.mediaUrl = productDTO.getMainImageUrl();
-
-            // Average rating
-            dto.averageRating = productDTO.getAverageRating();
-
-            return dto;
-        });
+        Page<ProductPLPDTO> plpPage = productService.findProductsPlp(criteria, pageable, countryId);
 
         // build pagination headers and ApiResponseDTO
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), plpPage);
-        return AppHelperUtil.prepareSuccessResponse(
-            Constants.HTTP_OK,
-            new org.springframework.data.domain.PageImpl<>(plpPage.getContent(), pageable, plpPage.getTotalElements())
-        );
+        return ResponseEntity
+            .ok()
+            .headers(headers)
+            .body(
+                AppHelperUtil.prepareSuccessResponse(
+                    Constants.HTTP_OK,
+                    new org.springframework.data.domain.PageImpl<>(plpPage.getContent(), pageable, plpPage.getTotalElements())
+                )
+            );
     }
 
     /**

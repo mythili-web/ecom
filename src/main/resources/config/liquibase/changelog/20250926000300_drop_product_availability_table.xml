@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.9.xsd">
+
+    <!-- Drop ProductAvailability table (only if it exists) -->
+
+    <changeSet id="20250926000300-1" author="jhipster">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="product_availability"/>
+        </preConditions>
+        <dropTable tableName="product_availability" cascadeConstraints="true"/>
+    </changeSet>
+
+</databaseChangeLog>

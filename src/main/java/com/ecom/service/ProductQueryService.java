@@ -137,9 +137,6 @@ public class ProductQueryService extends QueryService<Product> {
             if (criteria.getMaximumQuantity() != null) {
                 specification = specification.and(buildRangeSpecification(criteria.getMaximumQuantity(), Product_.maximumQuantity));
             }
-            if (criteria.getStockStatus() != null) {
-                specification = specification.and(buildSpecification(criteria.getStockStatus(), Product_.stockStatus));
-            }
             if (criteria.getVisibility() != null) {
                 specification = specification.and(buildSpecification(criteria.getVisibility(), Product_.visibility));
             }
@@ -209,15 +206,10 @@ public class ProductQueryService extends QueryService<Product> {
                         buildSpecification(criteria.getPricesId(), root -> root.join(Product_.prices, JoinType.LEFT).get(ProductPrice_.id))
                     );
             }
-            if (criteria.getAvailabilitiesId() != null) {
-                specification =
-                    specification.and(
-                        buildSpecification(
-                            criteria.getAvailabilitiesId(),
-                            root -> root.join(Product_.availabilities, JoinType.LEFT).get(ProductAvailability_.id)
-                        )
-                    );
-            }
+            // Note: discountPrice is evaluated in ProductService against the resolved ProductPrice
+            // (per-country pricing). Applying a join-based range specification here caused
+            // a compile-time overload mismatch with QueryService helper methods, so
+            // the price filtering is performed after resolving the ProductPrice in the service layer.
             if (criteria.getRegionalInventoriesId() != null) {
                 specification =
                     specification.and(

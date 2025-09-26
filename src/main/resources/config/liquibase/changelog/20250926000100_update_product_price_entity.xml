@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.9.xsd">
+
+    <!-- Update ProductPrice entity: remove currency, rename fields, add new columns -->
+
+    <!-- Drop currency column -->
+    <changeSet id="20240926000000-1" author="jhipster">
+        <dropColumn tableName="product_price" columnName="currency"/>
+    </changeSet>
+
+    <!-- Rename is_active to is_available -->
+    <changeSet id="20240926000000-2" author="jhipster">
+        <renameColumn tableName="product_price" oldColumnName="is_active" newColumnName="is_available" columnDataType="boolean"/>
+    </changeSet>
+
+    <!-- Rename start_date to available_from_date -->
+    <changeSet id="20240926000000-3" author="jhipster">
+        <renameColumn tableName="product_price" oldColumnName="start_date" newColumnName="available_from_date" columnDataType="timestamp"/>
+    </changeSet>
+
+    <!-- Rename end_date to available_to_date -->
+    <changeSet id="20240926000000-4" author="jhipster">
+        <renameColumn tableName="product_price" oldColumnName="end_date" newColumnName="available_to_date" columnDataType="timestamp"/>
+    </changeSet>
+
+    <!-- Add new columns -->
+    <changeSet id="20240926000000-5" author="jhipster">
+        <addColumn tableName="product_price">
+            <column name="is_shipping_allowed" type="boolean"/>
+            <column name="is_cod_allowed" type="boolean"/>
+            <column name="delivery_time" type="int"/>
+            <column name="shipping_cost" type="decimal(21,2)"/>
+            <column name="free_shipping_threshold" type="decimal(21,2)"/>
+            <column name="tax_rate" type="decimal(21,2)"/>
+            <column name="custom_duty" type="decimal(21,2)"/>
+            <column name="import_restrictions" type="varchar(1000)"/>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>

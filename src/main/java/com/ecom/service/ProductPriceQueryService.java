@@ -104,20 +104,21 @@ public class ProductPriceQueryService extends QueryService<ProductPrice> {
             if (criteria.getSalePrice() != null) {
                 specification = specification.and(buildRangeSpecification(criteria.getSalePrice(), ProductPrice_.salePrice));
             }
-            if (criteria.getCurrency() != null) {
-                specification = specification.and(buildStringSpecification(criteria.getCurrency(), ProductPrice_.currency));
+            if (criteria.getIsAvailable() != null) {
+                specification = specification.and(buildSpecification(criteria.getIsAvailable(), ProductPrice_.isAvailable));
             }
-            if (criteria.getIsActive() != null) {
-                specification = specification.and(buildSpecification(criteria.getIsActive(), ProductPrice_.isActive));
+            if (criteria.getAvailableFromDate() != null) {
+                specification =
+                    specification.and(buildRangeSpecification(criteria.getAvailableFromDate(), ProductPrice_.availableFromDate));
             }
-            if (criteria.getStartDate() != null) {
-                specification = specification.and(buildRangeSpecification(criteria.getStartDate(), ProductPrice_.startDate));
-            }
-            if (criteria.getEndDate() != null) {
-                specification = specification.and(buildRangeSpecification(criteria.getEndDate(), ProductPrice_.endDate));
+            if (criteria.getAvailableToDate() != null) {
+                specification = specification.and(buildRangeSpecification(criteria.getAvailableToDate(), ProductPrice_.availableToDate));
             }
             if (criteria.getPriceType() != null) {
                 specification = specification.and(buildSpecification(criteria.getPriceType(), ProductPrice_.priceType));
+            }
+            if (criteria.getStockStatus() != null) {
+                specification = specification.and(buildSpecification(criteria.getStockStatus(), ProductPrice_.stockStatus));
             }
             if (criteria.getCreatedDate() != null) {
                 specification = specification.and(buildRangeSpecification(criteria.getCreatedDate(), ProductPrice_.createdDate));

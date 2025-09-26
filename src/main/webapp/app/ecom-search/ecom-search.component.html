@@ -9,8 +9,8 @@
           <select [(ngModel)]="sort" (change)="onSortChange($event)">
             <option value="name,asc">Name A-Z</option>
             <option value="name,desc">Name Z-A</option>
-            <option value="basePrice,asc">Price Low-High</option>
-            <option value="basePrice,desc">Price High-Low</option>
+            <option value="productPrice.discountPrice,asc">Price Low-High</option>
+            <option value="productPrice.discountPrice,desc">Price High-Low</option>
             <option value="averageRating,desc">Ratings</option>
           </select>
         </div>
@@ -111,17 +111,6 @@
 
                 <div class="card-body d-flex flex-column">
                   <h6 class="card-title mb-2 product-name">{{ product.name }}</h6>
-
-                  <div class="product-stock-status mb-1">
-                    <small class="text-success" *ngIf="product.productAvailability">
-                      <fa-icon icon="check-circle" class="me-1"></fa-icon>
-                      In Stock
-                    </small>
-                    <small class="text-danger" *ngIf="!product.productAvailability">
-                      <fa-icon icon="times-circle" class="me-1"></fa-icon>
-                      Out of Stock
-                    </small>
-                  </div>
 
                   <div class="currency-price mb-2">
                     <span [innerHTML]="getPriceDisplay(product)"></span>

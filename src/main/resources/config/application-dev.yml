@@ -50,8 +50,9 @@ spring:
   elasticsearch:
     uris: http://localhost:9200
   liquibase:
-    # Remove 'faker' if you do not want the sample data to be loaded automatically
+    # Sample data loading disabled - no faker context
     contexts: dev
+    # To enable fake data loading, change to: contexts: dev,faker
   mail:
     host: smtp.gmail.com
     port: 587

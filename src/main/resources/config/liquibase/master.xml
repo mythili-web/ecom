@@ -29,9 +29,7 @@
     <include file="config/liquibase/changelog/20250910181601_added_entity_ProductMediaVariant.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910181701_added_entity_ProductVariant.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910181801_added_entity_ProductAttribute.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20250910181901_added_entity_Inventory.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182001_added_entity_ProductPrice.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20250910182101_added_entity_ProductAvailability.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182201_added_entity_RegionalInventory.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182301_added_entity_StockMovement.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182401_added_entity_Vendor.xml" relativeToChangelogFile="false"/>
@@ -109,9 +107,7 @@
     <include file="config/liquibase/changelog/20250910181601_added_entity_constraints_ProductMediaVariant.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910181701_added_entity_constraints_ProductVariant.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910181801_added_entity_constraints_ProductAttribute.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20250910181901_added_entity_constraints_Inventory.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182001_added_entity_constraints_ProductPrice.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20250910182101_added_entity_constraints_ProductAvailability.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182201_added_entity_constraints_RegionalInventory.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182301_added_entity_constraints_StockMovement.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250910182501_added_entity_constraints_VendorAddress.xml" relativeToChangelogFile="false"/>
@@ -173,4 +169,9 @@
     <include file="config/liquibase/changelog/20250924000002_remove_delivery_date_fields_from_order.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250924080000_add_delivery_date_fields_to_order_item.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250924090000_add_main_image_url_to_product.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250926000100_update_product_price_entity.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250926000200_add_country_to_regional_inventory.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250926000300_drop_product_availability_table.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250127000001_move_stock_status_to_product_price.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250927000000_drop_inventory_table.xml" relativeToChangelogFile="false"/>
 </databaseChangeLog>

@@ -72,7 +72,8 @@
     border-radius: 8px;
     padding: 14px;
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
-    overflow: visible; /* allow children overflow so apply button and inputs aren't clipped */
+    overflow: visible;
+    /* allow children overflow so apply button and inputs aren't clipped */
   }
 
   .filters-header {
@@ -102,7 +103,8 @@
   .clear-all {
     background: transparent;
     border: none;
-    color: #533f03; /* match global link color/theme */
+    color: #533f03;
+    /* match global link color/theme */
     font-weight: 700;
     cursor: pointer;
     font-size: 14px;
@@ -135,7 +137,8 @@
   .filters-body .filter-actions {
     margin-top: 8px;
     position: relative;
-    z-index: 2; /* ensure visible above sibling content */
+    z-index: 2;
+    /* ensure visible above sibling content */
     width: 100%;
     display: flex;
     justify-content: stretch;
@@ -148,7 +151,8 @@
   .apply-btn {
     display: inline-block;
     padding: 10px 12px;
-    background: #533f03; /* primary theme color (reverted) */
+    background: #533f03;
+    /* primary theme color (reverted) */
     color: #fff;
     border: none;
     border-radius: 6px;
@@ -158,7 +162,8 @@
   }
 
   .apply-btn:hover {
-    background: #422b01; /* slightly darker on hover */
+    background: #422b01;
+    /* slightly darker on hover */
   }
 
   .apply-btn:active {
@@ -186,7 +191,8 @@
   }
 
   .sort-label {
-    color: #6b7280; /* gray-500 */
+    color: #6b7280;
+    /* gray-500 */
     margin-right: 8px;
     font-size: 14px;
   }
@@ -199,7 +205,8 @@
     border: none;
     background: transparent;
     font-weight: 600;
-    color: #111827; /* dark */
+    color: #111827;
+    /* dark */
     font-size: 14px;
     padding: 0;
     appearance: none;
@@ -230,7 +237,8 @@
   .plp-list {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 14px 16px; /* slightly tighter grid gap to reduce whitespace */
+    gap: 14px 16px;
+    /* slightly tighter grid gap to reduce whitespace */
   }
 
   .plp-card {
@@ -242,7 +250,8 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    min-height: 300px; /* slightly reduced to compact cards */
+    min-height: 300px;
+    /* slightly reduced to compact cards */
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 
     &:hover {
@@ -260,7 +269,8 @@
     border-radius: 10px 10px 0 0;
     background-color: #f8f9fa;
     width: 100%;
-    flex-shrink: 0; /* prevent image container from shrinking */
+    flex-shrink: 0;
+    /* prevent image container from shrinking */
     overflow: hidden;
     margin: 0;
     padding: 0;
@@ -290,7 +300,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 160px; /* reduced image area to reduce white margins around media */
+    height: 160px;
+    /* reduced image area to reduce white margins around media */
     overflow: hidden;
     border-radius: 8px;
     background: #fafafa;
@@ -316,7 +327,13 @@
   .card-body {
     display: flex;
     flex-direction: column;
-    gap: 4px; /* reduce vertical spacing between sections */
+    gap: 4px;
+    /* reduce vertical spacing between sections */
+  }
+
+  /* Ensure children align to the same left edge */
+  .card-body {
+    align-items: flex-start;
   }
 
   .product-name {
@@ -325,15 +342,18 @@
     color: #333;
     margin: 0;
     line-height: 1.1;
-    height: 48px; /* allow two lines but reduce vertical space */
+    height: 48px;
+    /* allow two lines but reduce vertical space */
     overflow: hidden;
   }
 
   .availability-status {
-    display: block; /* ensure it sits on its own line */
+    display: block;
+    /* ensure it sits on its own line */
     font-size: 14px;
     font-weight: 500;
-    margin: 4px 0 2px 0; /* tightened spacing */
+    margin: 4px 0 2px 0;
+    /* tightened spacing */
   }
 
   /* Use FontAwesome icons and small utility classes similar to ecom-search */
@@ -354,7 +374,8 @@
     flex-direction: row;
     align-items: baseline;
     gap: 12px;
-    margin-top: 0; /* keep it close to availability */
+    margin-top: 0;
+    /* keep it close to availability */
   }
 
   .current {
@@ -382,7 +403,8 @@
     min-width: 36px;
     height: 22px;
     border-radius: 14px;
-    background: #28a745; /* same green as in-stock */
+    background: #1e7a3a;
+    /* softer green */
     color: white;
     display: inline-flex;
     align-items: center;
@@ -398,9 +420,126 @@
     margin-right: 6px;
   }
 
+  /* Availability badge styles */
+  .availability-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 6px 10px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    text-transform: none;
+    z-index: 5;
+  }
+
+  .availability-badge.in-stock {
+    background: #1e7a3a;
+    /* softer green */
+  }
+
+  .availability-badge.out-of-stock {
+    background: #6c757d;
+    /* gray */
+  }
+
+  /* Inline availability label above price */
+  .availability-inline {
+    display: block;
+    margin: 0 0 6px 0;
+    padding: 0;
+    /* remove internal padding so it lines up with title */
+    border-radius: 10px;
+    color: #1e7a3a;
+    /* softer green for in-stock */
+    font-weight: 700;
+    font-size: 13px;
+    /* match other inline labels */
+    width: auto;
+    box-sizing: border-box;
+    text-align: left;
+    /* ensure left alignment */
+  }
+
+  .availability-inline.in-stock {
+    background: transparent;
+    /* no filled background */
+  }
+
+  .availability-inline.out-of-stock {
+    background: #6c757d;
+  }
+
+  /* Add a circular check icon before in-stock text */
+  .availability-inline.in-stock {
+    color: #1e7a3a;
+    /* softer green */
+    position: relative;
+  }
+
+  .availability-inline.in-stock::before {
+    content: '\2713';
+    /* check mark */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #1e7a3a;
+    /* softer green outline */
+    background: transparent;
+    color: #1e7a3a;
+    /* check color */
+    margin-right: 8px;
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  /* make sure the price row aligns with availability and rating */
+  .currency-price {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    /* remove extra spacing */
+  }
+
+  /* force price and rating to align with title/availability */
+  .currency-price,
+  .rating-block {
+    align-self: flex-start;
+    width: auto;
+  }
+
+  .rating-block {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  /* out-of-stock marker */
+  .availability-inline.out-of-stock::before {
+    content: '×';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    margin-right: 8px;
+    font-size: 12px;
+  }
+
   .rating-chip::before {
     /* star inside the pill (filled) */
-    content: '\2605'; /* filled star */
+    content: '\2605';
+    /* filled star */
     display: inline-block;
     margin-right: 4px;
     font-size: 10px;
@@ -414,7 +553,8 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding-left: 0; /* align to start */
+    padding-left: 0;
+    /* align to start */
     justify-content: flex-start;
   }
 

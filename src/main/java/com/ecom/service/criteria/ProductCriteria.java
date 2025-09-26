@@ -1,7 +1,6 @@
 package com.ecom.service.criteria;
 
 import com.ecom.domain.enumeration.ProductVisibility;
-import com.ecom.domain.enumeration.StockStatus;
 import java.io.Serializable;
 import java.util.Objects;
 import org.springdoc.api.annotations.ParameterObject;
@@ -20,23 +19,6 @@ import tech.jhipster.service.filter.*;
 @ParameterObject
 @SuppressWarnings("common-java:DuplicatedBlocks")
 public class ProductCriteria implements Serializable, Criteria {
-
-    /**
-     * Class for filtering StockStatus
-     */
-    public static class StockStatusFilter extends Filter<StockStatus> {
-
-        public StockStatusFilter() {}
-
-        public StockStatusFilter(StockStatusFilter filter) {
-            super(filter);
-        }
-
-        @Override
-        public StockStatusFilter copy() {
-            return new StockStatusFilter(this);
-        }
-    }
 
     /**
      * Class for filtering ProductVisibility
@@ -71,6 +53,8 @@ public class ProductCriteria implements Serializable, Criteria {
 
     private BigDecimalFilter discountPrice;
 
+    private BigDecimalFilter basePrice;
+
     private DoubleFilter weight;
 
     private StringFilter dimensions;
@@ -90,8 +74,6 @@ public class ProductCriteria implements Serializable, Criteria {
     private IntegerFilter minimumQuantity;
 
     private IntegerFilter maximumQuantity;
-
-    private StockStatusFilter stockStatus;
 
     private ProductVisibilityFilter visibility;
 
@@ -123,8 +105,6 @@ public class ProductCriteria implements Serializable, Criteria {
 
     private LongFilter pricesId;
 
-    private LongFilter availabilitiesId;
-
     private LongFilter regionalInventoriesId;
 
     private LongFilter reviewsId;
@@ -155,6 +135,8 @@ public class ProductCriteria implements Serializable, Criteria {
         this.barcode = other.barcode == null ? null : other.barcode.copy();
         this.price = other.price == null ? null : other.price.copy();
         this.discountPrice = other.discountPrice == null ? null : other.discountPrice.copy();
+        this.basePrice = other.basePrice == null ? null : other.basePrice.copy();
+        this.basePrice = other.basePrice == null ? null : other.basePrice.copy();
         this.weight = other.weight == null ? null : other.weight.copy();
         this.dimensions = other.dimensions == null ? null : other.dimensions.copy();
         this.isActive = other.isActive == null ? null : other.isActive.copy();
@@ -165,7 +147,6 @@ public class ProductCriteria implements Serializable, Criteria {
         this.trackQuantity = other.trackQuantity == null ? null : other.trackQuantity.copy();
         this.minimumQuantity = other.minimumQuantity == null ? null : other.minimumQuantity.copy();
         this.maximumQuantity = other.maximumQuantity == null ? null : other.maximumQuantity.copy();
-        this.stockStatus = other.stockStatus == null ? null : other.stockStatus.copy();
         this.visibility = other.visibility == null ? null : other.visibility.copy();
         this.metaTitle = other.metaTitle == null ? null : other.metaTitle.copy();
         this.metaDescription = other.metaDescription == null ? null : other.metaDescription.copy();
@@ -181,7 +162,6 @@ public class ProductCriteria implements Serializable, Criteria {
         this.attributesId = other.attributesId == null ? null : other.attributesId.copy();
         this.inventoriesId = other.inventoriesId == null ? null : other.inventoriesId.copy();
         this.pricesId = other.pricesId == null ? null : other.pricesId.copy();
-        this.availabilitiesId = other.availabilitiesId == null ? null : other.availabilitiesId.copy();
         this.regionalInventoriesId = other.regionalInventoriesId == null ? null : other.regionalInventoriesId.copy();
         this.reviewsId = other.reviewsId == null ? null : other.reviewsId.copy();
         this.cartItemsId = other.cartItemsId == null ? null : other.cartItemsId.copy();
@@ -302,6 +282,21 @@ public class ProductCriteria implements Serializable, Criteria {
 
     public void setDiscountPrice(BigDecimalFilter discountPrice) {
         this.discountPrice = discountPrice;
+    }
+
+    public BigDecimalFilter getBasePrice() {
+        return basePrice;
+    }
+
+    public BigDecimalFilter basePrice() {
+        if (basePrice == null) {
+            basePrice = new BigDecimalFilter();
+        }
+        return basePrice;
+    }
+
+    public void setBasePrice(BigDecimalFilter basePrice) {
+        this.basePrice = basePrice;
     }
 
     public DoubleFilter getWeight() {
@@ -452,21 +447,6 @@ public class ProductCriteria implements Serializable, Criteria {
 
     public void setMaximumQuantity(IntegerFilter maximumQuantity) {
         this.maximumQuantity = maximumQuantity;
-    }
-
-    public StockStatusFilter getStockStatus() {
-        return stockStatus;
-    }
-
-    public StockStatusFilter stockStatus() {
-        if (stockStatus == null) {
-            stockStatus = new StockStatusFilter();
-        }
-        return stockStatus;
-    }
-
-    public void setStockStatus(StockStatusFilter stockStatus) {
-        this.stockStatus = stockStatus;
     }
 
     public ProductVisibilityFilter getVisibility() {
@@ -694,21 +674,6 @@ public class ProductCriteria implements Serializable, Criteria {
         this.pricesId = pricesId;
     }
 
-    public LongFilter getAvailabilitiesId() {
-        return availabilitiesId;
-    }
-
-    public LongFilter availabilitiesId() {
-        if (availabilitiesId == null) {
-            availabilitiesId = new LongFilter();
-        }
-        return availabilitiesId;
-    }
-
-    public void setAvailabilitiesId(LongFilter availabilitiesId) {
-        this.availabilitiesId = availabilitiesId;
-    }
-
     public LongFilter getRegionalInventoriesId() {
         return regionalInventoriesId;
     }
@@ -879,7 +844,6 @@ public class ProductCriteria implements Serializable, Criteria {
             Objects.equals(trackQuantity, that.trackQuantity) &&
             Objects.equals(minimumQuantity, that.minimumQuantity) &&
             Objects.equals(maximumQuantity, that.maximumQuantity) &&
-            Objects.equals(stockStatus, that.stockStatus) &&
             Objects.equals(visibility, that.visibility) &&
             Objects.equals(metaTitle, that.metaTitle) &&
             Objects.equals(metaDescription, that.metaDescription) &&
@@ -895,7 +859,6 @@ public class ProductCriteria implements Serializable, Criteria {
             Objects.equals(attributesId, that.attributesId) &&
             Objects.equals(inventoriesId, that.inventoriesId) &&
             Objects.equals(pricesId, that.pricesId) &&
-            Objects.equals(availabilitiesId, that.availabilitiesId) &&
             Objects.equals(regionalInventoriesId, that.regionalInventoriesId) &&
             Objects.equals(reviewsId, that.reviewsId) &&
             Objects.equals(cartItemsId, that.cartItemsId) &&
@@ -929,7 +892,6 @@ public class ProductCriteria implements Serializable, Criteria {
             trackQuantity,
             minimumQuantity,
             maximumQuantity,
-            stockStatus,
             visibility,
             metaTitle,
             metaDescription,
@@ -945,7 +907,6 @@ public class ProductCriteria implements Serializable, Criteria {
             attributesId,
             inventoriesId,
             pricesId,
-            availabilitiesId,
             regionalInventoriesId,
             reviewsId,
             cartItemsId,
@@ -980,7 +941,6 @@ public class ProductCriteria implements Serializable, Criteria {
             (trackQuantity != null ? "trackQuantity=" + trackQuantity + ", " : "") +
             (minimumQuantity != null ? "minimumQuantity=" + minimumQuantity + ", " : "") +
             (maximumQuantity != null ? "maximumQuantity=" + maximumQuantity + ", " : "") +
-            (stockStatus != null ? "stockStatus=" + stockStatus + ", " : "") +
             (visibility != null ? "visibility=" + visibility + ", " : "") +
             (metaTitle != null ? "metaTitle=" + metaTitle + ", " : "") +
             (metaDescription != null ? "metaDescription=" + metaDescription + ", " : "") +
@@ -996,7 +956,6 @@ public class ProductCriteria implements Serializable, Criteria {
             (attributesId != null ? "attributesId=" + attributesId + ", " : "") +
             (inventoriesId != null ? "inventoriesId=" + inventoriesId + ", " : "") +
             (pricesId != null ? "pricesId=" + pricesId + ", " : "") +
-            (availabilitiesId != null ? "availabilitiesId=" + availabilitiesId + ", " : "") +
             (regionalInventoriesId != null ? "regionalInventoriesId=" + regionalInventoriesId + ", " : "") +
             (reviewsId != null ? "reviewsId=" + reviewsId + ", " : "") +
             (cartItemsId != null ? "cartItemsId=" + cartItemsId + ", " : "") +

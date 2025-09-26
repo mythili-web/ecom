@@ -6,6 +6,9 @@
 <!-- E-commerce Header -->
 <sys-ecom-header *ngIf="!isVendorRoute"></sys-ecom-header>
 
+<!-- Global backend/network error banner -->
+<sys-global-backend-error></sys-global-backend-error>
+
 <!-- Vendor Header -->
 <app-ecom-vendor-header *ngIf="isVendorRoute"></app-ecom-vendor-header>
 

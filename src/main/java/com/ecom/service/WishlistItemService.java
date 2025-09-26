@@ -2,10 +2,8 @@ package com.ecom.service;
 
 import static org.elasticsearch.index.query.QueryBuilders.*;
 
-import com.ecom.domain.ProductAvailability;
 import com.ecom.domain.ProductPrice;
 import com.ecom.domain.WishlistItem;
-import com.ecom.repository.ProductAvailabilityRepository;
 import com.ecom.repository.ProductPriceRepository;
 import com.ecom.repository.WishlistItemRepository;
 import com.ecom.repository.search.WishlistItemSearchRepository;
@@ -39,20 +37,16 @@ public class WishlistItemService {
 
     private final ProductPriceRepository productPriceRepository;
 
-    private final ProductAvailabilityRepository productAvailabilityRepository;
-
     public WishlistItemService(
         WishlistItemRepository wishlistItemRepository,
         WishlistItemMapper wishlistItemMapper,
         WishlistItemSearchRepository wishlistItemSearchRepository,
-        ProductPriceRepository productPriceRepository,
-        ProductAvailabilityRepository productAvailabilityRepository
+        ProductPriceRepository productPriceRepository
     ) {
         this.wishlistItemRepository = wishlistItemRepository;
         this.wishlistItemMapper = wishlistItemMapper;
         this.wishlistItemSearchRepository = wishlistItemSearchRepository;
         this.productPriceRepository = productPriceRepository;
-        this.productAvailabilityRepository = productAvailabilityRepository;
     }
 
     /**
@@ -185,7 +179,7 @@ public class WishlistItemService {
                     productDto.totalReviews = wishlistItem.getProduct().getTotalReviews();
 
                     // Get country-specific price
-                    Optional<ProductPrice> priceOpt = productPriceRepository.findActiveByProductIdAndCountryId(
+                    Optional<ProductPrice> priceOpt = productPriceRepository.findAvailableByProductIdAndCountryId(
                         wishlistItem.getProduct().getId(),
                         countryId
                     );
@@ -197,13 +191,6 @@ public class WishlistItemService {
 
                     // Get product image
                     productDto.mediaUrl = wishlistItem.getProduct().getMainImageUrl();
-
-                    // Get product availability
-                    Optional<ProductAvailability> availabilityOpt = productAvailabilityRepository.findByProductIdAndCountryId(
-                        wishlistItem.getProduct().getId(),
-                        countryId
-                    );
-                    productDto.productAvailability = availabilityOpt.map(ProductAvailability::getIsAvailable).orElse(false);
 
                     dto.setProduct(productDto);
                 }

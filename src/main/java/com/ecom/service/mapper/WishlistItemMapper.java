@@ -50,7 +50,7 @@ public interface WishlistItemMapper extends EntityMapper<WishlistItemDTO, Wishli
             return product
                 .getPrices()
                 .stream()
-                .filter(price -> Boolean.TRUE.equals(price.getIsActive()))
+                .filter(price -> Boolean.TRUE.equals(price.getIsAvailable()))
                 .findFirst()
                 .map(com.ecom.domain.ProductPrice::getBasePrice)
                 .orElse(null);
@@ -63,7 +63,7 @@ public interface WishlistItemMapper extends EntityMapper<WishlistItemDTO, Wishli
             return product
                 .getPrices()
                 .stream()
-                .filter(price -> Boolean.TRUE.equals(price.getIsActive()))
+                .filter(price -> Boolean.TRUE.equals(price.getIsAvailable()))
                 .findFirst()
                 .map(com.ecom.domain.ProductPrice::getDiscountPrice)
                 .orElse(null);
@@ -73,7 +73,7 @@ public interface WishlistItemMapper extends EntityMapper<WishlistItemDTO, Wishli
 
     default Boolean getProductIsActive(Product product) {
         if (product != null && product.getPrices() != null) {
-            return product.getPrices().stream().anyMatch(price -> Boolean.TRUE.equals(price.getIsActive()));
+            return product.getPrices().stream().anyMatch(price -> Boolean.TRUE.equals(price.getIsAvailable()));
         }
         return false;
     }

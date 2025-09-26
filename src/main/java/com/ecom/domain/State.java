@@ -75,12 +75,6 @@ public class State implements Serializable {
     @OneToMany(mappedBy = "state")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
     @org.springframework.data.annotation.Transient
-    @JsonIgnoreProperties(value = { "variant", "createdBy", "modifiedBy", "product", "country", "state", "city" }, allowSetters = true)
-    private Set<ProductAvailability> productAvailabilities = new HashSet<>();
-
-    @OneToMany(mappedBy = "state")
-    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @org.springframework.data.annotation.Transient
     @JsonIgnoreProperties(value = { "variant", "product", "state", "city" }, allowSetters = true)
     private Set<RegionalInventory> regionalInventories = new HashSet<>();
 
@@ -277,37 +271,6 @@ public class State implements Serializable {
     public State removeProductPrices(ProductPrice productPrice) {
         this.productPrices.remove(productPrice);
         productPrice.setState(null);
-        return this;
-    }
-
-    public Set<ProductAvailability> getProductAvailabilities() {
-        return this.productAvailabilities;
-    }
-
-    public void setProductAvailabilities(Set<ProductAvailability> productAvailabilities) {
-        if (this.productAvailabilities != null) {
-            this.productAvailabilities.forEach(i -> i.setState(null));
-        }
-        if (productAvailabilities != null) {
-            productAvailabilities.forEach(i -> i.setState(this));
-        }
-        this.productAvailabilities = productAvailabilities;
-    }
-
-    public State productAvailabilities(Set<ProductAvailability> productAvailabilities) {
-        this.setProductAvailabilities(productAvailabilities);
-        return this;
-    }
-
-    public State addProductAvailabilities(ProductAvailability productAvailability) {
-        this.productAvailabilities.add(productAvailability);
-        productAvailability.setState(this);
-        return this;
-    }
-
-    public State removeProductAvailabilities(ProductAvailability productAvailability) {
-        this.productAvailabilities.remove(productAvailability);
-        productAvailability.setState(null);
         return this;
     }
 

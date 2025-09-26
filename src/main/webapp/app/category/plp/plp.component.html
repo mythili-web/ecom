@@ -6,8 +6,8 @@
         <select [(ngModel)]="sort" (change)="onFilterApply()">
           <option value="name,asc">Name A-Z</option>
           <option value="name,desc">Name Z-A</option>
-          <option value="productPrice.basePrice,asc">Price Low-High</option>
-          <option value="productPrice.basePrice,desc">Price High-Low</option>
+          <option value="productPrice.discountPrice,asc">Price Low-High</option>
+          <option value="productPrice.discountPrice,desc">Price High-Low</option>
           <option value="averageRating,desc">Ratings</option>
         </select>
       </div>
@@ -49,6 +49,8 @@
     </div>
   </div>
   <div class="plp-main">
+    <!-- Debug UI removed for production -->
+
     <!-- When no products and not loading, show a friendly message and hide filters/pagination -->
     <div class="no-products" *ngIf="!loading && products.length === 0">
       <h3>No products found</h3>
@@ -90,24 +92,21 @@
           <div class="card-body">
             <h5 class="product-name">{{ p.name }}</h5>
 
-            <div class="product-stock-status" *ngIf="p.productAvailability">
-              <small class="text-success">
-                <fa-icon icon="check-circle" class="me-1"></fa-icon>
-                In Stock
-              </small>
-            </div>
-            <div class="product-stock-status" *ngIf="!p.productAvailability">
-              <small class="text-danger">
-                <fa-icon icon="times-circle" class="me-1"></fa-icon>
-                Out of Stock
-              </small>
+            <!-- availability badge above the price (separate row) -->
+            <div
+              class="availability-inline"
+              [ngClass]="{ 'in-stock': p.productAvailability, 'out-of-stock': !p.productAvailability }"
+              role="status"
+              [attr.aria-label]="p.productAvailability ? 'In stock' : 'Out of stock'"
+            >
+              <span *ngIf="p.productAvailability">In stock</span>
+              <span *ngIf="!p.productAvailability">Out of stock</span>
             </div>
 
             <div class="currency-price">
-              <span class="current">{{ (p.discountPrice ? p.discountPrice : p.basePrice) | currency }}</span>
-              <span *ngIf="p.discountPrice" class="base">{{ p.basePrice | currency }}</span>
+              <span class="current">{{ (p.discountPrice ? p.discountPrice : p.basePrice) | currency: p.currency }}</span>
+              <span *ngIf="p.discountPrice" class="base">{{ p.basePrice | currency: p.currency }}</span>
             </div>
-
             <div class="rating-block">
               <div class="rating-chip">
                 <span class="rating-value">{{ p.averageRating || 0 | number: '1.1-1' }}</span>

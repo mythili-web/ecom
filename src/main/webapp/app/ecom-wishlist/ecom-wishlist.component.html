@@ -64,19 +64,6 @@
           <div class="card-body">
             <h5 class="product-name">{{ item.product.name }}</h5>
 
-            <div class="product-stock-status" *ngIf="item.product.productAvailability">
-              <small class="text-success">
-                <fa-icon icon="check-circle" class="me-1"></fa-icon>
-                In Stock
-              </small>
-            </div>
-            <div class="product-stock-status" *ngIf="!item.product.productAvailability">
-              <small class="text-danger">
-                <fa-icon icon="times-circle" class="me-1"></fa-icon>
-                Out of Stock
-              </small>
-            </div>
-
             <div class="currency-price">
               <span class="current">{{
                 (item.product.discountPrice ? item.product.discountPrice : item.product.basePrice) | currency

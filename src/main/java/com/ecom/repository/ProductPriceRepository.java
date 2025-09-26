@@ -20,6 +20,6 @@ public interface ProductPriceRepository extends JpaRepository<ProductPrice, Long
     @Query("select productPrice from ProductPrice productPrice where productPrice.modifiedBy.login = ?#{principal.username}")
     List<ProductPrice> findByModifiedByIsCurrentUser();
 
-    @Query("SELECT p FROM ProductPrice p WHERE p.product.id = :productId AND p.country.id = :countryId AND p.isActive = true")
-    Optional<ProductPrice> findActiveByProductIdAndCountryId(@Param("productId") Long productId, @Param("countryId") Long countryId);
+    @Query("SELECT p FROM ProductPrice p WHERE p.product.id = :productId AND p.country.id = :countryId")
+    Optional<ProductPrice> findAvailableByProductIdAndCountryId(@Param("productId") Long productId, @Param("countryId") Long countryId);
 }

@@ -6,7 +6,7 @@ import { PLP_CONSTANTS } from './plp.constants';
 interface PlpProduct {
   id: number;
   name: string;
-  productAvailability: boolean;
+  productAvailability?: boolean;
   totalReviews?: number;
   basePrice?: number;
   discountPrice?: number;
@@ -37,11 +37,12 @@ export class PlpComponent implements OnInit {
     { label: '2 & above', value: '2.0' },
     { label: '3 & above', value: '3.0' },
     { label: '4 & above', value: '4.0' },
-    { label: '5 & above', value: '5.0' },
+    { label: '5', value: '5.0' },
   ];
   selectedRatings: Set<string> = new Set();
   categoryId: string | null = null;
   countryId: string | null = null;
+  responseRaw: any = null;
 
   constructor(private http: HttpClient, private route: ActivatedRoute, private router: Router) {}
 
@@ -66,50 +67,50 @@ export class PlpComponent implements OnInit {
     }
     params = params.set('countryId', this.countryId || '');
 
-    // Since we're doing client-side filtering, we need to fetch all products
-    // Set a large page size to get all products, or remove pagination params
-    params = params.set('page', '0');
-    params = params.set('size', '1000'); // Large number to get all products
+    // Use proper pagination with default size
+    params = params.set('page', String(this.page));
+    params = params.set('size', String(this.size)); // Use the component's size property (20)
     params = params.set('sort', this.sort);
     // Note: Price and rating filtering is now done client-side since backend filtering is not working
-    // if (this.priceMin !== null) {
-    //   params = params.set('basePrice.greaterThanOrEqual', String(this.priceMin));
-    // }
-    // if (this.priceMax !== null) {
-    //   params = params.set('basePrice.lessThanOrEqual', String(this.priceMax));
-    // }
+    // Price filtering: send as JHipster Criteria so backend can filter by discountPrice range
+    if (this.priceMin != null) {
+      params = params.set('discountPrice.greaterThanOrEqual', String(this.priceMin));
+    }
+    if (this.priceMax != null) {
+      params = params.set('discountPrice.lessThanOrEqual', String(this.priceMax));
+    }
     // If user selected rating checkboxes, use them. Otherwise, fall back to ratingMin numeric filter
-    // if (this.selectedRatings.size > 0) {
-    //   // Determine whether selected ratings are numeric thresholds (e.g. '4.0') or special tokens (e.g. 'm-trusted')
-    //   const values = Array.from(this.selectedRatings);
-    //   const numericVals: number[] = [];
-    //   const nonNumeric: string[] = [];
-    //   for (const v of values) {
-    //     const n = Number(v);
-    //     if (!Number.isNaN(n)) {
-    //       numericVals.push(n);
-    //     } else {
-    //       nonNumeric.push(v);
-    //     }
-    //   }
+    if (this.selectedRatings.size > 0) {
+      // Determine whether selected ratings are numeric thresholds (e.g. '4.0') or special tokens (e.g. 'm-trusted')
+      const values = Array.from(this.selectedRatings);
+      const numericVals: number[] = [];
+      const nonNumeric: string[] = [];
+      for (const v of values) {
+        const n = Number(v);
+        if (!Number.isNaN(n)) {
+          numericVals.push(n);
+        } else {
+          nonNumeric.push(v);
+        }
+      }
 
-    //   if (numericVals.length > 0 && nonNumeric.length === 0) {
-    //     // If all selected values are numeric thresholds, use greaterThanOrEqual with the smallest threshold
-    //     const minThreshold = Math.min(...numericVals);
-    //     params = params.set('averageRating.greaterThanOrEqual', String(minThreshold));
-    //   } else if (numericVals.length > 0 && nonNumeric.length > 0) {
-    //     // Mixed selection: include numeric thresholds as 'greaterThanOrEqual' using min, and also send non-numeric tokens as a separate filter if needed
-    //     const minThreshold = Math.min(...numericVals);
-    //     params = params.set('averageRating.greaterThanOrEqual', String(minThreshold));
-    //     // Send non-numeric tokens as an 'in' filter (backend may ignore unknown tokens)
-    //     params = params.set('averageRating.in', nonNumeric.join(','));
-    //   } else {
-    //     // No numeric selections - send as 'in' for non-numeric tokens
-    //     params = params.set('averageRating.in', values.join(','));
-    //   }
-    // } else if (this.ratingMin !== null) {
-    //   params = params.set('averageRating.greaterThanOrEqual', String(this.ratingMin));
-    // }
+      if (numericVals.length > 0 && nonNumeric.length === 0) {
+        // If all selected values are numeric thresholds, use greaterThanOrEqual with the smallest threshold
+        const minThreshold = Math.min(...numericVals);
+        params = params.set('averageRating.greaterThanOrEqual', String(minThreshold));
+      } else if (numericVals.length > 0 && nonNumeric.length > 0) {
+        // Mixed selection: include numeric thresholds as 'greaterThanOrEqual' using min, and also send non-numeric tokens as a separate filter if needed
+        const minThreshold = Math.min(...numericVals);
+        params = params.set('averageRating.greaterThanOrEqual', String(minThreshold));
+        // Send non-numeric tokens as an 'in' filter (backend may ignore unknown tokens)
+        params = params.set('averageRating.in', nonNumeric.join(','));
+      } else {
+        // No numeric selections - send as 'in' for non-numeric tokens
+        params = params.set('averageRating.in', values.join(','));
+      }
+    } else if (this.ratingMin !== null) {
+      params = params.set('averageRating.greaterThanOrEqual', String(this.ratingMin));
+    }
     return params;
   }
 
@@ -130,72 +131,50 @@ export class PlpComponent implements OnInit {
     const params = this.buildParams();
     this.http.get(PLP_CONSTANTS.API_URL_PLP, { params, observe: 'response' }).subscribe({
       next: (res: any) => {
-        if (res.body && res.body.statusCode === PLP_CONSTANTS.SUCCESS_STATUS_CODE) {
-          // ApiResponseDTO contains output inside .output
-          const out = res.body.output;
-          // If backend returns Page-like structure, pull content or handle direct list
-          let allProducts = out.content || out;
+        // Support both full HttpResponse (observe: 'response') and direct body
+        let body: any = res && res.body ? res.body : res;
 
-          // Apply client-side filtering since backend filtering is not working
-          if (this.priceMin !== null || this.priceMax !== null) {
-            allProducts = allProducts.filter((product: PlpProduct) => {
-              const price = product.basePrice || 0;
-              const minCheck = this.priceMin === null || price >= this.priceMin;
-              const maxCheck = this.priceMax === null || price <= this.priceMax;
-              return minCheck && maxCheck;
-            });
-          }
+        // Some backends may nest the payload under `body` again.
+        if (body && body.body) {
+          body = body.body;
+        }
 
-          // Apply client-side rating filtering
-          if (this.selectedRatings.size > 0) {
-            allProducts = allProducts.filter((product: PlpProduct) => {
-              const rating = product.averageRating || 0;
-              return Array.from(this.selectedRatings).some(ratingFilter => {
-                const filterValue = parseFloat(ratingFilter);
-                return !isNaN(filterValue) && rating >= filterValue;
-              });
-            });
-          }
+        // Consider the response successful if it contains an `output` payload or explicit success markers.
+        if (body && (body.statusCode === PLP_CONSTANTS.SUCCESS_STATUS_CODE || body.message === 'Success' || body.output)) {
+          const out = body.output;
 
-          // Apply client-side sorting
-          if (this.sort) {
-            const [sortField, sortDirection] = this.sort.split(',');
-            allProducts = allProducts.sort((a: any, b: any) => {
-              let aValue: any, bValue: any;
+          // Normalize content - backend may return out or out.content depending on call-site
+          let content: any = out && out.content !== undefined ? out.content : out;
 
-              if (sortField === 'name') {
-                aValue = a.name || '';
-                bValue = b.name || '';
-              } else if (sortField === 'productPrice.basePrice') {
-                aValue = a.basePrice || 0;
-                bValue = b.basePrice || 0;
-              } else if (sortField === 'averageRating') {
-                aValue = a.averageRating || 0;
-                bValue = b.averageRating || 0;
+          if (!Array.isArray(content)) {
+            // Try deeper normalization if possible
+            if (content && typeof content === 'object') {
+              // If someone accidentally wrapped content again
+              if (Array.isArray(content.content)) {
+                content = content.content;
               } else {
-                return 0;
+                // Give up and set empty array
+                content = [];
               }
-
-              if (sortDirection === 'asc') {
-                return aValue > bValue ? 1 : aValue < bValue ? -1 : 0;
-              } else {
-                return aValue < bValue ? 1 : aValue > bValue ? -1 : 0;
-              }
-            });
+            } else {
+              content = [];
+            }
           }
 
-          // Apply pagination to filtered and sorted results
-          const startIndex = this.page * this.size;
-          const endIndex = startIndex + this.size;
-          this.products = allProducts.slice(startIndex, endIndex);
-          this.totalElements = allProducts.length;
+          // Assign products and pagination info
+          this.products = content;
+          this.totalElements = (out && out.totalElements) || this.products.length || 0;
+
+          // normalized counts assigned
         } else {
-          this.error = res.body?.message || 'Error fetching products';
+          this.error = body?.message || 'Error fetching products';
           this.autoHideError();
         }
+
         this.loading = false;
       },
       error: (err: any) => {
+        console.error('Error fetching /api/products/plp:', err);
         this.error = 'Error fetching products';
         this.autoHideError();
         this.loading = false;

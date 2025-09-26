@@ -1,7 +1,6 @@
 package com.ecom.domain;
 
 import com.ecom.domain.enumeration.ProductVisibility;
-import com.ecom.domain.enumeration.StockStatus;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -87,10 +86,6 @@ public class Product implements Serializable {
     private Integer maximumQuantity;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "stock_status")
-    private StockStatus stockStatus;
-
-    @Enumerated(EnumType.STRING)
     @Column(name = "visibility")
     private ProductVisibility visibility;
 
@@ -157,12 +152,6 @@ public class Product implements Serializable {
     @org.springframework.data.annotation.Transient
     @JsonIgnoreProperties(value = { "variant", "createdBy", "modifiedBy", "product", "country", "state" }, allowSetters = true)
     private Set<ProductPrice> prices = new HashSet<>();
-
-    @OneToMany(mappedBy = "product")
-    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @org.springframework.data.annotation.Transient
-    @JsonIgnoreProperties(value = { "variant", "createdBy", "modifiedBy", "product", "country", "state", "city" }, allowSetters = true)
-    private Set<ProductAvailability> availabilities = new HashSet<>();
 
     @OneToMany(mappedBy = "product")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
@@ -407,19 +396,6 @@ public class Product implements Serializable {
 
     public void setMaximumQuantity(Integer maximumQuantity) {
         this.maximumQuantity = maximumQuantity;
-    }
-
-    public StockStatus getStockStatus() {
-        return this.stockStatus;
-    }
-
-    public Product stockStatus(StockStatus stockStatus) {
-        this.setStockStatus(stockStatus);
-        return this;
-    }
-
-    public void setStockStatus(StockStatus stockStatus) {
-        this.stockStatus = stockStatus;
     }
 
     public ProductVisibility getVisibility() {
@@ -689,37 +665,6 @@ public class Product implements Serializable {
         return this;
     }
 
-    public Set<ProductAvailability> getAvailabilities() {
-        return this.availabilities;
-    }
-
-    public void setAvailabilities(Set<ProductAvailability> productAvailabilities) {
-        if (this.availabilities != null) {
-            this.availabilities.forEach(i -> i.setProduct(null));
-        }
-        if (productAvailabilities != null) {
-            productAvailabilities.forEach(i -> i.setProduct(this));
-        }
-        this.availabilities = productAvailabilities;
-    }
-
-    public Product availabilities(Set<ProductAvailability> productAvailabilities) {
-        this.setAvailabilities(productAvailabilities);
-        return this;
-    }
-
-    public Product addAvailabilities(ProductAvailability productAvailability) {
-        this.availabilities.add(productAvailability);
-        productAvailability.setProduct(this);
-        return this;
-    }
-
-    public Product removeAvailabilities(ProductAvailability productAvailability) {
-        this.availabilities.remove(productAvailability);
-        productAvailability.setProduct(null);
-        return this;
-    }
-
     public Set<RegionalInventory> getRegionalInventories() {
         return this.regionalInventories;
     }
@@ -965,7 +910,6 @@ public class Product implements Serializable {
             ", trackQuantity='" + getTrackQuantity() + '\'' +
             ", minimumQuantity=" + getMinimumQuantity() +
             ", maximumQuantity=" + getMaximumQuantity() +
-            ", stockStatus='" + getStockStatus() + '\'' +
             ", visibility='" + getVisibility() + '\'' +
             ", metaTitle='" + getMetaTitle() + '\'' +
             ", metaDescription='" + getMetaDescription() + '\'' +
