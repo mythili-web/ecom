@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { HttpHeaders } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { combineLatest, Observable, tap } from 'rxjs';
@@ -156,6 +156,16 @@ export class EcomVendorCategoryManagementComponent implements OnInit {
 
   toggleDropdown(categoryId: number): void {
     this.openDropdownId = this.openDropdownId === categoryId ? null : categoryId;
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: Event): void {
+    // Close dropdown when clicking outside
+    const target = event.target as HTMLElement;
+    const dropdown = target.closest('.dropdown');
+    if (!dropdown && this.openDropdownId !== null) {
+      this.openDropdownId = null;
+    }
   }
 
   // Form methods
