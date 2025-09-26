@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
  * Spring Data JPA repository for the Category entity.
  */
 @Repository
-public interface CategoryRepository extends JpaRepository<Category, Long> {
+public interface CategoryRepository extends JpaRepository<Category, Long>, JpaSpecificationExecutor<Category> {
     @Query("select category from Category category where category.createdBy.login = ?#{principal.username}")
     List<Category> findByCreatedByIsCurrentUser();
 

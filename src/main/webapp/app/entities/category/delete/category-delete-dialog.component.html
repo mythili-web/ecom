@@ -7,18 +7,52 @@
 
   <div class="modal-body">
     <sys-alert-error></sys-alert-error>
+
     <p id="sys-delete-category-heading" sysTranslate="ecomApp.category.delete.question" [translateValues]="{ id: category.id }">
       Are you sure you want to delete Category {{ category.id }}?
     </p>
+
+    <div class="alert alert-info">
+      <h6><fa-icon icon="info-circle"></fa-icon> Delete Information</h6>
+      <p class="mb-1">The system will automatically determine the delete type:</p>
+      <ul class="mb-0">
+        <li>
+          <strong>Hard Delete:</strong> If the category has no subcategories or associated products, it will be completely removed from the
+          database.
+        </li>
+        <li>
+          <strong>Soft Delete:</strong> If the category has subcategories or associated products, it will be marked as inactive but remain
+          in the database to maintain data integrity.
+        </li>
+      </ul>
+    </div>
+
+    <!-- success / error feedback -->
+    <div *ngIf="successMessage" class="alert alert-success mt-3">
+      {{ successMessage }}
+      <div class="small text-muted">
+        This dialog will close automatically in {{ remainingSeconds }} second{{ remainingSeconds === 1 ? '' : 's' }}.
+      </div>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+      {{ errorMessage }}
+    </div>
   </div>
 
   <div class="modal-footer">
-    <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="cancel()">
+    <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="cancel()" [disabled]="isProcessing">
       <fa-icon icon="ban"></fa-icon>&nbsp;<span sysTranslate="entity.action.cancel">Cancel</span>
     </button>
 
-    <button id="sys-confirm-delete-category" data-cy="entityConfirmDeleteButton" type="submit" class="btn btn-danger">
-      <fa-icon icon="times"></fa-icon>&nbsp;<span sysTranslate="entity.action.delete">Delete</span>
+    <button
+      id="sys-confirm-delete-category"
+      data-cy="entityConfirmDeleteButton"
+      type="submit"
+      class="btn btn-danger"
+      [disabled]="isProcessing"
+    >
+      <fa-icon icon="times"></fa-icon>&nbsp;<span sysTranslate="entity.action.delete">{{ isProcessing ? 'Deleting...' : 'Delete' }}</span>
     </button>
   </div>
 </form>

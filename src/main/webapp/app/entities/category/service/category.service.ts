@@ -47,6 +47,13 @@ export class CategoryService {
       .pipe(map(res => this.convertResponseFromServer(res)));
   }
 
+  updateAdmin(category: ICategory): Observable<EntityResponseType> {
+    const copy = this.convertDateFromClient(category);
+    return this.http
+      .put<RestCategory>(`${this.resourceUrl}/admin`, copy, { observe: 'response' })
+      .pipe(map(res => this.convertResponseFromServer(res)));
+  }
+
   update(category: ICategory): Observable<EntityResponseType> {
     const copy = this.convertDateFromClient(category);
     return this.http
@@ -76,6 +83,10 @@ export class CategoryService {
 
   delete(id: number): Observable<HttpResponse<{}>> {
     return this.http.delete(`${this.resourceUrl}/${id}`, { observe: 'response' });
+  }
+
+  deleteAdmin(id: number): Observable<HttpResponse<string>> {
+    return this.http.delete(`${this.resourceUrl}/admin/${id}`, { observe: 'response', responseType: 'text' });
   }
 
   search(req: SearchWithPagination): Observable<EntityArrayResponseType> {

@@ -8,13 +8,21 @@
 .vendor-header-bar {
   background: white;
   border-bottom: 1px solid #dee2e6;
-  padding: 1rem 1.5rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem 1rem; /* reduced vertical padding to make header shorter */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+
+  /* Slightly reduce title size for denser header */
+  h2 {
+    font-size: 1.125rem; /* from default ~1.5rem to 1.125rem */
+    margin: 0;
+    line-height: 1.25;
+  }
 }
 
 .vendor-main-content {
   flex: 1;
-  padding: 1rem 0.5rem 2rem 0.5rem;
+  /* reduce top padding so header is closer to content */
+  padding: 0.25rem 0 1.5rem 0;
   overflow-y: auto;
 }
 
@@ -26,22 +34,45 @@
 .list-view {
   background: white;
   border-radius: 8px;
-  padding: 2rem;
+  padding: 1rem;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 .form-view {
-  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .form-view .card {
+  width: calc(100% - 6rem);
+  max-width: 1600px;
+  /* reduce top margin so form sits closer to header */
+  margin: 0.5rem auto;
   border: none;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.form-view .card .card-header.form-header {
+  padding: 0.75rem 1.25rem; /* Reduced from default Bootstrap padding */
+  min-height: auto; /* Remove any minimum height constraints */
+}
+
+.form-view .card .card-header.form-header h3 {
+  font-size: 1.1rem; /* Slightly smaller title */
+  margin: 0;
 }
 
 .table-responsive {
   border-radius: 8px;
   overflow: hidden;
+}
+
+/* Make the specific entities table allow visible overflow so action menus can appear outside rows */
+.table-responsive.table-entities {
+  overflow: visible;
 }
 
 .table {
@@ -53,11 +84,14 @@
   border-bottom: 2px solid #dee2e6;
   font-weight: 600;
   color: #495057;
+  white-space: nowrap;
 }
 
 .table tbody tr:hover {
   background-color: #f8f9fa;
 }
+
+/* (reverted column width helpers) */
 
 .btn-group .btn {
   margin-right: 0.25rem;
@@ -144,18 +178,70 @@
   border-radius: 6px 0 0 6px;
 }
 
+/* Reserve space inside the input for the clear (X) icon so it appears within the input field
+   and not on top of the search button. Adjusted for desktop default and smaller on mobile. */
+.input-group.position-relative .form-control {
+  padding-right: 3.75rem; /* space for clear icon + some breathing room */
+}
+
+/* Make the input-group and its controls take full height so adjacent action buttons can match */
+.input-group.h-100 {
+  height: 100%;
+}
+
+.input-group.h-100 .form-control.h-100 {
+  height: 100%;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Ensure the search button (input-group .btn) matches the input height */
+.input-group.h-100 .btn {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.75rem;
+}
+
+/* Action buttons on the right should match the height of the search input */
+.action-buttons {
+  display: flex;
+  align-items: stretch; /* let children be full height */
+
+  .btn {
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .me-2 {
+    margin-inline-end: 0.5rem;
+  }
+}
+
+/* Ensure action buttons have the same height as form controls */
+.action-buttons {
+  .btn {
+    height: calc(1.5em + 0.75rem + 2px); /* Match form-control height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 768px) {
   .vendor-header-bar {
     padding: 1rem;
   }
 
   .vendor-main-content {
-    padding: 1rem;
+    padding: 0.5rem 0.25rem 1rem 0.25rem;
   }
 
   .list-view,
   .form-view {
-    padding: 1rem;
+    padding: 0.5rem;
   }
 
   .d-flex.justify-content-between {
@@ -170,5 +256,112 @@
   .btn-group .btn {
     margin-right: 0;
     margin-bottom: 0.25rem;
+  }
+
+  /* On small screens reduce the reserved space so icons/buttons don't overflow */
+  .input-group.position-relative .form-control {
+    padding-right: 3rem;
+  }
+}
+
+.clear-icon {
+  position: absolute;
+  /* place the X to the left of the search button by using the same spacing used in input padding */
+  right: 3.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  z-index: 10;
+  color: #6c757d;
+  font-size: 1.25rem; /* slightly larger */
+  line-height: 1;
+  padding: 0.25rem 0.35rem; /* small horizontal padding for easier touch */
+
+  &:hover {
+    color: #495057;
+  }
+
+  /* make it sit closer on small screens */
+  @media (max-width: 768px) {
+    right: 2.25rem;
+    font-size: 1.1rem;
+  }
+}
+
+/* Actions dropdown (three-dot) styling copied/adapted from user-management */
+.actions-column {
+  position: relative;
+  text-align: left;
+
+  .dropdown {
+    position: relative;
+
+    .dropdown-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 0.25rem;
+      transition: background-color 0.2s ease;
+      position: relative;
+
+      &:hover {
+        background-color: #f8f9fa;
+      }
+
+      &::after {
+        display: none !important;
+      }
+
+      .dots {
+        font-size: 1.2rem;
+        color: #6c757d;
+        line-height: 1;
+      }
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      /* anchor to the right edge of the button so it doesn't overflow the table container */
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2050; /* higher than table rows but compatible with bootstrap modals */
+      min-width: 92px; /* reduce width so menu is compact */
+      padding: 0.25rem 0;
+      margin: 0;
+      background-color: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 0.375rem;
+      box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+      white-space: nowrap;
+
+      /* avoid being clipped by overflow on parent containers by using fixed when necessary */
+      /* If the table or parent has overflow:hidden, using a higher z-index and positioning helps. */
+
+      &.show {
+        display: block;
+      }
+
+      .dropdown-item {
+        display: block;
+        width: 100%;
+        padding: 0.25rem 0.75rem; /* reduce padding for a smaller footprint */
+        clear: both;
+        font-weight: 400;
+        color: #212529;
+        text-align: left;
+        background-color: transparent;
+        border: 0;
+        cursor: pointer;
+        transition: color 0.12s ease-in-out, background-color 0.12s ease-in-out;
+
+        &:hover {
+          color: #16181b;
+          background-color: #f8f9fa;
+        }
+      }
+    }
   }
 }
