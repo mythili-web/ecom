@@ -145,6 +145,8 @@ export class EcomVendorCategoryManagementComponent implements OnInit {
   }
 
   delete(category: ICategory): void {
+    // Close any open actions dropdown first so it doesn't remain visible behind the modal
+    this.openDropdownId = null;
     const modalRef = this.modalService.open(CategoryDeleteDialogComponent, { size: 'lg', backdrop: 'static' });
     modalRef.componentInstance.category = category;
     modalRef.closed.subscribe(reason => {
