@@ -99,30 +99,6 @@
                   <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
                 </div>
               </th>
-              <th scope="col" sysSortBy="createdBy.login">
-                <div class="d-flex">
-                  <span>Created By</span>
-                  <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
-                </div>
-              </th>
-              <th scope="col" sysSortBy="createdDate">
-                <div class="d-flex">
-                  <span>Created Date</span>
-                  <fa-icon class="p-1" icon="sort"></fa-icon>
-                </div>
-              </th>
-              <th scope="col" sysSortBy="modifiedBy.login">
-                <div class="d-flex">
-                  <span>Modified By</span>
-                  <fa-icon class="p-1" *ngIf="!currentSearch" icon="sort"></fa-icon>
-                </div>
-              </th>
-              <th scope="col" sysSortBy="modifiedDate">
-                <div class="d-flex">
-                  <span>Modified Date</span>
-                  <fa-icon class="p-1" icon="sort"></fa-icon>
-                </div>
-              </th>
               <th scope="col">
                 <span>Actions</span>
               </th>
@@ -135,16 +111,13 @@
               <td>{{ category.isActive ? 'Yes' : 'No' }}</td>
               <td>{{ category.categoryType }}</td>
               <td>{{ category.parent?.name || 'N/A' }}</td>
-              <td>{{ category.createdBy?.login || 'N/A' }}</td>
-              <td>{{ category.createdDate | formatMediumDatetime }}</td>
-              <td>{{ category.modifiedBy?.login || 'N/A' }}</td>
-              <td>{{ category.modifiedDate | formatMediumDatetime }}</td>
               <td class="actions-column">
                 <div class="dropdown">
                   <button class="dropdown-toggle btn-dots" (click)="toggleDropdown(category.id)" type="button">
                     <span class="dots">⋮</span>
                   </button>
                   <div class="dropdown-menu" [class.show]="openDropdownId === category.id">
+                    <button class="dropdown-item" (click)="view(category)">View</button>
                     <button class="dropdown-item" (click)="edit(category)">Edit</button>
                     <button class="dropdown-item text-danger" (click)="delete(category)">Delete</button>
                   </div>
@@ -329,6 +302,28 @@
                   [disabled]="isViewMode"
                 />
                 <label class="form-check-label" sysTranslate="ecomApp.category.isActive" for="field_isActive">Is Active</label>
+              </div>
+            </div>
+
+            <!-- Audit fields - only shown in view mode -->
+            <div *ngIf="isViewMode" class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label">Created By</label>
+                <input type="text" class="form-control" [value]="editForm.get('createdBy')?.value?.login || 'N/A'" readonly />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Created Date</label>
+                <input type="text" class="form-control" [value]="editForm.get('createdDate')?.value || 'N/A'" readonly />
+              </div>
+            </div>
+            <div *ngIf="isViewMode" class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label">Modified By</label>
+                <input type="text" class="form-control" [value]="editForm.get('modifiedBy')?.value?.login || 'N/A'" readonly />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Modified Date</label>
+                <input type="text" class="form-control" [value]="editForm.get('modifiedDate')?.value || 'N/A'" readonly />
               </div>
             </div>
 

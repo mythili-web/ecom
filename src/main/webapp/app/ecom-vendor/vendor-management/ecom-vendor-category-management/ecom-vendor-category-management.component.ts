@@ -234,6 +234,27 @@ export class EcomVendorCategoryManagementComponent implements OnInit {
   }
 
   edit(category: ICategory): void {
+    this.isEditMode = true;
+    this.isViewMode = false;
+    this.currentCategoryId = category.id;
+    this.categoryFormService.resetForm(this.editForm, category);
+    this.showForm = true;
+
+    // Enable form controls when switching to edit mode
+    this.editForm.enable();
+
+    // Remove required validators for audit fields since they are set by backend
+    this.editForm.get('createdBy')?.clearValidators();
+    this.editForm.get('createdBy')?.updateValueAndValidity();
+    this.editForm.get('modifiedBy')?.clearValidators();
+    this.editForm.get('modifiedBy')?.updateValueAndValidity();
+    this.editForm.get('createdDate')?.clearValidators();
+    this.editForm.get('createdDate')?.updateValueAndValidity();
+    this.editForm.get('modifiedDate')?.clearValidators();
+    this.editForm.get('modifiedDate')?.updateValueAndValidity();
+  }
+
+  view(category: ICategory): void {
     this.isEditMode = false;
     this.isViewMode = true;
     this.currentCategoryId = category.id;
