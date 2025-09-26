@@ -10,6 +10,21 @@
     <p id="sys-delete-category-heading" sysTranslate="ecomApp.category.delete.question" [translateValues]="{ id: category.id }">
       Are you sure you want to delete Category {{ category.id }}?
     </p>
+
+    <div class="alert alert-info">
+      <h6><fa-icon icon="info-circle"></fa-icon> Delete Information</h6>
+      <p class="mb-1">The system will automatically determine the delete type:</p>
+      <ul class="mb-0">
+        <li>
+          <strong>Hard Delete:</strong> If the category has no subcategories or associated products, it will be completely removed from the
+          database.
+        </li>
+        <li>
+          <strong>Soft Delete:</strong> If the category has subcategories or associated products, it will be marked as inactive but remain
+          in the database to maintain data integrity.
+        </li>
+      </ul>
+    </div>
   </div>
 
   <div class="modal-footer">

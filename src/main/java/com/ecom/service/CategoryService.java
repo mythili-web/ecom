@@ -300,6 +300,43 @@ public class CategoryService {
     }
 
     /**
+     * Delete category with admin privileges - performs hard or soft delete based on relationships.
+     *
+     * @param id the id of the category to delete.
+     * @return message indicating whether hard or soft delete was performed.
+     */
+    @Transactional
+    public String deleteCategoryAdmin(Long id) {
+        log.debug("Request to delete Category by admin : {}", id);
+
+        Category category = categoryRepository.findById(id).orElseThrow(() -> new RuntimeException("Category not found with id: " + id));
+
+        User currentUser = appDataUtil.getCurrentUser();
+
+        // Check if category has child categories or products
+        boolean hasChildren = !category.getChildren().isEmpty();
+        boolean hasProducts = !category.getProducts().isEmpty();
+
+        if (hasChildren || hasProducts) {
+            // Soft delete - set isActive to false and update audit fields
+            category.setIsActive(false);
+            category.setModifiedBy(currentUser);
+            category.setModifiedDate(Instant.now());
+
+            categoryRepository.save(category);
+            categorySearchRepository.deleteById(id);
+
+            return "Soft deleted successfully";
+        } else {
+            // Hard delete - completely remove from database
+            categoryRepository.deleteById(id);
+            categorySearchRepository.deleteById(id);
+
+            return "Deleted successfully";
+        }
+    }
+
+    /**
      * Generate slug from category name.
      */
     private String generateSlug(String name) {

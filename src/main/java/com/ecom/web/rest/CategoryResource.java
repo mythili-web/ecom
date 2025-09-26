@@ -286,6 +286,20 @@ public class CategoryResource {
     }
 
     /**
+     * {@code DELETE  /categories/admin/:id} : Delete an existing category with admin privileges.
+     *
+     * @param id the id of the categoryDTO to delete.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and message indicating delete type.
+     */
+    @DeleteMapping("/categories/admin/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Object> deleteCategoryAdmin(@PathVariable Long id) {
+        log.debug("REST request to delete Category by admin : {}", id);
+        String result = categoryService.deleteCategoryAdmin(id);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, result);
+    }
+
+    /**
      * {@code GET  /categories/exists} : Check if category name exists or get all categories with pagination.
      *
      * @param name the category name to check (optional).

@@ -85,6 +85,10 @@ export class CategoryService {
     return this.http.delete(`${this.resourceUrl}/${id}`, { observe: 'response' });
   }
 
+  deleteAdmin(id: number): Observable<HttpResponse<string>> {
+    return this.http.delete(`${this.resourceUrl}/admin/${id}`, { observe: 'response', responseType: 'text' });
+  }
+
   search(req: SearchWithPagination): Observable<EntityArrayResponseType> {
     const options = createRequestOption(req);
     return this.http

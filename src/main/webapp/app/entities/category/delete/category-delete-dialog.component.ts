@@ -18,7 +18,10 @@ export class CategoryDeleteDialogComponent {
   }
 
   confirmDelete(id: number): void {
-    this.categoryService.delete(id).subscribe(() => {
+    this.categoryService.deleteAdmin(id).subscribe(response => {
+      // Show success message based on response
+      const message = response.body;
+      console.log('Delete result:', message);
       this.activeModal.close(ITEM_DELETED_EVENT);
     });
   }
