@@ -21,7 +21,8 @@
 
 .vendor-main-content {
   flex: 1;
-  padding: 0.5rem 0 2rem 0;
+  /* reduce top padding so header is closer to content */
+  padding: 0.25rem 0 1.5rem 0;
   overflow-y: auto;
 }
 
@@ -38,12 +39,24 @@
 }
 
 .form-view {
-  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .form-view .card {
+  width: calc(100% - 6rem);
+  max-width: 1600px;
+  /* reduce top margin so form sits closer to header */
+  margin: 0.5rem auto;
   border: none;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.form-view .card .card-body {
+  padding: 2.5rem 2.5rem 2rem 2.5rem;
 }
 
 .table-responsive {

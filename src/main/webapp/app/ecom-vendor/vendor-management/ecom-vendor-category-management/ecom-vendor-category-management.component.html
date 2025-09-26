@@ -175,15 +175,14 @@
 
     <!-- Form View -->
     <div *ngIf="showForm" class="form-view">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3>{{ isEditMode ? 'Edit Category' : 'Create New Category' }}</h3>
-        <button class="btn btn-secondary" (click)="cancel()">
-          <fa-icon icon="times"></fa-icon>
-          <span class="ms-1">Cancel</span>
-        </button>
-      </div>
-
-      <div class="card">
+      <div class="card shadow-card">
+        <div class="card-header form-header d-flex justify-content-between align-items-center">
+          <h3 class="mb-0">{{ isEditMode ? 'Edit Category' : 'Create New Category' }}</h3>
+          <button class="btn btn-secondary" (click)="cancel()">
+            <fa-icon icon="times"></fa-icon>
+            <span class="ms-1">Cancel</span>
+          </button>
+        </div>
         <div class="card-body">
           <form [formGroup]="editForm" (ngSubmit)="save()" novalidate>
             <sys-alert-error></sys-alert-error>
