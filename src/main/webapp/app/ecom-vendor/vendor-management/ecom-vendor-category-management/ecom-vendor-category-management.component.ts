@@ -45,6 +45,7 @@ export class EcomVendorCategoryManagementComponent implements OnInit {
   // UI state
   showForm = false;
   openDropdownId: number | null = null;
+  isViewMode = false;
 
   // Form control getters for template convenience
   get name() {
@@ -176,28 +177,47 @@ export class EcomVendorCategoryManagementComponent implements OnInit {
         debounceTime(500),
         distinctUntilChanged(),
         switchMap(name => {
+          // Skip validation in view mode
+          if (this.isViewMode) {
+            return of(false);
+          }
           if (!name || name.trim().length === 0) {
-            this.name?.setErrors({ ...this.name?.errors, nameExists: null });
+            // Clear any nameExists error when the field is empty
+            const currentErrors = { ...(this.name?.errors || {}) } as any;
+            delete currentErrors.nameExists;
+            const hasErrors = Object.keys(currentErrors).length > 0;
+            this.name?.setErrors(hasErrors ? currentErrors : null);
             return of(false);
           }
           return this.http.get<boolean>(`/api/categories/exists?name=${encodeURIComponent(name)}`).pipe(catchError(() => of(false)));
         })
       )
       .subscribe(exists => {
-        if (exists) {
-          this.name?.setErrors({ ...this.name?.errors, nameExists: true });
-        } else {
-          this.name?.setErrors({ ...this.name?.errors, nameExists: null });
+        // Skip setting errors in view mode
+        if (this.isViewMode) {
+          return;
         }
+        const currentErrors = { ...(this.name?.errors || {}) } as any;
+        if (exists) {
+          currentErrors.nameExists = true;
+        } else {
+          delete currentErrors.nameExists;
+        }
+        const hasErrors = Object.keys(currentErrors).length > 0;
+        this.name?.setErrors(hasErrors ? currentErrors : null);
       });
   }
 
   createNew(): void {
     this.isEditMode = false;
+    this.isViewMode = false;
     this.currentCategoryId = undefined;
     this.editForm.reset();
     this.editForm.controls.isActive.setValue(true);
     this.showForm = true;
+
+    // Enable form controls for creating new category
+    this.editForm.enable();
 
     // Remove required validator for slug since it's not in the form
     this.editForm.get('slug')?.clearValidators();
@@ -208,13 +228,28 @@ export class EcomVendorCategoryManagementComponent implements OnInit {
     this.editForm.get('createdBy')?.updateValueAndValidity();
     this.editForm.get('modifiedBy')?.clearValidators();
     this.editForm.get('modifiedBy')?.updateValueAndValidity();
+    // createdDate is required by the generated form but not needed in the vendor create flow; clear it so the form becomes valid
+    this.editForm.get('createdDate')?.clearValidators();
+    this.editForm.get('createdDate')?.updateValueAndValidity();
   }
 
   edit(category: ICategory): void {
-    this.isEditMode = true;
+    this.isEditMode = false;
+    this.isViewMode = true;
     this.currentCategoryId = category.id;
     this.categoryFormService.resetForm(this.editForm, category);
     this.showForm = true;
+
+    // Clear any validation errors when entering view mode
+    Object.keys(this.editForm.controls).forEach(key => {
+      const control = this.editForm.get(key);
+      control?.setErrors(null);
+      control?.markAsUntouched();
+      control?.markAsPristine();
+    });
+
+    // Disable form controls in view mode to prevent changes
+    this.editForm.disable();
   }
 
   save(): void {
@@ -222,32 +257,73 @@ export class EcomVendorCategoryManagementComponent implements OnInit {
     const category = this.categoryFormService.getCategory(this.editForm);
 
     if (this.isEditMode && this.currentCategoryId) {
-      // Update existing category
+      // Update existing category using admin API
+      const adminPayload: any = {
+        id: category.id,
+        name: category.name,
+        description: category.description,
+        image: category.image ?? '',
+        isActive: category.isActive,
+        categoryType: category.categoryType,
+      };
+      // map parent object to parentCategoryId if present
+      if (category.parent && (category.parent as any).id != null) {
+        adminPayload.parentCategoryId = (category.parent as any).id;
+      }
+
       this.categoryService
-        .update(category as ICategory)
+        .updateAdmin(adminPayload)
         .pipe(finalize(() => (this.isSaving = false)))
         .subscribe({
           next: () => this.onSaveSuccess(),
           error: () => this.onSaveError(),
         });
     } else {
-      // Create new category
-      const toCreate = { ...category, id: null } as any;
+      // Create new category - build a minimal admin payload so we don't send unnecessary audit/nested objects
+      const adminPayload: any = {
+        name: category.name,
+        description: category.description,
+        image: category.image ?? '',
+        isActive: category.isActive,
+        categoryType: category.categoryType,
+      };
+      // map parent object to parentCategoryId if present
+      if (category.parent && (category.parent as any).id != null) {
+        adminPayload.parentCategoryId = (category.parent as any).id;
+      }
+
       this.categoryService
-        .createAdmin(toCreate)
+        .createAdmin(adminPayload)
         .pipe(finalize(() => (this.isSaving = false)))
         .subscribe({
-          next: () => this.onSaveSuccess(),
+          next: res => this.onSaveSuccess(res.body, true),
           error: () => this.onSaveError(),
         });
     }
   }
 
-  protected onSaveSuccess(): void {
+  protected onSaveSuccess(entity?: ICategory | null, stayOpen = false): void {
     const message = this.isEditMode ? 'Category updated successfully!' : 'Category created successfully!';
     this.alertService.addAlert({ type: 'success', message });
-    this.showForm = false;
-    this.load();
+    if (stayOpen && entity) {
+      // Keep the form open but remain in Create mode (so header shows "Create New Category").
+      // Reset the form to defaults so user can create another category; do not switch to edit.
+      this.isEditMode = false;
+      this.currentCategoryId = undefined;
+      this.categoryFormService.resetForm(this.editForm, { id: null } as any);
+      this.editForm.controls.isActive.setValue(true);
+      this.showForm = true;
+      this.isViewMode = false;
+    } else if (this.isEditMode) {
+      // After successful update, switch to view mode
+      this.isEditMode = false;
+      this.isViewMode = true;
+      this.showForm = true;
+      this.load(); // Refresh the list data
+    } else {
+      this.showForm = false;
+      this.load();
+    }
   }
 
   protected onSaveError(): void {
@@ -256,6 +332,17 @@ export class EcomVendorCategoryManagementComponent implements OnInit {
 
   cancel(): void {
     this.showForm = false;
+    this.isViewMode = false;
+    this.isEditMode = false;
+    this.currentCategoryId = undefined;
+  }
+
+  switchToEditMode(): void {
+    this.isViewMode = false;
+    this.isEditMode = true;
+
+    // Enable form controls when switching to edit mode
+    this.editForm.enable();
   }
 
   // Navigation methods

@@ -2,10 +2,13 @@ package com.ecom.web.rest;
 
 import com.ecom.config.Constants;
 import com.ecom.repository.CategoryRepository;
+import com.ecom.service.CategoryQueryService;
 import com.ecom.service.CategoryService;
+import com.ecom.service.criteria.CategoryCriteria;
 import com.ecom.service.dto.CategoryDTO;
 import com.ecom.service.dto.CreateCategoryRequestDTO;
 import com.ecom.service.dto.HomeCategoryDTO;
+import com.ecom.service.dto.UpdateCategoryRequestDTO;
 import com.ecom.util.AppDataUtil;
 import com.ecom.util.AppHelperUtil;
 import com.ecom.web.rest.errors.BadRequestAlertException;
@@ -57,11 +60,19 @@ public class CategoryResource {
 
     private final CategoryRepository categoryRepository;
 
+    private final CategoryQueryService categoryQueryService;
+
     private final AppDataUtil appDataUtil;
 
-    public CategoryResource(CategoryService categoryService, CategoryRepository categoryRepository, AppDataUtil appDataUtil) {
+    public CategoryResource(
+        CategoryService categoryService,
+        CategoryRepository categoryRepository,
+        CategoryQueryService categoryQueryService,
+        AppDataUtil appDataUtil
+    ) {
         this.categoryService = categoryService;
         this.categoryRepository = categoryRepository;
+        this.categoryQueryService = categoryQueryService;
         this.appDataUtil = appDataUtil;
     }
 
@@ -158,13 +169,17 @@ public class CategoryResource {
     /**
      * {@code GET  /categories} : get all the categories.
      *
+     * @param criteria the criteria which the requested entities should match.
      * @param pageable the pagination information.
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of categories in body.
      */
     @GetMapping("/categories")
-    public ResponseEntity<List<CategoryDTO>> getAllCategories(@org.springdoc.api.annotations.ParameterObject Pageable pageable) {
-        log.debug("REST request to get a page of Categories");
-        Page<CategoryDTO> page = categoryService.findAll(pageable);
+    public ResponseEntity<List<CategoryDTO>> getAllCategories(
+        CategoryCriteria criteria,
+        @org.springdoc.api.annotations.ParameterObject Pageable pageable
+    ) {
+        log.debug("REST request to get Categories by criteria: {}", criteria);
+        Page<CategoryDTO> page = categoryQueryService.findByCriteria(criteria, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
     }
@@ -238,9 +253,22 @@ public class CategoryResource {
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Object> createCategoryAdmin(@Valid @RequestBody CreateCategoryRequestDTO requestDTO) {
         log.debug("REST request to create Category by admin : {}", requestDTO);
-
         CategoryDTO result = categoryService.createCategory(requestDTO);
         return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_CREATED, result);
+    }
+
+    /**
+     * {@code PUT  /categories/admin} : Update an existing category with admin privileges.
+     *
+     * @param requestDTO the request DTO containing updated category details.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated categoryDTO.
+     */
+    @PutMapping("/categories/admin")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Object> updateCategoryAdmin(@Valid @RequestBody UpdateCategoryRequestDTO requestDTO) {
+        log.debug("REST request to update Category by admin : {}", requestDTO);
+        CategoryDTO result = categoryService.updateCategory(requestDTO);
+        return AppHelperUtil.prepareSuccessResponse(Constants.HTTP_OK, result);
     }
 
     /**

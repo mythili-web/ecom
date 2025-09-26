@@ -47,6 +47,13 @@ export class CategoryService {
       .pipe(map(res => this.convertResponseFromServer(res)));
   }
 
+  updateAdmin(category: ICategory): Observable<EntityResponseType> {
+    const copy = this.convertDateFromClient(category);
+    return this.http
+      .put<RestCategory>(`${this.resourceUrl}/admin`, copy, { observe: 'response' })
+      .pipe(map(res => this.convertResponseFromServer(res)));
+  }
+
   update(category: ICategory): Observable<EntityResponseType> {
     const copy = this.convertDateFromClient(category);
     return this.http

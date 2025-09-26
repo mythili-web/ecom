@@ -177,7 +177,7 @@
     <div *ngIf="showForm" class="form-view">
       <div class="card shadow-card">
         <div class="card-header form-header d-flex justify-content-between align-items-center">
-          <h3 class="mb-0">{{ isEditMode ? 'Edit Category' : 'Create New Category' }}</h3>
+          <h3 class="mb-0">{{ isViewMode ? 'View Category' : isEditMode ? 'Edit Category' : 'Create New Category' }}</h3>
           <button class="btn btn-secondary" (click)="cancel()">
             <fa-icon icon="times"></fa-icon>
             <span class="ms-1">Cancel</span>
@@ -198,6 +198,7 @@
                   name="name"
                   data-cy="name"
                   formControlName="name"
+                  [readonly]="isViewMode"
                   [ngClass]="{
                     'is-invalid': editForm.get('name')?.invalid && (editForm.get('name')?.dirty || editForm.get('name')?.touched)
                   }"
@@ -221,7 +222,15 @@
 
               <div class="col-md-6">
                 <label sysTranslate="ecomApp.category.image" for="field_image" class="form-label">Image</label>
-                <input id="field_image" type="text" class="form-control" name="image" data-cy="image" formControlName="image" />
+                <input
+                  id="field_image"
+                  type="text"
+                  class="form-control"
+                  name="image"
+                  data-cy="image"
+                  formControlName="image"
+                  [readonly]="isViewMode"
+                />
               </div>
             </div>
 
@@ -234,6 +243,7 @@
                 data-cy="description"
                 formControlName="description"
                 rows="3"
+                [readonly]="isViewMode"
                 [ngClass]="{
                   'is-invalid':
                     editForm.get('description')?.invalid && (editForm.get('description')?.dirty || editForm.get('description')?.touched)
@@ -264,6 +274,7 @@
                   formControlName="categoryType"
                   id="field_categoryType"
                   data-cy="categoryType"
+                  [disabled]="isViewMode"
                   [ngClass]="{
                     'is-invalid':
                       editForm.get('categoryType')?.invalid &&
@@ -295,6 +306,7 @@
                   data-cy="parent"
                   name="parent"
                   formControlName="parent"
+                  [disabled]="isViewMode"
                   [compareWith]="compareCategory"
                 >
                   <option [ngValue]="null">Select Parent Category...</option>
@@ -314,6 +326,7 @@
                   name="isActive"
                   data-cy="isActive"
                   formControlName="isActive"
+                  [disabled]="isViewMode"
                 />
                 <label class="form-check-label" sysTranslate="ecomApp.category.isActive" for="field_isActive">Is Active</label>
               </div>
@@ -325,7 +338,11 @@
 
             <div class="d-flex justify-content-end">
               <button type="button" class="btn btn-secondary me-2" (click)="cancel()">Cancel</button>
-              <button type="submit" class="btn btn-primary" [disabled]="isSaving || editForm.invalid">
+              <button *ngIf="isViewMode" type="button" class="btn btn-warning me-2" (click)="switchToEditMode()">
+                <fa-icon icon="edit"></fa-icon>
+                <span class="ms-1">Edit</span>
+              </button>
+              <button *ngIf="!isViewMode" type="submit" class="btn btn-primary" [disabled]="isSaving || editForm.invalid">
                 <div class="d-inline-flex align-items-center" *ngIf="isSaving">
                   <div class="spinner-border spinner-border-sm me-1" role="status"></div>
                   <span>Saving...</span>

@@ -2,12 +2,14 @@ package com.ecom.service;
 
 import com.ecom.domain.Category;
 import com.ecom.domain.User;
+import com.ecom.domain.enumeration.CategoryType;
 import com.ecom.repository.CategoryRepository;
 import com.ecom.repository.search.CategorySearchRepository;
 import com.ecom.service.dto.CategoryDTO;
 import com.ecom.service.dto.CreateCategoryRequestDTO;
 import com.ecom.service.dto.HomeCategoryDTO;
 import com.ecom.service.dto.SubCategoryDTO;
+import com.ecom.service.dto.UpdateCategoryRequestDTO;
 import com.ecom.service.mapper.CategoryMapper;
 import com.ecom.util.AppDataUtil;
 import java.time.Instant;
@@ -208,33 +210,108 @@ public class CategoryService {
     public CategoryDTO createCategory(CreateCategoryRequestDTO requestDTO) {
         log.debug("Request to create Category : {}", requestDTO);
 
-        // Get current user profile, if not found get current user
         User currentUser = appDataUtil.getCurrentUserProfile().getUser();
-
-        // Create Category entity
         Category category = new Category();
-        category.setName(requestDTO.getName());
-        category.setDescription(requestDTO.getDescription());
-        category.setImage(requestDTO.getImage());
-        category.setIsActive(requestDTO.getIsActive());
-        category.setCategoryType(requestDTO.getCategoryType());
+
+        // Set common fields
+        setCategoryFields(
+            category,
+            requestDTO.getName(),
+            requestDTO.getDescription(),
+            requestDTO.getImage(),
+            requestDTO.getIsActive(),
+            requestDTO.getCategoryType()
+        );
+
+        // Set audit fields for creation
         category.setCreatedDate(Instant.now());
         category.setCreatedBy(currentUser);
 
         // Set parent category if provided
-        Optional
-            .ofNullable(requestDTO.getParentCategoryId())
-            .ifPresent(parentId -> {
-                Optional<Category> parentOpt = categoryRepository.findById(parentId);
-                parentOpt.ifPresent(parentCategory -> category.setParent(parentCategory));
-            });
+        setParentCategory(category, requestDTO.getParentCategoryId());
 
-        // Generate slug from name (simple implementation)
-        category.setSlug(requestDTO.getName().toLowerCase().replaceAll("\\s+", "-"));
+        // Generate and set slug
+        category.setSlug(generateSlug(requestDTO.getName()));
 
+        return saveAndIndexCategory(category);
+    }
+
+    /**
+     * Update an existing category.
+     *
+     * @param requestDTO the request DTO containing updated category details.
+     * @return the updated category DTO.
+     */
+    public CategoryDTO updateCategory(UpdateCategoryRequestDTO requestDTO) {
+        log.debug("Request to update Category : {}", requestDTO);
+
+        Category category = categoryRepository
+            .findById(requestDTO.getId())
+            .orElseThrow(() -> new RuntimeException("Category not found with id: " + requestDTO.getId()));
+
+        User currentUser = appDataUtil.getCurrentUserProfile().getUser();
+
+        // Set common fields
+        setCategoryFields(
+            category,
+            requestDTO.getName(),
+            requestDTO.getDescription(),
+            requestDTO.getImage(),
+            requestDTO.getIsActive(),
+            requestDTO.getCategoryType()
+        );
+
+        // Set audit fields for update
+        category.setModifiedDate(Instant.now());
+        category.setModifiedBy(currentUser);
+
+        // Set parent category if provided
+        setParentCategory(category, requestDTO.getParentCategoryId());
+
+        // Generate and set slug
+        category.setSlug(generateSlug(requestDTO.getName()));
+
+        return saveAndIndexCategory(category);
+    }
+
+    /**
+     * Set common category fields.
+     */
+    private void setCategoryFields(
+        Category category,
+        String name,
+        String description,
+        String image,
+        Boolean isActive,
+        CategoryType categoryType
+    ) {
+        category.setName(name);
+        category.setDescription(description);
+        category.setImage(image);
+        category.setIsActive(isActive);
+        category.setCategoryType(categoryType);
+    }
+
+    /**
+     * Set parent category if parentId is provided.
+     */
+    private void setParentCategory(Category category, Long parentCategoryId) {
+        Optional.ofNullable(parentCategoryId).flatMap(categoryRepository::findById).ifPresent(category::setParent);
+    }
+
+    /**
+     * Generate slug from category name.
+     */
+    private String generateSlug(String name) {
+        return name.toLowerCase().replaceAll("\\s+", "-");
+    }
+
+    /**
+     * Save category and index for search.
+     */
+    private CategoryDTO saveAndIndexCategory(Category category) {
         Category savedCategory = categoryRepository.save(category);
-        CategoryDTO result = categoryMapper.toDto(savedCategory);
         categorySearchRepository.index(savedCategory);
-        return result;
+        return categoryMapper.toDto(savedCategory);
     }
 }
