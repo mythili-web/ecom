@@ -381,7 +381,6 @@ entity Product {
   trackQuantity Boolean
   minimumQuantity Integer min(0)
   maximumQuantity Integer min(1)
-  stockStatus StockStatus
   visibility ProductVisibility
   metaTitle String maxlength(160)
   metaDescription String maxlength(320)
@@ -469,23 +468,11 @@ entity ProductPrice {
   basePrice BigDecimal required min(0)
   salePrice BigDecimal min(0)
   discountPrice BigDecimal required min(0)
-  currency String required maxlength(3)
-  isActive Boolean required
-  startDate Instant
-  endDate Instant
-  priceType PriceType required
-  // Audit columns
-  createdDate Instant required
-  modifiedDate Instant
-
-
-}
-
-// Geo-based Product Availability
-entity ProductAvailability {
   isAvailable Boolean required
   availableFromDate Instant
   availableToDate Instant
+  priceType PriceType required
+  stockStatus StockStatus
   isShippingAllowed Boolean
   isCodAllowed Boolean
   deliveryTime Integer // days
@@ -1831,7 +1818,6 @@ relationship OneToMany {
   ProductVariant{regionalInventories} to RegionalInventory{variant}
   Product{attributes} to ProductAttribute{product}
   Product{prices} to ProductPrice{product}
-  Product{availabilities} to ProductAvailability{product}
   Product{regionalInventories} to RegionalInventory{product}
   Product{reviews} to Review{product}
   Product{cartItems} to CartItem{product}
@@ -1880,11 +1866,9 @@ relationship OneToMany {
   SecurityLevel{paymentMethods} to PaymentMethodType{securityLevel}
 
   Country{productPrices} to ProductPrice{country}
-  Country{productAvailabilities} to ProductAvailability{country}
+  Country{regionalInventories} to RegionalInventory{country}
   State{productPrices} to ProductPrice{state}
-  State{productAvailabilities} to ProductAvailability{state}
   State{regionalInventories} to RegionalInventory{state}
-  City{productAvailabilities} to ProductAvailability{city}
   City{regionalInventories} to RegionalInventory{city}
   City{pincodes} to Pincode{city}
   PaymentGateway{payments} to Payment{gateway}
@@ -1949,8 +1933,6 @@ relationship ManyToOne {
   CartItem{variant} to ProductVariant
   WishlistItem{variant} to ProductVariant
   ProductPrice{variant} to ProductVariant
-  ProductAvailability{variant} to ProductVariant
-  ProductAvailability{regionalInventory} to RegionalInventory
   RegionalInventory{variant} to ProductVariant
   RegionalInventory{stockMovements} to StockMovement{regionalInventory}
   Banner{category} to Category
@@ -2013,8 +1995,6 @@ relationship ManyToOne {
   ProductAttribute{modifiedBy} to User
   ProductPrice{createdBy required} to User
   ProductPrice{modifiedBy} to User
-  ProductAvailability{createdBy required} to User
-  ProductAvailability{modifiedBy} to User
   Payment{createdBy required} to User
   Payment{modifiedBy} to User
   PaymentGateway{createdBy required} to User
@@ -2390,13 +2370,13 @@ enum TemplateType {
 paginate all with pagination except AppConfiguration, NotificationTemplate
 
 // Search Configuration (Elasticsearch)
-search Product, Category, Vendor, Order, OrderHistory, Review, ProductPrice, ProductAvailability,
+search Product, Category, Vendor, Order, OrderHistory, Review, ProductPrice,
        Shipment, GiftCard, PaymentMethodType, PaymentCategory, SecurityLevel, RegionalPaymentMethod,
        PaymentGateway, Role, UserRole, SupportTicket, SupportAgent, SupportTeam, KnowledgeBase,
        ChatSession with elasticsearch
 
 // Filter Configuration
-filter Product, Order, Review, Vendor, ProductPrice, ProductAvailability, RegionalInventory,
+filter Product, Order, Review, Vendor, ProductPrice, RegionalInventory,
        ShippingMethod, Shipment, GiftCard, SupportTicket, SupportAgent, KnowledgeBase, ChatSession
 
 // Service Layer Configuration

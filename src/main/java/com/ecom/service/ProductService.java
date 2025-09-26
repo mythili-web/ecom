@@ -1,12 +1,8 @@
 package com.ecom.service;
 
-import static org.elasticsearch.index.query.QueryBuilders.*;
-
 import com.ecom.domain.Product;
-import com.ecom.domain.ProductAvailability;
 import com.ecom.domain.ProductMedia;
 import com.ecom.domain.ProductPrice;
-import com.ecom.repository.ProductAvailabilityRepository;
 import com.ecom.repository.ProductMediaRepository;
 import com.ecom.repository.ProductPriceRepository;
 import com.ecom.repository.ProductRepository;
@@ -17,12 +13,18 @@ import com.ecom.service.dto.ProductDTO;
 import com.ecom.service.dto.ProductDetailsDTO;
 import com.ecom.service.dto.ProductPLPDTO;
 import com.ecom.service.mapper.ProductMapper;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,23 +44,74 @@ public class ProductService {
 
     private final ProductSearchRepository productSearchRepository;
 
+    private final ProductQueryService productQueryService;
+
     @Autowired
     private ProductPriceRepository productPriceRepository;
 
     @Autowired
     private ProductMediaRepository productMediaRepository;
 
-    @Autowired
-    private ProductAvailabilityRepository productAvailabilityRepository;
-
     public ProductService(
         ProductRepository productRepository,
         ProductMapper productMapper,
-        ProductSearchRepository productSearchRepository
+        ProductSearchRepository productSearchRepository,
+        ProductQueryService productQueryService
     ) {
         this.productRepository = productRepository;
         this.productMapper = productMapper;
         this.productSearchRepository = productSearchRepository;
+        this.productQueryService = productQueryService;
+    }
+
+    /**
+     * Evaluate a BigDecimalFilter against a BigDecimal value.
+     * Supports equals, greaterThanOrEqual, lessThanOrEqual, in, specified.
+     */
+    private boolean matchesDiscountPriceFilter(tech.jhipster.service.filter.BigDecimalFilter filter, BigDecimal value) {
+        if (filter == null) {
+            return true;
+        }
+        // specified
+        if (filter.getSpecified() != null) {
+            boolean specified = filter.getSpecified();
+            if (specified && value == null) return false;
+            if (!specified && value != null) return false;
+        }
+        if (value == null) {
+            // If no value and filter has other constraints, it won't match
+            if (
+                filter.getEquals() != null ||
+                filter.getGreaterThanOrEqual() != null ||
+                filter.getLessThanOrEqual() != null ||
+                filter.getIn() != null
+            ) return false;
+            return true;
+        }
+        // equals
+        if (filter.getEquals() != null) {
+            return value.compareTo(filter.getEquals()) == 0;
+        }
+        // greaterThanOrEqual
+        if (filter.getGreaterThanOrEqual() != null) {
+            if (value.compareTo(filter.getGreaterThanOrEqual()) < 0) return false;
+        }
+        // lessThanOrEqual
+        if (filter.getLessThanOrEqual() != null) {
+            if (value.compareTo(filter.getLessThanOrEqual()) > 0) return false;
+        }
+        // in
+        if (filter.getIn() != null && !filter.getIn().isEmpty()) {
+            boolean found = false;
+            for (BigDecimal v : filter.getIn()) {
+                if (value.compareTo(v) == 0) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) return false;
+        }
+        return true;
     }
 
     /**
@@ -165,6 +218,78 @@ public class ProductService {
     }
 
     /**
+     * Search products PLP by query and country id.
+     *
+     * @param query the query of the search.
+     * @param pageable the pagination information.
+     * @param countryId the id of the country for pricing.
+     * @return the page of product PLP.
+     */
+    @Transactional(readOnly = true)
+    public Page<ProductPLPDTO> findSearchProductsPlp(String query, Pageable pageable, Long countryId) {
+        Page<ProductDTO> products = productSearchRepository.search(query, pageable).map(productMapper::toDto);
+        List<ProductPLPDTO> plpList = products
+            .stream()
+            .map(productDTO -> {
+                // Get price first to check availability
+                Optional<ProductPrice> priceOpt = productPriceRepository.findAvailableByProductIdAndCountryId(
+                    productDTO.getId(),
+                    countryId
+                );
+                if (priceOpt.isEmpty()) {
+                    return null; // Skip products without available prices
+                }
+
+                ProductPrice price = priceOpt.get();
+
+                // Check date availability
+                LocalDate today = LocalDate.now(ZoneOffset.UTC);
+                LocalDate fromDate = price.getAvailableFromDate() != null
+                    ? price.getAvailableFromDate().atZone(ZoneOffset.UTC).toLocalDate()
+                    : null;
+                if (fromDate != null && today.isBefore(fromDate)) {
+                    return null; // Product not yet available
+                }
+                LocalDate toDate = price.getAvailableToDate() != null
+                    ? price.getAvailableToDate().atZone(ZoneOffset.UTC).toLocalDate()
+                    : null;
+                if (toDate != null && today.isAfter(toDate)) {
+                    return null; // Product no longer available
+                }
+
+                // Apply discountPrice criteria filters if provided (ProductCriteria not available here for search; skipping)
+
+                ProductPLPDTO dto = new ProductPLPDTO();
+                dto.id = productDTO.getId();
+                dto.name = productDTO.getName();
+
+                dto.totalReviews = productDTO.getTotalReviews();
+
+                // Set price
+                dto.basePrice = price.getBasePrice() != null ? price.getBasePrice().doubleValue() : null;
+                dto.discountPrice = price.getDiscountPrice() != null ? price.getDiscountPrice().doubleValue() : null;
+
+                // Set currency from country
+                dto.currency = price.getCountry() != null ? price.getCountry().getCurrency() : null;
+
+                // Set product availability
+                dto.productAvailability = price.getIsAvailable();
+
+                // Get main media
+                dto.mediaUrl = productDTO.getMainImageUrl();
+
+                // Average rating
+                dto.averageRating = productDTO.getAverageRating();
+
+                return dto;
+            })
+            .filter(Objects::nonNull)
+            .collect(Collectors.toList());
+
+        return new PageImpl<>(plpList, pageable, plpList.size());
+    }
+
+    /**
      * Get product details by product id and country id.
      *
      * @param productId the id of the product.
@@ -174,7 +299,7 @@ public class ProductService {
      * @return the product details.
      */
     public Optional<ProductDetailsDTO> getProductDetailsByProductIdAndCountryId(Long productId, Long countryId) {
-        Optional<ProductPrice> priceOpt = productPriceRepository.findActiveByProductIdAndCountryId(productId, countryId);
+        Optional<ProductPrice> priceOpt = productPriceRepository.findAvailableByProductIdAndCountryId(productId, countryId);
         if (priceOpt.isEmpty()) {
             return Optional.empty();
         }
@@ -184,6 +309,20 @@ public class ProductService {
         }
         Product product = productOpt.get();
         ProductPrice price = priceOpt.get();
+
+        // Check date availability
+        LocalDate today = LocalDate.now(ZoneOffset.UTC);
+        LocalDate fromDate = price.getAvailableFromDate() != null
+            ? price.getAvailableFromDate().atZone(ZoneOffset.UTC).toLocalDate()
+            : null;
+        if (fromDate != null && today.isBefore(fromDate)) {
+            return Optional.empty(); // Product not yet available
+        }
+        LocalDate toDate = price.getAvailableToDate() != null ? price.getAvailableToDate().atZone(ZoneOffset.UTC).toLocalDate() : null;
+        if (toDate != null && today.isAfter(toDate)) {
+            return Optional.empty(); // Product no longer available
+        }
+
         List<ProductMedia> mediaList = productMediaRepository.findByProductIdAndIsActiveOrderBySortOrderAsc(productId, true);
         ProductDetailsDTO dto = new ProductDetailsDTO();
         dto.id = product.getId();
@@ -192,12 +331,12 @@ public class ProductService {
         dto.shortDescription = product.getShortDescription();
         dto.minimumQuantity = product.getMinimumQuantity();
         dto.maximumQuantity = product.getMaximumQuantity();
-        dto.stockStatus = product.getStockStatus() != null ? product.getStockStatus().name() : null;
+        dto.stockStatus = price.getStockStatus() != null ? price.getStockStatus().name() : null;
         dto.totalReviews = product.getTotalReviews();
         dto.averageRating = product.getAverageRating();
         dto.basePrice = price.getBasePrice() != null ? price.getBasePrice().doubleValue() : null;
         dto.discountPrice = price.getDiscountPrice() != null ? price.getDiscountPrice().doubleValue() : null;
-        dto.currency = price.getCurrency();
+        dto.currency = price.getCountry() != null ? price.getCountry().getCurrency() : null;
         dto.media = new java.util.ArrayList<>();
         for (ProductMedia m : mediaList) {
             ProductDetailsDTO.MediaDTO mediaDTO = new ProductDetailsDTO.MediaDTO();
@@ -207,6 +346,149 @@ public class ProductService {
             dto.media.add(mediaDTO);
         }
         return Optional.of(dto);
+    }
+
+    /**
+     * Get product PLP by criteria and country id.
+     *
+     * @param criteria the criteria to filter products.
+     * @param pageable the pagination information.
+     * @param countryId the id of the country for pricing.
+     * @return the page of product PLP.
+     */
+    @Transactional(readOnly = true)
+    public Page<ProductPLPDTO> findProductsPlp(ProductCriteria criteria, Pageable pageable, Long countryId) {
+        // If a discountPrice criteria is provided, we need to apply pricing filters
+        // after resolving the per-country ProductPrice. The QueryService specification
+        // intentionally does NOT include discountPrice, so DB paging would happen
+        // before we remove non-matching products. To keep pagination consistent we
+        // must fetch all matching ProductDTOs (unpaged), apply the service-level
+        // filtering, and then page the filtered list in-memory.
+        if (criteria != null && criteria.getDiscountPrice() != null) {
+            List<ProductDTO> allProducts = productQueryService.findByCriteria(criteria);
+            List<ProductPLPDTO> filtered = allProducts
+                .stream()
+                .map(productDTO -> {
+                    // Get price first to check availability
+                    Optional<ProductPrice> priceOpt = productPriceRepository.findAvailableByProductIdAndCountryId(
+                        productDTO.getId(),
+                        countryId
+                    );
+                    if (priceOpt.isEmpty()) {
+                        return null; // Skip products without available prices
+                    }
+
+                    ProductPrice price = priceOpt.get();
+
+                    // Check date availability
+                    // LocalDate today = LocalDate.now(ZoneOffset.UTC);
+                    // LocalDate fromDate = price.getAvailableFromDate() != null ? price.getAvailableFromDate().atZone(ZoneOffset.UTC).toLocalDate() : null;
+                    // if (fromDate != null && today.isBefore(fromDate)) {
+                    //     return null; // Product not yet available
+                    // }
+                    // LocalDate toDate = price.getAvailableToDate() != null ? price.getAvailableToDate().atZone(ZoneOffset.UTC).toLocalDate() : null;
+                    // if (toDate != null && today.isAfter(toDate)) {
+                    //     return null; // Product no longer available
+                    // }
+
+                    // Apply discountPrice criteria against the resolved price
+                    if (!matchesDiscountPriceFilter(criteria.getDiscountPrice(), price.getDiscountPrice())) {
+                        return null;
+                    }
+
+                    ProductPLPDTO dto = new ProductPLPDTO();
+                    dto.id = productDTO.getId();
+                    dto.name = productDTO.getName();
+
+                    dto.totalReviews = productDTO.getTotalReviews();
+
+                    // Set price
+                    dto.basePrice = price.getBasePrice() != null ? price.getBasePrice().doubleValue() : null;
+                    dto.discountPrice = price.getDiscountPrice() != null ? price.getDiscountPrice().doubleValue() : null;
+
+                    // Set currency from country
+                    dto.currency = price.getCountry() != null ? price.getCountry().getCurrency() : null;
+
+                    // Set product availability
+                    dto.productAvailability = price.getIsAvailable();
+
+                    // Get main media
+                    dto.mediaUrl = productDTO.getMainImageUrl();
+
+                    // Average rating
+                    dto.averageRating = productDTO.getAverageRating();
+
+                    return dto;
+                })
+                .filter(Objects::nonNull)
+                .collect(Collectors.toList());
+
+            // In-memory pagination
+            int start = (int) pageable.getOffset();
+            int end = Math.min(start + pageable.getPageSize(), filtered.size());
+            List<ProductPLPDTO> pageContent = start <= end ? filtered.subList(start, end) : java.util.Collections.emptyList();
+            return new PageImpl<>(pageContent, pageable, filtered.size());
+        }
+
+        // Default path: no discountPrice criteria — let QueryService page at DB level
+        Page<ProductDTO> products = productQueryService.findByCriteria(criteria, pageable);
+        List<ProductPLPDTO> plpList = products
+            .stream()
+            .map(productDTO -> {
+                // Get price first to check availability
+                Optional<ProductPrice> priceOpt = productPriceRepository.findAvailableByProductIdAndCountryId(
+                    productDTO.getId(),
+                    countryId
+                );
+                if (priceOpt.isEmpty()) {
+                    return null; // Skip products without available prices
+                }
+
+                ProductPrice price = priceOpt.get();
+
+                // Check date availability
+                LocalDate today = LocalDate.now(ZoneOffset.UTC);
+                LocalDate fromDate = price.getAvailableFromDate() != null
+                    ? price.getAvailableFromDate().atZone(ZoneOffset.UTC).toLocalDate()
+                    : null;
+                if (fromDate != null && today.isBefore(fromDate)) {
+                    return null; // Product not yet available
+                }
+                LocalDate toDate = price.getAvailableToDate() != null
+                    ? price.getAvailableToDate().atZone(ZoneOffset.UTC).toLocalDate()
+                    : null;
+                if (toDate != null && today.isAfter(toDate)) {
+                    return null; // Product no longer available
+                }
+
+                ProductPLPDTO dto = new ProductPLPDTO();
+                dto.id = productDTO.getId();
+                dto.name = productDTO.getName();
+
+                dto.totalReviews = productDTO.getTotalReviews();
+
+                // Set price
+                dto.basePrice = price.getBasePrice() != null ? price.getBasePrice().doubleValue() : null;
+                dto.discountPrice = price.getDiscountPrice() != null ? price.getDiscountPrice().doubleValue() : null;
+
+                // Set currency from country
+                dto.currency = price.getCountry() != null ? price.getCountry().getCurrency() : null;
+
+                // Set product availability
+                dto.productAvailability = price.getIsAvailable();
+
+                // Get main media
+                dto.mediaUrl = productDTO.getMainImageUrl();
+
+                // Average rating
+                dto.averageRating = productDTO.getAverageRating();
+
+                return dto;
+            })
+            .filter(Objects::nonNull)
+            .collect(Collectors.toList());
+
+        return new PageImpl<>(plpList, pageable, products.getTotalElements());
     }
 
     /**
@@ -225,22 +507,14 @@ public class ProductService {
             dto.id = product.getId();
             dto.name = product.getName();
 
-            // Check product availability using ProductAvailability table
-            Optional<ProductAvailability> availabilityOpt = productAvailabilityRepository.findByProductIdAndCountryId(
-                product.getId(),
-                countryId
-            );
-            dto.productAvailability = availabilityOpt.map(ProductAvailability::getIsAvailable).orElse(false);
-
             dto.totalReviews = product.getTotalReviews();
 
             // Get price
-            Optional<ProductPrice> priceOpt = productPriceRepository.findActiveByProductIdAndCountryId(product.getId(), countryId);
+            Optional<ProductPrice> priceOpt = productPriceRepository.findAvailableByProductIdAndCountryId(product.getId(), countryId);
             if (priceOpt.isPresent()) {
                 ProductPrice price = priceOpt.get();
                 dto.basePrice = price.getBasePrice() != null ? price.getBasePrice().doubleValue() : null;
                 dto.discountPrice = price.getDiscountPrice() != null ? price.getDiscountPrice().doubleValue() : null;
-                dto.currency = price.getCurrency();
             }
 
             // Get main media

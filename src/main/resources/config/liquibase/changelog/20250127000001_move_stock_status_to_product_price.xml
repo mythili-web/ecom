@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.9.xsd">
+
+    <!-- Move stock_status from product to product_price table -->
+
+    <!-- Add stock_status column to product_price table -->
+    <changeSet id="20250127000001-1" author="jhipster">
+        <addColumn tableName="product_price">
+            <column name="stock_status" type="varchar(50)" defaultValue="IN_STOCK">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <!-- Drop stock_status column from product table -->
+    <changeSet id="20250127000001-2" author="jhipster">
+        <dropColumn tableName="product" columnName="stock_status"/>
+    </changeSet>
+
+</databaseChangeLog>

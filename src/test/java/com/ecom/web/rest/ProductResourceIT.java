@@ -13,7 +13,6 @@ import com.ecom.domain.CartItem;
 import com.ecom.domain.Category;
 import com.ecom.domain.Product;
 import com.ecom.domain.ProductAttribute;
-import com.ecom.domain.ProductAvailability;
 import com.ecom.domain.ProductMedia;
 import com.ecom.domain.ProductPrice;
 import com.ecom.domain.ProductVariant;
@@ -2343,29 +2342,6 @@ class ProductResourceIT {
 
         // Get all the productList where prices equals to (pricesId + 1)
         defaultProductShouldNotBeFound("pricesId.equals=" + (pricesId + 1));
-    }
-
-    @Test
-    @Transactional
-    void getAllProductsByAvailabilitiesIsEqualToSomething() throws Exception {
-        ProductAvailability availabilities;
-        if (TestUtil.findAll(em, ProductAvailability.class).isEmpty()) {
-            productRepository.saveAndFlush(product);
-            availabilities = ProductAvailabilityResourceIT.createEntity(em);
-        } else {
-            availabilities = TestUtil.findAll(em, ProductAvailability.class).get(0);
-        }
-        em.persist(availabilities);
-        em.flush();
-        product.addAvailabilities(availabilities);
-        productRepository.saveAndFlush(product);
-        Long availabilitiesId = availabilities.getId();
-
-        // Get all the productList where availabilities equals to availabilitiesId
-        defaultProductShouldBeFound("availabilitiesId.equals=" + availabilitiesId);
-
-        // Get all the productList where availabilities equals to (availabilitiesId + 1)
-        defaultProductShouldNotBeFound("availabilitiesId.equals=" + (availabilitiesId + 1));
     }
 
     @Test

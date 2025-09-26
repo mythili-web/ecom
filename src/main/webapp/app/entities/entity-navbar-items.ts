@@ -90,11 +90,6 @@ export const EntityNavbarItems = [
     translationKey: 'global.menu.entities.productPrice',
   },
   {
-    name: 'ProductAvailability',
-    route: 'product-availability',
-    translationKey: 'global.menu.entities.productAvailability',
-  },
-  {
     name: 'RegionalInventory',
     route: 'regional-inventory',
     translationKey: 'global.menu.entities.regionalInventory',

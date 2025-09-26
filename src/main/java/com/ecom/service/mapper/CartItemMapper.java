@@ -52,7 +52,7 @@ public interface CartItemMapper extends EntityMapper<CartItemDTO, CartItem> {
             return product
                 .getPrices()
                 .stream()
-                .filter(price -> Boolean.TRUE.equals(price.getIsActive()))
+                .filter(price -> Boolean.TRUE.equals(price.getIsAvailable()))
                 .findFirst()
                 .map(com.ecom.domain.ProductPrice::getBasePrice)
                 .orElse(null);
@@ -65,7 +65,7 @@ public interface CartItemMapper extends EntityMapper<CartItemDTO, CartItem> {
             return product
                 .getPrices()
                 .stream()
-                .filter(price -> Boolean.TRUE.equals(price.getIsActive()))
+                .filter(price -> Boolean.TRUE.equals(price.getIsAvailable()))
                 .findFirst()
                 .map(com.ecom.domain.ProductPrice::getDiscountPrice)
                 .orElse(null);
@@ -75,7 +75,7 @@ public interface CartItemMapper extends EntityMapper<CartItemDTO, CartItem> {
 
     default Boolean getProductIsActive(Product product) {
         if (product != null && product.getPrices() != null) {
-            return product.getPrices().stream().anyMatch(price -> Boolean.TRUE.equals(price.getIsActive()));
+            return product.getPrices().stream().anyMatch(price -> Boolean.TRUE.equals(price.getIsAvailable()));
         }
         return false;
     }

@@ -1,6 +1,7 @@
 package com.ecom.service.dto;
 
 import com.ecom.domain.enumeration.PriceType;
+import com.ecom.domain.enumeration.StockStatus;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -39,6 +40,8 @@ public class ProductPriceDTO implements Serializable {
     @NotNull
     @DecimalMin(value = "0")
     private BigDecimal discountPrice;
+
+    private StockStatus stockStatus;
 
     private Instant createdDate;
 
@@ -126,6 +129,14 @@ public class ProductPriceDTO implements Serializable {
 
     public void setDiscountPrice(BigDecimal discountPrice) {
         this.discountPrice = discountPrice;
+    }
+
+    public StockStatus getStockStatus() {
+        return stockStatus;
+    }
+
+    public void setStockStatus(StockStatus stockStatus) {
+        this.stockStatus = stockStatus;
     }
 
     public Instant getCreatedDate() {
@@ -226,6 +237,7 @@ public class ProductPriceDTO implements Serializable {
             ", endDate='" + getEndDate() + "'" +
             ", priceType='" + getPriceType() + "'" +
             ", discountPrice=" + getDiscountPrice() +
+            ", stockStatus='" + getStockStatus() + "'" +
             ", createdDate='" + getCreatedDate() + "'" +
             ", modifiedDate='" + getModifiedDate() + "'" +
             ", variant=" + getVariant() +

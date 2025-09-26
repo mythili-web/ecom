@@ -1,6 +1,7 @@
 package com.ecom.domain;
 
 import com.ecom.domain.enumeration.PriceType;
+import com.ecom.domain.enumeration.StockStatus;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -43,24 +44,54 @@ public class ProductPrice implements Serializable {
     private BigDecimal discountPrice;
 
     @NotNull
-    @Size(max = 3)
-    @Column(name = "currency", length = 3, nullable = false)
-    private String currency;
+    @Column(name = "is_available", nullable = false)
+    private Boolean isAvailable;
 
-    @NotNull
-    @Column(name = "is_active", nullable = false)
-    private Boolean isActive;
+    @Column(name = "available_from_date")
+    private Instant availableFromDate;
 
-    @Column(name = "start_date")
-    private Instant startDate;
-
-    @Column(name = "end_date")
-    private Instant endDate;
+    @Column(name = "available_to_date")
+    private Instant availableToDate;
 
     @NotNull
     @Enumerated(EnumType.STRING)
     @Column(name = "price_type", nullable = false)
     private PriceType priceType;
+
+    @Column(name = "is_shipping_allowed")
+    private Boolean isShippingAllowed;
+
+    @Column(name = "is_cod_allowed")
+    private Boolean isCodAllowed;
+
+    @Column(name = "delivery_time")
+    private Integer deliveryTime;
+
+    @DecimalMin(value = "0")
+    @Column(name = "shipping_cost", precision = 21, scale = 2)
+    private BigDecimal shippingCost;
+
+    @DecimalMin(value = "0")
+    @Column(name = "free_shipping_threshold", precision = 21, scale = 2)
+    private BigDecimal freeShippingThreshold;
+
+    @DecimalMin(value = "0")
+    @DecimalMax(value = "100")
+    @Column(name = "tax_rate", precision = 21, scale = 2)
+    private Double taxRate;
+
+    @DecimalMin(value = "0")
+    @DecimalMax(value = "100")
+    @Column(name = "custom_duty", precision = 21, scale = 2)
+    private Double customDuty;
+
+    @Size(max = 1000)
+    @Column(name = "import_restrictions", length = 1000)
+    private String importRestrictions;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "stock_status")
+    private StockStatus stockStatus;
 
     @NotNull
     @Column(name = "created_date", nullable = false)
@@ -105,32 +136,14 @@ public class ProductPrice implements Serializable {
 
     @ManyToOne
     @JsonIgnoreProperties(
-        value = {
-            "states",
-            "paymentGateways",
-            "regionalPaymentMethods",
-            "productPrices",
-            "productAvailabilities",
-            "shippingMethods",
-            "createdBy",
-            "modifiedBy",
-        },
+        value = { "states", "paymentGateways", "regionalPaymentMethods", "productPrices", "shippingMethods", "createdBy", "modifiedBy" },
         allowSetters = true
     )
     private Country country;
 
     @ManyToOne
     @JsonIgnoreProperties(
-        value = {
-            "cities",
-            "regionalPaymentMethods",
-            "productPrices",
-            "productAvailabilities",
-            "regionalInventories",
-            "createdBy",
-            "modifiedBy",
-            "country",
-        },
+        value = { "cities", "regionalPaymentMethods", "productPrices", "regionalInventories", "createdBy", "modifiedBy", "country" },
         allowSetters = true
     )
     private State state;
@@ -189,56 +202,43 @@ public class ProductPrice implements Serializable {
         this.discountPrice = discountPrice;
     }
 
-    public String getCurrency() {
-        return this.currency;
+    public Boolean getIsAvailable() {
+        return this.isAvailable;
     }
 
-    public ProductPrice currency(String currency) {
-        this.setCurrency(currency);
+    public ProductPrice isAvailable(Boolean isAvailable) {
+        this.setIsAvailable(isAvailable);
         return this;
     }
 
-    public void setCurrency(String currency) {
-        this.currency = currency;
+    public void setIsAvailable(Boolean isAvailable) {
+        this.isAvailable = isAvailable;
     }
 
-    public Boolean getIsActive() {
-        return this.isActive;
+    public Instant getAvailableFromDate() {
+        return this.availableFromDate;
     }
 
-    public ProductPrice isActive(Boolean isActive) {
-        this.setIsActive(isActive);
+    public ProductPrice availableFromDate(Instant availableFromDate) {
+        this.setAvailableFromDate(availableFromDate);
         return this;
     }
 
-    public void setIsActive(Boolean isActive) {
-        this.isActive = isActive;
+    public void setAvailableFromDate(Instant availableFromDate) {
+        this.availableFromDate = availableFromDate;
     }
 
-    public Instant getStartDate() {
-        return this.startDate;
+    public Instant getAvailableToDate() {
+        return this.availableToDate;
     }
 
-    public ProductPrice startDate(Instant startDate) {
-        this.setStartDate(startDate);
+    public ProductPrice availableToDate(Instant availableToDate) {
+        this.setAvailableToDate(availableToDate);
         return this;
     }
 
-    public void setStartDate(Instant startDate) {
-        this.startDate = startDate;
-    }
-
-    public Instant getEndDate() {
-        return this.endDate;
-    }
-
-    public ProductPrice endDate(Instant endDate) {
-        this.setEndDate(endDate);
-        return this;
-    }
-
-    public void setEndDate(Instant endDate) {
-        this.endDate = endDate;
+    public void setAvailableToDate(Instant availableToDate) {
+        this.availableToDate = availableToDate;
     }
 
     public PriceType getPriceType() {
@@ -252,6 +252,123 @@ public class ProductPrice implements Serializable {
 
     public void setPriceType(PriceType priceType) {
         this.priceType = priceType;
+    }
+
+    public Boolean getIsShippingAllowed() {
+        return this.isShippingAllowed;
+    }
+
+    public ProductPrice isShippingAllowed(Boolean isShippingAllowed) {
+        this.setIsShippingAllowed(isShippingAllowed);
+        return this;
+    }
+
+    public void setIsShippingAllowed(Boolean isShippingAllowed) {
+        this.isShippingAllowed = isShippingAllowed;
+    }
+
+    public Boolean getIsCodAllowed() {
+        return this.isCodAllowed;
+    }
+
+    public ProductPrice isCodAllowed(Boolean isCodAllowed) {
+        this.setIsCodAllowed(isCodAllowed);
+        return this;
+    }
+
+    public void setIsCodAllowed(Boolean isCodAllowed) {
+        this.isCodAllowed = isCodAllowed;
+    }
+
+    public Integer getDeliveryTime() {
+        return this.deliveryTime;
+    }
+
+    public ProductPrice deliveryTime(Integer deliveryTime) {
+        this.setDeliveryTime(deliveryTime);
+        return this;
+    }
+
+    public void setDeliveryTime(Integer deliveryTime) {
+        this.deliveryTime = deliveryTime;
+    }
+
+    public BigDecimal getShippingCost() {
+        return this.shippingCost;
+    }
+
+    public ProductPrice shippingCost(BigDecimal shippingCost) {
+        this.setShippingCost(shippingCost);
+        return this;
+    }
+
+    public void setShippingCost(BigDecimal shippingCost) {
+        this.shippingCost = shippingCost;
+    }
+
+    public BigDecimal getFreeShippingThreshold() {
+        return this.freeShippingThreshold;
+    }
+
+    public ProductPrice freeShippingThreshold(BigDecimal freeShippingThreshold) {
+        this.setFreeShippingThreshold(freeShippingThreshold);
+        return this;
+    }
+
+    public void setFreeShippingThreshold(BigDecimal freeShippingThreshold) {
+        this.freeShippingThreshold = freeShippingThreshold;
+    }
+
+    public Double getTaxRate() {
+        return this.taxRate;
+    }
+
+    public ProductPrice taxRate(Double taxRate) {
+        this.setTaxRate(taxRate);
+        return this;
+    }
+
+    public void setTaxRate(Double taxRate) {
+        this.taxRate = taxRate;
+    }
+
+    public Double getCustomDuty() {
+        return this.customDuty;
+    }
+
+    public ProductPrice customDuty(Double customDuty) {
+        this.setCustomDuty(customDuty);
+        return this;
+    }
+
+    public void setCustomDuty(Double customDuty) {
+        this.customDuty = customDuty;
+    }
+
+    public String getImportRestrictions() {
+        return this.importRestrictions;
+    }
+
+    public ProductPrice importRestrictions(String importRestrictions) {
+        this.setImportRestrictions(importRestrictions);
+        return this;
+    }
+
+    public void setImportRestrictions(String importRestrictions) {
+        this.importRestrictions = importRestrictions;
+    }
+
+    public StockStatus getStockStatus() {
+        return this.stockStatus;
+    }
+
+    public ProductPrice stockStatus(StockStatus stockStatus) {
+        this.setStockStatus(stockStatus);
+        return this;
+    }
+
+    public void setStockStatus(StockStatus stockStatus) {
+        this.stockStatus = stockStatus;
     }
 
     public Instant getCreatedDate() {
@@ -385,11 +502,19 @@ public class ProductPrice implements Serializable {
             ", basePrice=" + getBasePrice() +
             ", salePrice=" + getSalePrice() +
             ", discountPrice=" + getDiscountPrice() +
-            ", currency='" + getCurrency() + "'" +
-            ", isActive='" + getIsActive() + "'" +
-            ", startDate='" + getStartDate() + "'" +
-            ", endDate='" + getEndDate() + "'" +
+            ", isAvailable='" + getIsAvailable() + "'" +
+            ", availableFromDate='" + getAvailableFromDate() + "'" +
+            ", availableToDate='" + getAvailableToDate() + "'" +
             ", priceType='" + getPriceType() + "'" +
+            ", isShippingAllowed='" + getIsShippingAllowed() + "'" +
+            ", isCodAllowed='" + getIsCodAllowed() + "'" +
+            ", deliveryTime=" + getDeliveryTime() +
+            ", shippingCost=" + getShippingCost() +
+            ", freeShippingThreshold=" + getFreeShippingThreshold() +
+            ", taxRate=" + getTaxRate() +
+            ", customDuty=" + getCustomDuty() +
+            ", importRestrictions='" + getImportRestrictions() + "'" +
+            ", stockStatus='" + getStockStatus() + "'" +
             ", createdDate='" + getCreatedDate() + "'" +
             ", modifiedDate='" + getModifiedDate() + "'" +
             "}";

@@ -161,6 +161,7 @@ liquibase {
             defaultSchemaName ""
             logLevel "debug"
             classpath "src/main/resources/"
+            contexts "dev"
         }
         diffLog {
             driver "org.postgresql.Driver"

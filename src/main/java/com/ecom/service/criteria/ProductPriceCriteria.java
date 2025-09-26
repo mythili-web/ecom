@@ -1,6 +1,7 @@
 package com.ecom.service.criteria;
 
 import com.ecom.domain.enumeration.PriceType;
+import com.ecom.domain.enumeration.StockStatus;
 import java.io.Serializable;
 import java.util.Objects;
 import org.springdoc.api.annotations.ParameterObject;
@@ -9,7 +10,13 @@ import tech.jhipster.service.filter.*;
 
 /**
  * Criteria class for the {@link com.ecom.domain.ProductPrice} entity. This class is used
- * in {@link com.ecom.web.rest.ProductPriceResource} to receive all the possible filtering options from
+ *         return Objects.equals(id, that.id) &&
+            Objects.equals(basePrice, that.basePrice) &&
+            Objects.equals(salePrice, that.salePrice) &&
+            Objects.equals(isAvailable, that.isAvailable) &&
+            Objects.equals(availableFromDate, that.availableFromDate) &&
+            Objects.equals(availableToDate, that.availableToDate) &&
+            Objects.equals(priceType, that.priceType) &&k com.ecom.web.rest.ProductPriceResource} to receive all the possible filtering options from
  * the Http GET request parameters.
  * For example the following could be a valid request:
  * {@code /product-prices?id.greaterThan=5&attr1.contains=something&attr2.specified=false}
@@ -37,6 +44,23 @@ public class ProductPriceCriteria implements Serializable, Criteria {
         }
     }
 
+    /**
+     * Class for filtering StockStatus
+     */
+    public static class StockStatusFilter extends Filter<StockStatus> {
+
+        public StockStatusFilter() {}
+
+        public StockStatusFilter(StockStatusFilter filter) {
+            super(filter);
+        }
+
+        @Override
+        public StockStatusFilter copy() {
+            return new StockStatusFilter(this);
+        }
+    }
+
     private static final long serialVersionUID = 1L;
 
     private LongFilter id;
@@ -45,15 +69,15 @@ public class ProductPriceCriteria implements Serializable, Criteria {
 
     private BigDecimalFilter salePrice;
 
-    private StringFilter currency;
+    private BooleanFilter isAvailable;
 
-    private BooleanFilter isActive;
+    private InstantFilter availableFromDate;
 
-    private InstantFilter startDate;
-
-    private InstantFilter endDate;
+    private InstantFilter availableToDate;
 
     private PriceTypeFilter priceType;
+
+    private StockStatusFilter stockStatus;
 
     private IntegerFilter minimumQuantity;
 
@@ -83,11 +107,11 @@ public class ProductPriceCriteria implements Serializable, Criteria {
         this.id = other.id == null ? null : other.id.copy();
         this.basePrice = other.basePrice == null ? null : other.basePrice.copy();
         this.salePrice = other.salePrice == null ? null : other.salePrice.copy();
-        this.currency = other.currency == null ? null : other.currency.copy();
-        this.isActive = other.isActive == null ? null : other.isActive.copy();
-        this.startDate = other.startDate == null ? null : other.startDate.copy();
-        this.endDate = other.endDate == null ? null : other.endDate.copy();
+        this.isAvailable = other.isAvailable == null ? null : other.isAvailable.copy();
+        this.availableFromDate = other.availableFromDate == null ? null : other.availableFromDate.copy();
+        this.availableToDate = other.availableToDate == null ? null : other.availableToDate.copy();
         this.priceType = other.priceType == null ? null : other.priceType.copy();
+        this.stockStatus = other.stockStatus == null ? null : other.stockStatus.copy();
         this.minimumQuantity = other.minimumQuantity == null ? null : other.minimumQuantity.copy();
         this.maximumQuantity = other.maximumQuantity == null ? null : other.maximumQuantity.copy();
         this.createdDate = other.createdDate == null ? null : other.createdDate.copy();
@@ -151,64 +175,49 @@ public class ProductPriceCriteria implements Serializable, Criteria {
         this.salePrice = salePrice;
     }
 
-    public StringFilter getCurrency() {
-        return currency;
+    public BooleanFilter getIsAvailable() {
+        return isAvailable;
     }
 
-    public StringFilter currency() {
-        if (currency == null) {
-            currency = new StringFilter();
+    public BooleanFilter isAvailable() {
+        if (isAvailable == null) {
+            isAvailable = new BooleanFilter();
         }
-        return currency;
+        return isAvailable;
     }
 
-    public void setCurrency(StringFilter currency) {
-        this.currency = currency;
+    public void setIsAvailable(BooleanFilter isAvailable) {
+        this.isAvailable = isAvailable;
     }
 
-    public BooleanFilter getIsActive() {
-        return isActive;
+    public InstantFilter getAvailableFromDate() {
+        return availableFromDate;
     }
 
-    public BooleanFilter isActive() {
-        if (isActive == null) {
-            isActive = new BooleanFilter();
+    public InstantFilter availableFromDate() {
+        if (availableFromDate == null) {
+            availableFromDate = new InstantFilter();
         }
-        return isActive;
+        return availableFromDate;
     }
 
-    public void setIsActive(BooleanFilter isActive) {
-        this.isActive = isActive;
+    public void setAvailableFromDate(InstantFilter availableFromDate) {
+        this.availableFromDate = availableFromDate;
     }
 
-    public InstantFilter getStartDate() {
-        return startDate;
+    public InstantFilter getAvailableToDate() {
+        return availableToDate;
     }
 
-    public InstantFilter startDate() {
-        if (startDate == null) {
-            startDate = new InstantFilter();
+    public InstantFilter availableToDate() {
+        if (availableToDate == null) {
+            availableToDate = new InstantFilter();
         }
-        return startDate;
+        return availableToDate;
     }
 
-    public void setStartDate(InstantFilter startDate) {
-        this.startDate = startDate;
-    }
-
-    public InstantFilter getEndDate() {
-        return endDate;
-    }
-
-    public InstantFilter endDate() {
-        if (endDate == null) {
-            endDate = new InstantFilter();
-        }
-        return endDate;
-    }
-
-    public void setEndDate(InstantFilter endDate) {
-        this.endDate = endDate;
+    public void setAvailableToDate(InstantFilter availableToDate) {
+        this.availableToDate = availableToDate;
     }
 
     public PriceTypeFilter getPriceType() {
@@ -224,6 +233,21 @@ public class ProductPriceCriteria implements Serializable, Criteria {
 
     public void setPriceType(PriceTypeFilter priceType) {
         this.priceType = priceType;
+    }
+
+    public StockStatusFilter getStockStatus() {
+        return stockStatus;
+    }
+
+    public StockStatusFilter stockStatus() {
+        if (stockStatus == null) {
+            stockStatus = new StockStatusFilter();
+        }
+        return stockStatus;
+    }
+
+    public void setStockStatus(StockStatusFilter stockStatus) {
+        this.stockStatus = stockStatus;
     }
 
     public IntegerFilter getMinimumQuantity() {
@@ -397,11 +421,11 @@ public class ProductPriceCriteria implements Serializable, Criteria {
             Objects.equals(id, that.id) &&
             Objects.equals(basePrice, that.basePrice) &&
             Objects.equals(salePrice, that.salePrice) &&
-            Objects.equals(currency, that.currency) &&
-            Objects.equals(isActive, that.isActive) &&
-            Objects.equals(startDate, that.startDate) &&
-            Objects.equals(endDate, that.endDate) &&
+            Objects.equals(isAvailable, that.isAvailable) &&
+            Objects.equals(availableFromDate, that.availableFromDate) &&
+            Objects.equals(availableToDate, that.availableToDate) &&
             Objects.equals(priceType, that.priceType) &&
+            Objects.equals(stockStatus, that.stockStatus) &&
             Objects.equals(minimumQuantity, that.minimumQuantity) &&
             Objects.equals(maximumQuantity, that.maximumQuantity) &&
             Objects.equals(createdDate, that.createdDate) &&
@@ -422,11 +446,11 @@ public class ProductPriceCriteria implements Serializable, Criteria {
             id,
             basePrice,
             salePrice,
-            currency,
-            isActive,
-            startDate,
-            endDate,
+            isAvailable,
+            availableFromDate,
+            availableToDate,
             priceType,
+            stockStatus,
             minimumQuantity,
             maximumQuantity,
             createdDate,
@@ -448,11 +472,11 @@ public class ProductPriceCriteria implements Serializable, Criteria {
             (id != null ? "id=" + id + ", " : "") +
             (basePrice != null ? "basePrice=" + basePrice + ", " : "") +
             (salePrice != null ? "salePrice=" + salePrice + ", " : "") +
-            (currency != null ? "currency=" + currency + ", " : "") +
-            (isActive != null ? "isActive=" + isActive + ", " : "") +
-            (startDate != null ? "startDate=" + startDate + ", " : "") +
-            (endDate != null ? "endDate=" + endDate + ", " : "") +
+            (isAvailable != null ? "isAvailable=" + isAvailable + ", " : "") +
+            (availableFromDate != null ? "availableFromDate=" + availableFromDate + ", " : "") +
+            (availableToDate != null ? "availableToDate=" + availableToDate + ", " : "") +
             (priceType != null ? "priceType=" + priceType + ", " : "") +
+            (stockStatus != null ? "stockStatus=" + stockStatus + ", " : "") +
             (minimumQuantity != null ? "minimumQuantity=" + minimumQuantity + ", " : "") +
             (maximumQuantity != null ? "maximumQuantity=" + maximumQuantity + ", " : "") +
             (createdDate != null ? "createdDate=" + createdDate + ", " : "") +

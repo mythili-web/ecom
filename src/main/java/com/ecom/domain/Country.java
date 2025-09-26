@@ -154,12 +154,6 @@ public class Country implements Serializable {
     @OneToMany(mappedBy = "country")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
     @org.springframework.data.annotation.Transient
-    @JsonIgnoreProperties(value = { "variant", "createdBy", "modifiedBy", "product", "country", "state", "city" }, allowSetters = true)
-    private Set<ProductAvailability> productAvailabilities = new HashSet<>();
-
-    @OneToMany(mappedBy = "country")
-    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @org.springframework.data.annotation.Transient
     @JsonIgnoreProperties(value = { "rates", "country" }, allowSetters = true)
     private Set<ShippingMethod> shippingMethods = new HashSet<>();
 
@@ -579,37 +573,6 @@ public class Country implements Serializable {
     public Country removeProductPrices(ProductPrice productPrice) {
         this.productPrices.remove(productPrice);
         productPrice.setCountry(null);
-        return this;
-    }
-
-    public Set<ProductAvailability> getProductAvailabilities() {
-        return this.productAvailabilities;
-    }
-
-    public void setProductAvailabilities(Set<ProductAvailability> productAvailabilities) {
-        if (this.productAvailabilities != null) {
-            this.productAvailabilities.forEach(i -> i.setCountry(null));
-        }
-        if (productAvailabilities != null) {
-            productAvailabilities.forEach(i -> i.setCountry(this));
-        }
-        this.productAvailabilities = productAvailabilities;
-    }
-
-    public Country productAvailabilities(Set<ProductAvailability> productAvailabilities) {
-        this.setProductAvailabilities(productAvailabilities);
-        return this;
-    }
-
-    public Country addProductAvailabilities(ProductAvailability productAvailability) {
-        this.productAvailabilities.add(productAvailability);
-        productAvailability.setCountry(this);
-        return this;
-    }
-
-    public Country removeProductAvailabilities(ProductAvailability productAvailability) {
-        this.productAvailabilities.remove(productAvailability);
-        productAvailability.setCountry(null);
         return this;
     }
 

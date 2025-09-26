@@ -108,7 +108,6 @@ public class RegionalInventory implements Serializable {
             "attributes",
             "inventories",
             "prices",
-            "availabilities",
             "regionalInventories",
             "reviews",
             "cartItems",
@@ -126,24 +125,29 @@ public class RegionalInventory implements Serializable {
     @ManyToOne
     @JsonIgnoreProperties(
         value = {
-            "cities",
+            "states",
+            "paymentGateways",
             "regionalPaymentMethods",
             "productPrices",
-            "productAvailabilities",
             "regionalInventories",
+            "shippingMethods",
             "createdBy",
             "modifiedBy",
-            "country",
         },
+        allowSetters = true
+    )
+    private Country country;
+
+    @ManyToOne
+    @JsonIgnoreProperties(
+        value = { "cities", "regionalPaymentMethods", "productPrices", "regionalInventories", "createdBy", "modifiedBy", "country" },
         allowSetters = true
     )
     private State state;
 
     @ManyToOne
     @JsonIgnoreProperties(
-        value = {
-            "regionalPaymentMethods", "productAvailabilities", "regionalInventories", "pincodes", "createdBy", "modifiedBy", "state",
-        },
+        value = { "regionalPaymentMethods", "regionalInventories", "pincodes", "createdBy", "modifiedBy", "state" },
         allowSetters = true
     )
     private City city;
@@ -420,6 +424,19 @@ public class RegionalInventory implements Serializable {
 
     public RegionalInventory product(Product product) {
         this.setProduct(product);
+        return this;
+    }
+
+    public Country getCountry() {
+        return this.country;
+    }
+
+    public void setCountry(Country country) {
+        this.country = country;
+    }
+
+    public RegionalInventory country(Country country) {
+        this.setCountry(country);
         return this;
     }
 

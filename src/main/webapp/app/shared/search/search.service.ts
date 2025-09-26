@@ -6,7 +6,6 @@ import { map } from 'rxjs/operators';
 export interface SearchProduct {
   id: number;
   name: string;
-  productAvailability: boolean;
   totalReviews?: number;
   basePrice?: number;
   discountPrice?: number;

@@ -15,6 +15,7 @@ import { ItemCountComponent } from './pagination/item-count.component';
 import { FilterComponent } from './filter/filter.component';
 import { StarRatingComponent } from './star-rating/star-rating.component';
 import { AddressComponent } from './address/address.component';
+import { GlobalBackendErrorComponent } from 'app/core/error/global-backend-error.component';
 
 @NgModule({
   imports: [SharedLibsModule],
@@ -33,6 +34,7 @@ import { AddressComponent } from './address/address.component';
     FilterComponent,
     StarRatingComponent,
     AddressComponent,
+    GlobalBackendErrorComponent,
   ],
   exports: [
     SharedLibsModule,
@@ -50,6 +52,7 @@ import { AddressComponent } from './address/address.component';
     FilterComponent,
     StarRatingComponent,
     AddressComponent,
+    GlobalBackendErrorComponent,
   ],
 })
 export class SharedModule {}

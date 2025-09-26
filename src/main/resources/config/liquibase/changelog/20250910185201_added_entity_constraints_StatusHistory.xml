@@ -62,12 +62,6 @@
                                  referencedColumnNames="id"
                                  referencedTableName="category"/>
 
-        <addForeignKeyConstraint baseColumnNames="inventory_id"
-                                 baseTableName="status_history"
-                                 constraintName="fk_status_history__inventory_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="inventory"/>
-
         <addForeignKeyConstraint baseColumnNames="cart_id"
                                  baseTableName="status_history"
                                  constraintName="fk_status_history__cart_id"

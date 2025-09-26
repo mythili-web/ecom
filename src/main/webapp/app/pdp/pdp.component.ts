@@ -1,18 +1,20 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { take } from 'rxjs/operators';
+import { Subscription } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { PDP_CONSTANTS } from './pdp.constants';
 import { AccountService } from 'app/core/auth/account.service';
 import { EcomLayoutService } from 'app/layouts/ecom-layout.service';
 import { UserCartService, AddCartItemRequest, CartDTO } from 'app/shared/cart/user-cart.service';
+import { ErrorService } from 'app/core/error/error.service';
 
 @Component({
   selector: 'app-pdp',
   templateUrl: './pdp.component.html',
   styleUrls: ['./pdp.component.scss'],
 })
-export class PdpComponent implements OnInit {
+export class PdpComponent implements OnInit, OnDestroy {
   getEmbedUrl(url: string): string {
     // If YouTube URL, convert to embed format
     const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
@@ -30,6 +32,9 @@ export class PdpComponent implements OnInit {
   thumbnailVisibleCount: number = PDP_CONSTANTS.THUMBNAIL_VISIBLE_COUNT;
   loading = true;
   error = '';
+  productNotFound = false;
+  globalHttpError: { status?: number; message?: string } | null = null;
+  private globalErrorSubscription?: Subscription;
   selectedQuantity: number = PDP_CONSTANTS.DEFAULT_QUANTITY;
   actionMessage: string | null = null;
   actionMessageType: 'success' | 'error' | 'info' | null = null;
@@ -40,10 +45,15 @@ export class PdpComponent implements OnInit {
     private http: HttpClient,
     public accountService: AccountService,
     private ecomLayoutService: EcomLayoutService,
-    private userCartService: UserCartService
+    private userCartService: UserCartService,
+    private errorService: ErrorService
   ) {}
 
   ngOnInit(): void {
+    // subscribe to global backend/network errors
+    this.globalErrorSubscription = this.errorService.getGlobalError().subscribe(err => {
+      this.globalHttpError = err as any;
+    });
     this.productId = this.route.snapshot.paramMap.get('productId');
     this.countryId = localStorage.getItem(PDP_CONSTANTS.LOCAL_STORAGE_COUNTRY_ID) || null;
     if (!this.countryId) {
@@ -58,20 +68,65 @@ export class PdpComponent implements OnInit {
     }
   }
 
+  ngOnDestroy(): void {
+    if (this.globalErrorSubscription) {
+      this.globalErrorSubscription.unsubscribe();
+      this.globalErrorSubscription = undefined;
+    }
+  }
+
   fetchProductDetails(): void {
     this.loading = true;
+    this.productNotFound = false;
+    this.error = '';
     this.http.get(`${PDP_CONSTANTS.API_URL}?productId=${this.productId}&countryId=${this.countryId}`).subscribe({
       next: (res: any) => {
-        if (res.statusCode === PDP_CONSTANTS.SUCCESS_STATUS_CODE) {
+        // normalize status code (may be number or string)
+        const bodyStatus = res && (res.statusCode ?? res.status);
+        const statusCode = bodyStatus !== undefined && bodyStatus !== null ? Number(bodyStatus) : null;
+        const output = res && (res.output ?? res.message);
+
+        if (statusCode === PDP_CONSTANTS.SUCCESS_STATUS_CODE || statusCode === 200 || (res && !bodyStatus && res.output)) {
+          // success
+          this.productNotFound = false;
+          this.error = '';
           this.product = res.output;
           this.prepareMediaList();
+        } else if (
+          statusCode === 404 ||
+          (typeof output === 'string' && output.toLowerCase().includes('no data found')) ||
+          (res && String(res.message).toLowerCase().includes('failure') && String(output).toLowerCase().includes('no data'))
+        ) {
+          // product not found
+          this.productNotFound = true;
+          this.error = '';
+          this.product = null;
+          this.mediaList = [];
         } else {
-          this.error = res.message || 'Error fetching product details.';
+          this.productNotFound = false;
+          this.error = (res && (res.message || res.output)) || 'Error fetching product details.';
         }
         this.loading = false;
       },
-      error: () => {
-        this.error = 'Error fetching product details.';
+      error: (err: any) => {
+        // If server returned HTTP 404 or body indicates not found, show Product Not Found
+        const statusCodeFromBody = err && err.error && err.error.statusCode ? err.error.statusCode : null;
+        const outputFromBody = err && err.error && err.error.output ? err.error.output : null;
+        if (err && (err.status === 404 || statusCodeFromBody === 404 || outputFromBody === 'No data found')) {
+          this.productNotFound = true;
+          this.error = '';
+        } else {
+          // log full error for debugging
+          console.error('Product details fetch error:', err);
+          // If a global backend error exists, do not show the raw http failure string
+          const globalErr = this.errorService.getCurrentError();
+          if (globalErr) {
+            this.error = 'Error fetching product details.'; // generic, user-friendly
+          } else {
+            this.error = (err && err.error && err.error.message) || err.message || 'Error fetching product details.';
+          }
+          this.productNotFound = false;
+        }
         this.loading = false;
       },
     });

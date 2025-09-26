@@ -20,10 +20,10 @@
                                  referencedColumnNames="id"
                                  referencedTableName="sys_user"/>
 
-        <addForeignKeyConstraint baseColumnNames="inventory_id"
+        <addForeignKeyConstraint baseColumnNames="regional_inventory_id"
                                  baseTableName="stock_movement"
-                                 constraintName="fk_stock_movement__inventory_id"
+                                 constraintName="fk_stock_movement__regional_inventory_id"
                                  referencedColumnNames="id"
-                                 referencedTableName="inventory"/>
+                                 referencedTableName="regional_inventory"/>
     </changeSet>
 </databaseChangeLog>

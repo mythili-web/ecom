@@ -15,7 +15,6 @@ interface WishlistItem {
   product: {
     id: number;
     name: string;
-    productAvailability: boolean;
     totalReviews?: number;
     basePrice: number;
     discountPrice?: number;

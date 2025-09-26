@@ -28,12 +28,13 @@ module.exports = async (config, options, targetOptions) => {
             project: ['../tsconfig.app.json'],
           },
         },
-      }),
-      new WebpackNotifierPlugin({
-        title: 'Ecom',
-        contentImage: path.join(__dirname, 'logo-jhipster.png'),
-        appID: 'Ecom',
       })
+      // Removed WebpackNotifierPlugin to avoid notification errors
+      // new WebpackNotifierPlugin({
+      //   title: 'Ecom',
+      //   contentImage: path.join(__dirname, 'logo-jhipster.png'),
+      //   appID: 'Ecom',
+      // })
     );
   }
 
